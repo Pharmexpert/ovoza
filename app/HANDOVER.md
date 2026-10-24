@@ -321,3 +321,4 @@ Ayol (va imkon bo'lsa erkak) ovozi o'qitilgach, bitta yangi versiyada Play'ga ch
 5. AAB → Play: reliz eslatmalari (uz/ru/en), Data safety yangilash, nashr — Akmalning yakuniy tasdig'i bilan.
 - 25.10 02:15 — ayol ovozi n_ 2000-qadam: WER 18,5% (uz_base 120k: 26,6%), RTF 0,26, ONNX 114 MB (sha 012bc3ac…). Kaggle notebook25 v6, 1,53 s/qadam (T4 fp32, bs16). Namuna Akmalga yuborildi.
 - 25.10 03:20 — n_ 4000-qadam: ichki eval CER 10,1%, UTMOS 3,57; Vosk WER 17,3%, RTF 0,245 (sha 17d0bb1d…). Namuna yuborildi.
+- 25.10 ~05:00 — n_ 8000-qadam: CER 11,0%, UTMOS 3,64 (n_g8000.pt bosqich nusxasi serverda).
