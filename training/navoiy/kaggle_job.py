@@ -34,11 +34,11 @@ for kind, tag, x in TASKS:
         print('>>> nutq:', tag, x, flush=True); subprocess.run([sys.executable, '-u', f'{W}/gen_nav.py', TOK], env=env)
         if not gen_done(tag): break
     else:
-        if train_done(x, 40000): print('tayyor:', x, flush=True); continue
+        if train_done(x, 20000): print('tayyor:', x, flush=True); continue
         if claimed(x): print('band (boshqa notebook oʻqitmoqda):', x, flush=True); continue
         claim(x); stop = threading.Event(); threading.Thread(target=heartbeat, args=(x, stop), daemon=True).start()
         print('>>> oʻqitish:', tag, x, flush=True)
         subprocess.run([sys.executable, '-u', f'{W}/nav_run.py', '--token', TOK, '--tag', tag, '--pfx', x, '--minutes', str(max(20, int(left_h() * 60 - 40)))])
         stop.set(); claim(x, 0)
-        if not train_done(x, 40000): break
+        if not train_done(x, 20000): break
 print('JOB_END', round((time.time() - T0) / 3600, 2), 'soat', flush=True)

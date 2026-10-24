@@ -23,8 +23,8 @@ ap.add_argument('--stop_after_min', type=float, default=0, help='shuncha daqiqad
 a = ap.parse_args()
 torch.backends.cuda.matmul.allow_tf32 = True; torch.backends.cudnn.allow_tf32 = True
 DEV = 'cuda' if torch.cuda.is_available() else 'cpu'; os.makedirs(a.out, exist_ok=True)
-print('qurilma:', DEV, torch.__version__, torch.cuda.get_device_name(0) if DEV == 'cuda' else '', flush=True)
-AMP = bool(DEV == 'cuda' and a.amp)  # bf16 VITS ni noldan oʻqitishda beqaror boʻlishi mumkin — odatiy holatda fp32 + TF32
+AMP = bool(DEV == 'cuda' and a.amp and torch.cuda.get_device_capability(0)[0] >= 8)  # T4 (7.5) da bf16 emulyatsiya — 10x sekin; u yerda fp32  # bf16 VITS ni noldan oʻqitishda beqaror boʻlishi mumkin — odatiy holatda fp32 + TF32
+print('qurilma:', DEV, torch.__version__, torch.cuda.get_device_name(0) if DEV == 'cuda' else '', 'bf16' if AMP else 'fp32', flush=True)
 
 items = [json.loads(l) for l in open(a.manifest)]
 items = [it for it in items if 16000 <= it['n'] <= a.max_sec * 16000 and 3 <= len(it['ids']) <= 400]
