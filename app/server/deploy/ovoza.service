@@ -1,0 +1,40 @@
+[Unit]
+Description=Ovoza boshqaruv paneli va API
+After=network.target
+
+[Service]
+User=ovoza
+WorkingDirectory=/opt/ovoza
+Environment=OVOZA_DATA=/var/lib/ovoza
+Environment=OVOZA_PACKAGE=uz.ovoza
+# Bosh administrator va Google bilan kirish:
+Environment=OVOZA_SUPERADMIN=texnopharm@gmail.com
+# Environment=GOOGLE_CLIENT_ID=...
+# Environment=GOOGLE_CLIENT_SECRET=...
+# Environment=OVOZA_BASE_URL=https://ovoza.cloud/ovoza
+# Microsoft Azure AI Speech (onlayn neyron ovoz, Premium):
+# Environment=AZURE_SPEECH_KEY=...
+# Environment=AZURE_SPEECH_REGION=westeurope
+# Google Play obunalarini server tomonda tekshirish uchun (ixtiyoriy):
+# Pochta (email tasdiqlash kodi, murojaatga javob): masalan Gmail ilova paroli bilan
+# Environment=OVOZA_SMTP_HOST=smtp.gmail.com
+# Environment=OVOZA_SMTP_PORT=465
+# Environment=OVOZA_SMTP_USER=...
+# Environment=OVOZA_SMTP_PASS=...
+# Environment=OVOZA_SMTP_FROM=Ovoza <no-reply@ovoza.cloud>
+# Ilovadagi «Google bilan kirish» uchun Android/Web OAuth client ID lar (vergul bilan)
+# Environment=OVOZA_GOOGLE_AUDS=...
+# Environment=OVOZA_PLAY_SA=/var/lib/ovoza/play-service-account.json
+# 10.0: shifrlangan zaxira kaliti va OCR tessdata papkasi — ovoza-secure.sh drop-in yozadi: /etc/systemd/system/ovoza.service.d/backup.conf
+# Environment=OVOZA_BACKUP_KEY=...
+# Environment=OVOZA_TESSDATA=/var/lib/ovoza/tessdata
+ExecStart=/opt/ovoza/venv/bin/uvicorn ovoza_admin.app:app --host 127.0.0.1 --port 8090 --root-path /ovoza --proxy-headers --forwarded-allow-ips 127.0.0.1
+Restart=always
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/ovoza /var/backups/ovoza
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

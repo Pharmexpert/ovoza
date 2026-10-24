@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% set active='codes' %}{% block body %}<h1>Bepul kirish kodlari</h1>
+<p class="muted">Kod Premium imkoniyatlarni bepul ochadi. Kodlar faqat bepul beriladi — ularni sotish Google Play qoidalariga zid.</p>
+<form class="card" method="post" action="{{ url_for('codes_new') }}"><h2>Yangi kod</h2><input type="hidden" name="token" value="{{ csrf }}">
+<div class="row"><label for="label">Kim uchun (ism, tashkilot)<input id="label" name="label" required maxlength="80" style="min-width:240px"></label>
+<label for="days">Muddat<select id="days" name="days"><option value="30">30 kun</option><option value="90">90 kun</option><option value="365" selected>1 yil</option><option value="0">Muddatsiz</option></select></label>
+<label for="count">Soni<input id="count" name="count" type="number" min="1" max="200" value="1" style="width:90px"></label>
+<label for="max_dev">Qurilmalar<input id="max_dev" name="max_dev" type="number" min="1" max="1000" value="1" style="width:100px"></label>
+<label for="note" style="flex:1">Izoh<input id="note" name="note" maxlength="200"></label><button class="pri">Yaratish</button></div></form>
+{% if made %}<div class="card"><h2>Yangi kodlar — nusxalab, egasiga yuboring</h2><div class="made">{{ made|join('\n') }}</div></div>{% endif %}
+<div class="card"><div class="row"><form method="get" class="row"><label for="q">Qidirish<input id="q" name="q" value="{{ q }}"></label><button>Topish</button></form><a class="btn" href="{{ url_for('codes_csv') }}">CSV yuklab olish</a></div>
+<div class="tw"><table><tr><th>Kod</th><th>Kim uchun</th><th>Muddat</th><th>Ishlatilgan</th><th>Yaratilgan</th><th>Holat</th><th></th></tr>
+{% for r in rows %}<tr><td class="mono">{{ r.code }}</td><td>{{ r.label }}{% if r.note %}<br><span class="muted">{{ r.note }}</span>{% endif %}</td><td>{{ (r.days ~ ' kun') if r.days else 'muddatsiz' }}</td>
+<td><form method="post" action="{{ url_for('codes_limit', code=r.code) }}" class="row" style="gap:6px;flex-wrap:nowrap;align-items:center"><input type="hidden" name="token" value="{{ csrf }}"><span>{{ r.used }} /</span><input name="max_dev" type="number" min="1" max="1000" value="{{ r.max_dev }}" aria-label="Qurilmalar limiti" style="width:84px;min-height:34px;padding:4px 8px"><button class="sm" title="Limitni saqlash">✓</button></form></td><td class="mono">{{ r.created|dt }}</td><td>{% if r.revoked %}<span class="pill off">bekor</span>{% else %}<span class="pill">amalda</span>{% endif %}</td>
+<td>{% if not r.revoked %}<form method="post" action="{{ url_for('codes_revoke', code=r.code) }}"><input type="hidden" name="token" value="{{ csrf }}"><button class="dang">Bekor qilish</button></form>{% endif %}</td></tr>
+{% else %}<tr><td colspan="7" class="muted">Kod hali yaratilmagan</td></tr>{% endfor %}</table></div></div>{% endblock %}

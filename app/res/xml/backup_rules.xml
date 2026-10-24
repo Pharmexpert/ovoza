@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <include
+        domain="file"
+        path="store/"/>
+    <include
+        domain="sharedpref"
+        path="."/>
+    <!-- Xavfsizlik (10.0): obuna/qurilma identifikatori (pro) va AI API kaliti (ai) zaxiraga kirmaydi -->
+    <exclude
+        domain="sharedpref"
+        path="pro.xml"/>
+    <exclude
+        domain="sharedpref"
+        path="ai.xml"/>
+</full-backup-content>

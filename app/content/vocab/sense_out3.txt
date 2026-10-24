@@ -1,0 +1,1078 @@
+spare|save|s|#1
+spare|extra|s|#0
+spare|necessary|a|#0
+spare|essential|a|#0
+steep|sharp|s|#1
+steep|vertical|s|#0
+steep|sheer|s|#0
+steep|abrupt|s|#1
+steep|high|s|#1
+steep|gradual|a|#0
+western|eastern|a|*
+western|east|a|*
+or so|about|s|*
+or so|approximately|s|*
+or so|more or less|s|*
+or so|roughly|s|*
+or so|around|s|*
+or so|just about|s|*
+hold on|hang on|s|*
+give in|submit|s|*
+give in|succumb|s|*
+give in|yield|s|*
+too bad|unfortunate|s|#1
+too bad|fortunate|a|#1
+in fact|as a matter of fact|s|#0
+for instance|for example|s|*
+in general|generally|s|#1
+in general|specifically|a|#0
+in the end|finally|s|#1
+in the end|in the long run|s|#0
+in the end|ultimately|s|#0
+in particular|particularly|s|#0
+out loud|aloud|s|*
+on the whole|all in all|s|#1
+on the whole|altogether|s|#0
+in front|ahead|s|#1
+in front|before|s|#0
+break up|part|s|#1
+break up|split|s|#1
+break up|separate|s|#1
+break up|split up|s|#1
+come out|show up|s|#0
+come out|appear|s|#1
+come out|emerge|s|#0
+come out|turn out|s|#2
+go down|fall|s|#1
+go down|come down|s|#1
+go down|descend|s|#1
+go down|sink|s|#0
+go down|rise|a|#1
+come along|appear|s|#2
+come along|disappear|a|#2
+get in|enter|s|#0
+get in|come in|s|#0
+get in|go in|s|#0
+get in|make it|s|#2
+get in|arrive|s|#1
+get in|exit|a|#0
+get on|progress|s|#0
+get on|come on|s|#0
+get on|come along|s|#0
+go away|go|s|#0
+go away|depart|s|#0
+go away|leave|s|#0
+go away|come|a|#0
+go away|arrive|a|#0
+take part|participate|s|*
+get out|leave|s|#0
+get out|go out|s|#1
+get out|exit|s|#0
+get out|pull out|s|#0
+get out|enter|a|#0
+set out|start|s|#1
+set out|begin|s|#1
+set out|start out|s|#0
+set out|commence|s|#1
+set out|take off|s|#0
+on board|aboard|s|*
+go on|continue|s|#0
+go on|keep|s|#0
+go on|proceed|s|#0
+go on|happen|s|#1
+go on|take place|s|#1
+go on|occur|s|#1
+go on|come about|s|#1
+go up|rise|s|#0
+go up|come up|s|#0
+go up|climb|s|#0
+go up|fall|a|#0
+run out|expire|s|#1
+once again|again|s|*
+once again|once more|s|*
+at the same time|simultaneously|s|#2
+at once|immediately|s|#2
+at once|now|s|#0
+at once|directly|s|#3
+at once|instantly|s|#0
+at present|now|s|*
+to begin with|in the first place|s|#0
+so far|yet|s|#0
+so far|as yet|s|#0
+for sure|certainly|s|*
+for sure|sure|s|*
+for sure|surely|s|*
+for sure|sure enough|s|*
+for sure|questionable|a|*
+in full|fully|s|*
+go wrong|fail|s|#1
+go wrong|succeed|a|#0
+once more|again|s|*
+once more|once again|s|*
+on purpose|deliberately|s|#1
+on purpose|accidentally|a|#0
+take place|happen|s|#0
+take place|go on|s|#0
+take place|occur|s|#0
+take place|come about|s|#0
+take place|fall out|s|#0
+work out|exercise|s|#0
+acquire|get|s|#0
+acquire|learn|s|#1
+acquire|gain|s|#0
+acquire|receive|s|#0
+acquire|obtain|s|#0
+gender|sex|s|#0
+consume|have|s|#0
+consume|take|s|#0
+heaven|paradise|s|*
+discourage|encourage|a|#0
+invade|occupy|s|#0
+interfere|intervene|s|#0
+approval|disapproval|a|#1
+independence|self-reliance|s|#0
+influence|affect|s|#1
+influence|shape|s|#1
+classic|definitive|s|#1
+classic|standard|s|#1
+classic|modern|a|#1
+characteristic|feature|s|#0
+characteristic|typical|s|#1
+characteristic|distinctive|s|#1
+construction|building|s|#2
+construction|structure|s|#1
+introduction|debut|s|#3
+institution|establishment|s|#0
+institution|foundation|s|#0
+conservation|preservation|s|#0
+evolution|development|s|#1
+invasion|intrusion|s|#0
+impression|feeling|s|#0
+impression|notion|s|#0
+impression|belief|s|#0
+impression|effect|s|#1
+impression|opinion|s|#0
+division|part|s|#2
+division|section|s|#1
+capacity|capability|s|#1
+minority|majority|a|*
+identity|individuality|s|#1
+agreement|understanding|s|#1
+agreement|arrangement|s|#0
+agreement|disagreement|a|#1
+movement|motion|s|#0
+amusement|pleasure|s|#0
+amusement|recreation|s|#1
+amusement|entertainment|s|#1
+commitment|dedication|s|#0
+commitment|loyalty|s|#0
+attachment|bond|s|#2
+consciousness|awareness|s|*
+inspector|examiner|s|#0
+discovery|breakthrough|s|#0
+breed|strain|s|#0
+image|picture|s|#0
+compose|write|s|#0
+conduct|lead|s|#0
+conduct|direct|s|#0
+conduct|guide|s|#1
+chest|breast|s|#0
+cure|remedy|s|#0
+cure|heal|s|#1
+faint|pass out|s|#0
+faint|weak|s|#1
+faint|dim|s|#1
+faint|vague|s|#1
+faint|feeble|s|#1
+faint|distinct|a|#1
+bump|knock|s|#0
+ban|forbid|s|#1
+ban|prohibit|s|#1
+dash|shoot|s|#2
+hint|clue|s|#0
+hint|trace|s|#0
+hint|tip|s|#1
+hint|lead|s|#0
+insult|abuse|s|#0
+manual|automatic|a|#1
+data|information|s|*
+gossip|chat|s|#1
+amuse|divert|s|#1
+assure|ensure|s|#1
+assure|guarantee|s|#1
+assure|promise|s|#0
+capture|catch|s|#1
+deny|refuse|s|#1
+deny|admit|a|#0
+guarantee|assure|s|#0
+guarantee|ensure|s|#0
+indicate|point|s|*
+indicate|show|s|*
+indicate|signal|s|*
+indicate|suggest|s|*
+boast|feature|s|#1
+decline|refuse|s|#0
+decline|reject|s|#0
+decline|decay|s|#2
+decline|accept|a|#0
+interpret|render|s|#0
+interpret|translate|s|#0
+interpret|understand|s|#1
+gang|ring|s|#0
+gang|pack|s|#0
+gang|crew|s|#2
+gang|bunch|s|#1
+gang|crowd|s|#1
+guilt|innocence|a|#0
+justice|injustice|a|#1
+load|burden|s|#0
+load|cargo|s|#0
+discipline|subject|s|#2
+discipline|study|s|#2
+cloth|fabric|s|#1
+cloth|material|s|#1
+estate|land|s|#1
+lobby|hall|s|#0
+award|prize|s|#0
+award|honour|s|#1
+award|present|s|#1
+debit|credit|a|*
+fortune|luck|s|#1
+fortune|chance|s|#1
+element|component|s|#1
+element|factor|s|#1
+element|ingredient|s|#1
+estimate|guess|s|#1
+estimate|judge|s|#1
+conflict|battle|s|#0
+conflict|struggle|s|#0
+conflict|fight|s|#0
+grip|hold|s|#1
+grip|clutch|s|#1
+grip|grasp|s|#1
+adjust|set|s|#1
+adjust|adapt|s|#0
+cooperate|collaborate|s|*
+cooperate|join forces|s|*
+adapt|adjust|s|#1
+adopt|assume|s|#0
+demolish|destroy|s|#0
+demolish|crush|s|#1
+dip|plunge|s|#0
+dip|dim|s|#1
+dip|sink|s|#1
+distinguish|recognize|s|#0
+distinguish|separate|s|#2
+distinguish|differentiate|s|#1
+distinguish|tell|s|#1
+distinguish|spot|s|#0
+distribute|spread|s|#1
+distribute|gather|a|#0
+examine|study|s|#0
+examine|analyse|s|#0
+examine|see|s|#0
+exploit|work|s|#1
+exploit|tap|s|#1
+extend|broaden|s|#0
+extend|widen|s|#0
+extract|remove|s|#0
+extract|pull|s|#0
+extract|pull out|s|#0
+extract|pull up|s|#0
+found|establish|s|#0
+found|launch|s|#0
+found|abolish|a|#0
+gather|collect|s|#0
+gather|accumulate|s|#0
+gather|meet|s|#1
+gather|assemble|s|#1
+gather|spread|a|#0
+identify|name|s|#0
+identify|discover|s|#1
+launch|establish|s|#0
+launch|found|s|#0
+launch|abolish|a|#0
+lower|raise|a|*
+maintain|keep|s|#1
+maintain|hold|s|#1
+maintain|preserve|s|#0
+maintain|assert|s|#2
+bang|knock|s|#0
+bang|clap|s|#1
+bang|slam|s|#0
+bend|turn|s|#1
+bend|twist|s|#2
+bend|curve|s|#1
+chase|trail|s|#0
+chase|track|s|#0
+convert|change|s|#0
+crack|gap|s|#1
+crack|snap|s|#0
+dominate|prevail|s|#1
+dominate|rule|s|#0
+dominate|reign|s|#0
+feature|characteristic|s|#1
+feature|have|s|#2
+feature|boast|s|#2
+feature|lack|a|#1
+joy|happiness|s|#1
+joy|pleasure|s|#1
+joy|delight|s|#1
+joy|sorrow|a|#1
+appeal|charm|s|#0
+appeal|attract|s|#1
+certainty|uncertainty|a|#0
+comfort|ease|s|#0
+comfort|discomfort|a|#0
+faith|religion|s|#1
+faith|trust|s|#0
+humour|mood|s|#1
+humour|temper|s|#1
+humour|wit|s|#0
+charm|appeal|s|#0
+charm|spell|s|#1
+concern|care|s|#0
+concern|worry|s|#0
+desire|want|s|#1
+appreciate|treasure|s|#0
+appreciate|like|s|#0
+appreciate|love|s|#0
+appreciate|fancy|s|#0
+appreciate|value|s|#0
+confuse|throw|s|#0
+affair|matter|s|#1
+affair|occasion|s|#1
+affair|involvement|s|#0
+bond|attachment|s|#0
+export|import|a|*
+backup|substitute|s|#1
+icon|picture|s|#0
+icon|image|s|#0
+monitor|supervise|s|#1
+failure|success|a|#1
+generate|yield|s|#1
+chief|head|s|#0
+chief|boss|s|#0
+chief|main|s|#2
+chief|principal|s|#2
+chief|primary|s|#2
+chief|unimportant|a|#2
+import|export|a|*
+association|connection|s|#1
+consideration|circumstance|s|#0
+consideration|condition|s|#0
+demonstration|presentation|s|#1
+concentration|distribution|a|#1
+decoration|ornament|s|#1
+civilization|culture|s|#1
+authority|dominance|s|#0
+authority|agency|s|#1
+alternative|choice|s|#0
+alternative|option|s|#0
+alternative|substitute|s|#0
+judgment|assessment|s|#0
+judgment|opinion|s|#0
+basis|ground|s|#0
+basis|foundation|s|#0
+bonus|incentive|s|#1
+cause|make|s|#1
+cause|reason|s|#0
+cause|grounds|s|#3
+fate|destiny|s|#1
+fate|luck|s|#0
+fate|fortune|s|#0
+fault|error|s|#1
+fault|mistake|s|#1
+fault|flaw|s|#1
+fault|defect|s|#0
+function|role|s|#0
+function|use|s|#0
+function|purpose|s|#0
+leak|escape|s|#0
+measure|amount|s|#3
+measure|step|s|#0
+measure|quantity|s|#3
+absence|presence|a|#0
+concrete|solid|s|#0
+concrete|abstract|a|#1
+evidence|grounds|s|#0
+harm|damage|s|#0
+harm|injury|s|#0
+harm|injure|s|#1
+harmony|peace|s|#0
+belief|notion|s|#1
+belief|opinion|s|#1
+collapse|break down|s|#1
+collapse|crash|s|#0
+collapse|give way|s|#1
+collapse|crumble|s|#1
+context|circumstance|s|#0
+context|setting|s|#0
+debate|dispute|s|#0
+debate|argument|s|#0
+debate|consider|s|#1
+debate|argue|s|#1
+dialogue|negotiation|s|#1
+dialogue|talks|s|#1
+disaster|catastrophe|s|#0
+disaster|accident|s|#0
+disaster|tragedy|s|#0
+disguise|mask|s|#0
+evil|bad|s|#1
+evil|wicked|s|#1
+evil|good|a|#1
+evil|goodness|a|#0
+loss|deprivation|s|#0
+mixture|mix|s|#0
+means|way|s|#0
+content|message|s|#0
+content|substance|s|#0
+content|subject|s|#0
+manner|way|s|#0
+manner|style|s|#0
+manner|fashion|s|#0
+manner|mode|s|#0
+correspond|match|s|#0
+correspond|agree|s|#0
+correspond|fit|s|#0
+correspond|disagree|a|#0
+demonstrate|show|s|#2
+demonstrate|exhibit|s|#2
+demonstrate|prove|s|#1
+demonstrate|establish|s|#1
+emerge|issue|s|#0
+emerge|come out|s|#0
+absorb|suck|s|#0
+absorb|emit|a|#0
+affect|impact|s|#0
+affect|influence|s|#0
+affect|touch|s|#1
+boost|encouragement|s|#1
+boost|rise|s|#1
+boost|promote|s|#0
+boost|encourage|s|#0
+enclose|confine|s|#1
+enclose|insert|s|#0
+illustrate|exemplify|s|#1
+contribute|add|s|#0
+contribute|give|s|#0
+decay|spoil|s|#0
+decay|rot|s|#0
+decay|decline|s|#1
+abuse|misuse|s|#1
+abuse|insult|s|#3
+disorganized|confused|s|#0
+disorganized|chaotic|s|#0
+disorganized|organized|a|*
+incredibly|fantastically|s|*
+impatient|eager|s|#1
+impatient|patient|a|#1
+favourable|good|s|#0
+favourable|complimentary|s|#0
+fatal|deadly|s|#0
+fatal|disastrous|s|#1
+fatal|lethal|s|#0
+critical|sarcastic|s|#0
+critical|vital|s|#1
+critical|unfavourable|s|#0
+critical|decisive|s|#1
+critical|important|s|#1
+critical|crucial|s|#1
+critical|indispensable|s|#1
+artificial|fake|s|#1
+artificial|false|s|#1
+artificial|unnatural|s|#1
+artificial|natural|a|#0
+artificial|unaffected|a|#1
+exceptional|unusual|s|#1
+exceptional|special|s|#0
+exceptional|extraordinary|s|#0
+exceptional|ordinary|a|#0
+exceptional|common|a|#1
+emotional|moving|s|#1
+emotional|passionate|s|#1
+emotional|sentimental|s|#0
+intellectual|mental|s|#0
+intellectual|educated|s|#1
+intellectual|sophisticated|s|#1
+intellectual|physical|a|#0
+addicted|dependent|s|#0
+concerned|troubled|s|#0
+fluent|smooth|s|#1
+fluent|awkward|a|#1
+innocent|harmless|s|#3
+innocent|naive|s|#2
+innocent|guilty|a|#0
+innocent|harmful|a|#3
+doubtful|dubious|s|#0
+doubtful|questionable|s|#0
+doubtful|uncertain|s|#1
+doubtful|sure|a|#0
+doubtful|certain|a|#0
+academic|theoretical|s|#0
+domestic|national|s|#1
+domestic|internal|s|#1
+domestic|foreign|a|#1
+domestic|international|a|#1
+dynamic|energetic|s|#0
+dynamic|active|s|#0
+automatic|mechanical|s|#1
+automatic|manual|a|#0
+childish|immature|s|#0
+childish|mature|a|#0
+aggressive|hostile|s|#0
+aggressive|assertive|s|#1
+aggressive|pushy|s|#1
+aggressive|competitive|s|#1
+competitive|aggressive|s|#0
+decisive|crucial|s|#1
+decisive|conclusive|s|#1
+decisive|critical|s|#1
+apparently|seemingly|s|*
+apparently|on the face of it|s|*
+apparently|evidently|s|*
+merely|just|s|*
+merely|only|s|*
+merely|simply|s|*
+merely|but|s|*
+ambitious|challenging|s|#1
+ambitious|determined|s|#0
+bloody|violent|s|#1
+abstract|theoretical|s|*
+abstract|concrete|a|*
+abstract|tangible|a|*
+anyhow|anyway|s|#0
+anyhow|in any case|s|#2
+anyhow|in any event|s|#2
+anyhow|at any rate|s|#2
+legal|legitimate|s|#1
+legal|valid|s|#1
+legal|illegal|a|#1
+jury|panel|s|#1
+adequate|satisfactory|s|#1
+adequate|decent|s|#1
+adequate|inadequate|a|#0
+adequate|unsatisfactory|a|#1
+adequate|insufficient|a|#0
+bare|naked|s|#0
+bare|ample|a|#3
+circular|round|s|#0
+circular|square|a|#0
+decent|nice|s|#1
+decent|respectable|s|#1
+decent|proper|s|#1
+decent|adequate|s|#0
+delicate|fragile|s|#1
+delicate|frail|s|#1
+delicate|tender|s|#0
+delicate|breakable|s|#1
+delicate|exquisite|s|#3
+delicate|soft|s|#0
+delicate|tough|a|#1
+distant|remote|s|#0
+distant|isolated|s|#0
+distant|far|s|#0
+distant|close|a|#0
+distant|near|a|#0
+extreme|intense|s|#0
+extreme|utmost|s|#0
+extreme|moderate|a|#0
+extreme|mild|a|#0
+fierce|furious|s|#2
+fierce|violent|s|#1
+fierce|mild|a|#0
+genuine|real|s|#0
+genuine|sincere|s|#1
+genuine|authentic|s|#0
+genuine|true|s|#0
+genuine|honest|s|#1
+genuine|literal|s|#0
+genuine|false|a|#0
+inner|internal|s|#0
+inner|inside|s|#0
+inner|outer|a|#0
+inner|external|a|#0
+middle|intermediate|s|#1
+middle|central|s|#0
+modest|humble|s|#1
+modest|small|s|#0
+modest|proud|a|#1
+desperate|hopeless|s|#0
+desperate|hopeful|a|#0
+mechanical|automatic|s|#1
+external|outside|s|#0
+external|outer|s|#0
+external|internal|a|#0
+external|intrinsic|a|#0
+external|inside|a|#0
+external|domestic|a|#1
+magical|magic|s|#0
+magical|charming|s|#0
+magical|supernatural|s|#1
+magical|natural|a|#1
+abandoned|deserted|s|#0
+abandoned|uninhabited|s|#0
+fixed|set|s|#0
+fixed|rigid|s|#1
+fixed|moving|a|#1
+fixed|changeable|a|#0
+faithful|true|s|#0
+faithful|close|s|#2
+faithful|firm|s|#0
+faithful|constant|s|#0
+faithful|loyal|s|#0
+faithful|trustworthy|s|#0
+faithful|accurate|s|#2
+faithful|inaccurate|a|#2
+meaningful|significant|s|#0
+meaningful|important|s|#0
+meaningful|insignificant|a|#0
+accessible|convenient|s|#0
+accessible|handy|s|#0
+accessible|available|s|#0
+flexible|rigid|a|*
+forthcoming|upcoming|s|#0
+forthcoming|future|s|#0
+forthcoming|available|s|#1
+forthcoming|past|a|#0
+forthcoming|unavailable|a|#1
+exclusive|sole|s|#1
+exclusive|inclusive|a|#1
+basically|essentially|s|#0
+basically|fundamentally|s|#1
+effectively|in effect|s|#1
+highly|extremely|s|#1
+naturally|of course|s|#0
+naturally|artificially|a|#1
+continuous|never-ending|s|#1
+continuous|constant|s|#1
+continuous|endless|s|#1
+continuous|continual|s|#1
+awkward|clumsy|s|#1
+awkward|inconvenient|s|#0
+awkward|embarrassing|s|#0
+awkward|wooden|s|#1
+awkward|ill at ease|s|#0
+awkward|uneasy|s|#0
+awkward|convenient|a|#0
+awkward|graceful|a|#1
+complex|complicated|s|#0
+complex|hard|s|#0
+complex|difficult|s|#0
+complex|simple|a|#0
+constant|never-ending|s|#0
+constant|stable|s|#1
+constant|continuous|s|#0
+constant|variable|a|#1
+formal|conventional|s|#0
+formal|stiff|s|#0
+formal|official|s|#0
+formal|informal|a|#0
+immediate|close|s|#1
+immediate|quick|s|#0
+immediate|prompt|s|#0
+immediate|fast|s|#0
+immediate|distant|a|#1
+joint|united|s|#0
+joint|common|s|#0
+joint|corporate|s|#0
+joint|cooperative|s|#0
+joint|separate|a|#0
+junior|minor|s|#0
+junior|senior|a|#0
+moral|ethical|s|#0
+moral|good|s|#1
+moral|immoral|a|#0
+naked|bare|s|#0
+native|domestic|s|#2
+native|foreign|a|#0
+native|adopted|a|#0
+aside|away|s|#0
+aside|apart|s|#0
+impact|affect|s|#1
+impact|effect|s|#0
+drown|overwhelm|s|#1
+establish|found|s|#0
+establish|launch|s|#0
+establish|prove|s|#2
+establish|demonstrate|s|#2
+establish|abolish|a|#0
+state|country|s|#2
+state|nation|s|#2
+seek|search|s|#0
+seek|try|s|#1
+seek|attempt|s|#1
+purchase|buy|s|#2
+purchase|sell|a|#2
+repay|return|s|#1
+repay|refund|s|#1
+undo|loosen|s|#0
+undo|untie|s|#0
+undo|wrap|a|#0
+potential|possible|s|#1
+potential|likely|s|#1
+potential|actual|a|#1
+reference|mention|s|#3
+reference|credit|s|#3
+reference|quotation|s|#0
+understanding|sympathy|s|#0
+understanding|agreement|s|#3
+publication|issue|s|#1
+production|output|s|#2
+promotion|publicity|s|#0
+tension|stress|s|#0
+separation|union|a|#1
+personality|character|s|#1
+treatment|intervention|s|#0
+sponsor|supporter|s|#0
+territory|district|s|#0
+script|handwriting|s|#1
+shot|scene|s|#0
+remedy|cure|s|#0
+scar|mark|s|#0
+wound|injure|s|#1
+wound|injury|s|#0
+surgery|operation|s|#0
+welfare|benefit|s|#1
+welfare|well-being|s|#0
+treat|handle|s|#1
+outline|sketch|s|#0
+proposal|proposition|s|#0
+quarrel|row|s|#0
+quarrel|dispute|s|#0
+quarrel|scrap|s|#0
+remark|comment|s|#0
+remark|note|s|#0
+remark|observe|s|#1
+remark|mention|s|#1
+signal|sign|s|#0
+signal|indicate|s|#2
+survey|study|s|#0
+yell|cry|s|*
+yell|shout|s|*
+yell|scream|s|*
+yell|call|s|*
+protest|objection|s|#0
+swear|assert|s|#1
+praise|criticize|a|#0
+propose|suggest|s|#0
+propose|advise|s|#0
+reject|refuse|s|#0
+reject|decline|s|#0
+reject|accept|a|#0
+represent|be|s|#2
+represent|constitute|s|#2
+represent|exemplify|s|#0
+represent|comprise|s|#2
+reveal|show|s|#1
+reveal|tell|s|#0
+reveal|disclose|s|#0
+reveal|uncover|s|#0
+settle|settle down|s|#1
+settle|resolve|s|#0
+settle|decide|s|#0
+settle|determine|s|#0
+settle|sink|s|#3
+offence|crime|s|#0
+penalty|punishment|s|#0
+suspect|trust|a|#1
+witness|see|s|#1
+trial|test|s|#1
+sample|taste|s|#3
+portion|part|s|#1
+portion|fraction|s|#1
+passage|transition|s|#2
+structure|construction|s|#1
+rate|percentage|s|#1
+treasure|appreciate|s|#2
+process|procedure|s|#0
+struggle|battle|s|#0
+struggle|fight|s|#0
+struggle|conflict|s|#0
+violence|force|s|#1
+violence|fury|s|#1
+rush|hurry|s|#1
+rush|surge|s|#4
+rush|race|s|#1
+rush|speed|s|#1
+rush|linger|a|#1
+observe|notice|s|#1
+observe|detect|s|#1
+observe|note|s|#1
+observe|see|s|#0
+restore|reconstruct|s|#0
+restore|repair|s|#0
+restore|fix|s|#0
+restore|mend|s|#0
+seize|clutch|s|#0
+seize|take over|s|#1
+skip|cut|s|#0
+stimulate|encourage|s|#0
+stimulate|motivate|s|#0
+stimulate|stir|s|#1
+substitute|replacement|s|#1
+substitute|replace|s|#0
+substitute|backup|s|#1
+substitute|exchange|s|#0
+substitute|stand in|s|#0
+supply|provide|s|#0
+supply|issue|s|#0
+supply|render|s|#0
+supply|provision|s|#1
+supply|cater|s|#0
+supply|demand|a|#1
+tackle|undertake|s|#0
+upgrade|improve|s|#0
+resist|withstand|s|#1
+resist|oppose|s|#1
+resist|defy|s|#1
+resist|surrender|a|#1
+splash|sprinkle|s|#0
+split|divide|s|#0
+split|separate|s|#0
+split|split up|s|#0
+split|part|s|#0
+split|break up|s|#0
+split|unite|a|#0
+stretch|reach|s|#0
+widen|extend|s|*
+widen|broaden|s|*
+widen|narrow|a|*
+strength|weakness|a|#0
+point of view|viewpoint|s|*
+point of view|standpoint|s|*
+pity|shame|s|#0
+pride|humility|a|#0
+sympathy|understanding|s|#0
+panic|terror|s|#0
+panic|fear|s|#0
+panic|fright|s|#0
+rage|fury|s|#0
+strain|stress|s|#0
+nerves|nervousness|s|#0
+react|respond|s|#0
+risk|hazard|s|#2
+risk|danger|s|#2
+risk|chance|s|#2
+tolerate|stand|s|#0
+tolerate|suffer|s|#1
+tolerate|accept|s|#0
+tolerate|endure|s|#1
+suffer|endure|s|#0
+suffer|sustain|s|#0
+suffer|tolerate|s|#0
+suffer|hurt|s|#1
+opponent|enemy|s|#0
+target|mark|s|#0
+target|objective|s|#1
+target|aim|s|#1
+network|web|s|#0
+trail|track|s|#1
+rape|assault|s|#0
+rape|violate|s|#1
+replacement|substitute|s|#0
+replacement|substitution|s|#1
+replacement|successor|s|#0
+reflect|ponder|s|#2
+reflect|speculate|s|#2
+reflect|contemplate|s|#2
+reflect|shine|s|#0
+presence|absence|a|#0
+producer|manufacturer|s|#1
+planning|preparation|s|#0
+regulation|rule|s|#0
+selection|choice|s|#1
+vision|imagination|s|#0
+objective|aim|s|#0
+objective|object|s|#0
+objective|target|s|#0
+objective|subjective|a|#1
+package|packet|s|#0
+package|parcel|s|#0
+package|bundle|s|#0
+plot|area|s|#1
+plot|patch|s|#1
+rebel|rise|s|#1
+rebel|arise|s|#1
+release|free|s|#1
+release|liberation|s|#6
+schedule|agenda|s|#0
+source|origin|s|#0
+source|root|s|#0
+stain|spot|s|#0
+thesis|dissertation|s|#0
+tool|instrument|s|#0
+version|variation|s|#0
+version|edition|s|#0
+version|interpretation|s|#1
+version|adaptation|s|#0
+volunteer|offer|s|#1
+safety|danger|a|#0
+origin|source|s|#0
+origin|beginning|s|#0
+origin|root|s|#0
+prospect|chance|s|#0
+prospect|outlook|s|#0
+prospect|expectation|s|#1
+standard|criterion|s|#0
+standard|measure|s|#0
+standard|normal|s|#1
+trace|suggestion|s|#0
+trace|hint|s|#0
+trace|follow|s|#1
+qualify|disqualify|a|#0
+vary|change|s|#1
+vary|alter|s|#1
+submit|give in|s|#1
+underestimate|overestimate|a|*
+overtake|pass|s|#0
+posh|stylish|s|#0
+posh|fashionable|s|#0
+unavailable|out of stock|s|#0
+unavailable|available|a|#0
+unhelpful|helpful|a|*
+unconscious|unaware|s|#1
+unconscious|senseless|s|#0
+unconscious|conscious|a|#0
+uncertain|unsure|s|#0
+uncertain|doubtful|s|#1
+uncertain|dubious|s|#1
+uncertain|certain|a|#0
+uncertain|sure|a|#0
+unfortunate|unlucky|s|#0
+unfortunate|poor|s|#0
+unfortunate|fortunate|a|#0
+unfortunate|lucky|a|#0
+respectable|good|s|#1
+respectable|reputable|s|#0
+respectable|solid|s|#1
+respectable|decent|s|#1
+respectable|worthy|s|#0
+physical|mental|a|#0
+technical|technological|s|#1
+technical|expert|s|#0
+technical|skilled|s|#0
+official|formal|s|#0
+virtual|practical|s|#1
+redundant|necessary|a|#1
+so-called|alleged|s|*
+well-balanced|balanced|s|#0
+well-balanced|unbalanced|a|#0
+organized|structured|s|#0
+organized|systematic|s|#0
+organized|disorganized|a|#0
+sophisticated|advanced|s|#1
+sophisticated|well-informed|s|#0
+sophisticated|elegant|s|#0
+sophisticated|refined|s|#0
+sophisticated|cosmopolitan|s|#0
+sophisticated|high-tech|s|#1
+sophisticated|naive|a|#0
+related|allied|s|#1
+related|unrelated|a|#1
+united|joint|s|#1
+united|allied|s|#0
+united|divided|a|#1
+scheduled|regular|s|#0
+skilful|good|s|#0
+skilful|expert|s|#0
+skilful|skilled|s|#0
+thoughtful|considerate|s|#0
+thoughtful|profound|s|#1
+thoughtful|superficial|a|#1
+thoughtful|thoughtless|a|#0
+thoughtful|inconsiderate|a|#0
+responsible|trustworthy|s|*
+responsible|accountable|s|*
+responsible|liable|s|*
+responsible|irresponsible|a|*
+sympathetic|kind|s|#0
+setting|scene|s|#0
+setting|circumstance|s|#1
+setting|context|s|#1
+sensitive|irritable|s|#0
+sensitive|delicate|s|#3
+sensitive|sore|s|#0
+sensitive|aware|s|#2
+sensitive|insensitive|a|#1
+precisely|exactly|s|#1
+precisely|just|s|#0
+precisely|on the dot|s|#1
+simply|just|s|#1
+simply|only|s|#1
+simply|merely|s|#1
+surely|certainly|s|#0
+surely|for sure|s|#0
+surely|sure enough|s|#0
+virtually|almost|s|#0
+virtually|nearly|s|#0
+roughly|about|s|#0
+roughly|approximately|s|#0
+roughly|more or less|s|#0
+roughly|or so|s|#0
+roughly|around|s|#0
+roughly|just about|s|#0
+readily|promptly|s|#0
+sadly|happily|a|#0
+suspicious|wary|s|#1
+suspicious|funny|s|#0
+suspicious|questionable|s|#0
+precious|valuable|s|#0
+precious|worthless|a|#0
+stormy|wild|s|#0
+stormy|angry|s|#1
+stormy|rough|s|#0
+stormy|furious|s|#1
+stormy|fierce|s|#1
+stormy|windy|s|#0
+stormy|calm|a|#0
+stormy|peaceful|a|#1
+poisonous|toxic|s|*
+poisonous|edible|a|#0
+severe|strict|s|#1
+severe|terrible|s|#0
+severe|hard|s|#1
+severe|intense|s|#0
+severe|stern|s|#1
+severe|mild|a|#0
+severe|weak|a|#0
+shallow|superficial|s|#1
+shallow|deep|a|#0
+shallow|profound|a|#1
+solid|hard|s|#0
+solid|concrete|s|#3
+solid|hollow|a|#1
+solid|soft|a|#0
+stiff|rigid|s|#0
+stiff|formal|s|#2
+tremendous|enormous|s|#1
+tremendous|wonderful|s|#0
+tremendous|fantastic|s|#0
+tremendous|terrific|s|#0
+tremendous|big|s|#1
+tremendous|large|s|#1
+tremendous|marvellous|s|#0
+tremendous|little|a|#1
+tremendous|small|a|#1
+tremendous|ordinary|a|#0
+vivid|bright|s|#0
+vivid|brilliant|s|#0
+vivid|clear|s|#1
+vivid|colourful|s|#0
+vivid|unclear|a|#1
+tough|hard|s|#2
+tough|difficult|s|#2
+tough|tender|a|#0
+tough|easy|a|#2
+tough|delicate|a|#1
+secure|safe|s|#1
+secure|vulnerable|a|#1
+secure|insecure|a|#0
+relief|ease|s|#0
+revolutionary|radical|s|#1
+senior|old|s|#1
+senior|elderly|s|#1
+senior|superior|s|#0
+senior|aged|s|#1
+senior|junior|a|#0
+senior|young|a|#1

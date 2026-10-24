@@ -1,0 +1,308 @@
+# Ovozxat — ish holati (2026-10-07, 22:40; oxirgi APK: 8.5-test5, code 97)
+
+## Tiklash (yangi muhitda)
+1. `Ovozxat-backup-2026-10-07.tar.gz` ni oching → `/home/claude/app` (git tarixi ichida).
+2. Muhit: Android SDK (platforms;android-36, build-tools;36.0.0) → /home/claude/sdk; kutubxonalar Maven Central'dan:
+   vosk-android 0.3.75 (aar) → /home/claude/vosk, jna 5.18.1 (aar) → /home/claude/jna,
+   onnxruntime-android 1.30.0 (aar) → /home/claude/ort, jump3r 1.0.5 (jar) → /home/claude/jump3r/classes.jar.
+3. UI: `python3 ext/build.py` (8.4 interfeysi asos + ext/patches.py + ext/ext*.js/css). APK: `./build_all.sh <ver> <code>`.
+4. Kalit: keys/ovozxat.jks + keys/pass.txt (zaxira: Ovozxat-imzolash-kaliti.zip).
+
+## Bajarilgan (8.5 WIP, oxirgi test APK: 8.5-test2, code 93)
+- Manba kodi APK'dan tiklandi; confirm/prompt → ilova uslubidagi varaqlar; audio o'chirishda undo; qatlam (z-index) xatolari;
+  orqaga zanjiri; ≥44dp tugmalar; haptika; svayp; «Vaqt» bandi; bo'sh javob izohi; sarlavha havolalari kattalashtirildi.
+- Kurs: 80 birlik o'qish matnlari daraja (±0.5) va mavzu bo'yicha qayta bog'landi, takrorsiz
+  (content/course_read_v85.py) — assets/course.json yangilangan (test-2 dan keyin, APK'ga hali kirmagan).
+
+## Sinonim/antonim bazasi — TUGALLANDI (test-3)
+## (tarixiy) Sinonim/antonim tozalash jarayoni
+- content/vocab/clean.py → synant_clean.json (qoidalar + WordNet + embedding + qo'lda o'chirish ro'yxati manual_drop.txt).
+  Talab: /root/nltk_data/corpora/wordnet (raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/wordnet.zip),
+  feat.json (tayyor, qayta hisoblash shart emas).
+- A1 va A2 qo'lda ko'rib chiqildi (manual_drop.txt). B1–C2: rev_part1..6.txt (3 617 yozuv) ko'rib chiqilishi kerak;
+  noto'g'ri havolalarni «so'z|nishon|s» yoki «so'z|nishon|a» qatori qilib manual_drop.txt ga qo'shish,
+  so'ng clean.py → synant_clean.json → assets/synant.json.
+- Keyin: UI havolalari funksional testi, yorug'/qorong'i dizayn ko'rigi, test-3 APK, yakuniy hisobot.
+
+## Hozirgacha topilgan xatolar (hisobot uchun)
+- synant: 37 raqamga antonim «first, second…»; noto'g'ri ma'no (house→firm, run→trial, hot→sexy/legal, buy→bribe);
+  funksional so'zlar (or→surgery, as→a); antonimlarning 67% bir tomonlama.
+- Kurs: 17 birlikda o'qish matni darajadan 1–2.5 pog'ona farq qiladi; bitta matn 6 birlikda takrorlangan; 4 birlikda matn yo'q.
+- O'lik havola yo'q: 20 267 sinonim/antonim, 2 408 dars→so'z, 239 dars→grammatika, 618 lug'at izohi; barcha test javoblari to'g'ri.
+
+## 2-davra (test-4, code 95) — bajarildi
+- Lugʻat: 135 ta «stub» misol toʻliq gap + uz/ru bilan almashtirildi (content/fix_examples_v85.py).
+- i18n: RU/EN rejimida 0 ta tarjima qilinmagan satr (ext/ext25.js: 80 nutq vazifasi nomi, yangi ekranlar, I18PRE shablonlari).
+- Zaxira: fontScale, growth, msDone, wordHist BK_KEYS ga qoʻshildi; toʻliq tiklash sinovi oʻtdi (qa/tpersist.py).
+- Katta shrift (×1.3, 360px): 18 ekranda toʻlib chiqish 0 (qa/tbig.py).
+- Tezlik: soʻz oynasi indeksi fonda (ext/ext26.js) + xrBuild 2× tezlashtirildi (patches.py), natija bir xil.
+- Kurs testlari: 240 ta generatsiya qilingan test toza; IELTS reading/listening savollari toza.
+## Ochiq takliflar
+- IELTS Writing: 31/36 topshiriqda reja yoʻq, toʻliq namuna insho yoʻq.
+- Zaxirada audio MP3 yoʻq. 29 darsda ≥2 daraja qiyin soʻzlar; 23 darsda grammatika darajasi +1.
+- Sinonimlarni maʼno boʻyicha guruhlash; 21 MB maʼlumotni bosqichma-bosqich yuklash.
+
+## 3-davra (test-5, code 97) — bajarildi
+- IELTS Writing: 36 namuna insho + reja; xatolar jurnali (ext27) + crash.txt + hisobot qoralamasi (mailto, foydalanuvchi oʻzi yuboradi).
+- ZIP zaxira (audio bilan) — Java kodi bor, telefonda sinalmagan. Sinonimlar maʼno boʻyicha (ext28), sinonim tarjimasi manbaa maʼnosiga mos tanlanadi.
+- Qisqa tab yorliqlari (ext29). ext30: muted rang WCAG AA (#626561 / qorongʻi #9AA09E), qorongʻida daraja nishonlari,
+  pfTrk aria-label, toast pastki boshqaruvlar ustida chiqadi (mikrofonni yopmaydi), audio belgilarining bosish maydoni.
+- Maxfiylik siyosati 8.5: content/privacy-policy.html (Claude sahifasi sifatida eʼlon qilingan), Play paketi 8.5 (AAB yoʻq).
+- Testlar: qa/t3.py (a11y, kontrast, xato jurnali, insho, guruhlar RU/EN) + toʻliq regressiya; crawler 1 369 bosish, 0 xato.
+## Ochiq
+- 134 ta aynan takror lugʻat yozuvi (en+pos+uz bir xil; ~55 tasi bitta deck ichida) — indekslar course.json'da ishlatilgani uchun oʻchirilmadi.
+- Ekspert: insholardagi faktlar, 23 dars grammatika +1, 33 dars qiyin soʻzlar. Telefon: ZIP zaxira, crash jurnali, mailto.
+
+## 4-davra (test-6, code 98) — bajarildi
+- ext31: 134 ta takror yozuv oʻquv natijasini boʻlishadi (setP oʻrami + ishga tushishda sinxronlash); qa/tdup.py.
+- ext26: soʻz oynasi indeksi 1.2 s dan tayyorlanadi. ext30: sarlavha tor ekranda sigʻadi; planshetda (≥760px) matn 720px ustunda.
+- content/expert_v85.py → Ovozxat_ekspert_tekshiruvi_8.5.xlsx (45 fakt gapi, 22 grammatika, 28 qiyin soʻzli dars, 507 sinonim tarjimasi, 134 takror).
+- qa/t4.py: planshet/landshaft/RU+katta shrift/320px, oflayn-modelsiz holat, uzun matnlar, 200 qadam tasodifiy navigatsiya — 0 xato.
+
+## 5-davra (test-7, code 99) — bajarildi
+- Imzo: 8.4 eski kalit (SHA-256 1047…) bilan, 8.5 yangi kalit (5ac3…) bilan → ustidan oʻrnatilmaydi.
+  `VARIANT=test ./build_all.sh <ver> <code>` → Ovozxat-Test-*.apk (uz.ovozxat.test, «Ovozxat Test»), yonma-yon oʻrnatiladi.
+- AAB: `./build_aab.sh <ver>` (build_all.sh dan keyin). bundletool 1.18.1: github.com/google/bundletool/releases → /home/claude/dl/bundletool.jar.
+- ext32: yopilgan soʻz oynasi (15 s) va Lugʻat (45 s) roʻyxatlari boʻshatiladi, qayta ochilganda chiziladi; TTS «Sozlash» (Java openTtsSettings);
+  ≥1000px: soʻz oynasi ikki ustun (chapda sinonimlar yopishqoq panel). Java: WebView tashqi havolalarni tizimda ochadi.
+- qa/t5.py. Regressiya 16 toʻplam — 0 xato.
+
+## 6-davra (test-8, code 100) — onlayn/oflayn ovozli oʻqish
+- EdgeTts.java (Edge «Read aloud» WebSocket, uz-UZ Madina/Sardor, ru-RU Svetlana/Dmitry, en-US Ava/Andrew, 24 kHz 96 kbps MP3),
+  OnlineTts.java (boʻlaklab ijro, oldindan yuklash, 1-boʻlak olinmasa → oflayn), TtsText.java (normalizatsiya: belgilar, oʻnli kasr «butun»,
+  sanalar, ЎРҚ/ПФ/ПҚ/ВМҚ, oʻzbek kirill→lotin; boʻlaklash), DocAudio.synthOnline. Sozlama: SharedPreferences "tts" mode=online|offline, voice=f|m.
+- UI ext33 (Sozlamalar → Ovozli oʻqish). Maxfiylik siyosati 4a-band. Namunalar: Ovozxat-TTS-dvijoklari\Namunalar (PC).
+- Oflayn MMS «sozlangan» varianti (noise 0.4, noise_w 0.6, length 1.08) faqat namuna sifatida; ilovaga kiritilmagan.
+
+## 7-davra (test-9, code 101) — lex.uz oʻzbekcha dvijogi
+- Foydalanuvchi (2026-10-09): lex.uz dvijogidan foydalanishga ruxsat olinganini bildirdi → LexTts.java: POST https://lex.uz/getaudio.ashx {"text"} → MP3 24 kHz,
+  lex.uz lx_splitText boʻlaklash qoidalari aynan (presets 50/100, 70/150, 70/200, 70/300), 500 xatoda: tinish belgisisiz → ikkiga boʻlib.
+  Oʻzbekcha onlayn = lex.uz (odatiy), sozlamada Microsoft (Madina/Sardor); lex boʻlagi olinmasa → shu boʻlak Microsoft; ikkalasi ham boʻlmasa → oflayn.
+- oyqiz.airi.uz (lex.uz ruscha/inglizcha): sertifikat zanjiri toʻliq emas (YE1 oraliq sertifikati yoʻq) va tts-ru/tts-en «Error generating audio» qaytaradi → ishlatilmadi.
+
+## 8-davra (test-10, code 102) — lex.uz ovozi internetsiz
+- TtsCache.java: files/ttscache, kalit SHA-1("lex\n"+boʻlak) yoki "ms|ovoz|tezlik"; 200 MB, eskilari oʻchadi. Onlayn oʻqilgan har bir boʻlak saqlanadi.
+- Internetsiz: matnning barcha boʻlaklari keshda boʻlsa — lex.uz ovozi bilan (OnlineTts netOk=false), aks holda oflayn MMS.
+- Bridge: ttsCacheInfo/ttsCacheClear/ttsPrefetch(text,lang) → App.onTtsPrefetch. UI: Sozlamalar → Ovozli oʻqish → «Daftardagi matnni internetsiz oʻqishga saqlash», «Ovoz keshi».
+- Toʻliq oflayn lex.uz dvijogi uchun model fayllari (lex.uz/AIRI) kerak — serverdan olinmaydi.
+
+## 9-davra (test-11, code 103) — oʻz oflayn modelimiz «Ovozxat UZ v1»
+- Maʼlumot: lex.uz ovozida 11 630 gap ≈ 12,5 soat (/home/claude/ttstrain/data; record_lex.py; matnlar: 40 ta lex.uz hujjati + deck xu gaplari, kirill).
+- Oʻqitish: /home/claude/ttstrain/train.py (finetune-hf-vits modeli, diskriminatorsiz; 1-bosqich dekoder muzlatilgan ~2 500 qadam, 2-bosqich toʻliq 1 750 qadam, CPU).
+  Yakuniy: ckpt6/step1500 → export_onnx.py (NS=0.4 NSW=0.5 SR=0.9) → to_fp16w.py → assets/uzlex.onnx (57,8 MB, SHA-256 a5f3266e…).
+- Baholash (32 gap, Vosk small-uz WER; eval_onnx.py): MMS 7–11%, lex.uz asl 17%, Ovozxat UZ v1 ~22%; lex.uz ga mel-masofa 0,154 → 0,042.
+- Ilova: UzTts — bundled uzlex.onnx (birinchi ishlatilganda files/models ga koʻchiriladi); sozlama uzOffline=lex|mms; APK 82 MB.
+
+## 10-davra (8.6) — Kutubxona, oʻqish rejimi, oflayn ovoz v2
+- Navigatsiya: «Oʻquv markazi» → «Bosh menyu» (patches.py: TABS, ROOTS, navTo, I18D, WL); 2-tab «Kutubxona» (kt). ext29: 6 tab → <480px qisqa nomlar (Menyu, Daftar).
+- Library.java: SAF (OPEN_DOCUMENT koʻp tanlov, OPEN_DOCUMENT_TREE + persistable), papka skaneri (20 000 fayl), parserlar → JSON {title,author,lang,cover,chapters[{t,h}]}
+  (EPUB nav/ncx, FB2/FB2.ZIP binary rasmlar, DOCX sarlavha/qalin/jadval, ODT, RTF \ansicpg/\u, DOC, MOBI PalmDOC (DRM/HUFF yoʻq), HTML, MD, TXT, CBZ), kesh files/bookcache (v=3, srcSize).
+  PDF: JS pdf.js PDFDataRangeTransport + N.libRange(uri,s,e) base64 (katta fayllar boʻlaklab). Rasmlar: N.libRes → data URL (kesh). Muqovalar files/covers/<id>.txt.
+  OPDS: N.libHttp / N.libDownload → files/books. VIEW/SEND intent: persistable boʻlmasa importCopy → files/books.
+- ext34.js/css: kutubxona (Kutubxona/Papkalar/Yaqinda/Saralangan+teglar/Xatchoʻplar/Tarmoq/Sozlamalar), oʻquvchi #kr (id prefiksi kr — eski «rd» oʻqish moduli bilan toʻqnashmaslik uchun;
+  gap span klassi .snt — .sn band). Gap boʻlish splitSent + wrapSents; N.readStart(json,lang,from) → App.onRead('idx'|'done'|'error'|'engine'|'note').
+  Belgilash/zametka/xatchoʻp: LS lbNotes; holat LS lbState (recent,fav,tags,prog); sozlama lbSet; kitoblar roʻyxati N.save('lib_books.json'). BK_KEYS ga lb* qoʻshilgan.
+- ReadAloud.java: onlayn (OnlineTts, keyingi 2 gap oldindan keshga) → oflayn uz (UzTts.play roʻyxat, AudioTrack boshi boʻyicha gap indeksi) → tizim TTS (QUEUE_ADD oynasi 12, utteranceId rd:gen:i).
+- UzNorm.java: oflayn oʻzbek ovoz normalizatori (raqam/tartib/kasr «ўндан»/sana/vaqt/telefon/birliklar/rim/qisqartmalar/harflab oʻqish/lotin→kirill); PUNCT=true — vergul va h.k. «–» pauza belgisi.
+  UzTts: sintez↔ijro quvuri (navbat 3), ORT ALL_OPT + optimized model kesh, warmUp (N.uzWarm).
+- QA: qa/tlib.py (+ mock_lib.js, qa/books — Java parser natijalari oldindan *.json) — 55+ tekshiruv, RU/EN tarjima.
+- Oflayn ovoz v2 (ttstrain): distill/ (precompute.py → shards; train_student.py: 256-kanal HiFi-GAN, oʻqituvchidan pruning bilan boshlanadi; cmp_dec.py),
+  gen_num.py → data/sentences_num.jsonl (1 580 raqamli gap, lex.uz da yozildi, done_num.tsv), train_b.py (pauza belgilari, dekoder+posterior muzlatilgan, HOLD toʻplami),
+  pipeline_v2.sh → export/v2_s*.onnx; eval2.py (Java UzNorm bilan bir xil quvur: WER, RTF).
+
+### 8.6-test2 (2026-10-11)
+- assets/uz_dec_hq.onnx = 24 kHz GAN dekoder (ttstrain/d24, 4000 qadam; metadata sample_rate=24000). DNSMOS P808 3.29, mel24 masofa lex.uz ga 4.51 (16 kHz: 7.06). WER 20.3 (16k: 19.3), RTF 0.25.
+- uz_dec_fast.onnx olib tashlandi (xirillash manbai). Tezlik — text grafidagi `speed` kirishi orqali (sifat pasaymaydi).
+- Ochiq: prosodiya («robot» ohang), duration-modelni lex.uz ga moslash.
+
+### 8.6-test3 (2026-10-11)
+- Ohang: uz_text.onnx = ckpt7/step1500, NS=0.85, NSW=1.0 (F0 std 2.34→2.50 yarim ton, WER oʻzgarmadi). ckpt9 (davomiy mel-oʻqitish) ohangni tekislashtirdi — rad etildi. PSOLA F0 kengaytirish — artefakt, rad etildi.
+- UzTts.trim: har boʻlak boshi/oxiridagi ~150 ms model jimligi kesiladi (gaplar orasi 560→380 ms). Python port: pc/ovozxat_uz_tts.trim.
+- Talaffuz lugʻati: UzNorm.setUser (prefs "uzLex"), bridge uzLexGet/uzLexSet/uzNormPreview; UI ext35 (oflayn ovoz oynasi → «Talaffuz lugʻati»); zaxira kaliti uzLex. PC: lugat.txt.
+- Audiokitob: ext34 audioBook() — har bob alohida MP3 (auSynth navbati), toʻxtatib davom ettirish (ST.ab), 1,2× tabiiy tezlik (DocAudio.synthUz rate).
+- Sinxron fayl: bridge syncPick/syncWrite/syncRead/syncName/syncOff (RC_SYNC 7324, persistable URI); UI ext35 Sozlamalar → «Sinxronlash».
+- Testlar: qa/tnew.py (audiokitob, lugʻat, sinxron), qa/jvm/tnorm.sh (UzNorm Java ↔ uznorm.py, 405 qator).
+- Koʻr tinglash sahifasi: https://claude.ai/artifact/JLSBgfgw1PLiDyxPpiU2GR (db: ratings/<sid>_<A|B|C>); generator ttstrain/evalpage.
+
+### 8.7-test1 (2026-10-11)
+- Tuzatishlar: Bpe.word birlashtirish sikli (Index N out of bounds → tarjima ishlamas edi); diktovka onError: 6/7/5/8/1/2/4 — toʻxtamaydi, asta kutish, aniqlagichni qayta yaratish, pauzada yarim matn saqlanadi (flushPartial); uzun jimlik ekstralari.
+- Lugʻat: 24 boʻlim / 252 mavzu (tools/topics/taxonomy.py; 15 697 soʻz LLM bilan qayta tasniflangan → deck_*.json "t"); ext36 — ikonkali mavzu tanlash oynasi (#ftp, #stTopic), tpName ikonka bilan.
+- Qaydlar (ext37 + ext37.css): «Audiolar» tabi → «Qaydlar» (qd). Papkalar daraxti, saralangan, korzina, kitob qaydlari; muharrir #qe: contenteditable + qoʻlyozma (vektor, kenglik 1000), 5 qalam turi, marker, oʻchirgich, undo/redo; qoʻshish: PDF (pdf.js sahifalar), rasm/kamera/skan (N.qPick, AudioProvider cam_*.jpg), audio fayl, diktovka, stiker, jadval, kitob; AI: xulosa (ekstraktiv), avto-format, imlo, tarjima (tr), kalit soʻzlar, ovozli oʻqish. Saqlash: store/qd_index.json, qd_n_<id>.json.
+- Kutubxona: barcha formatlarga birinchi sahifa albomi (textCover), nomlar yirikroq (ext38.css).
+- Oʻquvchi (ext39): qalam/marker/oʻchirgich qatlami (ink_<bookId>.json), tanlash paneli → «Qaydga».
+- Rangli ikonkalar: tabbar va asosiy tugmalar (ext38.css).
+- Testlar: qa/ttopic.py, tqd.py, tink.py; tback.py Qaydlar → Audiolar yoʻliga moslandi.
+
+### 8.7-test2 (2026-10-11)
+- Claude AI (ext40): MainActivity aiKeySet/aiKeyInfo/aiModel/aiAsk → api.anthropic.com/v1/messages (kalit prefs "ai"). Qaydlar AI: xulosa, savol, tahrir (3 uslub), tarjima, vazifalar, OCR (rasm/PDF sahifa). Oʻquvchi ✨: bob/sahifa xulosasi (kalitsiz — ekstraktiv), savol, tarjima, skanerlangan PDF OCR; 📒 kitob qaydlari (belgilash/zametka/xatchoʻp → bitta qayd, TXT eksport). Belgilangan soʻz chipi: Lugʻatga (window.__libEdit), Tarjima, Izoh. Diktovka audiosi (onAuSaved 'dict') qaydga .qvn sifatida, bosilsa apOpen (sinxron transkripsiya).
+- Skaner va PDF (ext41): burchaklarni avto-topish (Otsu + eng katta yorugʻ hudud), 4 burchakni surish, perspektiva (gomografiya), filtrlar (asl/kulrang/hujjat), koʻp sahifa; makePdf (JPEG DCTDecode); N.saveB64 (RC_SAVEB 7326). Qayd → PDF: assets/js/html2canvas.min.js (MIT) + fixColors (color-mix → rgba).
+- Maxfiylik siyosati 4b-band (Qaydlar va Claude AI) — artifact 5K2SGAjxKUXn63kLv2FdZK v6.
+- Test: qa/t41.py (AI mock, chip, ovozli qayd, skaner burchaklari, PDF pypdf bilan), tink.py kengaytirildi.
+
+### 8.7-test3 (2026-10-11)
+- Claude API UI yashirildi (keyinroq): ext40 ON() = localStorage aiOn==='1'. Kod saqlanadi.
+- ext42: zaxira/sinxronga Qaydlar (qd_index, qd_n_*, ink_*) — bkData/bkApply oʻrami; kunlik ichki nusxalar 1,5 MB dan oshsa qaydlarsiz (window.__bkFull faqat eksport/sinxronda). Shablonlar (6), qayd eslatmalari (Reminder.noteSet/noteResched, bildirishnoma → screen "note:<id>"), farmakopeya rejimi (talaffuz toʻplami, offlayn matn tekshiruvi + xavfsiz avto-tuzatish).
+- Diagnostika: «Claude uchun nusxalash». setInterval ilgaklari MutationObserver ga almashtirildi.
+- Telefon sinov varagʻi: https://claude.ai/artifact/CArpkCk3UMXw3g3AUqxo8t (db results/<ver>_<step>).
+
+## 8.7-test4 (code 110) — sha256 d0c893f2…b8f
+- Imzo kaliti: dist/keybk/Ovozxat-imzo-kaliti.7z (AES-256, parol foydalanuvchida) → PC: Ovozxat-APK\Kalit-zaxira\
+- Qaydlar media: qdm_<xesh>.txt alohida fayllar (mOut/mIn), bir martalik migrate(), mGc tozalash; N.save(k,'') faylni oʻchiradi
+- Qulf: ext43 (PBKDF2 150k + AES-GCM, DB.lock={salt,chk}), Sec.java (Keystore + BiometricPrompt, API 29+), USE_BIOMETRIC
+- Sinxron: ext42 qdMerge — har qayd boʻyicha, DB.gone tombstone
+- ext44: umumiy qidiruv (#gs, App.onOpen('search')), «Nima yangi?» (NEWS, newsSeen)
+- ext22: onBodyChange — yagona body kuzatuvchisi; ext30 subtree kuzatuvchisi olib tashlandi
+- Atamalar: zametka → qayd; a11y: kontrast/tegish maydoni (qa/ta11y.py: 0/0/0)
+- CI: .github/workflows/qa.yml, qa/run_all.sh (repo hali yaratilmagan)
+- Yangi testlar: tmedia, tlock, tsync, tgs, ta11y
+
+## 8.8 (code 112, AAB) / 8.8-test1 (code 111) — Ovoza
+- Paket uz.ovoza (test uz.ovoza.test), nom «Ovoza», ikonka res/drawable/ic_fg.xml (+monochrome); Java paketi uz.ovozxat oʻzgarmagan
+- Play Billing 8.3.0: libs/play/*.aar|jar (gradle bilan yigʻilgan, /home/claude/deps), build_all.sh AAR resurs/R/klasslarni qoʻshadi; manifestga qoʻlda birlashtirilgan
+- Pro.java: obuna ovoza_premium (monthly/quarterly/yearly), acknowledge, restore, bepul kod (ECDSA P-256, keys/grant_ec.pem), /api/config; API = https://davlatfarmakopeyasi.uz/ovoza/api
+- ext45: Premium oynasi va darvozalar (audiobook, docaudio, scan, pdf, lock) — panel /config bilan boshqariladi
+- server/: FastAPI panel + API, deploy/install.sh, test_server.py; docs/PLAY_TAYYORGARLIK.md
+- Onlayn TTS odatiy holatda oʻchiq (OnlineTts mode default offline)
+
+## 8.9 (code 115 AAB) / 8.9-test1 (114)
+- Lugʻat: tools/registry/merge.py — 988 dublikat (dup → asosiy yozuv, progress koʻchadi), 697 yangi soʻz (out*.jsonl agentlar), xref.json (sin/ant/alias); UI: SIN/ANT havolalari, alias qidiruv, lvPos raqamlash
+- Obuna talabi odatiy oʻchiq (CFG.paywall); panelda bosh admin yoqadi; docs/OBUNA_TAKLIF.md
+- Panel: bosh admin texnopharm@gmail.com (OVOZA_SUPERADMIN), Google OAuth, /admins, sozlamalar faqat bosh admin
+- Oʻquvchi: ext39 kanvas oyna kattaligida (uzun PDF qotishi), matnli izoh (tx), PDF render xatosida matn rejimi, ochilish watchdog 45 s; shareUri (faylni yuborish)
+- Hujjatdan audio: stopKeep (qisman saqlash), 15 000 gap
+- Profil 2.0: ext46
+
+## 10.0 (15.10.2026) — test1 code 121 (APK sha dff9617b…), AAB code 122 (sha 343a1f76…)
+Reja: docs/REJA_10.md; agent kelishuvi: docs/AGENT_BRIEF.md; server: docs/SERVER_10.md; build: docs/BUILD_10.md; litsenziya: docs/LITSENZIYA.md.
+- Server: TOTP 2FA (security.py), sarlavhalar middleware, shifrlangan zaxira (manage.py backup-mail/backup-restore), api2.py (/api/profile, sources, packs, pack, convert, ocr, stats, models.json, config kengaytmasi), panel2.py (/dashboard, /users, /content), /security. Deploy: server/deploy/ovoza-secure.sh → make_deploy.py --secure → ovoza-secure.txt (DF vhostdan /ovoza/ olib tashlanadi).
+- Java: Pro.APIS faqat ovoza.cloud; R8 (proguard/ovoza.pro, mapping outputs da); arm64-v8a + armeabi-v7a; WebViewAssetLoader (https://appassets.androidplatform.net) + CSP + localStorage migratsiyasi (file:// → https origin, birinchi ishga tushishda); Models.java (SHA-256); Ocr.java (Tesseract4Android 4.7.0); WebScreen.java (ilova ichidagi brauzer); GoogleAuth.java (Credential Manager); Convert.java (DjVu→PDF); libs/{ocr,cred,webkit}; backup: pro.xml/ai.xml chiqarilgan.
+- UI: ext50 (onboarding, roʻyxat, daraja testi ru/uz — assets/leveltest_*.json, individual dastur #iplan, «?» maslahatlar, Qoʻllanma; under13 himoyasi), ext51 (soʻz kartasi #wcard, soʻz daftari wnb, OCR, Oʻzbek manbalari, DjVu, boʻsh ekranlar, aria-label, EPUB qaydlari HTML), ext52 (haftalik statistika, kontent paketlari), ext53 (rejimlar pro/simple/kids/elder, bosh ekran «Davom ettirish» + «Yana»), ext54 (M3 dizayn, 4 rang preseti, ripple), ext55 (zaxiraga ocr_/pack_ fayllari). ext34: opdsOpen, pageText OCR zaxirasi. ext49: __o49 kengaytmasi.
+- QA: qa/run_all.sh — 24 toʻplam (yangi: tonb trd tstat tm3 tbig). Parallel ishga tushirish tavsiya (10 daq dan oshadi).
+- Ochiq: telefonda sinov (ayniqsa 9.0 → 10.0 yangilashda localStorage migratsiyasi!), Google OAuth Android client (SHA-256 5ac31e7c…b9c1), serverda ovoza-secure retseptini ishga tushirish, AAB ni kompyuterga yetkazish (OneDrive orqali sekin — 10 MB boʻlaklar), Play Asset Delivery (hajm 158 MB universal / ~100 MB AAB).
+
+## 10.0-test2…test4 (15.10.2026, telefonda sinov — Galaxy S25 Ultra, Android 16)
+- Diagnostika: PC `Ovozxat-APK\Ovoza\adb\` — platform-tools, `5-koprik.bat` (faqat adb + `cdp` — WebView DevTools Runtime.evaluate; buyruqlar kom2\*.cmd → *.out). Bulutdan: device_bash `$HOME/run.sh NAME 'cmd'…`.
+- test2: WebViewAssetLoader domeni `appassets.androidplatform.net` (avval xato `androidapp.net` → oq «Не удалось открыть» sahifa); migratsiya faqat haqiqiy origin'da; OvozaJS konsol jurnali.
+- test3: lugʻat roʻyxatida soʻz nomi bosilsa soʻz kartasi (ext55); kutubxona: Android auto-backup roʻyxatni tiklaydi, lekin SAF ruxsati/files/books qaytmaydi → ogohlantirish + «papkaga ruxsat berish» + precheck (ext34 openBook → __o55.precheck, removeBook); Google xatolari tushunarli.
+- test4: ext54 `#wcard` qoidasi ext51 toʻliq ekran oʻramini oq qilib qoʻyardi (karta yopilgach ham butun ilova oq) — ext55.css; boʻsh ovozli qayd muqovasi; OCR (rus) telefonda ishladi; onboarding ishladi.
+- Ochiq: Google kirish (OAuth client + server ovoza-secure), back: oʻquvchida birinchi «orqaga» faqat imm rejimdan chiqaradi.
+
+### 15.10 kech — test5…test7 (telefonda sinaldi)
+- test5: oʻzbek kirill soʻz kartasi (UZ aniqlash, lotinga oʻgirish, MT yuklash tugmasi) — telefonda tasdiqlandi («ишларини → ishlar»).
+- test6: koʻmakchi/bogʻlovchilar lugʻati (UZF: boʻyicha, uchun, bilan…), OCR banneri faqat skaner kitoblarda.
+- test7: yakka soʻz tarjimasi pivot orqali (uz→ru→en; NLLB «Commission of the Republic of Kazakhstan» gallyutsinatsiyasi), lugʻat qidiruvida kirill→lotin, «Orqaga» toʻliq ekranda ham kitobdan chiqadi.
+- test8 uchun (kodda, hali yigʻilmagan): qisqa (≤20 bet) aralash hujjatlarda 2-betdan OCR taklifi.
+- PC ga yuborish: device_commit_files `stagedPath=/mnt/user-data/outputs/tN/apk.NN` (SendUserFile shart emas), 3 tadan.
+- Server: /api/auth/google hali eski (auds boʻsh → "bad"), `googleClientId` boʻsh — yangilangan ovoza-secure.txt qayta ishga tushirilishi kerak.
+
+### 16.10 tun — test8…test10 (chuqur tahlil)
+- Kutubxona: banner «×» (LS ktFixHide = son|papkalar), banner choʻzilmaydi; muqova `nocv` endi vaqt belgisi (3 kun) + qayta skanerda tozalanadi → docx/pdf 1-beti koʻrinadi; ☆ fonsiz.
+- ext56: «🔎 Hujjatda», «🔤 Lotin yozuvida» (LS lat_<id>), «📚 Kitob lugʻati» (#kvoc); tip «Orqaga» varaqlardan keyin.
+- PDF: birinchi ochilish 7 s → 0.3 s (pdf.js umumiy workerPort, ilova ochilgach 4 s da isitiladi; metadata/til/muqova fonda); til 8 betgacha (≥1200 belgi) aniqlanadi (`langN`); satr oraligʻiga bosish → eng yaqin soʻz.
+- Qaydlar: prev matnida sarlavha/matn yopishmaydi (bir martalik `prevFix10`).
+- Java (agent auditi): kesh atomik yozish, EPUB/CBZ rasm oqim bilan, Models null/https/xesh, convIo alohida, Convert chunked + noyob nom, WebScreen yopilganda destroy + onPause/onResume, file:// ichki maʼlumotlarga taqiq, fetch disconnect, OCR iterator finally.
+- Koʻprik: 5-koprik.ps1 cdp endi `appassets` sahifasini tanlaydi (qayta ishga tushirilganda).
+
+### 17.10 — test12: fonda ijro va tabiiy ovoz
+- PlaybackService.java (foreground service, type mediaPlayback): bildirishnoma (Pauza/Davom/Toʻxtatish), MediaSession (bloklangan ekran, quloqchin/Bluetooth: play/pause/next/prev), PARTIAL_WAKE_LOCK (4 soat) + WifiLock, audio fokus (qoʻngʻiroqda pauza → keyin davom), ACTION_AUDIO_BECOMING_NOISY (quloqchin uzilsa pauza), onTaskRemoved → toʻxtaydi.
+  Xizmat bir marta ishga tushadi: ReadAloud done → end(45 s) (keyingi bob begin() bilan bekor qiladi; fondan FGS qayta ishga tushirish taqiqlangani uchun). readStop → paused (10 daqiqa), playEnd (oʻquvchi yopildi) → darhol.
+  Manifest: FOREGROUND_SERVICE, FOREGROUND_SERVICE_MEDIA_PLAYBACK, WAKE_LOCK; <service foregroundServiceType="mediaPlayback">.
+- MainActivity.onPause: ijro boʻlsa TextToSpeech toʻxtatilmaydi. Ctl → AudioLib (src=au) yoki JS App.onMedia (src=read). Bridge: playMeta(title,sub), auTitle, playEnd.
+- ext34: showCh/showPdfMode da document.hidden boʻlsa rAF oʻrniga setTimeout (fonda bob almashganda ovoz toʻxtab qolardi). ext57: App.onMedia.
+- Ovoz: OnlineTts.mode odatiy "offline" edi → "online" (lex.uz); bir martalik migrate10. Oflayn v2 faqat internet yoʻq paytda.
+  DNSMOS P808 (10 gap): lex.uz 3.85, MS Madina 3.88, MMS 3.98, bizning v2 (24k) 3.35, v2+dec16hq 3.47, v2+mmsbase 3.24 — oflayn model tabiiylikda orqada (diskriminatorli toʻliq GAN oʻqitish kerak, CPU da ~5.4 s/qadam).
+- qa/t56.py: fonda bob almashishi, onMedia pauza/davom/keyingi.
+
+### 17.10 — test13: uyqu taymeri, bobni oldindan yuklash, GPU oʻqitish infratuzilmasi
+- Uyqu taymeri: PlaybackService.sleepIn (Java Handler, fonda aniq; bildirishnomada ⏲ HH:mm), bridge sleepTimer/sleepLeft; ext57: Aa varagʻida «⏲ Uyqu taymeri» (15/30/45/60, «Bob oxirida» — JS App.onRead oʻrami 400 ms da: ext34 60 ms, ext51 200 ms da oʻraydi).
+- Oldindan yuklash: ext34 pfNext → N.ttsPrefetchBg(joriy bob qolgani + keyingi bob/bet, ≤600 gap) → ReadAloud.prefetchAll (BG executor, bgGen bilan bekor qilinadi). splitSent [boshi,oxiri] juftlik qaytaradi!
+- Server: /api/train/f/{name} (PUT/GET), /api/train/ls — $OVOZA_DATA/train.token bilan; retsept ovoza-secure.txt tokenni yozadi va server CPU/RAM/diskni chiqaradi.
+- GPU oʻqitish: ttstrain/gpu/train_gpu.py (Colab T4, bs16, lr×0.9885/1000 qadam, har 2000 da DNSMOS P808 → serverga progress.jsonl, g_last/g_best, d_last (boʻlakli), state.json; uzilsa davom). Daftar: Google Drive «Ovoza_ovoz_GPU.ipynb» (https://colab.research.google.com/drive/1_X2tQXrpVe8G6odrYhSdmoVvvAxdJ0K3). Yuklagich: ttstrain/gpu/upload.sh (server tayyor boʻlishini kutadi). CPU parallel: d24/run_long.sh → d24/ck4.
+
+### 17.10 (kech) — test14 tayyorlanmoqda: «Davom ettirish», yumshoq uyqu taymeri, xato hisobotini serverga yuborish; server barqarorligi
+- ext34: kutubxona boshida «Davom ettirish» kartasi (oxirgi kitob, foiz, bir bosishda ochiladi; qidiruvda yashirinadi; SET.cont=0 bilan oʻchadi).
+- PlaybackService: uyqu taymeri tugashidan 10 s oldin STREAM_MUSIC asta pasayadi, pauzadan 1,5 s keyin asl balandlik tiklanadi; fade paytida qoʻlda pauza → taymer bekor, balandlik tiklanadi.
+- ext58 (yangi): Diagnostika → «Dasturchiga yuborish» (/support, cat=bug, diag.report = ext27 reportText); kutilmagan yopilishdan keyin bir marta taklif (crSeen/crSent). Yuborish faqat foydalanuvchi bosganda.
+- ext27: window.__o27={reportText,crashTxt}.
+- server: GET /api/train/tickets (train.token) — xato hisobotlarini dasturchi oʻqiydi. test_server.py: 0 FAIL.
+- deploy/ovoza-improve.sh: ffmpeg hisoboti (/root/ffmpeg-report.txt), ffmpeg yumshatgichi (/usr/local/bin/ffmpeg: nice+ionice+oom_score_adj 900), 2 GB swap, ovoza/apache2/DB uchun OOMScoreAdjust=-500, kechki zaxira /var/backups/ovoza/daily (7 kun), monitoring /usr/local/bin/ovoza-watch (cron 10 daq, email OVOZA_SMTP_* bilan, soatiga 1 marta), fail2ban sshd, tickets API.
+- deploy/yangila.bat: `yangila.bat ovoza-improve.sh` — scp + ssh bitta qadamda.
+- qa/t58.py (run_all.sh ga qoʻshildi).
+- Telefon (17.10 17:46, test14): «Davom ettirish» kartasi koʻrindi; ekran bloklanganda onlayn ovoz davom etdi (PLAYING); uyqu taymeri 1 daq: fade 3→1, PAUSED, balandlik 3 ga tiklandi. ffmpeg OOM manbai: uniq-bot.service (video render, ~3 GB) → ovoza-improve2.sh MemoryHigh 1800M/MemoryMax 2600M. kalit.bat + ssh-faqat-kalit.sh tayyor.
+- Ovoz oʻqitish: GPU yoʻq (Colab natija bermadi, RunPod rad etildi) → bulut konteynerida CPU: ttstrain/cpu_loop.sh → cpu_train.py (= gpu/train_gpu.py), --bs 4 --eval 1000; holat ovoza.cloud /api/train (status.json, progress.jsonl, state.json, g_last/g_best). Konteyner qayta ishga tushsa: `cd ttstrain && setsid nohup ./cpu_loop.sh &` — serverdagi holatdan davom etadi.
+- 17.10 18:40: Colab bug topildi — `onnxruntime` yoʻq edi (DNSMOS). train_gpu.py endi oʻzi oʻrnatadi. Colab T4: 2,11 s/qadam (bs16). Navbat (lease.json): gpu ishlasa server-trener (ovoza-train.service, deploy/ovoza-train-srv.sh: --role server --lean --threads 1 --bs 2, MemoryMax 2900M) kutadi va srv_wait.json yozadi; gpu 20 daq yangilamasa — server davom etadi. deploy/tekshir.bat — server holati (faqat oʻqish).
+- 10.1 (code 138) AAB: Ovoza-10.1.aab sha a6878ea6… (test14 funksiyalari) — PC Ovoza\ papkasida. Play'ga yuklash Akmal tomonidan.
+
+### 18.10 (00:40) — 10.1-test15-lite (code 139): oflayn ovoz serverdan yuklanadi
+- APK 62 MB (test14: 120 MB). LITE=1 — uz_text/uz_dec_hq assets'da yoʻq; `Native.uzDownload()` → ovoza.cloud/ovoza/api/model/{uz_text,uz_dec_hq}.onnx (SHA-256 tekshiriladi, .imp belgisi), progress App.onDl('uzv2'), natija App.onUzDl. Telefonda sinaldi: 56 MB yuklandi, uzTtsBundled=true.
+- Server (6-server-koprik — SSH kalit bilan, deploy\skom\*.sh → *.out): bosh sahifa / (3 til, skrinshotlar, OG, hreflang, JSON-LD), robots.txt, sitemap.xml, /api/model/*, GSC tasdiqlandi (google4ec424239d20d84d.html), sitemap yuborildi (3 sahifa).
+- ovoza-train.service ishlayapti (Colab GPU limiti tugadi 23:51); server CPU AVX'siz → mkldnn oʻchirildi.
+- GitHub: Pharmexpert/ovoza (private) yaratildi; push uchun Claude GitHub ilovasiga ruxsat kerak.
+- Play Console: ilova hali yaratilmagan; shaxsiy hisob — production'dan oldin 12 tester × 14 kun yopiq test majburiy. store/data-safety-uz.md tayyor.
+
+### 23.10.2026 — 10.2.0 (code 146): «Yangi ovoz (sinov)», diktor qabul qilish, MOS
+- Ilova: UzTts offlineModel = lex | mms | **base** (Ovoza oʻz bazaviy modeli, MMS siz; bitta ONNX input_ids/attention_mask → waveform 16 kHz, soʻzlovchi 0 qotirilgan).
+  Fayl files/models/uzbase.onnx; Models «uz_base» (url ovoza.cloud/ovoza/api/model/uz_base1.onnx, sha 7e1f019a…, 61 328 067 B); bridge uzBaseReady/uzBaseInfo/uzBaseDownload/uzBaseDelete, App.onUzBase; ext33 ovoz varagʻida «Yangi ovoz (sinov)».
+  Standart ovoz oʻzgarmadi (lex). uzEngine() → "base" (tijorat ruxsatli).
+- Model: ttstrain/base (train_base.py, prep_base.py, b_run.py, export_base.py): 32 000-qadam holati serverda (b_last.pt.*, b_state.json); CER 25,6 %, UTMOS 2,69 (lex.uz ushlab qolingan 20 gap). Colab runtime oʻchirilgan; davom ettirish: Colab «Ovoza_prosodiya_GPU» 3-katak (b_run.py) — holatdan davom etadi.
+  Yangi versiya chiqarish: export_base.py → to_fp16w.py → /api/train/f/uz_base<N>.onnx → api2 MODELS_DEFAULT["uz_base"] (yoki panel models JSON) — ilova models.json orqali yangilaydi.
+- Server: diktor.py (@Ovoza1_bot: /diktor, /partiya, /holat, audio → /opt/ovoza/qc/qc_partiya.py), mos.py (/baho, /baho_start, /baho_natija; s1 faol, 12 testerga taklif 23.10 06:3x).
+  **104-uzbase.sh** (api2: uz_base*.onnx ni berish + models.json) — PC koʻprigi orqali hali oʻrnatilmagan boʻlsa, oʻrnatish kerak, aks holda ilovada yuklab olish 404.
+- Build: LITE=1 bash build_all.sh 10.2.0 146 && LITE=1 bash build_aab.sh 10.2.0 146 → Ovoza-10.2.0.aab (47,5 MB), Ovoza-10.2.0-lite.apk.
+
+### 23.10.2026 — 10.2.1 (code 147): diktovka sifati, parallel yuklash, «Xatoni belgilash», Vitals
+- ext68: oʻzbekcha diktovka natijasi — raqamlar raqam bilan (ITN: yil/sana «2026-yil 19-dekabr», foiz, kasr «0,25», birliklar mg/ml, °C, «5 ta», ≥10 000 guruhlab), grammatik tinish (lekin/chunki/yaʼni oldidan vergul, kirish soʻzlari, -mi/soʻroq soʻzi → «?»), atoqli otlar, ovozli buyruqlar (vergul, nuqta, soʻroq belgisi, yangi qator). Sozlama LS 'itn'. Test: qa/t68_itn.js (20/20), qa/t68.py.
+  fmt() oʻrami (asosiy diktovka) + ext37 qayd muharriri diktovkasi. ext60 tasodifan ustidan yozilgan edi — assets/index.html dan aynan tiklandi.
+- MainActivity: netIo = 3 oqimli pool, dlKey ThreadLocal (parallel yuklash, foizlar aralashmaydi); fetch() Range bilan davom etadi.
+- ext69 «Xatoni belgilash»: asl tanilgan + tuzatilgan matn (ovozsiz) rozilik bilan → /api/stt_fix; serverda stt_fix jadvali, /api/train/stt_fix (train.token). Maxfiylik siyosati 3a-band (uz/ru/en). Play Data safety yangilanishi kerak.
+- vitals.py: haftalik (dushanba 09:00) Android Vitals hisoboti Telegramga, «/vitals». Hozir 403: GCP loyiha 498232726322 da Play Developer Reporting API yoqilmagan.
+- Server deploy: 104-uzbase.sh, 105-fix.sh — oʻrnatildi.
+- Vitals: API yoqildi (23.10), hisobot ishlaydi (crash/ANR 0 %).
+
+### 23.10.2026 — 10.2.2 (code 148): kam ishonchli soʻz belgisi, «Aniqlashtirish» (server bayrogʻi bilan oʻchiq)
+- ext70: kam ishonchli soʻzlar qatori (#uncBar, Vosk setWords). ext71: «Aniqlashtirish» — oxirgi diktovka yozuvi → /api/stt_refine → ovoza-stt (faster-whisper, BuzzASR/uzbek int8, /opt/ovoza/stt/buzz_ct2, 1,55 GB).
+- Konvertatsiya serverda: transformers 4.46 ctranslate2 4.8.3 bilan mos emas ('dtype') → PYTHONPATH=/opt/ovoza/stt/tfx (transformers 4.57.1, hub 0.35.3, tokenizers 0.22.1 --no-deps).
+- Tezlik oʻlchovi (ovoza.cloud, QEMU CPU, AVX yoʻq, 2 yadro): model yuklash 96 s, 25,5 s audio 453 s → RTF 17,8. Amalda yaroqsiz.
+  Akmal qarori: 10.2.2 tugmasiz chiqadi. Tugma GET /api/stt_refine_on {"on":…} javobiga bogʻliq; yoqish: `touch /var/lib/ovoza/stt_refine_on` (tez AVX2 server ulangach). POST oʻchiq paytda err:"off".
+- Kuzatuv: BuzzASR chiqishida oʻ/gʻ tutuq belgisi yoʻqoladi («malum», «bolsa», «kocha») — yoqishdan oldin keyingi tuzatish kerak.
+- Deploy: 116–131 (131 = bayroq). ovoza-stt xizmati turibdi, ish boʻlmasa model xotiraga yuklanmaydi.
+
+### 23.10.2026 — 10.2.3 (code 149): oʻquvchi — testerlar takliflari (Small Business kitobi skrinlari)
+- ext72 (+ext72.css): PDF sahifasi tuzilma boʻyicha (pdf.js item: shrift oʻlchami, y-joy, x-boʻshliq): kolontitul/sahifa raqami/mualliflik qatori,
+  kichik shriftli izoh va manbalar (sozlama: oʻtkazish | sahifa oxirida | matn ichida), izoh raqamlari (yuqori indeks) olib tashlanadi;
+  jadval bloklari (≥3 raqamli qator + sarlavha qatorlari) TBL ga yoziladi va ovozda «Table with N rows…» (yoki Claude kaliti boʻlsa AI xulosa, LS tblAi kesh).
+  speak(): uzunligi R.sents bilan bir xil roʻyxat (indekslar saqlanadi); havola → «link/havola/ссылка», and/or, «///», nuqta qatorlari, small-caps («NewfouNdlaNd»),
+  KATTA HARFLI sarlavha → oddiy gap + nuqta; raqamli ketma-ketlik bir marta eʼlon qilinadi.
+- Soʻzma-soʻz: telefon TTS onRangeStart → App.onRead('word','i:k:n') (ReadAloud.onRange); boshqa ovozlarda moslashuvchi taxmin (cps EMA).
+  Matn/EPUB rejimida CSS Custom Highlight ('kw72'), PDF sahifa rejimida subtitrda; katta subtitr (subtitrga bosish, soʻzga bosish → lugʻat kartasi).
+- ReadAloud (telefon TTS): gaplar orasida tinish belgisiga mos sukut (TtsText.endPause / tezlik) — playSilentUtterance.
+- TtsText.tidy(): havola/slash/belgi/small-caps tozalash barcha normalize chaqiruvlarida.
+- ext34: pageText → __o72.page (yoqilgan boʻlsa), play/pfNext → __o72.speak, ttsControls → «Aqlli oʻqish» boʻlimi, __o34.ptClear.
+- QA: qa/t72.py (haqiqiy pdf.js, qa/books72/t72.pdf ← qa/mk72.py) + qa/t72_unit.js; run_all ga qoʻshildi.
+- Play: yopiq test qoralamasi releases/5 da 148 yuklangan (nashr qilinmagan) — 149 bilan almashtiriladi.
+
+### 23.10.2026 kech — TTS o'qitish (1-band) va server (2-band)
+- O'qitish 72000-qadamda to'xtagan (Colab runtime uzilgan, 14:05 UTC). Baholash: 64k CER 16,8 % UTMOS 2,80 → 72k CER 14,75 % UTMOS 2,98. Colab «Выполнить все» bilan qayta ishga tushirildi (L4), b_state dan davom etadi; 100k ≈ +5–6 soat.
+- Train API konteynerdan to'g'ridan-to'g'ri ochiq (curl, X-Train-Token) — kuzatish ko'priksiz mumkin.
+- Server: ovoza.cloud = 178.218.207.185, AS59668 Turon Media (Toshkent) — ehtimol tcloud.uz «VDS Business» (2 vCPU/4 GB). CPU modeli QEMU generic (AVX yo'q) → provayderdan host-passthrough so'raladi; bo'lmasa VDS Pro (6 vCPU/8 GB).
+- uzfix.py + uzlex.json (21 458 shakl, 3 308 tutuqli; poslex + lex.uz jumlalari kirill→lotin): BuzzASR natijasida oʻ/gʻ/ʼ tiklash; sinov: 728/800 tiklandi, maʼlum tutuqsiz soʻzlarda 0 xato. stt_worker ga ulandi. Deploy 134 navbatda (ko'prik qayta ishga tushishini kutmoqda), 133 = CPU yangilangach AVX2 tekshiruvi + RTF≤3 bo'lsa avtomatik yoqish.
+
+### 24.10.2026 — ovoz yoʻnalishi qayta koʻrildi (Akmal qarori)
+- uz_base (noldan) 120k: CER 12,8 %, UTMOS 2,98 — Akmal quloqqa yoqmadi; oʻqitish toʻxtatildi (holat serverda b_last.pt, 120k).
+- Solishtiruv (tts_cmp/, artefakt «Oʻzbek TTS solishtiruvi»): Meta MMS (asl/qoida), Ovozxat v2, SeamlessM4T v2 (12 tembr), Navoiy TTS.
+  Akmal: Seamless 120/180 asl va Navoiy (lex.uz/120/180 referens) — yaxshi. Seamless litsenziyasi (Seamless Licensing Agreement) chiqishlarni ham tijorat/ommaviy foydalanishdan taqiqlaydi → ilovaga kirmaydi.
+- MUHIM: Ovozxat UZ v2 (uzlex/uz_text+uz_dec) base_mms dan fine-tune → CC-BY-NC hosilasi; LITSENZIYA.md tuzatildi. Premium oflayn oqimni yangi ovozga oʻtkazish kerak.
+- Yangi yoʻl (Apache-2.0): Navoiy TTS (aisha-org/navoiy-tts, CosyVoice2) + referens lex.uz diktori → oʻquv nutqi (tts_cmp/gen_nav.py, matnlar nav_texts.json: lex 5200 + raqamli 1580 + kundalik 81 = 6861 gap ≈ 10 soat).
+  Kaggle notebook akmalkhodja/notebook51bfd1d1dc (GPU T4×2, commit rejimi) → serverga nav_ds_s{0,1}_NNNN.tar (100 gapdan, 24 kHz). RTF ≈1,2/GPU.
+- Keyingi: base/nav_run.py (Kaggle/Colab) — tarlarni 16 kHz manifestga, b_last.pt (120k) dan --init, lr 1e-4, 40k qadam, n_last/n_state/n_eval/n_g*.pt; train_base.py: bitta diktorga moslashda embedding qisqartiriladi.
+- Aisha AI ga tasdiq xati loyihasi Akmalga berildi (yuborish — Akmal). Erkak ovozi: rozilik bergan diktor yozuvi kutilmoqda.
+- Colab GPU limiti: sotib olingan birliklarga qaramay «limit» xabari; Kaggle (30 soat/hafta) ishlatilmoqda.
+- 24.10 13:00: Akmal — «barcha ruxsatlar» (Aisha AI va Seamless/Meta) olingan; nusxalar docs/ruxsatlar/ ga qoʻyilishi kerak. Erkak ovozi = Navoiy + Seamless 180 referens (nav_ref_seam180.wav).
+- Navbat: tts_cmp/kaggle_job.py (serverda) → gen nav_ds (ayol) → gen nav_dsm (erkak) → train n_ (ayol) → train m_ (erkak); har commit oʻz joyidan davom etadi. gen_nav.py: NAV_TAG/NAV_REF; nav_run.py: --tag/--pfx.
+
+## 24.10 (kech) — yangi ovozlarni ilovaga ulash (APK chiqarilmagan)
+- UzTts: «base» uyasi umumlashtirildi → `isVoice/voiceKey/voiceFile/voiceReady/voiceDownload/voiceDelete/activeVoice`; ovozlar: base (uzbase.onnx, uz_base), fem (uzfem.onnx, uz_fem), male (uzmale.onnx, uz_male). setOfflineModel fem/male ni qabul qiladi; uzEngine() → fem|male|base|mms|v2.
+- Koʻprik: `uzVoiceReady/uzVoiceInfo/uzVoiceDownload/uzVoiceDelete(id)`, qaytish `App.onUzVoice(id, holat, foiz|xato)`. Eski uzBase* saqlangan.
+- ext33: «Oʻzbekcha ovoz (oflayn)» menyusida «Ovoza ayol ovozi» / «Ovoza erkak ovozi» — faqat server Models roʻyxatida uz_fem/uz_male boʻlsa koʻrinadi; ular boʻlsa «Yangi ovoz (sinov)» yashiriladi.
+- ext73: Premium MP3 (audiokitob, hujjatdan audio) — joriy ovoz v2/MMS (NC) boʻlsa, tayyor fem/male ga oʻtadi yoki yuklashni taklif qiladi. Roʻyxatda yoʻq boʻlsa — eski xatti-harakat.
+- Server: model tayyor boʻlgach api2 MODELS_DEFAULT ga uz_fem/uz_male (url, size, sha256) qoʻshiladi (/api/model/ nom regex: uz_fem\d+, uz_male\d+ ham ruxsat etilishi kerak). uz_base lokal faylda serverdagi uz_base1 ga qaytarildi.

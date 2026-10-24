@@ -1,0 +1,161 @@
+# Lugʻat mavzulari: 24 boʻlim × ~10 mavzu. Kalit — inglizcha nom (kichik harf). [kalit, uz, ru, ikonka]
+G = [
+ ('people', 'Odamlar', 'Люди', '👥', [
+  ('family', 'Oila', 'Семья', '👨‍👩‍👧'), ('friends and relationships', 'Doʻstlik va munosabatlar', 'Дружба и отношения', '🤝'),
+  ('love and marriage', 'Sevgi va nikoh', 'Любовь и брак', '💞'), ('positive character', 'Ijobiy fazilatlar', 'Положительные черты', '😊'),
+  ('negative character', 'Salbiy fazilatlar', 'Отрицательные черты', '😒'), ('appearance', 'Tashqi koʻrinish', 'Внешность', '🪞'),
+  ('age and life stages', 'Yosh va hayot bosqichlari', 'Возраст и этапы жизни', '👶'), ('social roles', 'Ijtimoiy rollar', 'Социальные роли', '🎖️'),
+  ('behaviour and manners', 'Xulq va odob', 'Поведение и манеры', '🙇'), ('people in general', 'Odamlar haqida umumiy', 'Люди в целом', '🧑')]),
+ ('body and health', 'Tana va sogʻliq', 'Тело и здоровье', '🫀', [
+  ('body parts', 'Tana aʼzolari', 'Части тела', '🦵'), ('illness and symptoms', 'Kasallik va alomatlar', 'Болезни и симптомы', '🤒'),
+  ('injuries', 'Jarohatlar', 'Травмы', '🩹'), ('medicine and treatment', 'Dori va davolash', 'Лекарства и лечение', '💊'),
+  ('hospitals and doctors', 'Shifoxona va shifokorlar', 'Больницы и врачи', '🏥'), ('fitness and exercise', 'Jismoniy tarbiya', 'Фитнес и упражнения', '🏋️'),
+  ('mental health', 'Ruhiy salomatlik', 'Психическое здоровье', '🧠'), ('hygiene and care', 'Gigiyena va parvarish', 'Гигиена и уход', '🧼'),
+  ('sleep and rest', 'Uyqu va dam', 'Сон и отдых', '😴'), ('physical states', 'Jismoniy holatlar', 'Физическое состояние', '🌡️'),
+  ('pharmacy and drugs', 'Dorixona va dori vositalari', 'Аптека и лекарственные средства', '⚕️')]),
+ ('feelings', 'His-tuygʻular', 'Чувства', '💗', [
+  ('happiness and joy', 'Quvonch va baxt', 'Радость и счастье', '😄'), ('sadness', 'Gʻam va qaygʻu', 'Грусть', '😢'),
+  ('anger', 'Gʻazab', 'Гнев', '😡'), ('fear and anxiety', 'Qoʻrquv va xavotir', 'Страх и тревога', '😨'),
+  ('surprise', 'Hayrat', 'Удивление', '😲'), ('love and affection', 'Mehr va muhabbat', 'Любовь и нежность', '❤️'),
+  ('stress and worry', 'Stress va tashvish', 'Стресс и беспокойство', '😰'), ('pride and shame', 'Gʻurur va uyat', 'Гордость и стыд', '😳'),
+  ('hope and desire', 'Umid va istak', 'Надежда и желание', '🌠'), ('calm and relief', 'Xotirjamlik', 'Спокойствие и облегчение', '😌'),
+  ('like and dislike', 'Yoqtirish va yoqtirmaslik', 'Симпатия и неприязнь', '👍')]),
+ ('communication', 'Muloqot', 'Общение', '💬', [
+  ('conversation', 'Suhbat', 'Разговор', '🗣️'), ('greetings and politeness', 'Salomlashish va xushmuomalalik', 'Приветствия и вежливость', '🙏'),
+  ('agreeing and disagreeing', 'Rozilik va eʼtiroz', 'Согласие и несогласие', '🤝'), ('questions and answers', 'Savol va javob', 'Вопросы и ответы', '❓'),
+  ('persuading and arguing', 'Ishontirish va bahs', 'Убеждение и спор', '🎯'), ('telling and informing', 'Xabar berish', 'Сообщение и информирование', '📢'),
+  ('phone and messages', 'Telefon va xabarlar', 'Телефон и сообщения', '📱'), ('writing and letters', 'Yozish va xatlar', 'Письмо и переписка', '✉️'),
+  ('secrets and gossip', 'Sir va gʻiybat', 'Секреты и сплетни', '🤫'), ('praise and criticism', 'Maqtov va tanqid', 'Похвала и критика', '👏'),
+  ('requests and offers', 'Iltimos va taklif', 'Просьбы и предложения', '🙋'), ('promises and warnings', 'Vaʼda va ogohlantirish', 'Обещания и предупреждения', '⚠️')]),
+ ('expressions', 'Kundalik iboralar', 'Повседневные выражения', '🗨️', [
+  ('set phrases', 'Turgʻun iboralar', 'Устойчивые фразы', '💡'), ('idioms', 'Idiomalar', 'Идиомы', '🎭'),
+  ('phrasal verbs', 'Frazali feʼllar', 'Фразовые глаголы', '🔗'), ('linking words', 'Bogʻlovchi soʻzlar', 'Связующие слова', '➰'),
+  ('exclamations', 'Undovlar', 'Восклицания', '❗'), ('emphasis and hedging', 'Taʼkid va yumshatish', 'Усиление и смягчение', '🔍'),
+  ('polite formulas', 'Odob formulalari', 'Формулы вежливости', '🎩'), ('informal and slang', 'Soʻzlashuv va jargon', 'Разговорное и сленг', '😎'),
+  ('collocations', 'Soʻz birikmalari', 'Словосочетания', '🧷'), ('discourse markers', 'Nutq belgilari', 'Дискурсивные маркеры', '🔖')]),
+ ('mind and language', 'Fikr va til', 'Мышление и язык', '🧠', [
+  ('thinking and reasoning', 'Fikrlash va mulohaza', 'Мышление и рассуждение', '🤔'), ('memory', 'Xotira', 'Память', '🗃️'),
+  ('knowledge and understanding', 'Bilim va tushunish', 'Знание и понимание', '📘'), ('opinions and beliefs', 'Fikr va eʼtiqod', 'Мнения и убеждения', '💭'),
+  ('decisions and choices', 'Qaror va tanlov', 'Решения и выбор', '🧭'), ('language and words', 'Til va soʻzlar', 'Язык и слова', '🔤'),
+  ('meaning and explanation', 'Maʼno va izoh', 'Значение и объяснение', '📖'), ('imagination and ideas', 'Tasavvur va gʻoyalar', 'Воображение и идеи', '🌈'),
+  ('certainty and doubt', 'Ishonch va shubha', 'Уверенность и сомнение', '❔'), ('attention and focus', 'Diqqat', 'Внимание', '🎯'),
+  ('plans and intentions', 'Reja va niyat', 'Планы и намерения', '🗺️')]),
+ ('actions', 'Harakatlar', 'Действия', '🏃', [
+  ('movement', 'Harakat', 'Движение', '🏃'), ('body actions', 'Tana harakatlari', 'Действия телом', '🙌'),
+  ('daily routine', 'Kun tartibi', 'Распорядок дня', '⏰'), ('household chores', 'Uy yumushlari', 'Домашние дела', '🧹'),
+  ('holding and moving things', 'Narsalarni ushlash va siljitish', 'Держать и перемещать', '✋'), ('starting and stopping', 'Boshlash va toʻxtatish', 'Начало и окончание', '⏯️'),
+  ('trying and achieving', 'Urinish va erishish', 'Попытки и достижения', '🏆'), ('helping and supporting', 'Yordam va qoʻllab-quvvatlash', 'Помощь и поддержка', '🤲'),
+  ('giving and taking', 'Berish va olish', 'Давать и брать', '🎁'), ('making and building', 'Yasash va qurish', 'Создание и строительство', '🛠️'),
+  ('looking and seeing', 'Qarash va koʻrish', 'Смотреть и видеть', '👀'), ('using and handling', 'Foydalanish', 'Использование', '🔩')]),
+ ('qualities', 'Sifat va holat', 'Качества и состояния', '✨', [
+  ('size and shape', 'Oʻlcham va shakl', 'Размер и форма', '📐'), ('colours', 'Ranglar', 'Цвета', '🎨'),
+  ('good and bad', 'Yaxshi va yomon', 'Хорошее и плохое', '⚖️'), ('easy and difficult', 'Oson va qiyin', 'Лёгкое и трудное', '🧗'),
+  ('speed', 'Tezlik', 'Скорость', '🚀'), ('importance', 'Muhimlik', 'Важность', '⭐'),
+  ('new and old', 'Yangi va eski', 'Новое и старое', '🕰️'), ('similar and different', 'Oʻxshash va farqli', 'Сходство и различие', '🔀'),
+  ('strong and weak', 'Kuchli va zaif', 'Сильное и слабое', '💪'), ('clean and dirty', 'Toza va iflos', 'Чистое и грязное', '🧽'),
+  ('true and false', 'Toʻgʻri va notoʻgʻri', 'Правда и ложь', '✅'), ('beauty and ugliness', 'Chiroy va xunuklik', 'Красота и уродство', '🌸'),
+  ('temperature and texture', 'Harorat va sirt', 'Температура и текстура', '🧊')]),
+ ('time and numbers', 'Vaqt va son', 'Время и числа', '⏳', [
+  ('numbers', 'Sonlar', 'Числа', '🔢'), ('time of day', 'Kun vaqti', 'Время суток', '🕒'),
+  ('days and dates', 'Kun va sanalar', 'Дни и даты', '📅'), ('seasons and months', 'Fasl va oylar', 'Времена года и месяцы', '🍂'),
+  ('frequency', 'Takroriylik', 'Частота', '🔁'), ('duration', 'Davomiylik', 'Длительность', '⌛'),
+  ('past and future', 'Oʻtmish va kelajak', 'Прошлое и будущее', '🔮'), ('measurement', 'Oʻlchov', 'Измерение', '📏'),
+  ('mathematics', 'Matematika', 'Математика', '➗'), ('order and sequence', 'Tartib va ketma-ketlik', 'Порядок и последовательность', '🥇'),
+  ('quantity and amount', 'Miqdor', 'Количество', '🧮')]),
+ ('nature', 'Tabiat', 'Природа', '🌿', [
+  ('weather', 'Ob-havo', 'Погода', '🌦️'), ('landscape', 'Relyef va manzara', 'Ландшафт', '⛰️'),
+  ('water and sea', 'Suv va dengiz', 'Вода и море', '🌊'), ('plants and trees', 'Oʻsimlik va daraxtlar', 'Растения и деревья', '🌳'),
+  ('wild animals', 'Yovvoyi hayvonlar', 'Дикие животные', '🦁'), ('pets and farm animals', 'Uy va ferma hayvonlari', 'Домашние животные', '🐄'),
+  ('birds and insects', 'Qushlar va hasharotlar', 'Птицы и насекомые', '🐦'), ('environment and ecology', 'Atrof-muhit va ekologiya', 'Окружающая среда', '♻️'),
+  ('space and astronomy', 'Koinot', 'Космос', '🪐'), ('natural disasters', 'Tabiiy ofatlar', 'Стихийные бедствия', '🌋'),
+  ('sea creatures', 'Dengiz jonzotlari', 'Морские обитатели', '🐟'), ('rocks and minerals', 'Tosh va minerallar', 'Камни и минералы', '🪨')]),
+ ('home and buildings', 'Uy va bino', 'Дом и здания', '🏠', [
+  ('rooms and parts of a house', 'Xona va uy qismlari', 'Комнаты и части дома', '🚪'), ('furniture', 'Mebel', 'Мебель', '🛋️'),
+  ('kitchen', 'Oshxona', 'Кухня', '🍳'), ('appliances', 'Maishiy texnika', 'Бытовая техника', '🔌'),
+  ('buildings and architecture', 'Bino va meʼmorchilik', 'Здания и архитектура', '🏛️'), ('renting and property', 'Ijara va mulk', 'Аренда и недвижимость', '🔑'),
+  ('garden', 'Bogʻ', 'Сад', '🌷'), ('tools and repairs', 'Asbob va taʼmir', 'Инструменты и ремонт', '🔧'),
+  ('materials', 'Materiallar', 'Материалы', '🧱'), ('containers and objects', 'Idish va buyumlar', 'Ёмкости и предметы', '📦')]),
+ ('food and drink', 'Taom va ichimlik', 'Еда и напитки', '🍽️', [
+  ('fruit and vegetables', 'Meva va sabzavot', 'Фрукты и овощи', '🍎'), ('meat and fish', 'Goʻsht va baliq', 'Мясо и рыба', '🍗'),
+  ('dishes and meals', 'Taomlar', 'Блюда', '🍲'), ('drinks', 'Ichimliklar', 'Напитки', '☕'),
+  ('cooking', 'Pishirish', 'Приготовление', '👩‍🍳'), ('restaurants and cafes', 'Restoran va kafe', 'Рестораны и кафе', '🍴'),
+  ('taste and flavour', 'Taʼm', 'Вкус', '😋'), ('sweets and baking', 'Shirinlik va pishiriq', 'Сладости и выпечка', '🍰'),
+  ('diet and nutrition', 'Parhez va ovqatlanish', 'Диета и питание', '🥗'), ('groceries', 'Oziq-ovqat mahsulotlari', 'Продукты', '🛒'),
+  ('dairy and bread', 'Sut mahsulotlari va non', 'Молочное и хлеб', '🥛')]),
+ ('money and shopping', 'Pul va xarid', 'Деньги и покупки', '💰', [
+  ('shopping', 'Xarid', 'Покупки', '🛍️'), ('prices and costs', 'Narx va xarajat', 'Цены и расходы', '🏷️'),
+  ('banking', 'Bank', 'Банк', '🏦'), ('payments', 'Toʻlovlar', 'Платежи', '💳'),
+  ('saving and spending', 'Tejash va sarflash', 'Сбережения и траты', '🐷'), ('business and trade', 'Biznes va savdo', 'Бизнес и торговля', '📈'),
+  ('economy', 'Iqtisodiyot', 'Экономика', '📊'), ('taxes and bills', 'Soliq va hisob', 'Налоги и счета', '🧾'),
+  ('wealth and poverty', 'Boylik va qashshoqlik', 'Богатство и бедность', '💎'), ('loans and debt', 'Kredit va qarz', 'Кредиты и долги', '📝'),
+  ('marketing and advertising', 'Marketing va reklama', 'Маркетинг и реклама', '🪧')]),
+ ('work', 'Ish va kasb', 'Работа и профессии', '💼', [
+  ('jobs and professions', 'Kasblar', 'Профессии', '👷'), ('office work', 'Ofis ishi', 'Офисная работа', '🗂️'),
+  ('job applications', 'Ishga joylashish', 'Трудоустройство', '📄'), ('management and leadership', 'Boshqaruv va rahbarlik', 'Управление и лидерство', '👔'),
+  ('meetings and projects', 'Yigʻilish va loyihalar', 'Встречи и проекты', '🗓️'), ('career', 'Martaba', 'Карьера', '🪜'),
+  ('pay and conditions', 'Maosh va sharoit', 'Зарплата и условия', '💵'), ('skills and abilities', 'Koʻnikma va qobiliyat', 'Навыки и способности', '🧰'),
+  ('industry and production', 'Sanoat va ishlab chiqarish', 'Промышленность и производство', '🏭'), ('farming', 'Qishloq xoʻjaligi', 'Сельское хозяйство', '🌾'),
+  ('unemployment and labour', 'Ishsizlik va mehnat', 'Безработица и труд', '🚫'), ('companies and organisations', 'Kompaniya va tashkilotlar', 'Компании и организации', '🏢')]),
+ ('education', 'Taʼlim', 'Образование', '🎓', [
+  ('school', 'Maktab', 'Школа', '🏫'), ('university', 'Universitet', 'Университет', '🎓'),
+  ('school subjects', 'Fanlar', 'Предметы', '📚'), ('exams and tests', 'Imtihon va test', 'Экзамены и тесты', '📝'),
+  ('teaching', 'Oʻqitish', 'Преподавание', '👩‍🏫'), ('studying and learning', 'Oʻqish va oʻrganish', 'Учёба', '✏️'),
+  ('research', 'Tadqiqot', 'Исследования', '🔬'), ('science', 'Fan', 'Наука', '🧪'),
+  ('stationery', 'Kanselyariya', 'Канцелярия', '🖊️'), ('qualifications', 'Malaka va diplom', 'Квалификация и дипломы', '📜')]),
+ ('technology', 'Texnologiya', 'Технологии', '💻', [
+  ('computers', 'Kompyuterlar', 'Компьютеры', '💻'), ('internet', 'Internet', 'Интернет', '🌐'),
+  ('mobile devices', 'Mobil qurilmalar', 'Мобильные устройства', '📲'), ('software and apps', 'Dastur va ilovalar', 'Программы и приложения', '🧑‍💻'),
+  ('artificial intelligence and robots', 'Sunʼiy intellekt va robotlar', 'ИИ и роботы', '🤖'), ('engineering and machines', 'Muhandislik va mashinalar', 'Инженерия и машины', '⚙️'),
+  ('energy and power', 'Energiya', 'Энергия', '⚡'), ('inventions and discoveries', 'Ixtiro va kashfiyotlar', 'Изобретения и открытия', '🛰️'),
+  ('data and security', 'Maʼlumot va xavfsizlik', 'Данные и безопасность', '🔐'), ('cameras and audio', 'Kamera va audio', 'Камеры и аудио', '📷')]),
+ ('travel and places', 'Sayohat va joylar', 'Путешествия и места', '✈️', [
+  ('air travel', 'Havo sayohati', 'Авиаперелёты', '✈️'), ('trains and buses', 'Poyezd va avtobus', 'Поезда и автобусы', '🚆'),
+  ('cars and driving', 'Avtomobil va haydash', 'Машины и вождение', '🚗'), ('hotels and accommodation', 'Mehmonxona', 'Гостиницы и жильё', '🏨'),
+  ('tourism and sightseeing', 'Turizm', 'Туризм', '🗺️'), ('directions', 'Yoʻl soʻrash', 'Как пройти', '🧭'),
+  ('city and places', 'Shahar va joylar', 'Город и места', '🏙️'), ('countries and nationalities', 'Davlat va millatlar', 'Страны и национальности', '🌍'),
+  ('luggage and documents', 'Yuk va hujjatlar', 'Багаж и документы', '🛂'), ('roads and traffic', 'Yoʻl va harakat', 'Дороги и движение', '🚦'),
+  ('ships and boats', 'Kema va qayiqlar', 'Корабли и лодки', '⛵'), ('countryside and villages', 'Qishloq joylari', 'Сельская местность', '🏡')]),
+ ('arts and media', 'Sanʼat va media', 'Искусство и медиа', '🎬', [
+  ('music', 'Musiqa', 'Музыка', '🎵'), ('film and television', 'Kino va televideniye', 'Кино и ТВ', '🎬'),
+  ('books and literature', 'Kitob va adabiyot', 'Книги и литература', '📚'), ('painting and art', 'Rassomlik', 'Живопись и искусство', '🖼️'),
+  ('theatre and dance', 'Teatr va raqs', 'Театр и танцы', '🎭'), ('news and journalism', 'Yangilik va jurnalistika', 'Новости и журналистика', '📰'),
+  ('social media', 'Ijtimoiy tarmoqlar', 'Соцсети', '📣'), ('photography', 'Fotografiya', 'Фотография', '📸'),
+  ('celebrities and fame', 'Mashhurlar', 'Знаменитости', '🌟'), ('culture and heritage', 'Madaniyat va meros', 'Культура и наследие', '🏺')]),
+ ('society', 'Jamiyat', 'Общество', '🏛️', [
+  ('politics and government', 'Siyosat va hukumat', 'Политика и правительство', '🏛️'), ('law and justice', 'Qonun va adolat', 'Закон и правосудие', '⚖️'),
+  ('crime and police', 'Jinoyat va politsiya', 'Преступность и полиция', '🚔'), ('war and peace', 'Urush va tinchlik', 'Война и мир', '🕊️'),
+  ('religion and beliefs', 'Din va eʼtiqod', 'Религия и вера', '🕌'), ('social problems', 'Ijtimoiy muammolar', 'Социальные проблемы', '🫂'),
+  ('community', 'Jamoa va mahalla', 'Сообщество', '🏘️'), ('rights and freedom', 'Huquq va erkinlik', 'Права и свободы', '🗽'),
+  ('international relations', 'Xalqaro munosabatlar', 'Международные отношения', '🌏'), ('public services', 'Davlat xizmatlari', 'Госуслуги', '📮'),
+  ('history', 'Tarix', 'История', '🏰'), ('traditions and customs', 'Anʼana va urf-odatlar', 'Традиции и обычаи', '🎎')]),
+ ('sport and leisure', 'Sport va dam olish', 'Спорт и досуг', '⚽', [
+  ('team sports', 'Jamoaviy sport', 'Командный спорт', '⚽'), ('individual sports', 'Yakka sport', 'Индивидуальный спорт', '🎾'),
+  ('competition and winning', 'Musobaqa va gʻalaba', 'Соревнования и победы', '🏅'), ('hobbies', 'Xobbi', 'Хобби', '🎲'),
+  ('games', 'Oʻyinlar', 'Игры', '🎮'), ('outdoor activities', 'Ochiq havoda', 'Активный отдых', '🏕️'),
+  ('parties and celebrations', 'Bayram va tadbirlar', 'Праздники и вечеринки', '🎉'), ('holidays and vacations', 'Taʼtil', 'Отпуск и каникулы', '🏖️'),
+  ('events and festivals', 'Tadbir va festivallar', 'События и фестивали', '🎪'), ('relaxation', 'Hordiq', 'Отдых', '🛀')]),
+ ('clothes and style', 'Kiyim va uslub', 'Одежда и стиль', '👗', [
+  ('clothes', 'Kiyimlar', 'Одежда', '👕'), ('shoes', 'Poyabzal', 'Обувь', '👟'), ('accessories and jewellery', 'Aksessuar va zargarlik', 'Аксессуары и украшения', '💍'),
+  ('fashion and beauty', 'Moda va goʻzallik', 'Мода и красота', '💄'), ('fabrics and sewing', 'Mato va tikuvchilik', 'Ткани и шитьё', '🧵'),
+  ('wearing and dressing', 'Kiyinish', 'Одеваться', '🧥')]),
+ ('space and position', 'Joy va yoʻnalish', 'Пространство и положение', '📍', [
+  ('position and location', 'Joylashuv', 'Положение и место', '📍'), ('direction', 'Yoʻnalish', 'Направление', '↗️'),
+  ('distance', 'Masofa', 'Расстояние', '🛤️'), ('areas and spaces', 'Hudud va makon', 'Области и пространства', '🔷'),
+  ('up and down, in and out', 'Yuqori-past, ichkari-tashqari', 'Верх-низ, внутри-снаружи', '↕️')]),
+ ('grammar words', 'Grammatik soʻzlar', 'Служебные слова', '🔤', [
+  ('prepositions', 'Predloglar', 'Предлоги', '➡️'), ('conjunctions', 'Bogʻlovchilar', 'Союзы', '🔗'),
+  ('pronouns', 'Olmoshlar', 'Местоимения', '👉'), ('determiners and articles', 'Aniqlovchi va artikllar', 'Определители и артикли', '🅰️'),
+  ('modal and auxiliary verbs', 'Modal va yordamchi feʼllar', 'Модальные и вспомогательные глаголы', '🎚️'), ('adverbs of degree', 'Daraja ravishlari', 'Наречия степени', '📶'),
+  ('question words', 'Soʻroq soʻzlari', 'Вопросительные слова', '🙋'), ('negation', 'Inkor', 'Отрицание', '⛔')]),
+ ('abstract ideas', 'Mavhum tushunchalar', 'Абстрактные понятия', '🌀', [
+  ('cause and effect', 'Sabab va oqibat', 'Причина и следствие', '🔁'), ('possibility and probability', 'Imkoniyat va ehtimol', 'Возможность и вероятность', '🎲'),
+  ('existence and reality', 'Mavjudlik va voqelik', 'Существование и реальность', '🌌'), ('change and development', 'Oʻzgarish va rivojlanish', 'Изменение и развитие', '🌱'),
+  ('connections and relationships', 'Aloqa va bogʻliqlik', 'Связи и отношения', '🕸️'), ('problems and solutions', 'Muammo va yechim', 'Проблемы и решения', '🧩'),
+  ('rules and systems', 'Qoida va tizimlar', 'Правила и системы', '📜'), ('success and failure', 'Muvaffaqiyat va muvaffaqiyatsizlik', 'Успех и неудача', '🎯'),
+  ('risk and safety', 'Xavf va xavfsizlik', 'Риск и безопасность', '🦺'), ('power and control', 'Kuch va nazorat', 'Власть и контроль', '🕹️'),
+  ('freedom and limits', 'Erkinlik va cheklov', 'Свобода и ограничения', '🚧'), ('purpose and value', 'Maqsad va qadr', 'Цель и ценность', '💠')]),
+]
+def flat():
+    return [(k, uz, ru, ic, g[0]) for g in G for (k, uz, ru, ic) in g[4]]
+if __name__ == '__main__':
+    F = flat(); print(len(G), 'boʻlim', len(F), 'mavzu'); assert len({f[0] for f in F}) == len(F), 'takror kalit'

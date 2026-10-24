@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<data-extraction-rules>
+    <cloud-backup>
+        <include
+            domain="file"
+            path="store/"/>
+        <include
+            domain="sharedpref"
+            path="."/>
+        <!-- Xavfsizlik (10.0): obuna/qurilma identifikatori (pro) va AI API kaliti (ai) bulut zaxirasiga kirmaydi -->
+        <exclude
+            domain="sharedpref"
+            path="pro.xml"/>
+        <exclude
+            domain="sharedpref"
+            path="ai.xml"/>
+    </cloud-backup>
+    <device-transfer>
+        <include
+            domain="file"
+            path="store/"/>
+        <include
+            domain="sharedpref"
+            path="."/>
+        <exclude
+            domain="sharedpref"
+            path="pro.xml"/>
+        <exclude
+            domain="sharedpref"
+            path="ai.xml"/>
+    </device-transfer>
+</data-extraction-rules>

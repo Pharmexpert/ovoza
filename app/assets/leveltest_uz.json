@@ -1,0 +1,629 @@
+{
+"lang": "uz",
+"ver": 1,
+"start": "A2",
+"min": 12,
+"max": 14,
+"levels": [
+"A1",
+"A2",
+"B1",
+"B2",
+"C1",
+"C2"
+],
+"q": [
+{
+"lv": "A1",
+"k": "v",
+"q": "«Non» — bu …",
+"o": [
+"taom",
+"kiyim",
+"mebel",
+"transport"
+],
+"a": 0,
+"e": {
+"uz": "Non — oziq-ovqat.",
+"ru": "Non (хлеб) — еда.",
+"en": "Non = bread, a food."
+}
+},
+{
+"lv": "A1",
+"k": "v",
+"q": "Odamlar yashaydigan joy — …",
+"o": [
+"uy",
+"daryo",
+"oʻrmon",
+"osmon"
+],
+"a": 0,
+"e": {
+"uz": "Odamlar uyda yashaydi.",
+"ru": "Люди живут в доме (uy).",
+"en": "People live in a house (uy)."
+}
+},
+{
+"lv": "A1",
+"k": "v",
+"q": "«Katta» soʻzining zidi:",
+"o": [
+"kichik",
+"tez",
+"yangi",
+"issiq"
+],
+"a": 0,
+"e": {
+"uz": "Katta ↔ kichik.",
+"ru": "Katta (большой) ↔ kichik (маленький).",
+"en": "Katta (big) ↔ kichik (small)."
+}
+},
+{
+"lv": "A1",
+"k": "g",
+"q": "Men talaba___.",
+"o": [
+"-man",
+"-san",
+"-siz",
+"-miz"
+],
+"a": 0,
+"e": {
+"uz": "«Men» bilan shaxs qoʻshimchasi -man.",
+"ru": "С «men» (я) — окончание -man.",
+"en": "With «men» (I) the personal ending is -man."
+}
+},
+{
+"lv": "A1",
+"k": "g",
+"q": "Bu ___ kitobim.",
+"o": [
+"mening",
+"men",
+"meni",
+"menga"
+],
+"a": 0,
+"e": {
+"uz": "Qaratqich kelishigi: mening.",
+"ru": "Родительный падеж: mening (мой).",
+"en": "Genitive: mening (my)."
+}
+},
+{
+"lv": "A1",
+"k": "g",
+"q": "U Toshkentda ___.",
+"o": [
+"yashaydi",
+"yashayman",
+"yashaysan",
+"yashash"
+],
+"a": 0,
+"e": {
+"uz": "«U» bilan -di shakli.",
+"ru": "С «u» (он/она) — форма 3-го лица: yashaydi.",
+"en": "With «u» (he/she): yashaydi."
+}
+},
+{
+"lv": "A2",
+"k": "v",
+"q": "Kasal boʻlgan odam ___ boradi.",
+"o": [
+"shifokorga",
+"oʻqituvchiga",
+"oshpazga",
+"haydovchiga"
+],
+"a": 0,
+"e": {
+"uz": "Kasal odam shifokorga boradi.",
+"ru": "Больной идёт к врачу (shifokor).",
+"en": "A sick person goes to a doctor (shifokor)."
+}
+},
+{
+"lv": "A2",
+"k": "v",
+"q": "«Kecha» — bu …",
+"o": [
+"bugundan oldingi kun",
+"bugundan keyingi kun",
+"bugun",
+"bir hafta keyin"
+],
+"a": 0,
+"e": {
+"uz": "Kecha — oʻtgan kun.",
+"ru": "Kecha = вчера.",
+"en": "Kecha = yesterday."
+}
+},
+{
+"lv": "A2",
+"k": "v",
+"q": "Qaysi soʻz ortiqcha?",
+"o": [
+"olma",
+"nok",
+"stol",
+"olxoʻri"
+],
+"a": 2,
+"e": {
+"uz": "Stol — meva emas.",
+"ru": "Stol (стол) — не фрукт.",
+"en": "Stol (table) is not a fruit."
+}
+},
+{
+"lv": "A2",
+"k": "g",
+"q": "Kecha biz kinoga ___.",
+"o": [
+"bordik",
+"boramiz",
+"borasiz",
+"borish"
+],
+"a": 0,
+"e": {
+"uz": "«Kecha» — oʻtgan zamon, «biz» — -dik.",
+"ru": "«Kecha» — прошедшее время, «biz» → -dik.",
+"en": "«Kecha» (yesterday) → past tense, «biz» → -dik."
+}
+},
+{
+"lv": "A2",
+"k": "g",
+"q": "Men kitob___ oʻqiyapman.",
+"o": [
+"-ni",
+"-ga",
+"-da",
+"-dan"
+],
+"a": 0,
+"e": {
+"uz": "Tushum kelishigi: -ni.",
+"ru": "Винительный падеж: -ni.",
+"en": "Accusative case: -ni."
+}
+},
+{
+"lv": "A2",
+"k": "g",
+"q": "Ertaga men xat ___.",
+"o": [
+"yozaman",
+"yozdim",
+"yozgan edim",
+"yozyapman"
+],
+"a": 0,
+"e": {
+"uz": "«Ertaga» — kelasi zamon.",
+"ru": "«Ertaga» (завтра) — будущее время.",
+"en": "«Ertaga» (tomorrow) → future tense."
+}
+},
+{
+"lv": "B1",
+"k": "v",
+"q": "«Jadval» — bu …",
+"o": [
+"vaqt boʻyicha reja",
+"mahsulot narxi",
+"transport turi",
+"toʻlov hujjati"
+],
+"a": 0,
+"e": {
+"uz": "Jadval — dars yoki reyslar rejasi.",
+"ru": "Jadval = расписание.",
+"en": "Jadval = timetable."
+}
+},
+{
+"lv": "B1",
+"k": "v",
+"q": "«Ulkan» soʻzining sinonimi:",
+"o": [
+"juda katta",
+"juda qimmat",
+"juda eski",
+"juda tez"
+],
+"a": 0,
+"e": {
+"uz": "Ulkan = juda katta.",
+"ru": "Ulkan = огромный.",
+"en": "Ulkan = huge."
+}
+},
+{
+"lv": "B1",
+"k": "v",
+"q": "Kitob yozadigan kishi — …",
+"o": [
+"yozuvchi",
+"oʻquvchi",
+"noshir",
+"xaridor"
+],
+"a": 0,
+"e": {
+"uz": "Yozuvchi kitob yozadi.",
+"ru": "Yozuvchi = писатель.",
+"en": "Yozuvchi = writer."
+}
+},
+{
+"lv": "B1",
+"k": "g",
+"q": "Vaqtim boʻlganida, oldingga ___.",
+"o": [
+"borgan boʻlardim",
+"boraman",
+"bordim",
+"boryapman"
+],
+"a": 0,
+"e": {
+"uz": "Shart mayli: -gan boʻlardim.",
+"ru": "Условное наклонение: -gan boʻlardim.",
+"en": "Conditional: -gan boʻlardim."
+}
+},
+{
+"lv": "B1",
+"k": "g",
+"q": "Men ishim ___ faxrlanaman.",
+"o": [
+"bilan",
+"uchun",
+"dan",
+"ga"
+],
+"a": 0,
+"e": {
+"uz": "«Faxrlanmoq» + bilan.",
+"ru": "«Faxrlanmoq» (гордиться) + bilan.",
+"en": "«Faxrlanmoq» (to be proud) takes «bilan»."
+}
+},
+{
+"lv": "B1",
+"k": "g",
+"q": "«Men oʻqiyotgan kitob juda qiziq.» — «oʻqiyotgan» qaysi shakl?",
+"o": [
+"sifatdosh",
+"ravishdosh",
+"harakat nomi",
+"buyruq mayli"
+],
+"a": 0,
+"e": {
+"uz": "-yotgan — sifatdosh qoʻshimchasi.",
+"ru": "-yotgan — причастие.",
+"en": "-yotgan is a participle ending."
+}
+},
+{
+"lv": "B2",
+"k": "v",
+"q": "«Muqarrar» degani …",
+"o": [
+"oldini olib boʻlmaydigan",
+"juda tez",
+"juda muhim",
+"oson oʻzgaradigan"
+],
+"a": 0,
+"e": {
+"uz": "Muqarrar — albatta boʻladigan.",
+"ru": "Muqarrar = неизбежный.",
+"en": "Muqarrar = inevitable."
+}
+},
+{
+"lv": "B2",
+"k": "v",
+"q": "«Yetti oʻlchab bir kes» maqoli nimani bildiradi?",
+"o": [
+"qarorni puxta oʻylash",
+"oʻlchov asbobi",
+"rad etish",
+"bahslashish"
+],
+"a": 0,
+"e": {
+"uz": "Maqol: shoshilmay, oʻylab ish qilish.",
+"ru": "Пословица: семь раз отмерь — один отрежь.",
+"en": "Proverb: measure twice, cut once."
+}
+},
+{
+"lv": "B2",
+"k": "v",
+"q": "Odamlar bilan muloqotni yoqtiradigan kishi — …",
+"o": [
+"kirishimli",
+"kamgap",
+"odamovi",
+"uyatchan"
+],
+"a": 0,
+"e": {
+"uz": "Kirishimli — muloqotga ochiq.",
+"ru": "Kirishimli = общительный.",
+"en": "Kirishimli = sociable."
+}
+},
+{
+"lv": "B2",
+"k": "g",
+"q": "Uyga ___, u darhol uxlashga yotdi.",
+"o": [
+"qaytib",
+"qaytdi",
+"qaytadi",
+"qaytmoq"
+],
+"a": 0,
+"e": {
+"uz": "Ravishdosh: -ib.",
+"ru": "Деепричастие: -ib.",
+"en": "Gerund: -ib."
+}
+},
+{
+"lv": "B2",
+"k": "g",
+"q": "Maʼruza talaba tomonidan ikki kunda ___.",
+"o": [
+"tayyorlandi",
+"tayyorladi",
+"tayyorlanmoqda",
+"tayyorlab"
+],
+"a": 0,
+"e": {
+"uz": "Majhul nisbat: tayyorlandi.",
+"ru": "Страдательный залог: tayyorlandi.",
+"en": "Passive voice: tayyorlandi."
+}
+},
+{
+"lv": "B2",
+"k": "g",
+"q": "U ertaga ___ yoki yoʻqligimni soʻradi.",
+"o": [
+"kelishim",
+"kelaman",
+"kelsam",
+"kelgan"
+],
+"a": 0,
+"e": {
+"uz": "Harakat nomi + egalik: kelishim.",
+"ru": "Отглагольное имя с притяжательным аффиксом.",
+"en": "Verbal noun with a possessive ending."
+}
+},
+{
+"lv": "C1",
+"k": "v",
+"q": "«Vazmin» odam — bu …",
+"o": [
+"his-tuygʻusini koʻrsatmaydigan",
+"juda sergap",
+"qoʻpol",
+"ikkilanuvchi"
+],
+"a": 0,
+"e": {
+"uz": "Vazmin — ogʻir-bosiq.",
+"ru": "Vazmin = сдержанный.",
+"en": "Vazmin = reserved."
+}
+},
+{
+"lv": "C1",
+"k": "v",
+"q": "«Oydinlashtirmoq» degani …",
+"o": [
+"aniq qilib tushuntirmoq",
+"xonani yoritmoq",
+"buzmoq",
+"yashirmoq"
+],
+"a": 0,
+"e": {
+"uz": "Oydinlashtirmoq — ravshan qilmoq.",
+"ru": "Oydinlashtirmoq = прояснить.",
+"en": "Oydinlashtirmoq = to clarify."
+}
+},
+{
+"lv": "C1",
+"k": "v",
+"q": "«Ikkiyoqlama» soʻzining maʼnosi:",
+"o": [
+"ikki tomonlama, qarama-qarshi",
+"bir maʼnoli",
+"eskirgan",
+"shaffof"
+],
+"a": 0,
+"e": {
+"uz": "Ikkiyoqlama — ikki xil, zid.",
+"ru": "Ikkiyoqlama = двойственный.",
+"en": "Ikkiyoqlama = ambivalent."
+}
+},
+{
+"lv": "C1",
+"k": "g",
+"q": "Vazifa murakkab ___, jamoa muddatida uddaladi.",
+"o": [
+"boʻlishiga qaramay",
+"boʻlgani uchun",
+"boʻlsa ham emas",
+"boʻlganidan"
+],
+"a": 0,
+"e": {
+"uz": "Qarama-qarshilik: -ishiga qaramay.",
+"ru": "Уступка: -ishiga qaramay (несмотря на).",
+"en": "Concession: -ishiga qaramay (despite)."
+}
+},
+{
+"lv": "C1",
+"k": "g",
+"q": "Toʻgʻri variantni tanlang:",
+"o": [
+"Shaharga yetib kelgach, u bizga qoʻngʻiroq qildi.",
+"Shaharga yetib kelgan, u bizga qoʻngʻiroq qildi.",
+"Shahar yetib kelgach, u bizga qoʻngʻiroq qildi.",
+"Shaharga yetib kelib boʻlgan, u bizga qoʻngʻiroq qildi."
+],
+"a": 0,
+"e": {
+"uz": "-gach ravishdoshi: «yetib kelgach».",
+"ru": "Деепричастие -gach: «после того как».",
+"en": "The -gach gerund: «after arriving»."
+}
+},
+{
+"lv": "C1",
+"k": "g",
+"q": "Agar oldindan ogohlantirilganida, u ___.",
+"o": [
+"kechikmagan boʻlardi",
+"kechikmaydi",
+"kechikmayapti",
+"kechikmaslik"
+],
+"a": 0,
+"e": {
+"uz": "Shart mayli: -magan boʻlardi.",
+"ru": "Условное наклонение: -magan boʻlardi.",
+"en": "Conditional: -magan boʻlardi."
+}
+},
+{
+"lv": "C2",
+"k": "v",
+"q": "«Apologet» — bu …",
+"o": [
+"gʻoyaning qatʼiy himoyachisi",
+"raqib",
+"tadqiqotchi",
+"tarjimon"
+],
+"a": 0,
+"e": {
+"uz": "Apologet — taʼlimotning ashaddiy himoyachisi.",
+"ru": "Apologet = апологет.",
+"en": "Apologet = apologist."
+}
+},
+{
+"lv": "C2",
+"k": "v",
+"q": "«Qosh qoʻyaman deb koʻz chiqarmoq» iborasi nimani bildiradi?",
+"o": [
+"yaxshilik qilaman deb zarar yetkazmoq",
+"chiroy bermoq",
+"bemalol ishlamoq",
+"koʻzni davolamoq"
+],
+"a": 0,
+"e": {
+"uz": "Ibora: niyat yaxshi, natija yomon.",
+"ru": "Фразеологизм: навредить из лучших побуждений.",
+"en": "Idiom: to do harm while trying to help."
+}
+},
+{
+"lv": "C2",
+"k": "v",
+"q": "«Oʻtkinchi» degani …",
+"o": [
+"uzoq davom etmaydigan",
+"mustahkam",
+"yorqin",
+"sirli"
+],
+"a": 0,
+"e": {
+"uz": "Oʻtkinchi — vaqtinchalik.",
+"ru": "Oʻtkinchi = эфемерный.",
+"en": "Oʻtkinchi = ephemeral."
+}
+},
+{
+"lv": "C2",
+"k": "g",
+"q": "Qaysi gapda xato yoʻq?",
+"o": [
+"Buyruqqa muvofiq taʼtil koʻchirildi.",
+"Buyruqni muvofiq taʼtil koʻchirildi.",
+"Buyruq tufayli muvofiq taʼtil koʻchirildi.",
+"Buyruqdan muvofiq taʼtil koʻchirildi."
+],
+"a": 0,
+"e": {
+"uz": "«Muvofiq» + joʻnalish kelishigi (-ga).",
+"ru": "«Muvofiq» (согласно) требует дательного падежа (-ga).",
+"en": "«Muvofiq» (according to) takes the dative (-ga)."
+}
+},
+{
+"lv": "C2",
+"k": "g",
+"q": "Uslubiy jihatdan neytral variantni tanlang:",
+"o": [
+"U qaror haqida xabar berdi.",
+"U qaror haqida valdirab qoʻydi.",
+"U qaror xususida xabardor etishga marhamat qildi.",
+"U qarorga doir maʼlumot taqdim etib oʻtdi."
+],
+"a": 0,
+"e": {
+"uz": "Neytral uslub: sodda va aniq.",
+"ru": "Нейтральный стиль — без разговорной и канцелярской окраски.",
+"en": "Neutral style: plain and precise."
+}
+},
+{
+"lv": "C2",
+"k": "g",
+"q": "Nutqiy xatosi yoʻq gapni toping:",
+"o": [
+"U yoʻl haqini toʻladi.",
+"U yoʻl haqi uchun toʻladi.",
+"U yoʻlni toʻladi.",
+"U yoʻl haqiga toʻladi."
+],
+"a": 0,
+"e": {
+"uz": "«Toʻlamoq» + tushum kelishigi (-ni).",
+"ru": "«Toʻlamoq» (оплатить) + винительный падеж.",
+"en": "«Toʻlamoq» (to pay) takes a direct object."
+}
+}
+]
+}

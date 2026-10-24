@@ -1,0 +1,1963 @@
+b2:573	face	tan olmoq, yuzma-yuz kelmoq	people: personality	You have to *face* the facts.
+b2:574	fear	xavotir olmoq	people: personality	I *fear* that we're too late.
+b2:575	fear	qoʻrqmoq	people: personality	She *fears* dogs.
+b2:576	feel	sezmoq, his etmoq	people: personality	I *felt* someone touch my arm.
+b2:577	impress	taassurot qoldirmoq	people: personality	She *impressed* me with her skill.
+b2:578	inspire	ruhlantirmoq	people: personality	Her teacher *inspired* her to write.
+b2:579	inspire	uygʻotmoq (his)	people: personality	He *inspires* confidence.
+b2:580	inspire	ilhomlantirmoq	people: personality	The book was *inspired* by her childhood.
+b2:581	cheat	gʻirromlik qilmoq, aldamoq	people: personality	He *cheated* in the exam.
+b2:582	learn	saboq olmoq	people: personality	He never *learns*!
+b2:583	citizen	fuqaro	politics	She is a British *citizen*.
+b2:584	kingdom	qirollik	politics	The United *Kingdom*.
+b2:585	nation	millat, davlat	politics	The whole *nation* celebrated.
+b2:586	democracy	demokratiya	politics	*Democracy* is important to us.
+b2:587	control	hukmronlik qilmoq	politics	The army *controls* the country.
+b2:588	affair	ishqiy aloqa	relationships	He had an *affair* with his secretary.
+b2:589	bond	rishta, bogʻliqlik	relationships	There's a strong *bond* between mother and child.
+b2:590	brother-in-law	qayniogʻa, pochcha	relationships	My *brother-in-law* is a doctor.
+b2:591	circle	davra	relationships	She has a large *circle* of friends.
+b2:592	companion	hamroh	relationships	The dog was his only *companion*.
+b2:593	darling	azizim, jonim	relationships	Good night, *darling*.
+b2:594	daughter-in-law	kelin	relationships	My *daughter-in-law* is a teacher.
+b2:595	father-in-law	qaynota	relationships	My *father-in-law* is retired.
+b2:596	funeral	dafn marosimi	relationships	Many people came to the *funeral*.
+b2:597	gang	toʻda (yoshlar)	relationships	A *gang* of kids hang around the park.
+b2:598	host	mezbon	relationships	Our *host* welcomed us.
+b2:599	mother-in-law	qaynona	relationships	My *mother-in-law* is coming.
+b2:600	company	davra, suhbatdoshlar	relationships	I enjoy his *company*.
+b2:601	mix	aralashmoq, muloqot qilmoq	relationships	She *mixes* well with other people.
+b2:602	adopt	farzandlikka olmoq	relationships	They *adopted* a baby girl.
+b2:603	divorce	ajrashmoq	relationships	They *divorced* last year.
+b2:604	arrow	kamon oʻqi	shopping	He shot an *arrow*.
+b2:605	brand	brend, marka	shopping	What *brand* of coffee do you buy?
+b2:606	catalogue	katalog	shopping	Order from our *catalogue*.
+b2:607	lap	davra (masofada)	shopping	He ran ten *laps*.
+b2:608	marathon	marafon	shopping	She ran the London *marathon*.
+b2:609	martial art	jang sanʼati	shopping	Judo is a *martial art*.
+b2:610	export	eksport	shopping	Cotton is our main *export*.
+b2:611	guarantee	kafolat	shopping	The TV has a two-year *guarantee*.
+b2:612	lead	peshqadamlik	shopping	She took the *lead*.
+b2:613	appear	sotuvga chiqmoq	shopping	Her new book will *appear* next month.
+b2:614	browse	koʻzdan kechirmoq	shopping	I'm just *browsing*.
+b2:615	hold	oʻtkazmoq (musobaqa)	shopping	The Olympics are *held* every four years.
+b2:616	lead	oldinda bormoq	shopping	Spain is *leading* 2–0.
+b2:617	backup	zaxira nusxa	technology	Make a *backup* of your files.
+b2:618	bookmark	xatchoʻp	technology	Add the page to your *bookmarks*.
+b2:619	breakdown	buzilish	technology	We had a *breakdown* on the motorway.
+b2:620	bug	xato (dasturda)	technology	There's a *bug* in the program.
+b2:621	bulb	lampochka	technology	The light *bulb* has gone.
+b2:622	chip	chip, mikrosxema	technology	The computer has a fast *chip*.
+b2:623	control	boshqaruv tugmasi	technology	Where's the volume *control*?
+b2:624	cursor	kursor	technology	Move the *cursor* to the right.
+b2:625	database	maʼlumotlar bazasi	technology	The information is stored in a *database*.
+b2:626	desktop	ish stoli (ekranda)	technology	The icon is on the *desktop*.
+b2:627	desktop	stol kompyuteri	technology	I use a *desktop* at work.
+b2:628	device	qurilma	technology	Phones and other mobile *devices*.
+b2:629	hard drive	qattiq disk	technology	Save it on the *hard drive*.
+b2:630	hit	tashrif, qidiruv natijasi	technology	The website gets 10,000 *hits* a day.
+b2:631	icon	belgi, ikonka	technology	Click on the *icon*.
+b2:632	key	klavisha	technology	Press any *key*.
+b2:633	laser	lazer	technology	They use a *laser* to cut metal.
+b2:634	microphone	mikrofon	technology	Speak into the *microphone*.
+b2:635	monitor	monitor	technology	My *monitor* is too small.
+b2:636	broadband	keng polosali internet	technology	We have *broadband* at home.
+b2:637	data	maʼlumotlar (kompyuter)	technology	The computer stores *data*.
+b2:638	cable	kabel	technology	Connect the *cable*.
+b2:639	failure	nosozlik, ishdan chiqish	technology	There was a power *failure*.
+b2:640	flash	chaqnoq (fotoapparat)	technology	Use a *flash* in the dark.
+b2:641	crash	ishdan chiqmoq (kompyuter)	technology	My computer *crashed*.
+b2:642	fail	ishlamay qolmoq	technology	The brakes *failed*.
+b2:643	access	kirmoq, foydalanmoq	technology	You can *access* the internet here.
+b2:644	bookmark	xatchoʻpga qoʻshmoq	technology	*Bookmark* this page.
+b2:645	burn	yozmoq (diskka)	technology	*Burn* the files onto a CD.
+b2:646	equip	jihozlamoq	technology	The kitchen is *equipped* with a dishwasher.
+b2:647	generate	ishlab chiqarmoq (energiya)	technology	Wind farms *generate* electricity.
+b2:648	Google	Googleʼda qidirmoq	technology	I *googled* the restaurant.
+b2:649	browse	kezmoq (internetda)	technology	I spent an hour *browsing* the web.
+b2:650	charge	quvvatlamoq	technology	*Charge* your phone.
+b2:651	display	ekranda koʻrsatmoq	technology	The screen *displays* the time.
+b2:652	aircraft	havo kemasi	travel	The *aircraft* landed safely.
+b2:653	captain	kapitan	travel	The *captain* spoke to the passengers.
+b2:654	crossroads	chorraha	travel	Turn left at the *crossroads*.
+b2:655	cycle	velosiped	travel	He goes to work on his *cycle*.
+b2:656	deck	paluba	travel	We sat on the *deck*.
+b2:657	horn	signal (mashina)	travel	He sounded his *horn*.
+b2:658	jam	tirbandlik	travel	We were stuck in a traffic *jam*.
+b2:659	lane	tor koʻcha	travel	They live in a quiet *lane*.
+b2:660	lane	harakat boʻlagi	travel	Keep in the left *lane*.
+b2:661	approach	yaqinlashish	travel	We could hear the *approach* of the train.
+b2:662	cruise	kruizda suzmoq	travel	We *cruised* around the islands.
+b2:663	carry	tashimoq	travel	The ship *carries* 2,000 passengers.
+b2:664	agent	agent (razvedka)	work	He was a secret *agent*.
+b2:665	analyst	tahlilchi	work	She is a financial *analyst*.
+b2:666	chief	boshliq	work	He is the *chief* of police.
+b2:667	client	mijoz	work	The lawyer met her *client*.
+b2:668	deadline	soʻnggi muddat	work	The *deadline* is Friday.
+b2:669	deal	bitim	work	They made a *deal*.
+b2:670	fisherman	baliqchi	work	The *fishermen* went out to sea.
+b2:671	industry	sanoat	work	*Industry* grew in the 19th century.
+b2:672	duty	vazifa	work	Her *duties* include answering the phone.
+b2:673	job	masʼuliyat, vazifa	work	It's my *job* to lock up.
+b2:674	head	boshqarmoq	work	She *heads* the department.
+b2:675	manufacture	ishlab chiqarmoq	work	The company *manufactures* cars.
+b2:676	addict	giyohvand; qaram odam	body and health	He's a drug *addict*.
+b2:677	haunt	tinch qoʻymaslik (xotira)	people: personality	The memory still *haunts* me.
+b2:678	disappearance	gʻoyib boʻlish	events and activities	Police are investigating her *disappearance*.
+b2:679	misunderstanding	anglashilmovchilik	thinking and language	There must be some *misunderstanding*.
+b2:680	disappear	yoʻq boʻlib ketmoq	change and processes	Many species have *disappeared*.
+b2:681	import	import qilmoq	money	We *import* oil.
+b2:682	input	hissa (gʻoyalar)	objects and tools	We need your *input*.
+b2:683	interact	oʻzaro muloqot qilmoq	relationships	Children *interact* with each other.
+b2:684	misunderstand	notoʻgʻri tushunmoq	thinking and language	You *misunderstood* me.
+b2:685	approval	maʼqullash	emotions and feelings	She wants her father's *approval*.
+b2:686	consultant	maslahatchi	work	She is a management *consultant*.
+b2:687	consequence	oqibat	events and activities	The *consequences* could be serious.
+b2:688	convenience	qulaylik	objects and tools	I like the *convenience* of online shopping.
+b2:689	existence	mavjudlik	qualities and states	The *existence* of God.
+b2:690	coincidence	tasodif	money	What a *coincidence*!
+b2:691	banker	bankir	money	He is a *banker*.
+b2:692	composer	bastakor	arts and media	Mozart was a great *composer*.
+b2:693	container	idish, konteyner	food and drink	Put the food in a *container*.
+b2:694	counter	peshtaxta	homes and buildings	Pay at the *counter*.
+b2:695	dealer	sotuvchi, diler	money	He's a car *dealer*.
+b2:696	determiner	aniqlovchi soʻz (artikl, koʻrsatish soʻzi)	thinking and language	"The" is a *determiner*.
+b2:697	entertainer	estrada artisti	arts and media	He is a popular *entertainer*.
+b2:698	gardener	bogʻbon	natural world	The *gardener* cut the grass.
+b2:699	lecturer	maʼruzachi, oliygoh oʻqituvchisi	work	She is a *lecturer* in history.
+b2:700	maker	yasovchi, ishlab chiqaruvchi	people and roles	He's a film *maker*.
+b2:701	master	xoʻjayin, egasi	work	He is *master* of the house.
+b2:702	minister	vazir	work	She is the education *minister*.
+b2:703	advertising	reklama (soha)	arts and media	She works in *advertising*.
+b2:704	banking	bank ishi	money	He works in *banking*.
+b2:705	coaching	murabbiylik	sport and leisure	She does football *coaching*.
+b2:706	gardening	bogʻdorchilik	sport and leisure	She loves *gardening*.
+b2:707	hunting	ov	sport and leisure	*Hunting* is banned here.
+b2:708	lighting	yoritish	qualities and states	The *lighting* in the room is poor.
+b2:709	living	tirikchilik	qualities and states	What do you do for a *living*?
+b2:710	addition	qoʻshimcha, yangi qoʻshilgan narsa	objects and tools	The new baby is a welcome *addition* to the family.
+b2:711	association	uyushma	relationships	She joined a housing *association*.
+b2:712	collocation	soʻz birikmasi (kollokatsiya)	events and activities	"Heavy rain" is a common *collocation*.
+b2:713	conjunction	bogʻlovchi	relationships	"And" is a *conjunction*.
+b2:714	consideration	eʼtiborga olinadigan jihat	thinking and language	Cost is an important *consideration*.
+b2:715	demonstration	namoyish (yurish)	arts and media	There was a big *demonstration* against the war.
+b2:716	explosion	portlash	events and activities	The *explosion* killed three people.
+b2:717	expression	yuz ifodasi	thinking and language	She had a sad *expression* on her face.
+b2:718	extension	muddatni uzaytirish	time and numbers	He asked for an *extension* to finish his essay.
+b2:719	extension	ichki raqam (telefon)	time and numbers	Call me on *extension* 241.
+b2:720	extension	kengayish, davomi	events and activities	They built an *extension* to the house.
+b2:721	generation	avlod (davr)	society and community	This happened a *generation* ago.
+b2:722	generation	avlod (mahsulot)	society and community	The new *generation* of phones.
+b2:723	institution	institut (ijtimoiy)	objects and tools	The bank is a financial *institution*.
+b2:724	mission	missiya, maqsad	work	Our *mission* is to help children.
+b2:725	concentration	diqqat jamlash	thinking and language	The noise affected my *concentration*.
+b2:726	confusion	tartibsizlik, sarosima	thinking and language	After the accident, there was total *confusion*.
+b2:727	confusion	chalkashlik	thinking and language	I'm in a state of *confusion*.
+b2:728	consideration	koʻrib chiqish, mulohaza	thinking and language	After careful *consideration*, we said no.
+b2:729	construction	qurilish ishlari	homes and buildings	The bridge is under *construction*.
+b2:730	decoration	pardozlash	arts and media	The *decoration* of the house took months.
+b2:731	destruction	vayronagarchilik	events and activities	The war caused great *destruction*.
+b2:732	division	boʻlim, qism	society and community	Each *division* of the company has a manager.
+b2:733	evolution	bosqichma-bosqich rivojlanish	science	The *evolution* of language.
+b2:734	expansion	kengayish	events and activities	The *expansion* of the company.
+b2:735	civilization	sivilizatsiya, tamaddun	society and community	Ancient *civilizations*.
+b2:736	combination	uygʻunlik, birikma	society and community	It's a *combination* of skill and luck.
+b2:737	connection	aloqadorlik	relationships	He denied any *connection* with the crime.
+b2:738	creation	yaratish	events and activities	The *creation* of new jobs.
+b2:739	decoration	bezak	arts and media	The cake is just for *decoration*.
+b2:740	depression	depressiya, tushkunlik	emotions and feelings	She suffers from *depression*.
+b2:741	distinction	farq, tafovut	thinking and language	There's a *distinction* between the two.
+b2:742	donation	xayriya	money	Thanks for your *donation*.
+b2:743	exception	istisno	thinking and language	Everyone came, with the *exception* of Tom.
+b2:744	intention	niyat	thinking and language	I have no *intention* of leaving.
+b2:745	interruption	uzilish, xalal	events and activities	Sorry for the *interruption*.
+b2:746	introduction	tanishtirish	events and activities	Let me do the *introductions*.
+b2:747	investigation	tergov, tekshiruv	money	The police began an *investigation*.
+b2:748	impression	taʼsir, iz	qualities and states	The drug had little *impression* on the disease.
+b2:749	journalism	jurnalistika	arts and media	She studied *journalism*.
+b2:750	economist	iqtisodchi	money	She is an *economist*.
+b2:751	facility	inshoot, qulaylik	homes and buildings	The hotel has good *facilities*.
+b2:752	activity	faollik, harakat	change and processes	There was a lot of *activity* in the street.
+b2:753	authority	hokimiyat, vakolat	arts and media	He has *authority* over the staff.
+b2:754	availability	mavjudlik	qualities and states	Check the *availability* of rooms.
+b2:755	equality	tenglik	society and community	They fight for *equality*.
+b2:756	flexibility	moslashuvchanlik	body and health	The job offers *flexibility*.
+b2:757	identity	oʻziga xoslik	society and community	The town has its own *identity*.
+b2:758	alternative	muqobil	thinking and language	Is there an *alternative*?
+b2:759	imperative	buyruq mayli	society and community	"Stop!" is an *imperative*.
+b2:760	arrangement	joylashuv, tartib	qualities and states	I like the *arrangement* of the furniture.
+b2:761	attachment	qoʻshimcha moslama	technology	The vacuum cleaner has several *attachments*.
+b2:762	commitment	majburiyat	events and activities	I have family *commitments*.
+b2:763	development	yangi voqea, oʻzgarish	change and processes	Any new *developments*?
+b2:764	investment	sarf (kuch, vaqt)	money	It's a big *investment* of time.
+b2:765	judgment	fikr, mulohaza	thinking and language	In my *judgment*, he's right.
+b2:766	amusement	koʻngilochar mashgʻulot	arts and media	There are many *amusements* for children.
+b2:767	involvement	ishtirok, daxldorlik	thinking and language	His *involvement* in the crime.
+b2:768	darkness	zulmat, qorongʻilik	time and numbers	The room was in *darkness*.
+b2:769	friendliness	doʻstonalik	relationships	I liked the *friendliness* of the people.
+b2:770	ambassador	elchi	politics	He is the British *ambassador*.
+b2:771	conductor	dirijyor; konduktor	materials and substances	The *conductor* raised his baton.
+b2:772	editor	muharrir	work	She is the *editor* of a magazine.
+b2:773	inspector	politsiya inspektori	people and roles	*Inspector* Smith is leading the case.
+b2:774	inventor	ixtirochi	science	Edison was a great *inventor*.
+b2:775	investigator	tergovchi	money	The *investigators* found the cause.
+b2:776	difficulty	qiyinchilik, muammo	thinking and language	We had *difficulties* with the computer.
+b2:777	bomber	bomba portlatuvchi	people and roles	The *bomber* was caught.
+b2:778	gambling	qimor	shopping	*Gambling* is illegal here.
+b2:779	affair	ish, voqea	relationships	The wedding was a big *affair*.
+b2:780	agent	agent, vakil	work	She is a travel *agent*.
+b2:781	animal	hayvon (oʻsimlik emas)	animals	*Animal* or vegetable?
+b2:782	approach	yondashuv	events and activities	We need a new *approach*.
+b2:783	area	soha	qualities and states	It's not my *area*.
+b2:784	aspect	jihat	thinking and language	We discussed every *aspect* of the plan.
+b2:785	bakery	novvoyxona	food and drink	I bought bread at the *bakery*.
+b2:786	bang	taraq, qarsillash	arts and media	There was a loud *bang*.
+b2:787	bar	toʻsin, temir sim	objects and tools	An iron *bar*.
+b2:788	bargain	foydali xarid	money	This dress was a *bargain*.
+b2:789	barrier	toʻsiq, gʻov	homes and buildings	Language can be a *barrier*.
+b2:790	base	baza (harbiy)	objects and tools	An army *base*.
+b2:791	basis	asos	thinking and language	On a regular *basis*.
+b2:792	battle	kurash (kasallik, muammo bilan)	body and health	Her *battle* against cancer.
+b2:793	beam	nur; toʻsin	homes and buildings	A *beam* of light.
+b2:794	bell	qoʻngʻiroq	objects and tools	The church *bells* rang.
+b2:795	bend	burilish, egilish	travel	There's a sharp *bend* in the road.
+b2:796	billion	milliard	time and numbers	It cost a *billion* dollars.
+b2:797	blade	tigʻ	natural world	The knife has a sharp *blade*.
+b2:798	board	taxta	objects and tools	The floor is made of *boards*.
+b2:799	bonus	qoʻshimcha afzallik	money	The free lunch is a *bonus*.
+b2:800	bonus	mukofot puli	money	All staff received a Christmas *bonus*.
+b2:801	bow	kamon	objects and tools	He shot an arrow from his *bow*.
+b2:802	breakthrough	yutuq, kashfiyot	science	Scientists have made a *breakthrough* in cancer research.
+b2:803	bullet	oʻq	objects and tools	The *bullet* hit him in the leg.
+b2:804	candidate	nomzod	politics	There are five *candidates* for the job.
+b2:805	carnival	karnaval	arts and media	The town holds a *carnival* every summer.
+b2:806	category	toifa	thinking and language	The books are divided into *categories*.
+b2:807	cause	sabab	thinking and language	The *cause* of the fire is unknown.
+b2:808	cell	kamera (qamoqxona)	body and health	He spent the night in a police *cell*.
+b2:809	cemetery	qabriston	space and direction	He is buried in the local *cemetery*.
+b2:810	chain	zanjir (voqealar)	society and community	It started a *chain* of events.
+b2:811	citizen	shaharlik, shahar aholisi	politics	The *citizens* of Tashkent.
+b2:812	claim	talab, daʼvo	money	They made a *claim* for compensation.
+b2:813	clause	ergash gap	communication	Read the *clause* in the contract.
+b2:814	clue	dalil, ishora	communication	The police are looking for *clues*.
+b2:815	concept	tushuncha	thinking and language	The *concept* of freedom is important.
+b2:816	control	nazorat, cheklov	crime	There are strict *controls* on imports.
+b2:817	copy	nusxa	arts and media	I bought a *copy* of the newspaper.
+b2:818	county	graflik, okrug	space and direction	They live in the *county* of Kent.
+b2:819	crash	gumburlash	events and activities	The plate fell with a *crash*.
+b2:820	critic	tanqidchi	people and roles	The film was praised by the *critics*.
+b2:821	cut	uzilish (taʼminot)	qualities and states	There were power *cuts* last winter.
+b2:822	cycle	sikl, davra	time and numbers	The *cycle* of the seasons.
+b2:823	debit card	debet karta	money	Can I pay by *debit card*?
+b2:824	decade	oʻn yillik	time and numbers	Prices have doubled in the last *decade*.
+b2:825	dilemma	ikki yoʻl orasida qolish	thinking and language	She faced a difficult *dilemma*.
+b2:826	dimension	jihat, oʻlchov	thinking and language	The problem has a political *dimension*.
+b2:827	diplomat	diplomat	politics	He is a *diplomat* in Paris.
+b2:828	dive	suvga sakrash	natural world	She made a perfect *dive* into the pool.
+b2:829	dive	shoʻngʻish	events and activities	We went on a *dive* to see the coral.
+b2:830	dot	nuqta	qualities and states	There's a *dot* on the map.
+b2:831	edge	damli tomon	objects and tools	This knife has a sharp *edge*.
+b2:832	electrician	elektrik	work	Call an *electrician*.
+b2:833	element	unsur, tarkibiy qism	science	Trust is an important *element* in any relationship.
+b2:834	environment	muhit	natural world	Children need a safe *environment*.
+b2:835	episode	voqea	arts and media	It was a painful *episode* in her life.
+b2:836	equal	teng odam	people and roles	She treats everyone as an *equal*.
+b2:837	era	davr, zamon	time and numbers	It was the end of an *era*.
+b2:838	estate	mulk, yer-mulk	homes and buildings	He owns a large *estate* in Scotland.
+b2:839	example	ibrat, namuna	education	She is an *example* to us all.
+b2:840	extract	parcha	materials and substances	Read an *extract* from the novel.
+b2:841	factor	omil	thinking and language	Price is an important *factor*.
+b2:842	faith	din, eʼtiqod	society and community	People of all *faiths* came.
+b2:843	fate	qismat	time and numbers	Nobody knows the *fate* of the missing ship.
+b2:844	fault	nosozlik	qualities and states	There's a *fault* in the engine.
+b2:845	fault	kamchilik, nuqson	events and activities	Her only *fault* is that she talks too much.
+b2:846	feature	xususiyat	thinking and language	The car has many safety *features*.
+b2:847	female	ayol; urgʻochi	people and roles	The *female* lays the eggs.
+b2:848	flame	alanga	change and processes	The *flames* rose high.
+b2:849	flash	chaqnash	time and numbers	There was a *flash* of lightning.
+b2:850	force	kuchlar, qoʻshin	society and community	Government *forces* took the city.
+b2:851	form	tur, shakl	thinking and language	It's a *form* of art.
+b2:852	function	vazifa	arts and media	What's the *function* of this button?
+b2:853	gap	farq, tafovut	qualities and states	The *gap* between rich and poor is growing.
+b2:854	gap	boʻshliq	natural world	Fill in the *gaps*.
+b2:855	gap	tanaffus, oraliq	time and numbers	After a *gap* of five years, she returned.
+b2:856	grave	qabr	body and health	They visited his *grave*.
+b2:857	hair	soch tolasi	body and health	There's a *hair* in my soup.
+b2:858	hammer	bolgʻa	objects and tools	He hit the nail with a *hammer*.
+b2:859	handle	dasta, tutqich	body and health	Turn the *handle*.
+b2:860	heart	yurakcha shakli	body and health	She drew a *heart* on the card.
+b2:861	highlight	eng yorqin lahza	thinking and language	The *highlight* of the trip was the castle.
+b2:862	icon	ramz, afsonaviy shaxs	arts and media	She's a fashion *icon*.
+b2:863	immigrant	immigrant, muhojir	society and community	Many *immigrants* came to the city.
+b2:864	incident	hodisa	crime	Police are investigating the *incident*.
+b2:865	individual	shaxs, yakka kishi	people and roles	Each *individual* is different.
+b2:866	institute	institut	education	She works at a research *institute*.
+b2:867	interior	ichki koʻrinish, interyer	homes and buildings	The *interior* of the house is modern.
+b2:868	jewel	javohir	clothes	The crown is covered in *jewels*.
+b2:869	judge	sudya	crime	The *judge* sent him to prison.
+b2:870	landlady	uy bekasi (ijaraga beruvchi)	homes and buildings	My *landlady* is very kind.
+b2:871	landlord	uy egasi (ijaraga beruvchi)	homes and buildings	The *landlord* raised the rent.
+b2:872	layer	qatlam	space and direction	A *layer* of dust.
+b2:873	leaflet	varaqa	natural world	They handed out *leaflets*.
+b2:874	leak	sizib chiqish, teshik	natural world	There's a *leak* in the roof.
+b2:875	lesson	saboq	education	It taught me a *lesson*.
+b2:876	lid	qopqoq	objects and tools	Put the *lid* on the pan.
+b2:877	life	umr, hayot	qualities and states	He spent his whole *life* in the village.
+b2:878	lifestyle	turmush tarzi	qualities and states	They have a healthy *lifestyle*.
+b2:879	line	liniya (telefon)	society and community	The *line* is busy.
+b2:880	link	bogʻliqlik, aloqa	thinking and language	There's a *link* between smoking and cancer.
+b2:881	male	erkak; nar	people and roles	The *male* has bright feathers.
+b2:882	mark	dogʻ, iz	qualities and states	The coffee left a *mark* on the table.
+b2:883	match	gugurt	sport and leisure	He struck a *match*.
+b2:884	mayor	shahar hokimi	politics	The *mayor* opened the new library.
+b2:885	measure	chora	science	We must take *measures* to stop crime.
+b2:886	medal	medal	sport and leisure	She won a gold *medal*.
+b2:887	message	gʻoya, mazmun	thinking and language	The film's *message* is about love.
+b2:888	mine	kon, shaxta	natural world	He works in a coal *mine*.
+b2:889	miracle	moʻjiza	events and activities	It's a *miracle* he survived.
+b2:890	motive	sabab, motiv	thinking and language	What was the *motive* for the murder?
+b2:891	motor	motor	travel	The boat has a small *motor*.
+b2:892	nail	mix	body and health	Hammer the *nail* into the wall.
+b2:893	absence	yoʻqlik	thinking and language	The *absence* of evidence.
+b2:894	agriculture	qishloq xoʻjaligi	society and community	Most people work in *agriculture*.
+b2:895	balance	muvozanat	qualities and states	She lost her *balance* and fell.
+b2:896	board	ovqat (yotoq bilan birga)	food and drink	The price includes *board*.
+b2:897	cardboard	karton	homes and buildings	A *cardboard* box.
+b2:898	centigrade	Selsiy boʻyicha	natural world	It's 30 degrees *centigrade*.
+b2:899	chaos	tartibsizlik, betartiblik	thinking and language	The country was in *chaos*.
+b2:900	cloth	mato	clothes	A piece of *cloth*.
+b2:901	commerce	tijorat	money	Online *commerce* is growing.
+b2:902	concrete	beton	homes and buildings	The floor is made of *concrete*.
+b2:903	daytime	kunduzgi vaqt	time and numbers	The streets are busy in the *daytime*.
+b2:904	demand	talab	change and processes	There's a big *demand* for cheap flights.
+b2:905	denim	jinsi mato	clothes	She wore a *denim* jacket.
+b2:906	ease	osonlik	qualities and states	She passed the exam with *ease*.
+b2:907	efficiency	samaradorlik	thinking and language	We need to improve *efficiency*.
+b2:908	electronics	elektronika	science	He works in *electronics*.
+b2:909	evidence	dalil	crime	There's no *evidence* that he did it.
+b2:910	fact	haqiqat, faktlar	communication	It's based on *fact*.
+b2:911	faith	ishonch, eʼtiqod	society and community	Her *faith* in God helped her.
+b2:912	fate	taqdir	time and numbers	*Fate* brought them together.
+b2:913	genetics	genetika	body and health	He studies *genetics*.
+b2:914	good	foyda, yaxshilik	body and health	It's for your own *good*.
+b2:915	harm	zarar	body and health	The storm caused no *harm*.
+b2:916	harmony	hamjihatlik, uygʻunlik	qualities and states	They lived in *harmony*.
+b2:917	heaven	jannat	space and direction	She believes in *heaven*.
+b2:918	hunger	ocharchilik	food and drink	Thousands died of *hunger*.
+b2:919	justice	adolat	crime	They demanded *justice*.
+b2:920	laundry	kir yuvish, kir	clothes	I do the *laundry* on Saturdays.
+b2:921	liberty	ozodlik	politics	They fought for *liberty*.
+b2:922	litter	axlat (koʻchada)	natural world	Don't drop *litter*.
+b2:923	luck	omad	change and processes	Good *luck* with your exams!
+b2:924	magic	sehr, joziba	events and activities	The *magic* of Christmas.
+b2:925	man	inson, odamzot	people and roles	*Man* has always used tools.
+b2:926	mankind	insoniyat	animals	It's the greatest invention in the history of *mankind*.
+b2:927	absence	yoʻqligi, kelmaganlik	time and numbers	She returned after an *absence* of two years.
+b2:928	advance	taraqqiyot, yutuq	events and activities	Recent *advances* in medicine.
+b2:929	advantage	ustunlik	shopping	We have the *advantage* now.
+b2:930	analysis	tahlil	science	The *analysis* of the data took weeks.
+b2:931	backup	qoʻshimcha yordam	objects and tools	Police called for *backup*.
+b2:932	belief	ishonch, eʼtiqod	thinking and language	It's a common *belief*.
+b2:933	campus	kampus, talabalar shaharchasi	education	She lives on *campus*.
+b2:934	class	sinf (ijtimoiy tabaqa)	education	The middle *class*.
+b2:935	collapse	qulash, inqiroz	events and activities	The *collapse* of the bridge.
+b2:936	comparison	qiyos, taqqoslash	qualities and states	There's no *comparison* between them.
+b2:937	conflict	ziddiyat	relationships	There's a *conflict* between work and family.
+b2:938	context	kontekst, vaziyat	qualities and states	Read it in *context*.
+b2:939	contrast	keskin farq, ziddiyat	thinking and language	There's a big *contrast* between the two.
+b2:940	control	nazorat, boshqaruv	qualities and states	The army took *control* of the city.
+b2:941	control	nazorat punkti	qualities and states	Passport *control*.
+b2:942	costume	kostyum (sahna, bayram)	clothes	She wore a witch *costume*.
+b2:943	crab	qisqichbaqa	food and drink	We ate *crab* for dinner.
+b2:944	crisis	inqiroz	money	The country faces an economic *crisis*.
+b2:945	debate	bahs-munozara	communication	There's a *debate* about the new law.
+b2:946	decline	pasayish, tanazzul	money	There's been a *decline* in sales.
+b2:947	dialogue	dialog, suhbat	communication	The book has a lot of *dialogue*.
+b2:948	disaster	falokat, ofat	qualities and states	The flood was a *disaster*.
+b2:949	disaster	muvaffaqiyatsizlik	qualities and states	The party was a *disaster*.
+b2:950	disguise	niqob, qiyofa oʻzgartirish	clothes	He wore a *disguise*.
+b2:951	error	xato	events and activities	There's an *error* in the report.
+b2:952	evil	yovuzlik	qualities and states	The battle between good and *evil*.
+b2:953	failure	muvaffaqiyatsizlik	events and activities	The plan was a *failure*.
+b2:954	fantasy	xayol, fantaziya	communication	She lives in a *fantasy* world.
+b2:955	fortune	omad, qismat	money	By good *fortune*, nobody was hurt.
+b2:956	gender	jins (grammatik)	society and community	French nouns have *gender*.
+b2:957	habit	yomon odat	body and health	Smoking is a bad *habit*.
+b2:958	income	daromad	money	What's your annual *income*?
+b2:959	length	davomiylik	time and numbers	The *length* of the film is two hours.
+b2:960	loss	yoʻqotish	events and activities	The *loss* of his job hit him hard.
+b2:961	loss	judolik	events and activities	We're sorry for your *loss*.
+b2:962	material	modda, material	materials and substances	The bag is made of strong *material*.
+b2:963	mixture	aralashma	food and drink	The *mixture* of flour and water.
+b2:964	belongings	buyumlar, mol-mulk	money	She packed her *belongings*.
+b2:965	earnings	ish haqi, daromad	money	His *earnings* are good.
+b2:966	human rights	inson huquqlari	society and community	*Human rights* must be respected.
+b2:967	means	vosita, usul	events and activities	We need a *means* of transport.
+b2:968	background	fon (ovoz)	arts and media	There was music in the *background*.
+b2:969	brush	choʻtkalash	objects and tools	Give your hair a *brush*.
+b2:970	content	mazmun	arts and media	The *content* of the book.
+b2:971	distance	uzoqlik, masofa	travel	In the *distance*, we saw a castle.
+b2:972	the first person	birinchi shaxs	time and numbers	"I" is *the first person*.
+b2:973	help	yordam beradigan narsa	people and roles	A dictionary is a great *help*.
+b2:974	the last minute	soʻnggi daqiqa	time and numbers	Don't leave it to *the last minute*.
+b2:975	manner	tarz, usul	qualities and states	In the *manner* of a professional.
+b2:976	manner	muomala, oʻzini tutish	qualities and states	She has a gentle *manner*.
+b2:977	mess	chigal ahvol	qualities and states	My life is a *mess*.
+b2:978	mixture	qorishma (uslub, gʻoya)	materials and substances	A *mixture* of old and new.
+b2:979	need	ehtiyoj	natural world	Food is a basic *need*.
+b2:980	agree	rozilik bermoq	communication	She *agreed* to marry him.
+b2:981	apply	taalluqli boʻlmoq	everyday actions	The rules *apply* to everyone.
+b2:982	belong	oʻz joyida boʻlmoq	everyday actions	Put the chair back where it *belongs*.
+b2:983	brake	tormoz bermoq	travel	She *braked* suddenly.
+b2:984	climb	koʻtarilmoq	change and processes	Prices *climbed* sharply.
+b2:985	collapse	qulamoq	movement and actions	The bridge *collapsed*.
+b2:986	collapse	yiqilib qolmoq (holsizlikdan)	movement and actions	He *collapsed* at work.
+b2:987	come	kelmoq, yuz bermoq	change and processes	Christmas *comes* once a year.
+b2:988	compete	raqobatlashmoq	shopping	Small shops can't *compete* with supermarkets.
+b2:989	cooperate	birga ishlamoq	relationships	The two firms *cooperated* on the project.
+b2:990	correspond	mos kelmoq	everyday actions	The figures don't *correspond*.
+b2:991	correspond	yozishmoq	everyday actions	We *corresponded* for years.
+b2:992	count	ahamiyatga ega boʻlmoq	thinking and language	Every vote *counts*.
+b2:993	decline	kamaymoq, yomonlashmoq	money	Sales have *declined*.
+b2:994	demonstrate	namoyishda qatnashmoq	arts and media	Thousands *demonstrated* against the war.
+b2:995	differ	farq qilmoq	communication	Our opinions *differ*.
+b2:996	dip	pasaymoq	change and processes	Sales *dipped* in May.
+b2:997	emerge	paydo boʻlmoq, chiqmoq	travel	The sun *emerged* from behind a cloud.
+b2:998	fail	uddalay olmaslik	emotions and feelings	He *failed* to arrive.
+b2:999	go	oʻtmoq (vaqt)	time and numbers	The summer *went* quickly.
+b2:1000	jump	choʻchib tushmoq	travel	The noise made me *jump*.
+b2:1001	keep	saqlanmoq (ovqat)	everyday actions	Milk doesn't *keep* long.
+b2:1002	look	qaramoq (tomonga)	everyday actions	The room *looks* onto the garden.
+b2:1003	abandon	tashlab ketmoq	thinking and language	They *abandoned* the car.
+b2:1004	abolish	bekor qilmoq	society and community	They *abolished* the death penalty.
+b2:1005	absorb	shimmoq, yutmoq	food and drink	Plants *absorb* water.
+b2:1006	accept	tan olmoq	thinking and language	He *accepted* that he was wrong.
+b2:1007	accept	qabul qilmoq (tashkilotga)	thinking and language	She was *accepted* by Oxford.
+b2:1008	accuse	ayblamoq	crime	He was *accused* of murder.
+b2:1009	affect	taʼsir qilmoq	emotions and feelings	The war *affected* everyone.
+b2:1010	amuse	ovuntirmoq	society and community	The game *amused* the children.
+b2:1011	approach	yondashmoq	society and community	How should we *approach* the problem?
+b2:1012	balance	muvozanatlamoq	everyday actions	She *balances* work and family.
+b2:1013	block	toʻsmoq	society and community	A car *blocked* the road.
+b2:1014	boost	oshirmoq, kuchaytirmoq	everyday actions	The win *boosted* their confidence.
+b2:1015	burn	sarflamoq (kaloriya, yoqilgʻi)	emotions and feelings	Running *burns* calories.
+b2:1016	catch	ushlab olmoq (ustidan chiqib)	thinking and language	I *caught* him reading my diary.
+b2:1017	catch	qoʻlga tushirmoq	crime	The police *caught* the killer.
+b2:1018	cause	sabab boʻlmoq	thinking and language	What *caused* the accident?
+b2:1019	chop	chopmoq, toʻgʻramoq	food and drink	*Chop* the onions.
+b2:1020	commit	sodir etmoq	crime	He *committed* a crime.
+b2:1021	concern	daxl qilmoq	thinking and language	This doesn't *concern* you.
+b2:1022	concern	haqida boʻlmoq	thinking and language	The story *concerns* a young girl.
+b2:1023	confuse	adashtirmoq	thinking and language	People often *confuse* me with my sister.
+b2:1024	congratulate	tabriklamoq	communication	I *congratulated* her on her new job.
+b2:1025	contain	tarkibida boʻlmoq	everyday actions	The book *contains* ten chapters.
+b2:1026	cost	…dan mahrum qilmoq	money	His mistake *cost* him his job.
+b2:1027	cover	bosib oʻtmoq (masofa)	everyday actions	We *covered* 50 km a day.
+b2:1028	cover	egallamoq (maydon)	everyday actions	The forest *covers* 1,000 hectares.
+b2:1029	cut	qisqartirmoq, kesib tashlamoq	making and creating	They *cut* scenes from the film.
+b2:1030	deceive	aldamoq	crime	He *deceived* me.
+b2:1031	declare	eʼlon qilmoq, bayon qilmoq	communication	He *declared* his love for her.
+b2:1032	defeat	barbod qilmoq	conflict and competition	They *defeated* the plan.
+b2:1033	demand	talab qilmoq	everyday actions	The job *demands* patience.
+b2:1034	demonstrate	isbotlamoq, namoyish etmoq	thinking and language	The study *demonstrates* the link.
+b2:1035	disguise	qiyofasini oʻzgartirmoq	clothes	He *disguised* himself as a woman.
+b2:1036	distinguish	ajratib turmoq	thinking and language	What *distinguishes* him from the others?
+b2:1037	divide	ajratmoq (hududni)	movement and actions	The river *divides* the city.
+b2:1038	edit	tahrir qilmoq	change and processes	She *edits* a magazine.
+b2:1039	educate	maʼlumot bermoq, oʻqitmoq	education	We must *educate* people about health.
+b2:1040	enclose	ilova qilmoq (xatga)	everyday actions	I *enclose* a copy of my CV.
+b2:1041	encounter	duch kelmoq	everyday actions	We *encountered* many problems.
+b2:1042	exchange	almashtirmoq (doʻkonda)	money	Can I *exchange* this shirt?
+b2:1043	expect	talab qilmoq, kutmoq	communication	We *expect* you to be on time.
+b2:1044	extend	uzaytirmoq	having and exchanging	They *extended* the deadline.
+b2:1045	face	toʻqnash kelmoq	body and health	We *face* a difficult choice.
+b2:1046	finance	moliyalashtirmoq	money	The project is *financed* by the bank.
+b2:1047	fine	jarima solmoq	crime	He was *fined* for speeding.
+b2:1048	fool	laqillatmoq	communication	He *fooled* everyone.
+b2:1049	form	tuzmoq, shakllantirmoq	everyday actions	They *formed* a new company.
+b2:1050	frighten	qoʻrqitmoq	emotions and feelings	Don't *frighten* the children.
+b2:1051	generate	yaratmoq, keltirib chiqarmoq	making and creating	The project will *generate* jobs.
+b2:1052	grab	tez ilib olmoq	travel	She *grabbed* a sandwich.
+b2:1053	hang	osmoq (qatl)	everyday actions	He was *hanged* for murder.
+b2:1054	hold	qamoqda saqlamoq	crime	He was *held* prisoner for two years.
+b2:1055	illustrate	rasm bilan bezamoq	arts and media	The book is *illustrated* with photos.
+b2:1056	imagine	faraz qilmoq	thinking and language	I *imagine* she's tired.
+b2:1057	interrupt	toʻxtatib qoʻymoq	change and processes	The rain *interrupted* the game.
+b2:1058	involve	jalb qilmoq	everyday actions	She is *involved* in the project.
+b2:1059	lack	yetishmaslik	everyday actions	She *lacks* confidence.
+b2:1060	launch	chiqarmoq (yangi mahsulot)	everyday actions	They *launched* a new car.
+b2:1061	leave	qoldirmoq (oʻsha holatda)	travel	*Leave* the door open.
+b2:1062	light	yoritmoq	natural world	Candles *lit* the room.
+b2:1063	link	bogʻlamoq	everyday actions	The road *links* the two towns.
+b2:1064	lose	boy bermoq (vaqt, imkon)	having and exchanging	We *lost* time in the traffic.
+b2:1065	lower	pasaytirmoq	money	They *lowered* prices.
+b2:1066	maintain	saqlab turmoq	everyday actions	We *maintain* good relations.
+b2:1067	make	topmoq (pul)	money	She *makes* $50,000 a year.
+b2:1068	measure	oʻlchamoq	science	*Measure* the room.
+b2:1069	miss	uddalay olmaslik, oʻtkazib yubormoq	senses and perception	She *missed* the deadline.
+b2:1070	move	koʻchirmoq (vaqtni)	travel	Time *moved* slowly.
+b2:1071	name	tayinlamoq	communication	She was *named* manager.
+b2:1072	alter	oʻzgartirmoq	change and processes	We *altered* our plans.
+b2:1073	bend	egilmoq, qayrilmoq	everyday actions	*Bend* the wire.
+b2:1074	benefit	foyda koʻrmoq, naf keltirmoq	money	Everyone will *benefit*.
+b2:1075	blink	koʻz pirpiratmoq	senses and perception	She *blinked*.
+b2:1076	bother	ovora boʻlmoq	emotions and feelings	Don't *bother* to call.
+b2:1077	bounce	sakrab qaytmoq	everyday actions	The ball *bounced* off the wall.
+b2:1078	break	uzmoq, toʻxtatmoq	change and processes	She *broke* the silence.
+b2:1079	burst	yorilmoq	emotions and feelings	The balloon *burst*.
+b2:1080	chew	chaynamoq	food and drink	*Chew* your food well.
+b2:1081	chew	gʻajimoq	food and drink	The dog *chewed* my shoe.
+b2:1082	close	yopilmoq (butunlay)	society and community	The factory *closed* last year.
+b2:1083	coach	shugʻullantirmoq, murabbiylik qilmoq	sport and leisure	He *coaches* the team.
+b2:1084	collect	yigʻmoq (pul)	money	They *collected* money for charity.
+b2:1085	contribute	hissa qoʻshmoq	money	We all *contributed* to the gift.
+b2:1086	cool	sovimoq, sovutmoq	natural world	Let the cake *cool*.
+b2:1087	decay	chirimoq	change and processes	The wood had *decayed*.
+b2:1088	donate	xayriya qilmoq	money	She *donated* money to charity.
+b2:1089	double	ikki barobar oshmoq	time and numbers	Prices have *doubled*.
+b2:1090	escape	qutulib qolmoq	communication	She *escaped* injury.
+b2:1091	expand	kengaymoq	change and processes	The company is *expanding*.
+b2:1092	export	eksport qilmoq	money	They *export* cotton.
+b2:1093	fade	soʻnmoq, rangi oʻchmoq	change and processes	The colours have *faded*.
+b2:1094	feature	aks ettirmoq, oʻz ichiga olmoq	everyday actions	The film *features* a famous actor.
+b2:1095	feel	paypaslamoq	body and health	*Feel* how soft it is.
+b2:1096	flash	chaqnamoq	senses and perception	Lights *flashed*.
+b2:1097	flood	bosib kelmoq	natural world	Letters *flooded* in.
+b2:1098	fly	uchirmoq (samolyotni)	travel	He *flies* planes.
+b2:1099	govern	boshqarmoq (mamlakatni)	politics	The country is *governed* by a president.
+b2:1100	help	yengillashtirmoq	body and health	This will *help* your cough.
+b2:1101	invest	sarmoya kiritmoq	money	He *invested* in property.
+b2:1102	investigate	tergov qilmoq	money	Police are *investigating* the crime.
+b2:1103	leak	sizib chiqmoq	natural world	The roof *leaks*.
+b2:1104	lend	kredit bermoq	money	The bank *lent* them money.
+b2:1105	load	yuklamoq (qurilmaga)	everyday actions	*Load* the washing machine.
+b2:1106	mark	tekshirmoq, baho qoʻymoq	thinking and language	She *marked* the essays.
+b2:1107	melt	erimoq	natural world	The ice *melted*.
+b2:1108	devil	shayton	people and roles	He sold his soul to the *devil*.
+b2:1109	god	xudo, maʼbud	society and community	They believe in one *God*.
+b2:1110	hell	doʻzax	thinking and language	He believes in heaven and *hell*.
+b2:1111	hell	doʻzax azobi	space and direction	The journey was *hell*.
+b2:1112	abuse	zoʻravonlik	communication	Child *abuse*.
+b2:1113	abuse	suiisteʼmol	crime	Drug *abuse*.
+b2:1114	bombing	bombardimon, portlatish	crime	The *bombing* killed ten people.
+b2:1115	haunt	arvoh kezmoq	movement and actions	A ghost *haunts* the castle.
+b2:1116	impolite	odobsiz	people: personality	It's *impolite* to stare.
+b2:1117	boiling	juda issiq, qaynoq	natural world	It's *boiling* outside.
+b2:1118	moreover	bundan tashqari	communication	It's expensive. *Moreover*, it's ugly.
+b2:1119	half	yarmi, ancha qismi	describing things	*Half* the fun is planning.
+b2:1120	full	toʻq	food and drink	I'm *full*.
+b2:1121	fed up	joniga tekkan	people: personality	I'm *fed up* with my job.
+b2:1122	evidently	aftidan	thinking and language	She was *evidently* tired.
+b2:1123	formerly	ilgari	time and numbers	She was *formerly* a teacher.
+b2:1124	evident	ayon	thinking and language	It was *evident* that she was lying.
+b2:1125	fire	ishdan boʻshatmoq	society and community	He was *fired* for being late.
+b2:1126	illegal	noqonuniy	crime	It's *illegal* to smoke here.
+b2:1127	disorganized	tartibsiz	people: personality	He's very *disorganized*.
+b2:1128	dissatisfied	norozi	people: personality	*Dissatisfied* customers.
+b2:1129	inexperienced	tajribasiz	people: personality	She's *inexperienced*.
+b2:1130	irresponsible	masʼuliyatsiz	people: personality	It was *irresponsible* of him.
+b2:1131	misleading	chalgʻituvchi	communication	The information was *misleading*.
+b2:1132	interactive	interaktiv	technology	*Interactive* games.
+b2:1133	illegally	noqonuniy ravishda	crime	They entered the country *illegally*.
+b2:1134	impatiently	sabrsizlik bilan	people: personality	She waited *impatiently*.
+b2:1135	incredibly	aql bovar qilmas darajada	communication	It's *incredibly* expensive.
+b2:1136	dishonest	insofsiz	people: personality	He's *dishonest*.
+b2:1137	dislike	yoqtirmaslik	people: personality	She has a *dislike* of cats.
+b2:1138	impatient	besabr, tez asabiylashadigan	people: personality	He's *impatient* with slow people.
+b2:1139	impatient	sabrsiz	people: personality	She's *impatient* to start.
+b2:1140	irregular	notekis	describing things	An *irregular* shape.
+b2:1141	capable	qobiliyatli, uddaburon	people: personality	She's very *capable*.
+b2:1142	comfortable	badavlat, toʻq	people: personality	They're very *comfortable*.
+b2:1143	desirable	maqbul, istalgan	people: personality	A *desirable* area.
+b2:1144	favourable	ijobiy, maʼqul	people: personality	The film got *favourable* reviews.
+b2:1145	dental	tishga oid	body and health	*Dental* care.
+b2:1146	fatal	halokatli	body and health	A *fatal* accident.
+b2:1147	medical	tibbiy	body and health	*Medical* treatment.
+b2:1148	alphabetical	alifbo tartibidagi	communication	In *alphabetical* order.
+b2:1149	critical	tanqidiy	communication	She was *critical* of the plan.
+b2:1150	criminal	jinoiy	crime	A *criminal* record.
+b2:1151	additional	qoʻshimcha	describing things	*Additional* costs.
+b2:1152	artificial	sunʼiy	describing things	*Artificial* flowers.
+b2:1153	beneficial	foydali	describing things	Exercise is *beneficial*.
+b2:1154	exceptional	favqulodda yaxshi	describing things	An *exceptional* student.
+b2:1155	educational	taʼlimiy	education	*Educational* toys.
+b2:1156	economical	tejamkor	money	An *economical* car.
+b2:1157	chemical	kimyoviy	natural world	*Chemical* weapons.
+b2:1158	coastal	sohil boʻyi	natural world	*Coastal* towns.
+b2:1159	ecological	ekologik	natural world	An *ecological* disaster.
+b2:1160	global	global	natural world	A *global* problem.
+b2:1161	emotional	hissiy	people: personality	*Emotional* problems.
+b2:1162	emotional	hayajonli, taʼsirchan	people: personality	She became very *emotional*.
+b2:1163	intellectual	aqliy	people: personality	*Intellectual* ability.
+b2:1164	mental	ruhiy, aqliy	people: personality	*Mental* health.
+b2:1165	industrial	sanoat	work	An *industrial* city.
+b2:1166	inhabitant	aholi, yashovchi	homes and buildings	The town has 10,000 *inhabitants*.
+b2:1167	arrogant	takabbur	people: personality	He's very *arrogant*.
+b2:1168	addicted	qaram (giyohvandlikka)	body and health	He became *addicted* to drugs.
+b2:1169	injured	jarohatlangan	body and health	The *injured* were taken to hospital.
+b2:1170	canned	konservalangan	food and drink	*Canned* fruit.
+b2:1171	addicted	ishqiboz, mukkasidan ketgan	people: personality	I'm *addicted* to this TV series.
+b2:1172	amused	kulgisi qistagan	people: personality	She looked *amused*.
+b2:1173	astonished	hayratga tushgan	people: personality	I was *astonished* by the news.
+b2:1174	bad-tempered	jizzaki	people: personality	He's *bad-tempered* in the morning.
+b2:1175	bothered	bezovta	people: personality	I'm not *bothered*.
+b2:1176	concerned	tashvishda	people: personality	She's *concerned* about her son.
+b2:1177	convinced	ishonchi komil	people: personality	I'm *convinced* she's lying.
+b2:1178	determined	qatʼiyatli	people: personality	She's *determined* to win.
+b2:1179	devoted	sodiq	people: personality	A *devoted* mother.
+b2:1180	distinguished	koʻzga koʻringan, atoqli	people: personality	A *distinguished* scientist.
+b2:1181	fascinated	maftun boʻlgan	people: personality	I was *fascinated* by the story.
+b2:1182	impressed	taassurot olgan	people: personality	I was *impressed* by her work.
+b2:1183	irritated	gʻashi kelgan	people: personality	She looked *irritated*.
+b2:1184	motivated	ragʻbatlangan	people: personality	*Motivated* students.
+b2:1185	developed	rivojlangan	politics	*Developed* countries.
+b2:1186	adopted	asrab olingan	relationships	An *adopted* child.
+b2:1187	fluent	bemalol uddalaydigan	communication	She's a *fluent* speaker.
+b2:1188	fluent	ravon gapiradigan	communication	She speaks *fluent* English.
+b2:1189	innocent	aybsiz	crime	He was found *innocent*.
+b2:1190	innocent	begunoh	crime	*Innocent* victims.
+b2:1191	innocent	sodda, gʻoʻr	people: personality	She's very *innocent*.
+b2:1192	independent	mustaqil (mamlakat)	politics	An *independent* country.
+b2:1193	designer	dizaynerlik	clothes	*Designer* clothes.
+b2:1194	delightful	yoqimli, ajoyib	describing things	What a *delightful* day!
+b2:1195	dreadful	dahshatli	describing things	The weather was *dreadful*.
+b2:1196	harmful	zararli	describing things	*Harmful* chemicals.
+b2:1197	cheerful	quvnoq, yorugʻ	people: personality	A *cheerful* room.
+b2:1198	doubtful	shubhali	people: personality	It's *doubtful* whether he'll come.
+b2:1199	artistic	badiiy	arts and media	*Artistic* talent.
+b2:1200	classic	klassik, namunaviy	arts and media	It's a *classic* example of bad planning.
+b2:1201	academic	akademik, oʻquv	education	The *academic* year starts in September.
+b2:1202	domestic	uy-roʻzgʻorga oid	homes and buildings	They share the *domestic* tasks.
+b2:1203	economic	iqtisodiy	money	The country has serious *economic* problems.
+b2:1204	dynamic	harakatchan	people: personality	She is a *dynamic* young manager.
+b2:1205	energetic	gʻayratli	people: personality	He is very *energetic*.
+b2:1206	enthusiastic	ishtiyoqli	people: personality	She's *enthusiastic* about her new job.
+b2:1207	democratic	demokratik	politics	A *democratic* government.
+b2:1208	domestic	ichki (mamlakat)	politics	*Domestic* flights are cheaper.
+b2:1209	gymnastic	gimnastika	shopping	She showed great *gymnastic* skill.
+b2:1210	atomic	atom	technology	*Atomic* energy.
+b2:1211	automatic	avtomatik	technology	The doors are *automatic*.
+b2:1212	growing	oʻsib borayotgan	describing things	There's a *growing* problem with crime.
+b2:1213	astonishing	hayratlanarli	people: personality	It's an *astonishing* story.
+b2:1214	caring	gʻamxoʻr	people: personality	She's a very *caring* person.
+b2:1215	depressing	tushkunlikka soluvchi	people: personality	The news is *depressing*.
+b2:1216	distressing	qaygʻuli, ezadigan	people: personality	It was a *distressing* experience.
+b2:1217	encouraging	umid bagʻishlovchi	people: personality	The results are *encouraging*.
+b2:1218	exhausting	holdan toydiradigan	people: personality	It was an *exhausting* day.
+b2:1219	fascinating	maftunkor, juda qiziq	people: personality	What a *fascinating* story!
+b2:1220	irritating	gʻashga tegadigan	people: personality	He has an *irritating* habit.
+b2:1221	moving	taʼsirli	people: personality	It was a *moving* film.
+b2:1222	developing	rivojlanayotgan	politics	*Developing* countries need support.
+b2:1223	expectation	kutilgan narsa, umid	people: personality	The results were below *expectations*.
+b2:1224	corporation	korporatsiya	work	He works for a large *corporation*.
+b2:1225	childish	bolalarcha, yengiltak	people: personality	Don't be so *childish*!
+b2:1226	childish	bolalarga xos	people: personality	She had *childish* handwriting.
+b2:1227	foolish	aqlsiz	people: personality	It was *foolish* to trust him.
+b2:1228	community	hamjamiyat	relationships	The business *community* supports the plan.
+b2:1229	decorative	bezak	describing things	A *decorative* plate.
+b2:1230	extensive	keng koʻlamli	describing things	The house has *extensive* gardens.
+b2:1231	impressive	taassurot qoldiradigan	describing things	Her work is very *impressive*.
+b2:1232	massive	ulkan	describing things	A *massive* building.
+b2:1233	aggressive	tajovuzkor	people: personality	He became *aggressive* when drunk.
+b2:1234	competitive	raqobatbardosh, gʻolib boʻlishga intiluvchi	people: personality	She's very *competitive*.
+b2:1235	cooperative	hamkorlikka tayyor	people: personality	The staff were very *cooperative*.
+b2:1236	decisive	qatʼiy	people: personality	We need a *decisive* leader.
+b2:1237	competitive	raqobatli	shopping	It's a very *competitive* market.
+b2:1238	competitive	raqobatbardosh	shopping	Their prices are very *competitive*.
+b2:1239	criticize	tanqid qilmoq	communication	She *criticized* his work.
+b2:1240	harmless	zararsiz	describing things	The dog is *harmless*.
+b2:1241	hopeless	uquvsiz	people: personality	I'm *hopeless* at cooking.
+b2:1242	actually	aslida (aytilganga zid)	communication	I thought he was rich, but *actually* he's poor.
+b2:1243	admittedly	tan olish kerakki	communication	*Admittedly*, I was late.
+b2:1244	alternatively	yoki, muqobil ravishda	communication	We could take a bus. *Alternatively*, we could walk.
+b2:1245	apparently	aytishlaricha	communication	*Apparently*, she's leaving.
+b2:1246	apparently	aftidan	communication	She was *apparently* happy.
+b2:1247	consequently	natijada	communication	He didn't study and *consequently* failed.
+b2:1248	deeply	chuqur	communication	I'm *deeply* sorry.
+b2:1249	desperately	juda qattiq, oʻta	communication	She is *desperately* ill.
+b2:1250	entirely	butunlay	communication	I *entirely* agree.
+b2:1251	exactly	xuddi shunday!	communication	"So you think he's lying?" "*Exactly*."
+b2:1252	extraordinarily	favqulodda	communication	She's *extraordinarily* talented.
+b2:1253	fantastically	ajoyib darajada	communication	It went *fantastically* well.
+b2:1254	firstly	birinchidan	communication	*Firstly*, I'd like to thank everyone.
+b2:1255	fluently	ravon	communication	She speaks French *fluently*.
+b2:1256	frankly	ochigʻi	communication	*Frankly*, I don't care.
+b2:1257	generally	umuman	communication	The weather was *generally* good.
+b2:1258	generally	koʻpchilik fikricha	communication	It is *generally* believed that exercise is good.
+b2:1259	greatly	ancha	communication	We *greatly* appreciate your help.
+b2:1260	largely	asosan	communication	The success was *largely* due to luck.
+b2:1261	necessarily	albatta, shart	communication	Expensive food is not *necessarily* better.
+b2:1262	legally	qonuniy	crime	You must be 18 to drive *legally*.
+b2:1263	adequately	yetarli darajada	describing things	The staff weren't *adequately* trained.
+b2:1264	badly	yomon	describing things	The day started *badly*.
+b2:1265	barely	zoʻrgʻa	describing things	I could *barely* see.
+b2:1266	brightly	yorqin	describing things	The sun shone *brightly*.
+b2:1267	densely	zich	describing things	A *densely* populated area.
+b2:1268	merely	atigi	describing things	It's *merely* a suggestion.
+b2:1269	financially	moliyaviy jihatdan	money	She is *financially* independent.
+b2:1270	ecologically	ekologik jihatdan	natural world	*Ecologically* sound farming.
+b2:1271	environmentally	atrof-muhit jihatidan	natural world	*Environmentally* friendly products.
+b2:1272	globally	global miqyosda	natural world	The company operates *globally*.
+b2:1273	elegantly	nafis	people: appearance	She was *elegantly* dressed.
+b2:1274	cowardly	qoʻrqoq	people: personality	It was a *cowardly* attack.
+b2:1275	aggressively	tajovuzkorona	people: personality	He drives *aggressively*.
+b2:1276	anxiously	xavotir bilan	people: personality	She waited *anxiously*.
+b2:1277	boldly	dadil	people: personality	She spoke *boldly*.
+b2:1278	brilliantly	aʼlo darajada	people: personality	She played *brilliantly*.
+b2:1279	calmly	xotirjam	people: personality	She spoke *calmly*.
+b2:1280	carelessly	beparvolik bilan	people: personality	He drives *carelessly*.
+b2:1281	cheerfully	quvnoq	people: personality	She waved *cheerfully*.
+b2:1282	confidently	ishonch bilan	people: personality	She spoke *confidently*.
+b2:1283	creatively	ijodiy	people: personality	She thinks *creatively*.
+b2:1284	cruelly	shafqatsizlarcha	people: personality	The dog was *cruelly* treated.
+b2:1285	desperately	jon-jahdi bilan	people: personality	She *desperately* tried to escape.
+b2:1286	eagerly	ishtiyoq bilan	people: personality	We *eagerly* waited.
+b2:1287	emotionally	hissiy jihatdan	people: personality	She was *emotionally* exhausted.
+b2:1288	enthusiastically	gʻayrat bilan	people: personality	The crowd cheered *enthusiastically*.
+b2:1289	foolishly	ahmoqona	people: personality	I *foolishly* believed him.
+b2:1290	furiously	gʻazab bilan	people: personality	She shouted *furiously*.
+b2:1291	gently	muloyim	people: personality	Hold the baby *gently*.
+b2:1292	happily	bajonidil	people: personality	I'll *happily* help you.
+b2:1293	honestly	halol	people: personality	Please answer *honestly*.
+b2:1294	hopefully	umid bilan	people: personality	She looked at him *hopefully*.
+b2:1295	jealously	rashk bilan	people: personality	He looked *jealously* at her car.
+b2:1296	closely	chambarchas	relationships	The two problems are *closely* connected.
+b2:1297	automatically	avtomatik ravishda	technology	The doors open *automatically*.
+b2:1298	electronically	elektron shaklda	technology	Data is stored *electronically*.
+b2:1299	measurement	oʻlchov	describing things	Take the *measurements* of the room.
+b2:1300	adventurous	sarguzashtparast	people: personality	She's very *adventurous*.
+b2:1301	ambitious	shijoatli, katta maqsadli	people: personality	She's very *ambitious*.
+b2:1302	anxious	intiq	people: personality	She's *anxious* to please.
+b2:1303	cautious	ehtiyotkor	people: personality	She's a *cautious* driver.
+b2:1304	furious	gʻazablangan	people: personality	She was *furious* with me.
+b2:1305	jealous	hasadgoʻy	people: personality	She was *jealous* of her sister's success.
+b2:1306	bloody	qonga belangan	body and health	A *bloody* nose.
+b2:1307	guilty	aybdor	crime	He was found *guilty*.
+b2:1308	faulty	nosoz	describing things	The machine is *faulty*.
+b2:1309	misty	tumanli	natural world	It was a *misty* morning.
+b2:1310	greedy	ochkoʻz	people: personality	Don't be so *greedy*!
+b2:1311	icy	sovuq (ohang, nigoh)	people: personality	She gave me an *icy* look.
+b2:1312	biological	biologik	animals	*Biological* weapons.
+b2:1313	abstract	mavhum, abstrakt	arts and media	I like *abstract* art.
+b2:1314	literary	adabiy	arts and media	*Literary* works.
+b2:1315	audience	auditoriya (oʻquvchilar, tomoshabinlar)	arts and media	The film is aimed at a young *audience*.
+b2:1316	cast	aktyorlar tarkibi	arts and media	The *cast* includes famous actors.
+b2:1317	choir	xor	arts and media	She sings in the church *choir*.
+b2:1318	comedian	qiziqchi, komik	arts and media	He's a famous *comedian*.
+b2:1319	dizzy	boshi aylangan	body and health	I feel *dizzy*.
+b2:1320	eyelash	kiprik	body and health	She has long *eyelashes*.
+b2:1321	itch	qichimoq	body and health	My skin *itches*.
+b2:1322	absolute	mutlaq	communication	It was an *absolute* disaster.
+b2:1323	little	kichkina, mitti (taʼkid)	communication	You *little* liar!
+b2:1324	anyhow	baribir	communication	It was raining, but we went *anyhow*.
+b2:1325	anyhow	xullas	communication	*Anyhow*, as I was saying, the meeting has moved to Friday.
+b2:1326	anyhow	har qalay	communication	I'm busy, and *anyhow* I don't want to.
+b2:1327	far	ancha, juda	communication	She's *far* better than me.
+b2:1328	furthermore	bundan tashqari	communication	*Furthermore*, the plan is too expensive.
+b2:1329	hardly	dargumon	communication	You can *hardly* expect me to pay.
+b2:1330	bracket	qavs	communication	Put the dates in *brackets*.
+b2:1331	ban	taqiqlamoq	communication	They *banned* smoking in restaurants.
+b2:1332	legal	huquqiy	crime	*Legal* advice.
+b2:1333	legal	qonuniy	crime	Is it *legal* to park here?
+b2:1334	jury	sud maslahatchilari	crime	The *jury* found him guilty.
+b2:1335	absurd	bemaʼni	describing things	That's an *absurd* idea.
+b2:1336	adequate	yetarli	describing things	We have *adequate* food.
+b2:1337	adequate	qoniqarli	describing things	Her work is *adequate*.
+b2:1338	appropriate	mos, oʻrinli	describing things	Jeans aren't *appropriate* for the interview.
+b2:1339	approximate	taxminiy	describing things	The *approximate* cost is $100.
+b2:1340	average	oʻrtacha, oddiy	describing things	An *average* family.
+b2:1341	bare	yalangʻoch	describing things	She walked on the *bare* floor.
+b2:1342	bizarre	gʻalati	describing things	What a *bizarre* story!
+b2:1343	breathtaking	nafasni rostlaydigan	describing things	The view is *breathtaking*.
+b2:1344	circular	dumaloq	describing things	A *circular* table.
+b2:1345	decent	durustgina	describing things	She earns a *decent* salary.
+b2:1346	deep	yoʻgʻon, past (ovoz)	describing things	He has a *deep* voice.
+b2:1347	delicate	nozik, mayin	describing things	*Delicate* fabrics.
+b2:1348	delicate	moʻrt	describing things	The glass is very *delicate*.
+b2:1349	dense	zich, quyuq	describing things	A *dense* forest.
+b2:1350	distant	olis	describing things	*Distant* mountains.
+b2:1351	entire	butun	describing things	The *entire* family came.
+b2:1352	extreme	oʻta, haddan ziyod	describing things	*Extreme* heat.
+b2:1353	faint	xira, sezilar-sezilmas	describing things	A *faint* smell of smoke.
+b2:1354	FALSE	soxta	describing things	*False* teeth.
+b2:1355	fierce	shiddatli	describing things	*Fierce* winds.
+b2:1356	fine	aʼlo	describing things	*Fine* wine.
+b2:1357	firm	qattiq, zich	describing things	A *firm* bed.
+b2:1358	genuine	asl, chinakam	describing things	Is the painting *genuine*?
+b2:1359	high	yuqori (mavqe)	describing things	She has a *high* position.
+b2:1360	ideal	ideal	describing things	It's the *ideal* place for a holiday.
+b2:1361	inaccurate	noaniq	describing things	The report was *inaccurate*.
+b2:1362	inconvenient	noqulay	describing things	It's an *inconvenient* time.
+b2:1363	inner	ichki	describing things	The *inner* city.
+b2:1364	inside	ichkaridagi	describing things	The *inside* pocket.
+b2:1365	key	asosiy, hal qiluvchi	describing things	She played a *key* role.
+b2:1366	level	tekis, bir sathda	describing things	A *level* surface.
+b2:1367	low	past sifatli	describing things	*Low* quality goods.
+b2:1368	medieval	oʻrta asrlarga oid	describing things	A *medieval* castle.
+b2:1369	mere	bor-yoʻgʻi	describing things	He's a *mere* child.
+b2:1370	middle	oʻrtadagi	describing things	The *middle* child.
+b2:1371	modest	kamtarona	describing things	A *modest* house.
+b2:1372	fine	yaxshi, joyida	describing things	That will do *fine*.
+b2:1373	flat	tekis, yotqizib	describing things	Lie *flat* on your back.
+b2:1374	inside	ichki qism	describing things	The *inside* of the box.
+b2:1375	dairy	sut mahsulotlariga oid	food and drink	*Dairy* products.
+b2:1376	mild	yumshoq (taʼm)	food and drink	A *mild* curry.
+b2:1377	budget	arzon, tejamkor	money	A *budget* airline.
+b2:1378	award	mukofotlamoq, bermoq	money	She was *awarded* a prize.
+b2:1379	damp	zax, nam	natural world	The house is *damp*.
+b2:1380	environmentally friendly	ekologik toza	natural world	*Environmentally friendly* products.
+b2:1381	green	ekologik	natural world	*Green* policies.
+b2:1382	manual	qoʻl mehnatiga oid	people: actions	A *manual* gearbox.
+b2:1383	adapt	moslashmoq	people: actions	She *adapted* to the new school.
+b2:1384	harm	zarar yetkazmoq	people: actions	The chemicals *harm* the environment.
+b2:1385	elegant	nafis, bashang	people: appearance	She looked very *elegant*.
+b2:1386	grown-up	katta, voyaga yetgan	people: appearance	She has *grown-up* children.
+b2:1387	aware	xabardor	people: personality	Are you *aware* of the risks?
+b2:1388	bitter	alamzada	people: personality	She felt *bitter* about losing.
+b2:1389	bitter	ashaddiy, murosasiz	people: personality	*Bitter* enemies.
+b2:1390	bitter	qattiq hafsalasi pir boʻlgan	people: personality	A *bitter* disappointment.
+b2:1391	bold	dadil	people: personality	A *bold* decision.
+b2:1392	bright	zehnli	people: personality	She's a *bright* student.
+b2:1393	bright	quvnoq	people: personality	She was *bright* and cheerful.
+b2:1394	clumsy	qoʻpol, beoʻxshov	people: personality	I'm so *clumsy*!
+b2:1395	content	mamnun	people: personality	She's *content* with her life.
+b2:1396	crazy	jahli chiqqan, quturgan	people: personality	My mum will go *crazy*.
+b2:1397	dear	aziz, qadrdon	people: personality	She's a *dear* friend.
+b2:1398	decent	insofli, odobli	people: personality	He's a *decent* man.
+b2:1399	deep	chuqur (his)	people: personality	*Deep* love.
+b2:1400	desperate	umidsiz	people: personality	She felt *desperate*.
+b2:1401	desperate	oʻta muhtoj	people: personality	They're *desperate* for money.
+b2:1402	down	tushkun	people: personality	She's feeling a bit *down*.
+b2:1403	eager	ishtiyoqmand	people: personality	She's *eager* to learn.
+b2:1404	evil	yovuz	people: personality	An *evil* man.
+b2:1405	expert	usta, mohir	people: personality	*Expert* advice.
+b2:1406	fierce	vahshiy, yirtqich	people: personality	A *fierce* dog.
+b2:1407	fierce	shiddatli, keskin	people: personality	*Fierce* loyalty.
+b2:1408	fond	iliq, yoqimli (xotiralar)	people: personality	*Fond* memories.
+b2:1409	hard	qattiqqoʻl, bagʻritosh	people: personality	He was very *hard* on his children.
+b2:1410	inner	ichki, qalbdagi	people: personality	*Inner* peace.
+b2:1411	loyal	sodiq	people: personality	A *loyal* friend.
+b2:1412	mature	yetuk	people: personality	She's very *mature* for her age.
+b2:1413	mean	xasis	people: personality	Don't be so *mean*!
+b2:1414	mean	yomon, bemehr	people: personality	That was a *mean* thing to say.
+b2:1415	miserable	noxush, ayanchli	people: personality	*Miserable* weather.
+b2:1416	nasty	badjahl	people: personality	He gets *nasty* when he's drunk.
+b2:1417	naughty	shoʻx, quloqsiz	people: personality	You *naughty* boy!
+b2:1418	generously	saxiylik bilan	people: personality	They gave *generously*.
+b2:1419	inside	ichida, koʻnglida	people: personality	*Inside*, I was angry.
+b2:1420	mentally	aqlan, ruhan	people: personality	She's *mentally* ill.
+b2:1421	belief	ishonch	people: personality	It's my *belief* that he's right.
+b2:1422	boost	turtki, koʻtarilish	people: personality	The win was a *boost* for the team.
+b2:1423	idea	fikr, gʻoya	people: personality	The *idea* of going there scares me.
+b2:1424	name	nom, obroʻ	people: personality	She made a *name* for herself.
+b2:1425	move	taʼsirlantirmoq	people: personality	The film *moved* me to tears.
+b2:1426	council	kengash	politics	The city *council* meets on Monday.
+b2:1427	defeat	magʻlubiyat, barbod boʻlish	politics	The team suffered a *defeat*.
+b2:1428	fellow	hamkasb, …dosh (kursdoshlar)	relationships	My *fellow* students.
+b2:1429	household	xonadon, roʻzgʻor	relationships	The average *household* has two cars.
+b2:1430	high-tech	yuqori texnologiyali	technology	*High-tech* equipment.
+b2:1431	hi-tech	yuqori texnologiyali	technology	*Hi-tech* gadgets.
+b2:1432	mechanical	mexanik	technology	*Mechanical* problems.
+b2:1433	in	yetib kelgan (poyezd, samolyot)	travel	The train is *in*.
+b2:1434	gear	uzatma (mashinada)	travel	Change *gear*.
+b2:1435	chief	bosh (lavozim)	work	The *chief* executive.
+b2:1436	manual	jismoniy (mehnat)	work	*Manual* work.
+b2:1437	committee	qoʻmita	work	The *committee* meets weekly.
+b2:1438	crew	brigada, guruh	work	The film *crew*.
+b2:1439	drunk	mast	food and drink	He was *drunk*.
+b2:1440	immoral	axloqsiz	qualities and states	*Immoral* behaviour.
+b2:1441	informal	norasmiy	qualities and states	An *informal* meeting.
+b2:1442	internal	ichki	qualities and states	*Internal* injuries.
+b2:1443	disorganized	yomon tashkil etilgan	qualities and states	The meeting was *disorganized*.
+b2:1444	irregular	nomuntazam	time and numbers	*Irregular* meals.
+b2:1445	breakable	sinadigan, moʻrt	qualities and states	*Breakable* items.
+b2:1446	considerable	salmoqli, ancha	thinking and language	A *considerable* amount of money.
+b2:1447	memorable	esda qolarli	thinking and language	A *memorable* holiday.
+b2:1448	accidental	tasodifiy	qualities and states	An *accidental* death.
+b2:1449	commercial	tijoriy	money	*Commercial* success.
+b2:1450	controversial	bahsli, munozarali	qualities and states	A *controversial* decision.
+b2:1451	conventional	anʼanaviy, odatiy	society and community	*Conventional* methods.
+b2:1452	critical	oʻta muhim	qualities and states	A *critical* moment.
+b2:1453	critical	ogʻir, tang (holat)	qualities and states	He's in a *critical* condition.
+b2:1454	crucial	hal qiluvchi	thinking and language	A *crucial* decision.
+b2:1455	external	tashqi	homes and buildings	The *external* walls.
+b2:1456	external	chetdan kelgan	qualities and states	*External* examiners.
+b2:1457	fatal	halokatli, tuzatib boʻlmas	body and health	A *fatal* mistake.
+b2:1458	functional	amaliy, funksional	qualities and states	*Functional* furniture.
+b2:1459	gradual	asta-sekin	time and numbers	A *gradual* improvement.
+b2:1460	identical	aynan bir xil	time and numbers	*Identical* twins.
+b2:1461	logical	mantiqiy	thinking and language	A *logical* conclusion.
+b2:1462	magical	sehrli, ajoyib	qualities and states	A *magical* evening.
+b2:1463	magical	sehrgarlikka oid	qualities and states	*Magical* powers.
+b2:1464	mathematical	matematik	science	*Mathematical* problems.
+b2:1465	natural	tabiiy, kutilgan	natural world	It's *natural* to feel nervous.
+b2:1466	abandoned	tashlandiq	qualities and states	An *abandoned* house.
+b2:1467	abandoned	tashlab ketilgan	qualities and states	An *abandoned* car.
+b2:1468	armed	qurollangan	crime	*Armed* police.
+b2:1469	balanced	xolis, muvozanatli	qualities and states	A *balanced* report.
+b2:1470	confused	chalkash, tushunarsiz	thinking and language	The instructions were *confused*.
+b2:1471	detailed	batafsil	qualities and states	A *detailed* report.
+b2:1472	divided	boʻlingan	qualities and states	A *divided* country.
+b2:1473	educated	maʼlumotli, oʻqimishli	education	An *educated* woman.
+b2:1474	endangered	yoʻqolib ketish xavfi ostidagi	natural world	*Endangered* species.
+b2:1475	estimated	taxminiy	science	An *estimated* cost of $1 million.
+b2:1476	fixed	belgilangan, qatʼiy	qualities and states	A *fixed* price.
+b2:1477	improved	yaxshilangan	qualities and states	*Improved* results.
+b2:1478	limited	cheklangan	qualities and states	*Limited* resources.
+b2:1479	influence	taʼsir koʻrsatmoq	thinking and language	Parents *influence* their children.
+b2:1480	confident	ishonchi komil	emotions and feelings	I'm *confident* we'll win.
+b2:1481	dependent	qaram, bogʻliq	body and health	Children are *dependent* on their parents.
+b2:1482	independent	mustaqil, xolis	qualities and states	An *independent* report.
+b2:1483	later	keyingi	time and numbers	At a *later* date.
+b2:1484	further	yanada, koʻproq	manner and attitude	*Further* information.
+b2:1485	colourful	rang-barang, gʻaroyib	qualities and states	A *colourful* character.
+b2:1486	doubtful	dargumon	thinking and language	It's *doubtful* that he'll come.
+b2:1487	faithful	sodiq, vafodor	society and community	A *faithful* dog.
+b2:1488	meaningful	ahamiyatli, foydali	thinking and language	*Meaningful* work.
+b2:1489	meaningful	maʼnoli	thinking and language	A *meaningful* look.
+b2:1490	accessible	yetib borsa boʻladigan, qulay	qualities and states	The museum is *accessible* by bus.
+b2:1491	flexible	moslashuvchan	qualities and states	*Flexible* working hours.
+b2:1492	incredible	ishonib boʻlmaydigan	thinking and language	It's *incredible*.
+b2:1493	invisible	koʻrinmas	qualities and states	Germs are *invisible*.
+b2:1494	artistic	ijodkor, sanʼatga layoqatli	arts and media	She's very *artistic*.
+b2:1495	athletic	sportcha, baquvvat	sport and leisure	She's very *athletic*.
+b2:1496	dramatic	keskin, taʼsirli	arts and media	A *dramatic* change.
+b2:1497	exotic	ekzotik	qualities and states	*Exotic* fruit.
+b2:1498	demanding	talabchan, ogʻir	qualities and states	A *demanding* job.
+b2:1499	entertaining	koʻngilochar, qiziqarli	arts and media	An *entertaining* film.
+b2:1500	existing	mavjud	time and numbers	The *existing* system.
+b2:1501	forthcoming	yaqinlashayotgan	time and numbers	*Forthcoming* events.
+b2:1502	leading	yetakchi	work	A *leading* expert.
+b2:1503	living	tirik, hayot	qualities and states	The greatest *living* writer.
+b2:1504	meaning	maʼno, mazmun	thinking and language	Her life has no *meaning*.
+b2:1505	active	faol	qualities and states	She's *active* in politics.
+b2:1506	alternative	muqobil	time and numbers	An *alternative* route.
+b2:1507	alternative	noanʼanaviy	qualities and states	*Alternative* medicine.
+b2:1508	attractive	jozibador, maroqli	qualities and states	An *attractive* offer.
+b2:1509	communicative	soʻzamol; kommunikativ	relationships	*Communicative* skills.
+b2:1510	effective	samarali	qualities and states	An *effective* method.
+b2:1511	exclusive	eksklyuziv, hashamatli	money	An *exclusive* hotel.
+b2:1512	intensive	jadal	qualities and states	An *intensive* course.
+b2:1513	endless	cheksiz	time and numbers	*Endless* meetings.
+b2:1514	hourly	har soatlik	time and numbers	There's an *hourly* bus.
+b2:1515	hourly	soatbay	time and numbers	*Hourly* rate.
+b2:1516	lonely	kimsasiz, ovloq	emotions and feelings	A *lonely* road.
+b2:1517	accidentally	tasodifan	manner and attitude	I *accidentally* deleted the file.
+b2:1518	actively	faol	manner and attitude	She's *actively* involved.
+b2:1519	additionally	qoʻshimcha ravishda	manner and attitude	*Additionally*, there's a fee.
+b2:1520	annually	har yili	time and numbers	The festival is held *annually*.
+b2:1521	appropriately	munosib tarzda	thinking and language	Dress *appropriately*.
+b2:1522	artificially	sunʼiy ravishda	technology	*Artificially* coloured.
+b2:1523	automatically	beixtiyor	technology	I *automatically* said yes.
+b2:1524	basically	aslida, oddiy qilib aytganda	manner and attitude	*Basically*, it's a good idea.
+b2:1525	casually	bemalol, betakalluf	manner and attitude	She was *casually* dressed.
+b2:1526	comfortably	qulay	manner and attitude	She lives *comfortably*.
+b2:1527	considerably	ancha, sezilarli	thinking and language	Prices have risen *considerably*.
+b2:1528	constantly	doimo, tinimsiz	time and numbers	He's *constantly* complaining.
+b2:1529	continuously	uzluksiz	manner and attitude	It rained *continuously*.
+b2:1530	conveniently	qulay tarzda	manner and attitude	The hotel is *conveniently* located.
+b2:1531	critically	tanqidiy; ogʻir	manner and attitude	She's *critically* ill.
+b2:1532	culturally	madaniy jihatdan	society and community	*Culturally* diverse.
+b2:1533	curiously	gʻalati tarzda	manner and attitude	*Curiously*, nobody noticed.
+b2:1534	currently	hozirda	time and numbers	She's *currently* working in Paris.
+b2:1535	deliberately	ataylab	manner and attitude	He *deliberately* lied.
+b2:1536	directly	toʻgʻridan-toʻgʻri, ochiq	thinking and language	He spoke *directly*.
+b2:1537	dramatically	keskin	arts and media	Prices rose *dramatically*.
+b2:1538	effectively	samarali	manner and attitude	The drug works *effectively*.
+b2:1539	efficiently	unumli	manner and attitude	She works *efficiently*.
+b2:1540	equally	bir xilda	manner and attitude	Treat everyone *equally*.
+b2:1541	especially	maxsus (… uchun)	quantity and degree	I bought it *especially* for you.
+b2:1542	essentially	mohiyatan	thinking and language	*Essentially*, they agree.
+b2:1543	eventually	oxir-oqibat	time and numbers	He *eventually* found a job.
+b2:1544	fairly	adolatli	quantity and degree	Treat people *fairly*.
+b2:1545	finely	mayda; nozik	manner and attitude	*Finely* chopped onions.
+b2:1546	firmly	qatʼiy	manner and attitude	I *firmly* believe it.
+b2:1547	firmly	mahkam	manner and attitude	Hold it *firmly*.
+b2:1548	freely	erkin	manner and attitude	Speak *freely*.
+b2:1549	gradually	asta-sekin	manner and attitude	Things *gradually* improved.
+b2:1550	highly	yuqori darajada, juda	quantity and degree	*Highly* successful.
+b2:1551	ideally	mukammal	thinking and language	*Ideally* suited.
+b2:1552	ideally	eng yaxshi holatda	thinking and language	*Ideally*, we should leave early.
+b2:1553	importantly	muhimi	thinking and language	More *importantly*, she's honest.
+b2:1554	increasingly	tobora	quantity and degree	It's *increasingly* difficult.
+b2:1555	independently	mustaqil ravishda	manner and attitude	They work *independently*.
+b2:1556	initially	dastlab	time and numbers	*Initially*, I didn't like it.
+b2:1557	innocently	begʻubor	crime	"What did I do?" he asked *innocently*.
+b2:1558	instantly	bir zumda	manner and attitude	She recognized him *instantly*.
+b2:1559	lastly	va nihoyat	manner and attitude	*Lastly*, I'd like to thank you.
+b2:1560	literally	soʻzma-soʻz, tom maʼnoda	manner and attitude	There were *literally* thousands of people.
+b2:1561	morally	axloqan	manner and attitude	*Morally* wrong.
+b2:1562	narrowly	arang, oz farq bilan	manner and attitude	She *narrowly* missed the bus.
+b2:1563	naturally	tabiiyki	manner and attitude	*Naturally*, she was upset.
+b2:1564	naturally	tabiiy ravishda	manner and attitude	Behave *naturally*.
+b2:1565	ambitious	ulkan, dadil (reja)	qualities and states	An *ambitious* plan.
+b2:1566	continuous	davomli (zamon)	qualities and states	The present *continuous*.
+b2:1567	continuous	uzluksiz	qualities and states	*Continuous* rain.
+b2:1568	mysterious	sirli	qualities and states	A *mysterious* stranger.
+b2:1569	bossy	buyruqboz	work	She's very *bossy*.
+b2:1570	cheeky	surbet	body and health	Don't be *cheeky*!
+b2:1571	lazy	bemalol, hordiqli	work	A *lazy* afternoon.
+b2:1572	muddy	loyli	natural world	*Muddy* boots.
+b2:1573	abstract	mavhum	qualities and states	*Abstract* ideas.
+b2:1574	actual	haqiqiy, amaldagi	thinking and language	The *actual* cost was higher.
+b2:1575	apparent /əˈpær.ənt/	ayon, koʻrinib turgan	qualities and states	It was *apparent* that she was lying.
+b2:1576	awkward	noqulay, mushkul	qualities and states	An *awkward* question.
+b2:1577	bad	aynigan, buzilgan	qualities and states	The milk has gone *bad*.
+b2:1578	bare	yalangʻoch	qualities and states	*Bare* feet.
+b2:1579	bitter	izgʻirin	body and health	A *bitter* wind.
+b2:1580	casual	tasodifiy, rejalashtirilmagan	qualities and states	A *casual* meeting.
+b2:1581	chief	eng muhim	work	The *chief* problem is money.
+b2:1582	close	yaqin	relationships	*Close* friends.
+b2:1583	complex	murakkab	qualities and states	A *complex* problem.
+b2:1584	compulsory	majburiy	qualities and states	English is *compulsory*.
+b2:1585	constant	doimiy, tinimsiz	time and numbers	*Constant* noise.
+b2:1586	contemporary	zamonaviy, hozirgi	time and numbers	*Contemporary* art.
+b2:1587	current	joriy	time and numbers	*Current* prices.
+b2:1588	dead	ishlamayotgan, quvvati tugagan	body and health	The battery is *dead*.
+b2:1589	deadly	oʻldiradigan	crime	A *deadly* disease.
+b2:1590	definite	aniq, qatʼiy	thinking and language	A *definite* answer.
+b2:1591	deliberate	qasddan qilingan	thinking and language	A *deliberate* lie.
+b2:1592	direct	bevosita	qualities and states	A *direct* flight.
+b2:1593	diverse	xilma-xil	society and community	A *diverse* population.
+b2:1594	eastern	sharqona	qualities and states	*Eastern* religions.
+b2:1595	equal	teng huquqli	qualities and states	Men and women are *equal*.
+b2:1596	expected	kutilgan	qualities and states	The *expected* result.
+b2:1597	extreme	oʻta jiddiy	qualities and states	*Extreme* views.
+b2:1598	far	uzoq, olis	qualities and states	The *far* side of the river.
+b2:1599	firm	qatʼiy	work	A *firm* date.
+b2:1600	flat	damsiz (gʻildirak)	homes and buildings	I've got a *flat* tyre.
+b2:1601	foreign	tashqi (siyosat)	politics	*Foreign* languages.
+b2:1602	formal	rasmiy	qualities and states	A *formal* letter.
+b2:1603	fortunate	omadli, baxtli	qualities and states	I was *fortunate* to have good teachers.
+b2:1604	free	erkin, cheklanmagan	money	You're *free* to leave.
+b2:1605	free	ozod	crime	The prisoners are now *free*.
+b2:1606	free	boʻsh	money	Is this seat *free*?
+b2:1607	fresh	yangi, yaqinda boʻlgan	time and numbers	*Fresh* news.
+b2:1608	general	umumiy	qualities and states	The *general* public.
+b2:1609	general	umumiy, keng	qualities and states	*General* knowledge.
+b2:1610	glad	bajonidil	emotions and feelings	I'd be *glad* to help.
+b2:1611	golden	oltin (imkoniyat, davr)	natural world	A *golden* opportunity.
+b2:1612	great	buyuk	qualities and states	A *great* leader.
+b2:1613	grey	bulutli, tund	qualities and states	A *grey* day.
+b2:1614	hard-working	mehnatkash	work	She's very *hard-working*.
+b2:1615	hidden	yashirin	qualities and states	*Hidden* costs.
+b2:1616	immediate	darhol boʻladigan	time and numbers	An *immediate* reply.
+b2:1617	immediate	eng yaqin, birinchi galdagi	time and numbers	Our *immediate* problem is money.
+b2:1618	initial	dastlabki	qualities and states	The *initial* results.
+b2:1619	instant	bir zumdagi	time and numbers	*Instant* coffee.
+b2:1620	intransitive	oʻtimsiz (feʼl)	qualities and states	"Sleep" is an *intransitive* verb.
+b2:1621	joint	qoʻshma	qualities and states	A *joint* account.
+b2:1622	junior	kichik (lavozim)	time and numbers	A *junior* doctor.
+b2:1623	junior	oʻsmirlar	time and numbers	*Junior* school.
+b2:1624	known	maʼlum	thinking and language	A *known* criminal.
+b2:1625	last-minute	soʻnggi daqiqadagi	time and numbers	A *last-minute* change.
+b2:1626	latter	keyingisi (ikki narsadan)	time and numbers	Of the two options, I prefer the *latter*.
+b2:1627	little	qisqa	time and numbers	A *little* while.
+b2:1628	long-distance	uzoq masofali	qualities and states	A *long-distance* call.
+b2:1629	long-term	uzoq muddatli	time and numbers	*Long-term* plans.
+b2:1630	loose	boʻsh, mahkamlanmagan	qualities and states	A *loose* tooth.
+b2:1631	low	past (ovoz)	qualities and states	She has a *low* voice.
+b2:1632	major	yirik, asosiy	qualities and states	A *major* problem.
+b2:1633	minor	kichik, ikkinchi darajali	qualities and states	A *minor* injury.
+b2:1634	moral	axloqiy	qualities and states	*Moral* values.
+b2:1635	naked	yalangʻoch	qualities and states	He was *naked*.
+b2:1636	nationwide	butun mamlakat boʻylab	natural world	A *nationwide* survey.
+b2:1637	native	ona, tugʻilgan	society and community	Her *native* country.
+b2:1638	native	tub joyli	society and community	*Native* Americans.
+b2:1639	about	u yoq-bu yoqqa	manner and attitude	Children ran *about*.
+b2:1640	ahead	oldinda (ochkolar boʻyicha)	time and numbers	We're two goals *ahead*.
+b2:1641	alike	bir xil, oʻxshash	manner and attitude	The twins dress *alike*.
+b2:1642	alike	birdek	time and numbers	Young and old *alike*.
+b2:1643	altogether	butunlay	manner and attitude	I'm not *altogether* sure.
+b2:1644	altogether	umuman	manner and attitude	*Altogether*, it was a good day.
+b2:1645	always	doim, nuqul	time and numbers	She's *always* losing her keys.
+b2:1646	apart	alohida, ajralib	relationships	They live *apart*.
+b2:1647	apart	qismlarga	manner and attitude	The car fell *apart*.
+b2:1648	aside	bir chetga	manner and attitude	Step *aside*.
+b2:1649	aside	zaxiraga	manner and attitude	Put some money *aside*.
+b2:1650	away	asta-sekin (yoʻqolib)	travel	The music faded *away*.
+b2:1651	back	avvalgi holiga	manner and attitude	Put it *back* on the shelf.
+b2:1652	back	ilgari, oʻtmishda	manner and attitude	It happened *back* in 1990.
+b2:1653	back	orqaroqqa, nariroq	travel	Stand *back*.
+b2:1654	elsewhere	boshqa joyda	manner and attitude	Let's go *elsewhere*.
+b2:1655	forever	juda uzoq	time and numbers	It takes *forever* to get there.
+b2:1656	forward	kelajakka	time and numbers	Look *forward*.
+b2:1657	free	erkin, bemalol	money	Animals run *free*.
+b2:1658	genuinely	chin dildan	manner and attitude	She was *genuinely* sorry.
+b2:1659	here	shu oʻrinda	time and numbers	*Here*, I'd like to stop.
+b2:1660	in	topshirilgan, kelib tushgan	manner and attitude	Get your application *in*.
+b2:1661	last	oxirida, eng soʻng	time and numbers	She came *last*.
+b2:1662	late	oxirlarida	time and numbers	*Late* in the evening.
+b2:1663	nationwide	butun mamlakat boʻylab	manner and attitude	They sell it *nationwide*.
+b2:1664	near	yaqin (vaqt)	manner and attitude	Christmas is drawing *near*.
+b2:1665	background	vaziyat, shart-sharoit	thinking and language	The political *background*.
+b2:1666	balance	muvozanat	qualities and states	The *balance* between work and life.
+b2:1667	character	oʻziga xoslik	arts and media	The house has a lot of *character*.
+b2:1668	circumstance	holat, sharoit	qualities and states	In these *circumstances*, I'd leave.
+b2:1669	cost	badal	money	She succeeded, but at great *cost*.
+b2:1670	end	yakun, barham	time and numbers	The war came to an *end*.
+b2:1671	enemy	dushman	people and roles	The *enemy* attacked at dawn.
+b2:1672	escape	oʻzini chalgʻitish	travel	Reading is my *escape*.
+b2:1673	fall	yiqilish	events and activities	She had a bad *fall*.
+b2:1674	fire brigade	oʻt oʻchirish xizmati	society and community	Call the *fire brigade*!
+b2:1675	growth	oʻsish	change and processes	Economic *growth*.
+b2:1676	headquarters	bosh qarorgoh	work	The company's *headquarters* is in London.
+b2:1677	impact	taʼsir	events and activities	The *impact* of the new law.
+b2:1678	ingredient	omil	food and drink	Hard work is a key *ingredient* of success.
+b2:1679	lifetime	butun umr	time and numbers	In my *lifetime*.
+b2:1680	luxury	hasham, zeb	money	A hot bath is a *luxury*.
+b2:1681	affect	taʼsir qilmoq (hissiyotga)	emotions and feelings	The news *affected* her deeply.
+b2:1682	charge	ayblov qoʻymoq	crime	He was *charged* with murder.
+b2:1683	compose	tashkil topmoq	arts and media	The team is *composed* of five players.
+b2:1684	correct	tuzatmoq (xatoni)	change and processes	The teacher *corrected* my essay.
+b2:1685	correct	toʻgʻrilamoq	change and processes	Glasses *correct* poor eyesight.
+b2:1686	drown	choʻkib oʻlmoq	natural world	He *drowned* in the river.
+b2:1687	educate	taʼlim bermoq	education	She was *educated* in London.
+b2:1688	elect	saylamoq	politics	She was *elected* president.
+b2:1689	entitle	huquq bermoq	communication	You're *entitled* to a refund.
+b2:1690	establish	taʼsis etmoq	thinking and language	The company was *established* in 1900.
+b2:1691	form	hosil boʻlmoq	society and community	Ice *formed* on the windows.
+b2:1692	hire	yollamoq	work	They *hired* a new manager.
+b2:1693	hit	qattiq taʼsir qilmoq	everyday actions	The storm *hit* the coast.
+b2:1694	military	harbiy	qualities and states	*Military* service.
+b2:1695	navy	harbiy dengiz floti	travel	He joined the *navy*.
+b2:1696	position	lavozim	work	She has a senior *position*.
+b2:1697	state	bayon etmoq	communication	*State* your name.
+b2:1698	rubbish	bemaʼnilik, sifatsiz narsa	describing things	The film was *rubbish*.
+b2:1699	obtain	olmoq, qoʻlga kiritmoq	people: actions	She *obtained* a visa.
+b2:1700	perform	bajarmoq	people: actions	The doctor *performed* the operation.
+b2:1701	seek	izlamoq, intilmoq	people: actions	They're *seeking* new staff.
+b2:1702	purchase	xarid qilingan narsa	shopping	She was pleased with her *purchase*.
+b2:1703	receipt	qabul qilib olish	money	On *receipt* of the payment.
+b2:1704	purchase	xarid	money	The *purchase* of the house.
+b2:1705	purchase	sotib olmoq	money	You can *purchase* tickets online.
+b2:1706	regret	afsus bilan bildirmoq	emotions and feelings	We *regret* to inform you.
+b2:1707	plus	afzallik, plyus	money	The location is a big *plus*.
+b2:1708	soul	jon, kishi	people and roles	Not a *soul* was there.
+b2:1709	unhappiness	baxtsizlik	people: personality	Her *unhappiness* was clear.
+b2:1710	rewrite	qayta yozmoq	communication	*Rewrite* this paragraph.
+b2:1711	rearrange	qayta tartiblamoq	people: actions	*Rearrange* the furniture.
+b2:1712	rebuild	qayta tiklamoq	people: actions	She *rebuilt* her life.
+b2:1713	repay	javob qaytarmoq (yaxshilikka)	people: actions	How can I *repay* you?
+b2:1714	undo	yechmoq	people: actions	*Undo* your seat belt.
+b2:1715	unlock	qulfini ochmoq	people: actions	*Unlock* the door.
+b2:1716	untie	tugunni yechmoq	people: actions	*Untie* the rope.
+b2:1717	undo	bekor qilmoq (harakatni)	technology	*Undo* the last change.
+b2:1718	potential	salohiyat	people: personality	She has great *potential*.
+b2:1719	reference	havola	communication	Make a *reference* to the book.
+b2:1720	patience	sabr	people: personality	You need *patience*.
+b2:1721	self-confidence	oʻziga ishonch	people: personality	She lacks *self-confidence*.
+b2:1722	preference	afzal koʻrish	people: personality	Do you have a *preference*?
+b2:1723	presenter	boshlovchi	arts and media	She is a TV *presenter*.
+b2:1724	viewer	tomoshabin	arts and media	Millions of *viewers* watched.
+b2:1725	offender	huquqbuzar	crime	Young *offenders*.
+b2:1726	smoker	chekuvchi	people: actions	He's a heavy *smoker*.
+b2:1727	supplier	yetkazib beruvchi	shopping	Our main *supplier*.
+b2:1728	officer	ofitser	work	An army *officer*.
+b2:1729	plumber	santexnik	work	Call a *plumber*.
+b2:1730	researcher	tadqiqotchi	work	She's a medical *researcher*.
+b2:1731	writing	yozma asar, ijod	communication	Her *writings* on history.
+b2:1732	understanding	hamdardlik, tushunish	people: personality	Thank you for your *understanding*.
+b2:1733	programming	dasturlash	technology	Computer *programming*.
+b2:1734	recording	yozib olish	technology	The *recording* of the album took months.
+b2:1735	trekking	piyoda sayohat	travel	We went *trekking* in Nepal.
+b2:1736	publication	nashr	arts and media	A new *publication*.
+b2:1737	publication	chop etish	arts and media	The *publication* of her book.
+b2:1738	production	ishlab chiqarish (film)	arts and media	A film *production*.
+b2:1739	promotion	reklama aksiyasi	arts and media	A sales *promotion*.
+b2:1740	reaction	nojoʻya taʼsir	body and health	She had an allergic *reaction*.
+b2:1741	sensation	sezgi	body and health	A burning *sensation*.
+b2:1742	recommendation	tavsiya	communication	On the doctor's *recommendation*.
+b2:1743	objection	eʼtiroz	communication	Do you have any *objections*?
+b2:1744	prediction	bashorat	communication	Make a *prediction*.
+b2:1745	recession	iqtisodiy tanazzul	money	The country is in *recession*.
+b2:1746	prevention	oldini olish	people: actions	*Prevention* is better than cure.
+b2:1747	reaction	munosabat, reaksiya	people: personality	What was her *reaction*?
+b2:1748	satisfaction	qoniqish	people: personality	She gets *satisfaction* from her job.
+b2:1749	tension	asabiy taranglik	people: personality	*Tension* filled the room.
+b2:1750	obsession	vasvasa, mukkasidan ketish	people: personality	She has an *obsession* with cleanliness.
+b2:1751	reputation	obroʻ	people: personality	The hotel has a good *reputation*.
+b2:1752	temptation	vasvasa, nafs	people: personality	Resist the *temptation*.
+b2:1753	sensation	shov-shuv	people: personality	The film caused a *sensation*.
+b2:1754	revolution	inqilob	politics	The French *Revolution*.
+b2:1755	separation	ajralib yashash	relationships	A trial *separation*.
+b2:1756	tension	keskinlik	relationships	*Tension* between the two countries.
+b2:1757	recreation	hordiq, dam olish	shopping	*Recreation* facilities.
+b2:1758	promotion	lavozim koʻtarilishi	work	She got a *promotion*.
+b2:1759	racism	irqchilik	people: personality	*Racism* is a crime.
+b2:1760	specialist	mutaxassis	people: personality	She's a heart *specialist*.
+b2:1761	quantity	katta miqdor	describing things	She buys food in *quantity*.
+b2:1762	personality	taniqli shaxs	people: personality	A TV *personality*.
+b2:1763	quality	fazilat, xislat	people: personality	She has many good *qualities*.
+b2:1764	personality	shaxsiyat, feʼl-atvor	people: personality	She has a strong *personality*.
+b2:1765	priority	ustuvorlik	people: personality	Safety is our top *priority*.
+b2:1766	responsibility	masʼuliyat	work	It's your *responsibility*.
+b2:1767	organize	tartibga solmoq	people: actions	She's good at *organizing*.
+b2:1768	socialize	ulfatchilik qilmoq	relationships	She loves to *socialize*.
+b2:1769	treatment	davolash	body and health	She's receiving *treatment* for cancer.
+b2:1770	statement	bayonot	communication	He made a *statement* to the press.
+b2:1771	punishment	jazo	crime	The *punishment* was too harsh.
+b2:1772	payment	toʻlov	money	Monthly *payments*.
+b2:1773	retirement	nafaqaga chiqish	work	She's taking early *retirement*.
+b2:1774	retirement	nafaqa davri	work	Enjoy your *retirement*.
+b2:1775	sickness	kasallik; koʻngil aynishi	body and health	Travel *sickness*.
+b2:1776	softness	yumshoqlik	describing things	The *softness* of her skin.
+b2:1777	politeness	odob	people: personality	Thank you for your *politeness*.
+b2:1778	sadness	gʻamginlik	people: personality	I felt great *sadness*.
+b2:1779	tiredness	charchoq	people: personality	*Tiredness* causes accidents.
+b2:1780	willingness	tayyorlik, xohish	people: personality	Her *willingness* to help.
+b2:1781	sponsor	homiy	money	The team needs a *sponsor*.
+b2:1782	sponsor	homiylik qilmoq	money	A bank *sponsors* the event.
+b2:1783	operator	operator (kompaniya)	work	A tour *operator*.
+b2:1784	partnership	sheriklik	relationships	A business *partnership*.
+b2:1785	terrorism	terrorizm	crime	The fight against *terrorism*.
+b2:1786	terrorist	terrorchi	crime	*Terrorists* attacked the city.
+b2:1787	owl	boyqush	animals	An *owl* hooted in the night.
+b2:1788	paw	panja	animals	The dog hurt its *paw*.
+b2:1789	polar bear	oq ayiq	animals	*Polar bears* live in the Arctic.
+b2:1790	seal	tyulen	animals	*Seals* swam near the boat.
+b2:1791	species	tur (biologik)	animals	An endangered *species*.
+b2:1792	swan	oqqush	animals	*Swans* on the lake.
+b2:1793	tail	dum	animals	The dog wagged its *tail*.
+b2:1794	trap	tuzoq	animals	Set a *trap* for the mouse.
+b2:1795	wasp	ari	animals	A *wasp* stung me.
+b2:1796	wolf	boʻri	animals	*Wolves* hunt in packs.
+b2:1797	worm	chuvalchang	animals	Birds eat *worms*.
+b2:1798	zebra	zebra	animals	*Zebras* have black and white stripes.
+b2:1799	territory	hudud (oʻziniki)	animals	The dog guards its *territory*.
+b2:1800	picture	tasvir (ekranda)	arts and media	The *picture* on the TV is bad.
+b2:1801	piece	asar	arts and media	A *piece* of music.
+b2:1802	portrait	portret	arts and media	She painted a *portrait* of her mother.
+b2:1803	script	ssenariy	arts and media	He wrote the *script* for the film.
+b2:1804	series	turkum (kitoblar)	arts and media	A *series* of books.
+b2:1805	set	dekoratsiya, suratga olish maydoni	arts and media	The actors are on the *set*.
+b2:1806	shot	kadr	arts and media	The opening *shot* of the film.
+b2:1807	show	koʻrgazma	arts and media	A flower *show*.
+b2:1808	solo	yakkaxon ijro	arts and media	She sang a *solo*.
+b2:1809	soundtrack	film musiqasi	arts and media	The film has a great *soundtrack*.
+b2:1810	string	tor	arts and media	The guitar has six *strings*.
+b2:1811	tabloid	sariq matbuot gazetasi	arts and media	The *tabloids* love scandal.
+b2:1812	track	trek, kuy	arts and media	The album has twelve *tracks*.
+b2:1813	verse	bayt, band	arts and media	The first *verse*.
+b2:1814	whistle	hushtak	arts and media	The referee blew his *whistle*.
+b2:1815	work	asar	arts and media	The *works* of Shakespeare.
+b2:1816	publicity	oshkoralik, reklama	arts and media	The film got a lot of *publicity*.
+b2:1817	rhythm	ritm	arts and media	The music has a strong *rhythm*.
+b2:1818	present	taqdim etmoq, olib bormoq	arts and media	The theatre *presents* "Hamlet".
+b2:1819	print	chop etmoq	arts and media	They *printed* 10,000 copies.
+b2:1820	print	bosib chiqarmoq	arts and media	The newspaper *printed* the story.
+b2:1821	promote	targʻib qilmoq	arts and media	She's *promoting* her new book.
+b2:1822	remedy	davo, shifo	body and health	A *remedy* for headaches.
+b2:1823	rib	qovurgʻa	body and health	He broke a *rib*.
+b2:1824	scar	chandiq	body and health	He has a *scar* on his face.
+b2:1825	sense	sezgi aʼzosi	body and health	She has a good *sense* of direction.
+b2:1826	skeleton	skelet	body and health	The human *skeleton*.
+b2:1827	spot	husnbuzar	body and health	She has *spots* on her face.
+b2:1828	stroke	insult	body and health	He had a *stroke*.
+b2:1829	symptom	alomat	body and health	What are your *symptoms*?
+b2:1830	thigh	son	body and health	He hurt his *thigh*.
+b2:1831	toenail	oyoq tirnogʻi	body and health	She painted her *toenails*.
+b2:1832	virus	virus	body and health	The *virus* spreads quickly.
+b2:1833	waist	bel	body and health	She has a small *waist*.
+b2:1834	wound	yara	body and health	He had a *wound* on his arm.
+b2:1835	wrist	bilak	body and health	She broke her *wrist*.
+b2:1836	X-ray	rentgen	body and health	She had an *X-ray*.
+b2:1837	smell	hid bilish	body and health	Dogs have a good sense of *smell*.
+b2:1838	surgery	jarrohlik	body and health	She had *surgery* on her knee.
+b2:1839	sweat	ter	body and health	*Sweat* ran down his face.
+b2:1840	touch	tuygʻu, teginish sezgisi	body and health	The sense of *touch*.
+b2:1841	welfare	farovonlik	body and health	Animal *welfare*.
+b2:1842	poison	zahar	body and health	*Poison* killed the rats.
+b2:1843	therapy	terapiya, muolaja	body and health	She's having *therapy*.
+b2:1844	sweat	terlamoq	body and health	I was *sweating* in the heat.
+b2:1845	treat	davolamoq	body and health	The doctor *treated* her for flu.
+b2:1846	zip	zamok (kiyimda)	clothes	Do up your *zip*.
+b2:1847	pyjamas	pijama	clothes	He wore blue *pyjamas*.
+b2:1848	order	buyruq	communication	The soldiers obeyed the *order*.
+b2:1849	outline	qisqacha reja	communication	Give me an *outline* of the plan.
+b2:1850	profile	tavsifnoma	communication	A *profile* of the singer.
+b2:1851	proposal	taklif, loyiha	communication	The *proposal* was rejected.
+b2:1852	quarrel	janjal	communication	They had a *quarrel*.
+b2:1853	query	savol, soʻrov	communication	Do you have any *queries*?
+b2:1854	remark	mulohaza, luqma	communication	He made a rude *remark*.
+b2:1855	row	shovqinli janjal	communication	They had a *row* about money.
+b2:1856	semicolon	nuqtali vergul	communication	Use a *semicolon* here.
+b2:1857	sense	maʼno	communication	The word has several *senses*.
+b2:1858	sign	belgi	communication	The plus *sign*.
+b2:1859	signal	signal, ishora	communication	She gave the *signal* to start.
+b2:1860	slash	qiya chiziq	communication	Use a *slash* between the words.
+b2:1861	speech	nutq	communication	She gave a *speech*.
+b2:1862	summary	xulosa, qisqacha mazmun	communication	Write a *summary*.
+b2:1863	survey	soʻrovnoma	communication	A *survey* of 1,000 people.
+b2:1864	syllable	boʻgʻin	communication	"Water" has two *syllables*.
+b2:1865	symbol	ramz	communication	The dove is a *symbol* of peace.
+b2:1866	tale	ertak, hikoya	communication	A *tale* of love.
+b2:1867	talk	maʼruza	communication	She gave a *talk* on climate.
+b2:1868	term	atama	communication	A medical *term*.
+b2:1869	theme	mavzu	communication	The *theme* of the book is love.
+b2:1870	threat	tahdid	communication	He made *threats* against her.
+b2:1871	update	yangilanish	communication	Give me an *update*.
+b2:1872	use	qoʻllanish (soʻz)	communication	This word has many *uses*.
+b2:1873	yell	baqiriq	communication	She gave a *yell*.
+b2:1874	pressure	bosim	communication	They put *pressure* on him to resign.
+b2:1875	support	qoʻllab-quvvatlash	communication	There's strong *support* for the plan.
+b2:1876	protest	norozilik	communication	There were *protests* in the streets.
+b2:1877	record	qayd, yozuv	communication	Keep a *record* of your spending.
+b2:1878	response	javob	communication	I got no *response*.
+b2:1879	rumour	mish-mish	communication	There's a *rumour* that he's leaving.
+b2:1880	stress	urgʻu	communication	The *stress* is on the first syllable.
+b2:1881	tone	ohang	communication	Don't speak to me in that *tone*.
+b2:1882	terms	shartlar	communication	The *terms* of the contract.
+b2:1883	thanks	minnatdorchilik	communication	Many *thanks*.
+b2:1884	object	eʼtiroz bildirmoq	communication	I *object* to smoking.
+b2:1885	quarrel	janjallashmoq	communication	They *quarrel* all the time.
+b2:1886	respond	javob qaytarmoq	communication	She didn't *respond*.
+b2:1887	swear	soʻkinmoq	communication	Don't *swear*!
+b2:1888	talk	muhokama qilmoq	communication	We need to *talk*.
+b2:1889	talk	maʼruza qilmoq	communication	She *talked* about climate change.
+b2:1890	oppose	qarshi chiqmoq	communication	Many people *oppose* the plan.
+b2:1891	order	buyurmoq	communication	He *ordered* them to leave.
+b2:1892	outline	qisqacha bayon etmoq	communication	*Outline* your plan.
+b2:1893	persuade	ishontirmoq	communication	She *persuaded* me that she was right.
+b2:1894	praise	maqtamoq	communication	The teacher *praised* her work.
+b2:1895	propose	taklif kiritmoq	communication	She *proposed* a new plan.
+b2:1896	reach	bogʻlana olmoq (telefonda)	communication	I couldn't *reach* her by phone.
+b2:1897	recommend	maslahat bermoq	communication	I *recommend* that you rest.
+b2:1898	reject	rad etmoq	communication	She *rejected* the offer.
+b2:1899	remark	mulohaza bildirmoq	communication	She *remarked* that it was cold.
+b2:1900	represent	ramzi boʻlmoq	communication	The dove *represents* peace.
+b2:1901	reveal	oshkor qilmoq	communication	She *revealed* her secret.
+b2:1902	settle	hal qilmoq	communication	They *settled* the argument.
+b2:1903	show	namoyon qilmoq	communication	She *showed* her anger.
+b2:1904	specify	aniq koʻrsatmoq	communication	Please *specify* the size.
+b2:1905	stress	taʼkidlamoq	communication	She *stressed* the importance of exercise.
+b2:1906	stress	urgʻu bermoq	communication	*Stress* the second syllable.
+b2:1907	support	yoqlamoq	communication	I *support* the plan.
+b2:1908	tell	bilib olmoq, fahmlamoq	communication	I can *tell* she's tired.
+b2:1909	threaten	tahdid qilmoq	communication	He *threatened* to kill her.
+b2:1910	underline	alohida taʼkidlamoq	communication	The report *underlines* the need for change.
+b2:1911	welcome	olqishlamoq (gʻoyani)	communication	We *welcome* your comments.
+b2:1912	protest	norozilik bildirmoq	communication	They *protested* against the war.
+b2:1913	spread	tarqatmoq, tarqalmoq	communication	News *spread* quickly.
+b2:1914	swear	qasam ichmoq	communication	I *swear* I didn't do it.
+b2:1915	tease	masxara qilmoq, jigʻiga tegmoq	communication	They *teased* him about his hair.
+b2:1916	whisper	pichirlamoq	communication	She *whispered* in my ear.
+b2:1917	yell	baqirmoq	communication	He *yelled* at me.
+b2:1918	offence	huquqbuzarlik	crime	A serious *offence*.
+b2:1919	penalty	jarima, jazo	crime	The *penalty* for theft.
+b2:1920	sentence	hukm	crime	He got a ten-year *sentence*.
+b2:1921	suspect	gumondor	crime	The police arrested a *suspect*.
+b2:1922	witness	guvoh	crime	A *witness* saw the crime.
+b2:1923	trial	sud jarayoni	crime	The *trial* lasted a month.
+b2:1924	suspect	gumon qilmoq	crime	Police *suspect* him of murder.
+b2:1925	percentage	foiz, ulush	describing things	What *percentage* of students passed?
+b2:1926	pint	pinta (0,57 l)	describing things	A *pint* of milk.
+b2:1927	pound	funt (454 g)	describing things	A *pound* of apples.
+b2:1928	ring	halqa	describing things	Sit in a *ring*.
+b2:1929	roll	oʻram	describing things	A *roll* of paper.
+b2:1930	sample	namuna	describing things	A blood *sample*.
+b2:1931	scale	shkala	describing things	On a *scale* of 1 to 10.
+b2:1932	shade	tus	describing things	A *shade* of blue.
+b2:1933	shortage	taqchillik	describing things	A *shortage* of water.
+b2:1934	ton	tonna	describing things	It weighs a *ton*.
+b2:1935	triangle	uchburchak	describing things	Draw a *triangle*.
+b2:1936	volume	hajm	describing things	The *volume* of traffic.
+b2:1937	weight	ogʻirlik	describing things	What's your *weight*?
+b2:1938	scale	oʻlchov darajasi	describing things	The *scale* of the problem is huge.
+b2:1939	width	kenglik, en	describing things	The *width* of the road.
+b2:1940	scale	koʻlam, masshtab	describing things	A model on a *scale* of 1:100.
+b2:1941	nursery	bolalar bogʻchasi	education	Her son goes to *nursery*.
+b2:1942	pass	oʻtish bahosi	education	She got a *pass* in maths.
+b2:1943	seminar	seminar	education	She attended a *seminar*.
+b2:1944	philosophy	falsafa	education	She studies *philosophy*.
+b2:1945	study	oʻrganmoq, tadqiq qilmoq	education	She *studied* the map.
+b2:1946	pancake	quymoq	food and drink	We had *pancakes* for breakfast.
+b2:1947	portion	porsiya	food and drink	A large *portion* of chips.
+b2:1948	prawn	krevetka	food and drink	*Prawn* curry.
+b2:1949	teaspoon	choy qoshiq	food and drink	A *teaspoon* of sugar.
+b2:1950	tin	tunuka quti	food and drink	A biscuit *tin*.
+b2:1951	tray	patnis	food and drink	She carried the cups on a *tray*.
+b2:1952	service	xizmat haqi	food and drink	Is *service* included?
+b2:1953	vinegar	sirka	food and drink	Add some *vinegar*.
+b2:1954	pudding	puding, shirinlik	food and drink	What's for *pudding*?
+b2:1955	passage	oʻtish yoʻlagi	homes and buildings	A narrow *passage*.
+b2:1956	resident	turgʻun, yashovchi	homes and buildings	The *residents* complained.
+b2:1957	shed	ombor, bostirma	homes and buildings	Tools are in the *shed*.
+b2:1958	shelter	boshpana	homes and buildings	A bus *shelter*.
+b2:1959	stool	kursi	homes and buildings	Sit on the *stool*.
+b2:1960	storey	qavat	homes and buildings	A five-*storey* building.
+b2:1961	terrace	ayvon	homes and buildings	We had lunch on the *terrace*.
+b2:1962	venue	oʻtkazish joyi	homes and buildings	The *venue* for the concert.
+b2:1963	property	koʻchmas mulk	homes and buildings	*Property* prices are rising.
+b2:1964	structure	tuzilma	homes and buildings	The *structure* of the building.
+b2:1965	rate	stavka, tarif	money	The interest *rate*.
+b2:1966	poverty	qashshoqlik	money	Many live in *poverty*.
+b2:1967	support	moddiy yordam	money	Financial *support*.
+b2:1968	treasure	xazina	money	Buried *treasure*.
+b2:1969	wealth	boylik	money	The family's *wealth*.
+b2:1970	profit	foyda	money	They made a big *profit*.
+b2:1971	savings	jamgʻarma	money	She spent all her *savings*.
+b2:1972	pond	hovuz	natural world	Ducks on the *pond*.
+b2:1973	pool	koʻlmak	natural world	A *pool* of blood.
+b2:1974	rainbow	kamalak	natural world	Look, a *rainbow*!
+b2:1975	range	togʻ tizmasi	natural world	A mountain *range*.
+b2:1976	reserve	qoʻriqxona	natural world	A nature *reserve*.
+b2:1977	root	ildiz	natural world	The *roots* of the tree.
+b2:1978	seed	urugʻ	natural world	Plant the *seeds*.
+b2:1979	suburb	shahar atrofi	natural world	They live in the *suburbs*.
+b2:1980	tide	suv koʻtarilishi va qaytishi	natural world	The *tide* is coming in.
+b2:1981	tornado	tornado, quyun	natural world	A *tornado* destroyed the town.
+b2:1982	trunk	tana (daraxt)	natural world	The *trunk* of the tree.
+b2:1983	volcano	vulqon	natural world	The *volcano* erupted.
+b2:1984	oxygen	kislorod	natural world	We need *oxygen* to live.
+b2:1985	rubber	rezina	natural world	Tyres are made of *rubber*.
+b2:1986	steam	bugʻ	natural world	*Steam* rose from the kettle.
+b2:1987	steel	poʻlat	natural world	The bridge is made of *steel*.
+b2:1988	sunlight	quyosh nuri	natural world	Plants need *sunlight*.
+b2:1989	warmth	iliqlik	natural world	The *warmth* of the fire.
+b2:1990	oak	eman	natural world	An *oak* tree.
+b2:1991	pine	qaragʻay	natural world	A *pine* forest.
+b2:1992	shell	chigʻanoq, poʻchoq	natural world	We collected *shells* on the beach.
+b2:1993	skin	poʻst	natural world	Banana *skin*.
+b2:1994	soil	tuproq	natural world	Rich *soil*.
+b2:1995	process	jarayon	people: actions	The *process* of learning.
+b2:1996	punch	musht	people: actions	He gave him a *punch*.
+b2:1997	sigh	xoʻrsiniq	people: actions	She gave a *sigh*.
+b2:1998	struggle	kurash	people: actions	A *struggle* for power.
+b2:1999	study	tadqiqot	people: actions	A *study* of the problem.
+b2:2000	tap	yengil taqillatish	people: actions	I felt a *tap* on my shoulder.
+b2:2001	reach	qoʻl yetadigan masofa	people: actions	Keep medicines out of children's *reach*.
+b2:2002	violence	zoʻravonlik	people: actions	There was *violence* in the streets.
+b2:2003	rush	shoshqaloqlik	people: actions	I'm in a *rush*.
+b2:2004	wait	kutish	people: actions	We had a long *wait*.
+b2:2005	participate	ishtirok etmoq	people: actions	Everyone can *participate*.
+b2:2006	queue	navbatda turmoq	people: actions	We *queued* for an hour.
+b2:2007	scratch	qashimoq	people: actions	Don't *scratch* the car.
+b2:2008	shiver	qaltiramoq	people: actions	She was *shivering* with cold.
+b2:2009	snore	xurrak otmoq	people: actions	He *snores* loudly.
+b2:2010	stare	tikilib qaramoq	people: actions	Don't *stare*!
+b2:2011	struggle	qiynalib harakat qilmoq	people: actions	She *struggled* to pay the rent.
+b2:2012	struggle	olishmoq	people: actions	He *struggled* with the thief.
+b2:2013	switch	almashtirmoq, oʻtmoq	people: actions	She *switched* jobs.
+b2:2014	trip	qoqilmoq	people: actions	She *tripped* on the stairs.
+b2:2015	wander	kezmoq, sanqimoq	people: actions	We *wandered* around the town.
+b2:2016	yawn	esnamoq	people: actions	She *yawned*.
+b2:2017	observe	kuzatmoq	people: actions	Police *observed* the house.
+b2:2018	occupy	band qilmoq	people: actions	The game will *occupy* the children.
+b2:2019	overcome	yengib oʻtmoq	people: actions	She *overcame* her fear.
+b2:2020	poison	zaharlamoq	people: actions	She *poisoned* her husband.
+b2:2021	present	topshirmoq, taqdim etmoq	people: actions	She *presented* the prizes.
+b2:2022	preserve	saqlab qolmoq	people: actions	We must *preserve* our heritage.
+b2:2023	process	qayta ishlamoq	people: actions	They *process* the data.
+b2:2024	punch	musht tushirmoq	people: actions	He *punched* the man.
+b2:2025	remove	yechmoq	people: actions	*Remove* your shoes.
+b2:2026	restore	taʼmirlamoq, tiklamoq	people: actions	They *restored* the old house.
+b2:2027	reward	mukofotlamoq	people: actions	He was *rewarded* for his hard work.
+b2:2028	roll	dumalatmoq, dumalamoq	people: actions	The ball *rolled* down the hill.
+b2:2029	rub	ishqalamoq	people: actions	*Rub* the cream into your skin.
+b2:2030	ruin	barbod qilmoq	people: actions	The rain *ruined* our holiday.
+b2:2031	scratch	tirnamoq	people: actions	The cat *scratched* me.
+b2:2032	seize	changallamoq	people: actions	She *seized* my arm.
+b2:2033	send	uloqtirmoq, joʻnatmoq	people: actions	The news *sent* prices up.
+b2:2034	set	oʻrnatmoq, holatga keltirmoq	people: actions	They *set* the prisoners free.
+b2:2035	skip	tashlab oʻtmoq	people: actions	I *skipped* breakfast.
+b2:2036	slap	shapaloq urmoq	people: actions	She *slapped* his face.
+b2:2037	slice	tilimlamoq	people: actions	*Slice* the bread.
+b2:2038	sort	saralamoq	people: actions	*Sort* the letters into piles.
+b2:2039	spot	koʻrib qolmoq	people: actions	I *spotted* him in the crowd.
+b2:2040	spray	purkamoq	people: actions	*Spray* the plants with water.
+b2:2041	squash	ezmoq	people: actions	He *squashed* the spider.
+b2:2042	squeeze	siqmoq	people: actions	*Squeeze* the lemon.
+b2:2043	stimulate	ragʻbatlantirmoq	people: actions	The government wants to *stimulate* growth.
+b2:2044	store	saqlamoq	people: actions	*Store* it in a cool place.
+b2:2045	stroke	silamoq	people: actions	She *stroked* the cat.
+b2:2046	study	sinchiklab koʻrmoq	people: actions	She *studied* his face.
+b2:2047	substitute	oʻrniga qoʻymoq	people: actions	You can *substitute* oil for butter.
+b2:2048	supply	taʼminlamoq	people: actions	They *supply* food to schools.
+b2:2049	support	qoʻllamoq	people: actions	My parents *supported* my decision.
+b2:2050	sweep	supurmoq	people: actions	*Sweep* the floor.
+b2:2051	tackle	kirishmoq, hal etmoq	people: actions	We must *tackle* the problem.
+b2:2052	take	ayirmoq	people: actions	*Take* 5 from 10.
+b2:2053	test	sinab koʻrmoq	people: actions	*Test* the water.
+b2:2054	time	vaqtni oʻlchamoq	people: actions	*Time* how long it takes.
+b2:2055	transform	tubdan oʻzgartirmoq	people: actions	The city was *transformed*.
+b2:2056	update	zamonaviylashtirmoq	people: actions	They *updated* the kitchen.
+b2:2057	upgrade	yangilamoq (yuqori darajaga)	people: actions	*Upgrade* your computer.
+b2:2058	watch	ehtiyot boʻlmoq	people: actions	*Watch* your step.
+b2:2059	water	sugʻormoq	people: actions	*Water* the plants.
+b2:2060	wipe	artmoq	people: actions	*Wipe* the table.
+b2:2061	wrap	oʻrab himoyalamoq	people: actions	*Wrap* the glasses in paper.
+b2:2062	obey	boʻysunmoq	people: actions	You must *obey* the law.
+b2:2063	pound	doʻpposlamoq, gursillatmoq	people: actions	He *pounded* on the door.
+b2:2064	reach	choʻzilmoq, qoʻl uzatmoq	people: actions	She *reached* for the book.
+b2:2065	research	tadqiq etmoq	people: actions	She *researched* the topic.
+b2:2066	resist	oʻzini tiymoq	people: actions	I couldn't *resist* the cake.
+b2:2067	rip	yirtmoq	people: actions	She *ripped* the letter.
+b2:2068	rush	shoshmoq, yelmoq	people: actions	Don't *rush*!
+b2:2069	separate	ajratmoq	people: actions	*Separate* the eggs.
+b2:2070	separate	ajralmoq	people: actions	The crowd *separated*.
+b2:2071	share	birga bajarmoq	people: actions	We *share* the cooking.
+b2:2072	slam	qarsillatib yopmoq	people: actions	She *slammed* the door.
+b2:2073	smash	chilparchin qilmoq	people: actions	He *smashed* the window.
+b2:2074	soak	ivitmoq	people: actions	*Soak* the beans overnight.
+b2:2075	splash	sachratmoq	people: actions	The children *splashed* in the pool.
+b2:2076	split	boʻlmoq, boʻlinmoq	people: actions	*Split* the bill.
+b2:2077	stretch	choʻzmoq	people: actions	*Stretch* the material.
+b2:2078	stretch	kerishmoq	people: actions	*Stretch* your legs.
+b2:2079	supervise	nazorat qilmoq	people: actions	She *supervises* the staff.
+b2:2080	swing	tebranmoq, tebratmoq	people: actions	The door *swung* open.
+b2:2081	tap	yengil urmoq	people: actions	She *tapped* on the window.
+b2:2082	tighten	tortmoq, qattiqlashtirmoq	people: actions	*Tighten* the screws.
+b2:2083	turn	aylanmoq	people: actions	The wheels *turned*.
+b2:2084	warm	isitmoq, isinmoq	people: actions	*Warm* your hands by the fire.
+b2:2085	whistle	hushtak chalmoq	people: actions	He *whistled* a song.
+b2:2086	widen	kengaymoq, ortmoq	people: actions	They *widened* the road.
+b2:2087	tan	qoraygan teri, oftobda toblanish	people: appearance	She has a nice *tan*.
+b2:2088	strength	kuch, quvvat	people: appearance	He has great *strength*.
+b2:2089	style	uslub, nafosat	people: appearance	She has real *style*.
+b2:2090	strengthen	mustahkamlamoq	people: appearance	Exercise *strengthens* the muscles.
+b2:2091	point of view	nuqtai nazar	people: personality	From my *point of view*, it's wrong.
+b2:2092	soul	ruh, jon	people: personality	She put her heart and *soul* into it.
+b2:2093	test	sinov	people: personality	The match was a real *test* for the team.
+b2:2094	wish	istak, tilak	people: personality	It was her *wish* to be buried here.
+b2:2095	offence	ranjish, xafagarchilik	people: personality	No *offence*, but I don't like it.
+b2:2096	pain	ruhiy azob	people: personality	The *pain* of losing a child.
+b2:2097	pity	rahm, achinish	people: personality	I feel *pity* for her.
+b2:2098	pride	faxr	people: personality	She takes *pride* in her work.
+b2:2099	pride	gʻurur, oriyat	people: personality	He swallowed his *pride*.
+b2:2100	revenge	qasos	people: personality	He wants *revenge*.
+b2:2101	sense	aql-idrok	people: personality	Use your *sense*!
+b2:2102	surprise	hayrat	people: personality	To my *surprise*, she came.
+b2:2103	sympathy	hamdardlik	people: personality	You have my *sympathy*.
+b2:2104	trust	ishonch	people: personality	There's no *trust* between them.
+b2:2105	warmth	samimiylik, iliqlik	people: personality	The *warmth* of her smile.
+b2:2106	wisdom	donolik	people: personality	The *wisdom* of age.
+b2:2107	worry	xavotir	people: personality	*Worry* kept her awake.
+b2:2108	panic	vahima	people: personality	She was in a *panic*.
+b2:2109	passion	ehtiros	people: personality	Music is his *passion*.
+b2:2110	pressure	bosim, zoʻriqish	people: personality	He's under a lot of *pressure*.
+b2:2111	rage	qahr	people: personality	He was in a *rage*.
+b2:2112	regret	afsus, pushaymon	people: personality	I have no *regrets*.
+b2:2113	strain	zoʻriqish	people: personality	The *strain* is too much.
+b2:2114	taste	didi, taʼb	people: personality	She has good *taste* in clothes.
+b2:2115	will	iroda	people: personality	She has a strong *will*.
+b2:2116	nerves	asab, hayajon	people: personality	Exam *nerves*.
+b2:2117	point	asosiy fikr, mohiyat	people: personality	That's a good *point*.
+b2:2118	sense	his, qobiliyat	people: personality	A *sense* of direction.
+b2:2119	spirit	ruh, kayfiyat	people: personality	The team showed great *spirit*.
+b2:2120	pretend	oʻzini …ga solmoq	people: personality	She *pretended* to be asleep.
+b2:2121	react	munosabat bildirmoq	people: personality	How did she *react*?
+b2:2122	offend	xafa qilmoq	people: personality	I didn't mean to *offend* you.
+b2:2123	reject	rad etmoq (kishini)	people: personality	She *rejected* him.
+b2:2124	respect	hurmat qilmoq, inobatga olmoq	people: personality	I *respect* your opinion.
+b2:2125	risk	tavakkal qilmoq	people: personality	They *risked* their lives to save her.
+b2:2126	risk	xavf ostiga qoʻymoq	people: personality	You *risk* losing your job.
+b2:2127	satisfy	qoniqtirmoq	people: personality	Nothing *satisfies* him.
+b2:2128	terrify	dahshatga solmoq	people: personality	Spiders *terrify* me.
+b2:2129	tolerate	toqat qilmoq	people: personality	I can't *tolerate* rudeness.
+b2:2130	worry	tashvishlantirmoq	people: personality	It *worries* me that she's late.
+b2:2131	panic	vahimaga tushmoq	people: personality	Don't *panic*!
+b2:2132	reckon	hisoblamoq, oʻylamoq	people: personality	I *reckon* it'll rain.
+b2:2133	shock	larzaga solmoq	people: personality	The news *shocked* us.
+b2:2134	stimulate	qiziqish uygʻotmoq	people: personality	The trip *stimulated* her interest.
+b2:2135	suffer	boshdan oʻtkazmoq	people: personality	She *suffered* a lot of pain.
+b2:2136	policy	siyosat, yoʻnalish	politics	The government's economic *policy*.
+b2:2137	service	xizmat (davlat)	politics	The health *service*.
+b2:2138	rule	hukm surmoq	politics	The king *ruled* for 30 years.
+b2:2139	opponent	muxolif	relationships	*Opponents* of the plan.
+b2:2140	roommate	xonadosh	relationships	My *roommate* is from Spain.
+b2:2141	sister-in-law	kelinoyi, qaynsingil, ovsin	relationships	My *sister-in-law* is a nurse.
+b2:2142	son-in-law	kuyov	relationships	Their *son-in-law* is a doctor.
+b2:2143	stepfather	oʻgay ota	relationships	My *stepfather* is kind.
+b2:2144	stepmother	oʻgay ona	relationships	Her *stepmother* is very young.
+b2:2145	widow	beva ayol	relationships	She became a *widow* at forty.
+b2:2146	separate	ajrashib yashamoq	relationships	Her parents *separated*.
+b2:2147	opponent	raqib	shopping	Her *opponent* was stronger.
+b2:2148	penalty	penalti, jarima zarbasi	shopping	He scored from a *penalty*.
+b2:2149	pitch	maydon (futbol)	shopping	The players ran onto the *pitch*.
+b2:2150	referee	hakam	shopping	The *referee* blew the whistle.
+b2:2151	run	yugurish; ochko	shopping	He scored a *run*.
+b2:2152	set	set	shopping	She won the first *set*.
+b2:2153	shot	zarba, otish	shopping	A great *shot*.
+b2:2154	swing	siltash; arginchoq	shopping	She has a good *swing*.
+b2:2155	target	nishon	shopping	He hit the *target*.
+b2:2156	trophy	sovrin, kubok	shopping	They won the *trophy*.
+b2:2157	play	oʻyin (bolalar)	shopping	Children learn through *play*.
+b2:2158	stock	tovar zaxirasi	shopping	The shop has a large *stock*.
+b2:2159	track	yugurish yoʻlkasidagi sport	shopping	She's a *track* athlete.
+b2:2160	sale	sotuv	shopping	The *sale* of the house.
+b2:2161	victory	gʻalaba	shopping	A great *victory*.
+b2:2162	represent	vakillik qilmoq	shopping	She *represented* her country at the Olympics.
+b2:2163	network	tarmoq (kompyuter)	technology	The office *network*.
+b2:2164	part	ehtiyot qism	technology	Spare *parts*.
+b2:2165	pedal	pedal	technology	Push the *pedals*.
+b2:2166	satellite	sunʼiy yoʻldosh	technology	A *satellite* in space.
+b2:2167	signal	signal	technology	Radio *signals*.
+b2:2168	telescope	teleskop	technology	He looked through a *telescope*.
+b2:2169	thermometer	termometr	technology	The *thermometer* shows 30 degrees.
+b2:2170	tone	gudok (telefon)	technology	Wait for the *tone*.
+b2:2171	upgrade	yangilash	technology	A software *upgrade*.
+b2:2172	wire	sim	technology	An electric *wire*.
+b2:2173	virtual reality	virtual borliq	technology	*Virtual reality* games.
+b2:2174	parachute	parashyut	travel	He jumped with a *parachute*.
+b2:2175	rocket	raketa	travel	They launched a *rocket*.
+b2:2176	steering wheel	rul	travel	She held the *steering wheel*.
+b2:2177	stopover	yoʻldagi toʻxtash	travel	We had a *stopover* in Dubai.
+b2:2178	subway	yer osti oʻtish joyi; metro (AQSH)	travel	Take the *subway* to Manhattan.
+b2:2179	trail	soʻqmoq	travel	We followed the *trail*.
+b2:2180	voyage	dengiz sayohati	travel	A long sea *voyage*.
+b2:2181	wing	qanot (samolyot)	travel	The plane's *wing*.
+b2:2182	yacht	yaxta	travel	They sailed on a *yacht*.
+b2:2183	transport	tashish	travel	The *transport* of goods.
+b2:2184	rush hour	tirband payt	travel	Avoid the *rush hour*.
+b2:2185	run	qatnamoq	travel	The buses *run* every ten minutes.
+b2:2186	sail	suzmoq (kema)	travel	The ship *sailed* at dawn.
+b2:2187	post	lavozim	work	She applied for the *post*.
+b2:2188	servant	xizmatkor	work	They had many *servants*.
+b2:2189	slave	qul	work	They were sold as *slaves*.
+b2:2190	overtime	qoʻshimcha ish vaqti	work	He works *overtime*.
+b2:2191	paperwork	qogʻozbozlik	work	There's too much *paperwork*.
+b2:2192	trade	hunar, kasb	work	He's a builder by *trade*.
+b2:2193	strike	ish tashlamoq	work	The workers *struck* for more pay.
+b2:2194	open	rasman ochmoq	work	The mayor *opened* the new bridge.
+b2:2195	operate	faoliyat yuritmoq	work	The company *operates* in 20 countries.
+b2:2196	transfer	oʻtkazmoq, oʻtmoq (boshqa joyga)	work	He *transferred* to another team.
+b2:2197	rape	zoʻrlash	crime	He was accused of *rape*.
+b2:2198	robbery	talonchilik	crime	An armed *robbery*.
+b2:2199	whisky	viski	food and drink	A glass of *whisky*.
+b2:2200	replacement	oʻrinbosar, almashtirish	thinking and language	We need a *replacement* for her.
+b2:2201	reflect	aks ettirmoq	senses and perception	The trees were *reflected* in the lake.
+b2:2202	reflect	aks ettirmoq, koʻrsatmoq	senses and perception	The results *reflect* our hard work.
+b2:2203	regain	qayta qoʻlga kiritmoq	body and health	She *regained* consciousness.
+b2:2204	repay	qaytarmoq (qarz)	money	*Repay* the loan.
+b2:2205	replace	oʻrnini bosmoq	change and processes	Computers have *replaced* typewriters.
+b2:2206	review	taqriz yozmoq	thinking and language	She *reviews* books for a newspaper.
+b2:2207	original	asl nusxa	thinking and language	This is a copy, not the *original*.
+b2:2208	principal	direktor (maktab, kollej)	work	The school *principal*.
+b2:2209	professional	professional	work	He turned *professional* at 18.
+b2:2210	survival	omon qolish	events and activities	The fight for *survival*.
+b2:2211	performance	natijalar, koʻrsatkichlar	arts and media	The company's *performance* this year.
+b2:2212	reference	tavsiyanoma	communication	My boss wrote me a *reference*.
+b2:2213	presence	hozir boʻlish	space and direction	Her *presence* made me nervous.
+b2:2214	organizer	tashkilotchi	work	The *organizers* of the event.
+b2:2215	partner	sherik (biznes)	relationships	A business *partner*.
+b2:2216	philosopher	faylasuf	thinking and language	Plato was a great *philosopher*.
+b2:2217	producer	prodyuser	people and roles	A film *producer*.
+b2:2218	publisher	noshir	arts and media	A book *publisher*.
+b2:2219	shopkeeper	doʻkondor	people and roles	The *shopkeeper* was friendly.
+b2:2220	supporter	tarafdor	people and roles	*Supporters* of the plan.
+b2:2221	planning	rejalashtirish	thinking and language	The *planning* took months.
+b2:2222	suffering	azob-uqubat	body and health	The war caused great *suffering*.
+b2:2223	timing	vaqtni tanlash	time and numbers	The *timing* was perfect.
+b2:2224	upbringing	tarbiya	events and activities	She had a strict *upbringing*.
+b2:2225	occasion	payt, safar	events and activities	On this *occasion*, I'll forgive you.
+b2:2226	position	mavqe, oʻrin	qualities and states	She has a senior *position* in the company.
+b2:2227	reception	ziyofat, qabul marosimi	relationships	A wedding *reception*.
+b2:2228	reflection	aks	objects and tools	She looked at her *reflection*.
+b2:2229	regulation	qoida, nizom	crime	Safety *regulations*.
+b2:2230	revolution	tub oʻzgarish, inqilob	politics	A *revolution* in technology.
+b2:2231	selection	tanlanma	thinking and language	A wide *selection* of wines.
+b2:2232	suspicion	shubha, gumon	crime	I have a *suspicion* he's lying.
+b2:2233	vision	tasavvur, gʻoya	thinking and language	She has a *vision* of the future.
+b2:2234	observation	kuzatuv	science	Careful *observation*.
+b2:2235	production	ishlab chiqarish	work	The *production* of cars.
+b2:2236	production	ishlab chiqarish hajmi	quantity and degree	*Production* rose by 10%.
+b2:2237	protection	himoya, muhofaza	objects and tools	*Protection* from the sun.
+b2:2238	selection	saralash	shopping	The *selection* of the team.
+b2:2239	vision	koʻrish	body and health	She has poor *vision*.
+b2:2240	obligation	majburiyat	thinking and language	You have an *obligation* to help.
+b2:2241	presentation	topshirish marosimi	arts and media	The *presentation* of prizes.
+b2:2242	recommendation	tavsiya	communication	She got the job on my *recommendation*.
+b2:2243	reduction	kamaytirish	money	A *reduction* in prices.
+b2:2244	relation	bogʻliqlik	relationships	The *relation* between diet and health.
+b2:2245	separation	ajralish	relationships	The *separation* of church and state.
+b2:2246	tradition	anʼana	society and community	It's a family *tradition*.
+b2:2247	variation	farq, oʻzgarish	events and activities	*Variations* in temperature.
+b2:2248	novelist	romannavis	arts and media	She is a famous *novelist*.
+b2:2249	pharmacist	farmatsevt, dorishunos	body and health	Ask the *pharmacist*.
+b2:2250	psychologist	psixolog	people and roles	She's a child *psychologist*.
+b2:2251	possibility	imkoniyat, variant	thinking and language	We have several *possibilities*.
+b2:2252	popularity	mashhurlik	arts and media	The *popularity* of football.
+b2:2253	reality	voqelik	thinking and language	Face *reality*.
+b2:2254	similarity	oʻxshashlik	relationships	There's a *similarity* between them.
+b2:2255	objective	maqsad	thinking and language	Our main *objective* is to win.
+b2:2256	specialize	ixtisoslashmoq	work	She *specializes* in children's books.
+b2:2257	recognize	eʼtirof etmoq	thinking and language	They *recognized* her achievement.
+b2:2258	requirement	talab	thinking and language	Entry *requirements*.
+b2:2259	payment	toʻlash	money	*Payment* by card.
+b2:2260	treatment	muomala	body and health	The *treatment* of prisoners.
+b2:2261	weakness	zaif tomon	qualities and states	The *weakness* of the plan.
+b2:2262	weakness	zaiflik	qualities and states	*Weakness* in the legs.
+b2:2263	operator	operator (uskuna)	arts and media	A machine *operator*.
+b2:2264	razor	ustara	body and health	An electric *razor*.
+b2:2265	spectator	tomoshabin (maydonda)	people and roles	*Spectators* cheered.
+b2:2266	survivor	omon qolgan kishi	animals	There were no *survivors*.
+b2:2267	tutor	repetitor, murabbiy	education	A private *tutor*.
+b2:2268	relationship	aloqadorlik	relationships	The *relationship* between wealth and health.
+b2:2269	shooting	otishma	crime	There was a *shooting* in the city.
+b2:2270	needle	igna	body and health	A *needle* and thread.
+b2:2271	neighbour	qoʻshni (yonidagi)	society and community	Our *neighbours* are friendly.
+b2:2272	network	tarmoq (tizim)	technology	A road *network*.
+b2:2273	note	izoh	arts and media	See the *note* on page 10.
+b2:2274	nut	yongʻoq	food and drink	*Nuts* and bolts.
+b2:2275	pack	oʻram, quti	objects and tools	A *pack* of cards.
+b2:2276	package	joʻnatma	society and community	A *package* arrived for you.
+b2:2277	package	paket (xizmatlar)	society and community	A holiday *package*.
+b2:2278	parade	parad	society and community	A military *parade*.
+b2:2279	passage	parcha	objects and tools	Read the *passage*.
+b2:2280	path	yoʻl (harakat)	travel	She chose a different *path*.
+b2:2281	pattern	qonuniyat, andoza	events and activities	A *pattern* of behaviour.
+b2:2282	pattern	andaza, namuna	thinking and language	A dress *pattern*.
+b2:2283	pause	pauza, tanaffus	time and numbers	There was a *pause*.
+b2:2284	peak	eng yuqori nuqta	natural world	At the *peak* of her career.
+b2:2285	pension	nafaqa	work	She lives on a *pension*.
+b2:2286	phase	bosqich	time and numbers	The first *phase* of the project.
+b2:2287	plan	reja, chizma	thinking and language	A *plan* of the building.
+b2:2288	platform	supa, minbar	homes and buildings	The *platform* was crowded.
+b2:2289	plot	syujet	communication	The *plot* of the film.
+b2:2290	point	uchi	communication	The *point* of the knife.
+b2:2291	point	payt, nuqta	time and numbers	At that *point*, I left.
+b2:2292	point	nuqta (oʻnli kasrda)	thinking and language	Two *point* five.
+b2:2293	point of view	nuqtai nazar, qarash	thinking and language	From a business *point of view*.
+b2:2294	prefix	old qoʻshimcha	communication	"Un-" is a *prefix*.
+b2:2295	process	jarayon	body and health	The ageing *process*.
+b2:2296	programme	dastur	technology	A training *programme*.
+b2:2297	project	loyiha	events and activities	A research *project*.
+b2:2298	proper noun	atoqli ot	thinking and language	"London" is a *proper noun*.
+b2:2299	proposal	turmushga chiqishni soʻrash	communication	He made her a *proposal*.
+b2:2300	question	masala	communication	It's a *question* of money.
+b2:2301	range	doira, oraliq	qualities and states	A wide *range* of prices.
+b2:2302	rate	koʻrsatkich, surʼat	time and numbers	The birth *rate*.
+b2:2303	ray	nur	animals	A *ray* of light.
+b2:2304	rebel	isyonchi	politics	The *rebels* took the city.
+b2:2305	release	chiqarish, ozod etish	change and processes	The *release* of the prisoners.
+b2:2306	remedy	chora	body and health	There's no easy *remedy*.
+b2:2307	representative	vakil	people and roles	A sales *representative*.
+b2:2308	resource	resurs, zaxira	thinking and language	Natural *resources*.
+b2:2309	right	huquq	qualities and states	Human *rights*.
+b2:2310	ring	jiringlash	clothes	There was a *ring* at the door.
+b2:2311	rise	oshish, koʻtarilish	events and activities	A *rise* in prices.
+b2:2312	role	rol, vazifa	work	The *role* of the family.
+b2:2313	salon	salon	homes and buildings	A hair *salon*.
+b2:2314	sample	tanlanma, namuna	science	A *sample* of 1,000 people.
+b2:2315	scene	manzara	arts and media	A beautiful *scene*.
+b2:2316	scent	ifor, xushboʻy hid	food and drink	The *scent* of roses.
+b2:2317	schedule	jadval, reja	time and numbers	A busy *schedule*.
+b2:2318	scheme	sxema, dastur	thinking and language	A new *scheme*.
+b2:2319	scratch	tirnalgan joy	body and health	There's a *scratch* on the car.
+b2:2320	series	ketma-ketlik, qator	arts and media	A *series* of events.
+b2:2321	shot	oʻq otish	people and roles	He fired a *shot*.
+b2:2322	side	taraf	thinking and language	Whose *side* are you on?
+b2:2323	slope	yonbagʻir	natural world	A steep *slope*.
+b2:2324	smell	badboʻy hid	food and drink	What's that *smell*?
+b2:2325	society	jamiyat (tashkilot)	society and community	A film *society*.
+b2:2326	source	manba	communication	A *source* of information.
+b2:2327	spirit	ruh, arvoh	qualities and states	Evil *spirits*.
+b2:2328	splash	shalopillash	natural world	We heard a *splash*.
+b2:2329	spot	joy	space and direction	A nice *spot* for a picnic.
+b2:2330	spray	sprey	body and health	Hair *spray*.
+b2:2331	spreadsheet	elektron jadval	communication	Put the data in a *spreadsheet*.
+b2:2332	stage	bosqich	arts and media	The first *stage* of the project.
+b2:2333	stain	dogʻ	body and health	There's a *stain* on my shirt.
+b2:2334	state	holat	politics	The house is in a bad *state*.
+b2:2335	step	qadam, bosqich	travel	The first *step* is to plan.
+b2:2336	story	xabar, reportaj	arts and media	A news *story*.
+b2:2337	strategy	strategiya	thinking and language	A business *strategy*.
+b2:2338	studio	ustaxona (rassom)	arts and media	An artist's *studio*.
+b2:2339	substitute	oʻrinbosar	thinking and language	Use honey as a *substitute* for sugar.
+b2:2340	suffix	qoʻshimcha (suffiks)	communication	"-ness" is a *suffix*.
+b2:2341	surface	yuza, sirt	sport and leisure	The *surface* of the moon.
+b2:2342	surgery	shifokor qabulxonasi	body and health	The doctor's *surgery*.
+b2:2343	sword	qilich	objects and tools	A *sword* fight.
+b2:2344	system	tizim	thinking and language	A new *system* of teaching.
+b2:2345	target	maqsad, moʻljal	people and roles	Sales *targets*.
+b2:2346	task	vazifa	work	A difficult *task*.
+b2:2347	terminal	terminal	travel	Airport *terminal*.
+b2:2348	text	matn (oʻrganiladigan asar)	arts and media	Read the *text* carefully.
+b2:2349	theory	nazariya	science	Darwin's *theory*.
+b2:2350	thesis	dissertatsiya	education	She wrote her *thesis* on climate.
+b2:2351	thing	fikr, narsa	thinking and language	I've just thought of a *thing*.
+b2:2352	thing	jonivor, bechora (odam, hayvon)	thinking and language	Poor *thing*!
+b2:2353	third	uchdan bir	time and numbers	A *third* of the students.
+b2:2354	threat	xavf, tahdid	qualities and states	A *threat* to the environment.
+b2:2355	time	zamon, davr	time and numbers	In Roman *times*.
+b2:2356	timetable	reja-jadval	communication	A *timetable* for the project.
+b2:2357	tomb	maqbara	objects and tools	An ancient *tomb*.
+b2:2358	tool	asbob	events and activities	A set of *tools*.
+b2:2359	tool	vosita, qurol	people and roles	The internet is a useful *tool*.
+b2:2360	torch	qoʻl chirogʻi	objects and tools	Take a *torch*.
+b2:2361	trick	usul, hiyla	events and activities	The *trick* is to stay calm.
+b2:2362	trolley	aravacha	travel	A shopping *trolley*.
+b2:2363	tube	naycha	objects and tools	A rubber *tube*.
+b2:2364	turn	burilish	travel	A sharp *turn*.
+b2:2365	update	yangilangan nusxa	communication	The new *update* of the software.
+b2:2366	version	variant, talqin	communication	The film *version* of the book.
+b2:2367	victim	qurbon, jabrlanuvchi	crime	*Victims* of the war.
+b2:2368	vitamin	vitamin	body and health	*Vitamin* C.
+b2:2369	volunteer	koʻngilli	society and community	She works as a *volunteer*.
+b2:2370	ward	palata	body and health	The children's *ward*.
+b2:2371	wave	toʻlqin (energiya)	natural world	Radio *waves*.
+b2:2372	weight	tosh, yuk	body and health	Lift *weights*.
+b2:2373	opinion	jamoatchilik fikri	thinking and language	Public *opinion*.
+b2:2374	order	tartib	qualities and states	Keep your room in *order*.
+b2:2375	pace	surʼat	time and numbers	At a fast *pace*.
+b2:2376	peace	tinchlik	qualities and states	*Peace* talks.
+b2:2377	pottery	kulolchilik buyumlari	arts and media	They sell *pottery*.
+b2:2378	pottery	kulolchilik	arts and media	She does *pottery*.
+b2:2379	power	hokimiyat	politics	The party is in *power*.
+b2:2380	privacy	shaxsiy hayot daxlsizligi	qualities and states	I need some *privacy*.
+b2:2381	proof	isbot	thinking and language	Do you have *proof*?
+b2:2382	psychology	psixologiya	thinking and language	She studies *psychology*.
+b2:2383	question	shubha	thinking and language	There's no *question* about it.
+b2:2384	quiet	sokinlik	qualities and states	Peace and *quiet*.
+b2:2385	reach	yetish masofasi	travel	Within *reach* of the city.
+b2:2386	reason	aql, asos	thinking and language	You have every *reason* to be angry.
+b2:2387	right	toʻgʻri ish, haqiqat	space and direction	*Right* and wrong.
+b2:2388	safety	xavfsizlik	objects and tools	Road *safety*.
+b2:2389	shelter	pana	qualities and states	We took *shelter* from the rain.
+b2:2390	sight	koʻrish maydoni	body and health	Out of *sight*.
+b2:2391	space	atrofdagi boʻshliq	homes and buildings	*Space* around the house.
+b2:2392	speed	tezlik	qualities and states	At high *speed*.
+b2:2393	storage	saqlash	technology	*Storage* space.
+b2:2394	study	oʻrganish	education	Years of *study*.
+b2:2395	taste	taʼm bilish	food and drink	She has good *taste*.
+b2:2396	thought	fikrlash	thinking and language	Deep in *thought*.
+b2:2397	today	bugungi kun	time and numbers	The world of *today*.
+b2:2398	trouble	ovoragarchilik	thinking and language	It's no *trouble*.
+b2:2399	trouble	mushkul ahvol	thinking and language	They're in *trouble*.
+b2:2400	trouble	tartibsizliklar	events and activities	There was *trouble* outside the stadium.
+b2:2401	truth	haqiqat	communication	There is some *truth* in what he says.
+b2:2402	waste	chiqindi	natural world	Nuclear *waste*.
+b2:2403	wheat	bugʻdoy	food and drink	Bread is made from *wheat*.
+b2:2404	origin	kelib chiqish, manba	events and activities	The *origin* of the problem.
+b2:2405	prejudice	xurofot, notoʻgʻri qarash	society and community	Racial *prejudice*.
+b2:2406	procedure	tartib, jarayon	body and health	Follow the correct *procedure*.
+b2:2407	prospect	istiqbol, ehtimol	people and roles	There's little *prospect* of success.
+b2:2408	rehearsal	repetitsiya	arts and media	The final *rehearsal*.
+b2:2409	risk	xavf	qualities and states	There's a *risk* of fire.
+b2:2410	rope	arqon	objects and tools	Tie it with a *rope*.
+b2:2411	scandal	mojaro, shov-shuv	crime	A political *scandal*.
+b2:2412	service	harbiy xizmat	work	He joined the *services*.
+b2:2413	silence	sukut	qualities and states	There was a long *silence*.
+b2:2414	standard	meʼyor, daraja	thinking and language	High *standards*.
+b2:2415	string	ip, kanop	objects and tools	A piece of *string*.
+b2:2416	substance	modda	science	A dangerous *substance*.
+b2:2417	supply	zaxira, taʼminot	shopping	The *supply* of water.
+b2:2418	territory	hudud (davlat)	natural world	Enemy *territory*.
+b2:2419	trace	iz	communication	There was no *trace* of him.
+b2:2420	tragedy	fojia	arts and media	His death was a *tragedy*.
+b2:2421	transfer	oʻtkazish	people and roles	A bank *transfer*.
+b2:2422	wire	sim	technology	A *wire* fence.
+b2:2423	outskirts	shahar chekkasi	natural world	They live on the *outskirts* of the city.
+b2:2424	remains	qoldiqlar	natural world	Human *remains*.
+b2:2425	statistics	statistika	science	Crime *statistics*.
+b2:2426	surroundings	atrof-muhit, tevarak	natural world	Beautiful *surroundings*.
+b2:2427	telecommunications	telekommunikatsiya	technology	She works in *telecommunications*.
+b2:2428	point	maʼno, maqsad	thinking and language	There's no *point* in waiting.
+b2:2429	rule	odat, qoida	crime	As a *rule*, I don't eat meat.
+b2:2430	the second person	ikkinchi shaxs	time and numbers	"You" is *the second person*.
+b2:2431	surface	sirtdan qaraganda	sport and leisure	On the *surface*, she seemed calm.
+b2:2432	taste	ilk tajriba, tatib koʻrish	food and drink	My first *taste* of freedom.
+b2:2433	the third person	uchinchi shaxs	everyday expressions	"He" is *the third person*.
+b2:2434	view	koʻrinish, koʻrish imkoni	events and activities	The *view* was blocked by a tree.
+b2:2435	picture	tasavvur, manzara	arts and media	Get the *picture*?
+b2:2436	occur	sodir boʻlmoq	change and processes	The accident *occurred* at night.
+b2:2437	pray	iltijo qilmoq	society and community	I *pray* that she's safe.
+b2:2438	progress	olgʻa siljimoq	movement and actions	The work is *progressing*.
+b2:2439	propose	uylanishni taklif qilmoq	communication	He *proposed* to her.
+b2:2440	qualify	saralashdan oʻtmoq	shopping	They *qualified* for the final.
+b2:2441	rebel	isyon koʻtarmoq	politics	The army *rebelled*.
+b2:2442	recover	oʻnglanmoq, tiklanmoq	body and health	The economy is *recovering*.
+b2:2443	remain	saqlanib qolmoq	everyday actions	Little *remains* of the castle.
+b2:2444	return	qaytalanmoq	movement and actions	The pain *returned*.
+b2:2445	rise	oʻsmoq, koʻtarilmoq	change and processes	Prices *rose*.
+b2:2446	run	oqmoq	shopping	My nose is *running*.
+b2:2447	settle	joylashmoq, oʻrnashmoq	movement and actions	They *settled* in Canada.
+b2:2448	shake	titramoq (qoʻrquvdan)	body and health	She was *shaking* with fear.
+b2:2449	sigh	xoʻrsinmoq	emotions and feelings	She *sighed* deeply.
+b2:2450	sink	choʻkmoq, pasaymoq	movement and actions	The sun *sank* below the horizon.
+b2:2451	sit	topshirmoq (imtihon)	everyday actions	She *sat* the exam yesterday.
+b2:2452	smell	hid sezmoq	food and drink	Can you *smell* gas?
+b2:2453	sneeze	aksirmoq	body and health	She *sneezed*.
+b2:2454	sob	hoʻngrab yigʻlamoq	emotions and feelings	She *sobbed* quietly.
+b2:2455	speak	nutq soʻzlamoq	communication	She *spoke* at the conference.
+b2:2456	spread	yoyilmoq	everyday actions	The fire *spread* quickly.
+b2:2457	suffer	azob chekmoq	body and health	She *suffered* terribly.
+b2:2458	think	oʻylamoq (boshqalarni)	thinking and language	*Think* of others.
+b2:2459	train	taʼlim olmoq (kasbga)	travel	She *trained* as a nurse.
+b2:2460	tremble	qaltiramoq	body and health	Her voice *trembled*.
+b2:2461	vanish	gʻoyib boʻlmoq	travel	The plane *vanished*.
+b2:2462	vary	farqlanmoq	everyday actions	Prices *vary*.
+b2:2463	occupy	egallamoq (joy)	everyday actions	The table *occupies* the whole room.
+b2:2464	overlook	qarab turmoq (deraza)	senses and perception	The hotel *overlooks* the sea.
+b2:2465	peel	archmoq	everyday actions	*Peel* the potatoes.
+b2:2466	photograph	suratga olmoq	arts and media	She *photographed* the wedding.
+b2:2467	poison	zaharlamoq (suv, havoni)	body and health	Chemicals *poisoned* the river.
+b2:2468	pollute	ifloslantirmoq	natural world	Factories *pollute* the air.
+b2:2469	present	olib bormoq (koʻrsatuvni)	time and numbers	She *presents* a TV show.
+b2:2470	produce	keltirib chiqarmoq	food and drink	The plan *produced* good results.
+b2:2471	prove	…boʻlib chiqmoq	crime	The trip *proved* expensive.
+b2:2472	put	qoʻymoq (holatga)	everyday actions	It *put* me in a bad mood.
+b2:2473	raise	toʻplamoq (mablagʻ)	money	They *raised* $10,000.
+b2:2474	reach	yetmoq (darajaga)	travel	Temperatures *reached* 40 degrees.
+b2:2475	record	qayd etmoq	communication	*Record* your expenses.
+b2:2476	reject	rad etmoq (nomzodni)	everyday actions	She was *rejected* by the university.
+b2:2477	release	ozod qilmoq	society and community	The prisoners were *released*.
+b2:2478	release	chiqarmoq (albom, film)	arts and media	The band *released* a new album.
+b2:2479	renew	yangilamoq, uzaytirmoq	making and creating	*Renew* your passport.
+b2:2480	represent	… boʻlmoq, tashkil etmoq	communication	This *represents* a big change.
+b2:2481	revise	qayta koʻrib chiqmoq	society and community	We *revised* our plans.
+b2:2482	rule	hukm oʻtkazmoq	everyday actions	Don't let your heart *rule* your head.
+b2:2483	run	ishga tushirmoq (dastur)	everyday actions	*Run* the program.
+b2:2484	sack	ishdan haydamoq	work	He was *sacked* for being late.
+b2:2485	search	tintuv qilmoq	everyday actions	Police *searched* the house.
+b2:2486	see	qarang (5-betga qarang)	senses and perception	*See* page 10.
+b2:2487	see	deb qaramoq	thinking and language	I *see* it as a challenge.
+b2:2488	sentence	hukm qilmoq	crime	He was *sentenced* to ten years.
+b2:2489	set	sozlamoq, oʻrnatmoq	change and processes	*Set* the alarm for six.
+b2:2490	show	koʻrsatmoq, isbotlamoq	arts and media	The study *shows* that exercise helps.
+b2:2491	stab	pichoq urmoq	everyday actions	He was *stabbed* in the street.
+b2:2492	stamp	muhr bosmoq	everyday actions	They *stamped* my passport.
+b2:2493	store	saqlamoq (maʼlumot)	shopping	*Store* data on the cloud.
+b2:2494	strain	choʻzib olmoq (mushak)	body and health	He *strained* a muscle.
+b2:2495	strike	xayolga kelmoq	work	It *struck* me as strange.
+b2:2496	submit	topshirmoq, taqdim etmoq	communication	*Submit* your application.
+b2:2497	suggest	dalolat bermoq	thinking and language	The evidence *suggests* he's guilty.
+b2:2498	suit	toʻgʻri kelmoq	clothes	Does Friday *suit* you?
+b2:2499	suit	yarashmoq	clothes	Red *suits* you.
+b2:2500	suspect	gumon qilmoq	crime	I *suspect* she's right.
+b2:2501	suspend	vaqtincha chetlatmoq	change and processes	He was *suspended* from school.
+b2:2502	take	talab qilmoq (grammatikada)	everyday actions	"Enjoy" *takes* an -ing form.
+b2:2503	test	sinovdan oʻtkazmoq	education	*Test* the bridge.
+b2:2504	train	oʻqitmoq, oʻrgatmoq	travel	She *trains* new staff.
+b2:2505	transport	tashimoq	travel	The goods are *transported* by ship.
+b2:2506	treat	muomala qilmoq	body and health	She *treats* her staff well.
+b2:2507	treat	… deb qaramoq	body and health	They *treated* it as a joke.
+b2:2508	treat	siylamoq, mehmon qilmoq	body and health	I'll *treat* you to dinner.
+b2:2509	trick	aldab qoʻymoq	crime	He *tricked* me.
+b2:2510	underestimate	kam baholamoq	thinking and language	Don't *underestimate* the cost.
+b2:2511	upset	xafa qilmoq	emotions and feelings	The news *upset* her.
+b2:2512	use	ishlatmoq (soʻz)	thinking and language	We don't *use* that word.
+b2:2513	value	qadrlamoq	money	I *value* your opinion.
+b2:2514	wear	qoʻymoq (soch turmagi)	clothes	She *wears* her hair short.
+b2:2515	weigh	tarozuga solmoq	everyday actions	*Weigh* the risks.
+b2:2516	witness	guvoh boʻlmoq	crime	She *witnessed* the accident.
+b2:2517	nod	bosh irgʻamoq	communication	She *nodded*.
+b2:2518	operate	ishlatmoq (uskuna)	arts and media	He *operates* the machine.
+b2:2519	overtake	quvib oʻtmoq	movement and actions	He *overtook* the bus.
+b2:2520	pause	pauzaga qoʻymoq	communication	*Pause* the film.
+b2:2521	qualify	malaka olmoq	education	She *qualified* as a doctor.
+b2:2522	qualify	huquqqa ega boʻlmoq	everyday actions	You *qualify* for a discount.
+b2:2523	recall	eslamoq	thinking and language	I don't *recall* his name.
+b2:2524	resign	isteʼfoga chiqmoq	work	He *resigned* yesterday.
+b2:2525	reverse	orqaga yurmoq (mashinada)	travel	*Reverse* into the space.
+b2:2526	row	eshkak eshmoq	movement and actions	We *rowed* across the lake.
+b2:2527	scratch	qashinmoq	everyday actions	Don't *scratch*!
+b2:2528	sell	yaxshi sotilmoq	shopping	The book *sold* a million copies.
+b2:2529	shrink	kirishmoq, kichraymoq	change and processes	My jumper *shrank*.
+b2:2530	spread	yoymoq, surtmoq	everyday actions	The forest *spreads* for miles.
+b2:2531	start	ochmoq (biznes)	everyday actions	She *started* her own business.
+b2:2532	start	yurgizmoq, ishga tushirmoq	everyday actions	*Start* the engine.
+b2:2533	steer	boshqarmoq (rulni)	animals	She *steered* the car.
+b2:2534	survive	omon qolmoq	everyday actions	Only two people *survived*.
+b2:2535	swallow	yutmoq	food and drink	She *swallowed* the pill.
