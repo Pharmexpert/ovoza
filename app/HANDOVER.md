@@ -319,3 +319,4 @@ Ayol (va imkon bo'lsa erkak) ovozi o'qitilgach, bitta yangi versiyada Play'ga ch
 3. Ilova: 10.3.0 — yangi ovozlar menyusi, Premium MP3 faqat tijorat ovozida (ext73), 10.2.3 dagi tester takliflari (o'qish rejimi, jadval, izohlar, karaoke).
 4. QA (qa/run_all.sh) + telefonda sinov APK → Akmal tasdig'i.
 5. AAB → Play: reliz eslatmalari (uz/ru/en), Data safety yangilash, nashr — Akmalning yakuniy tasdig'i bilan.
+- 25.10 02:15 — ayol ovozi n_ 2000-qadam: WER 18,5% (uz_base 120k: 26,6%), RTF 0,26, ONNX 114 MB (sha 012bc3ac…). Kaggle notebook25 v6, 1,53 s/qadam (T4 fp32, bs16). Namuna Akmalga yuborildi.
