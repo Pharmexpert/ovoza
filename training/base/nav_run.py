@@ -87,10 +87,13 @@ if not glob.glob(ma + '/monotonic_align/core*.so'):
     for so in glob.glob(ma + '/core*.so') + glob.glob(ma + '/build/**/core*.so', recursive=True):
         if not glob.glob(ma + '/monotonic_align/core*.so'): os.replace(so, os.path.join(ma, 'monotonic_align', os.path.basename(so)))
 log('kod tayyor; monotonic_align:', bool(glob.glob(ma + '/monotonic_align/core*.so')))
-# Kaggle'ning yangi obrazida transformers 5.x — VITS kodi 4.x ga moslangan (config.pad_token_id): 4.51.3 ga qotiriladi
-_tv = subprocess.run([sys.executable, '-c', 'import transformers;print(transformers.__version__)'], capture_output=True, text=True).stdout.strip()
-if not _tv.startswith('4.'):
-    log('transformers', _tv, '-> 4.51.3'); subprocess.run([sys.executable, '-m', 'pip', '-q', 'install', 'transformers==4.51.3', 'tokenizers<0.22'], check=False)
+# GPU tekshiruvi: Kaggle'ning yangi obrazida torch T4 (sm_75) ni qo'llamasligi mumkin — unda CPU da 12x sekin ketadi
+_chk = "import torch;print(torch.__version__, torch.version.cuda, torch.cuda.is_available());x=torch.ones(4,device='cuda');print('OK', float((x*2).sum()), torch.cuda.get_device_name(0), torch.cuda.get_device_capability(0))"
+_r = subprocess.run([sys.executable, '-c', _chk], capture_output=True, text=True); log('GPU:', (_r.stdout + _r.stderr)[-600:])
+if 'OK' not in _r.stdout and subprocess.run('nvidia-smi', shell=True, capture_output=True).returncode == 0:
+    log('torch GPU ni ko\'rmayapti — cu124 torch 2.6.0 o\'rnatilmoqda')
+    subprocess.run([sys.executable, '-m', 'pip', '-q', 'install', 'torch==2.6.0', 'torchaudio==2.6.0', '--index-url', 'https://download.pytorch.org/whl/cu124'], check=False)
+    _r = subprocess.run([sys.executable, '-c', _chk], capture_output=True, text=True); log('GPU (qayta):', (_r.stdout + _r.stderr)[-600:])
 for pk in ('pystoi', 'soundfile', 'librosa'):
     try: __import__(pk)
     except ImportError: subprocess.run([sys.executable, '-m', 'pip', '-q', 'install', pk])
@@ -186,7 +189,11 @@ tail = []
 for line in pr.stdout:
     if 'Warning' in line or 'warn(' in line or 'WeightNorm' in line: continue
     print(line.rstrip(), flush=True); tail = (tail + [line])[-200:]
+    if len(tail) in (40, 120) or line.startswith('step '):
+        if len(tail) in (40, 120) or int(line.split()[1]) % 1000 == 0: open('lg.txt', 'w').writelines(tail); put(a.pfx + 'log.txt', 'lg.txt')
     if line.startswith('saved'):
         Q.put(int(line.split()[1]))
         open('lg.txt', 'w').writelines(tail); put(a.pfx + 'log.txt', 'lg.txt')
 pr.wait(); Q.put(None); up.join(); log('TUGADI, kod', pr.returncode)
+# oxirgi jurnal har doim serverga (xato boʻlsa ham — sababini koʻrish uchun)
+open('lg.txt', 'w').writelines(tail + [f'TUGADI kod {pr.returncode}\n']); put(a.pfx + 'log.txt', 'lg.txt')

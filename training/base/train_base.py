@@ -23,6 +23,7 @@ ap.add_argument('--stop_after_min', type=float, default=0, help='shuncha daqiqad
 a = ap.parse_args()
 torch.backends.cuda.matmul.allow_tf32 = True; torch.backends.cudnn.allow_tf32 = True
 DEV = 'cuda' if torch.cuda.is_available() else 'cpu'; os.makedirs(a.out, exist_ok=True)
+print('qurilma:', DEV, torch.__version__, torch.cuda.get_device_name(0) if DEV == 'cuda' else '', flush=True)
 AMP = bool(DEV == 'cuda' and a.amp)  # bf16 VITS ni noldan oʻqitishda beqaror boʻlishi mumkin — odatiy holatda fp32 + TF32
 
 items = [json.loads(l) for l in open(a.manifest)]
@@ -33,6 +34,9 @@ print('gaplar', len(items), 'soat', round(sum(i['n'] for i in items) / 16000 / 3
 
 cfg = VitsConfig.from_pretrained(os.path.join(HERE, 'config'))
 cfg.num_speakers = NSPK; cfg.speaker_embedding_size = 256
+# transformers 5.x: PretrainedConfig endi pad/bos/eos ni avtomatik bermaydi — VITS kodi uchun aniq beriladi
+for _k, _v in (('pad_token_id', 0), ('bos_token_id', None), ('eos_token_id', None)):
+    if _k not in cfg.__dict__: setattr(cfg, _k, _v)
 torch.manual_seed(0); random.seed(0)
 G = VitsModelForPreTraining(cfg)
 D = G.discriminator; G.discriminator = None

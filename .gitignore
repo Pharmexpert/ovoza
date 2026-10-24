@@ -6,3 +6,5 @@ app/keys/
 __pycache__/
 *.pyc
 .ovoza_train_token
+training/base/finetune-hf-vits
+training/base/out/

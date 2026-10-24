@@ -13,6 +13,17 @@ def gen_done(tag):
 def train_done(pfx, steps):
     r = get(pfx + 'state.json'); return r.status_code == 200 and r.json().get('step', 0) >= steps
 def left_h(): return (BUDGET - (time.time() - T0)) / 3600
+# Bir nechta notebook parallel ishlaganda bitta vazifani ikki marta olmaslik: {pfx}claim.json {"until": epoch}
+import threading
+def claimed(pfx):
+    r = get(pfx + 'claim.json')
+    try: return r.status_code == 200 and r.json().get('until', 0) > time.time()
+    except Exception: return False
+def claim(pfx, sec=1800):
+    try: requests.put(f'{SRV}/f/{pfx}claim.json', headers=H, data=json.dumps({'until': time.time() + sec}).encode(), timeout=60)
+    except Exception as e: print('claim xato', e, flush=True)
+def heartbeat(pfx, stop):
+    while not stop.wait(600): claim(pfx)
 for f in ('gen_nav.py', 'nav_run.py'): open(f'{W}/{f}', 'wb').write(get(f).content)
 TASKS = [('gen', 'nav_ds', 'nav_ref_lexuz.wav'), ('train', 'nav_ds', 'n_'), ('gen', 'nav_dsm', 'nav_ref_seam180.wav'), ('train', 'nav_dsm', 'm_')]
 for kind, tag, x in TASKS:
@@ -24,7 +35,10 @@ for kind, tag, x in TASKS:
         if not gen_done(tag): break
     else:
         if train_done(x, 40000): print('tayyor:', x, flush=True); continue
+        if claimed(x): print('band (boshqa notebook oʻqitmoqda):', x, flush=True); continue
+        claim(x); stop = threading.Event(); threading.Thread(target=heartbeat, args=(x, stop), daemon=True).start()
         print('>>> oʻqitish:', tag, x, flush=True)
         subprocess.run([sys.executable, '-u', f'{W}/nav_run.py', '--token', TOK, '--tag', tag, '--pfx', x, '--minutes', str(max(20, int(left_h() * 60 - 40)))])
+        stop.set(); claim(x, 0)
         if not train_done(x, 40000): break
 print('JOB_END', round((time.time() - T0) / 3600, 2), 'soat', flush=True)
