@@ -7,7 +7,7 @@ import os, sys, io, glob, json, time, argparse, subprocess, tarfile, threading, 
 
 ap = argparse.ArgumentParser()
 ap.add_argument('--token', required=True); ap.add_argument('--server', default='https://ovoza.cloud/ovoza/api/train')
-ap.add_argument('--steps', type=int, default=20000); ap.add_argument('--tag', default='nav_ds'); ap.add_argument('--pfx', default='n_'); ap.add_argument('--bs', type=int, default=32); ap.add_argument('--minutes', type=float, default=650)
+ap.add_argument('--steps', type=int, default=20000); ap.add_argument('--tag', default='nav_ds'); ap.add_argument('--pfx', default='n_'); ap.add_argument('--bs', type=int, default=16); ap.add_argument('--minutes', type=float, default=650)
 ap.add_argument('--work', default='/content/n' if os.path.isdir('/content') else '/kaggle/working/n'); ap.add_argument('--minu', type=float, default=2.4); ap.add_argument('--save', type=int, default=2000)
 a = ap.parse_args(); a.work = a.work + a.pfx.rstrip('_') if a.work.endswith('/n') else a.work; H = {'X-Train-Token': a.token}; W = a.work; os.makedirs(W, exist_ok=True); os.chdir(W)
 T0 = time.time()
