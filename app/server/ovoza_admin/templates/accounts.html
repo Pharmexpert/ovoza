@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% set active='users' %}{% block body %}<h1>Foydalanuvchi hisoblari</h1><p class="muted"><a href="{{ url_for('users') }}">Profillar bilan toʻliq roʻyxat →</a></p>
+<p class="muted">Ilovada email kodi yoki Google bilan tasdiqlangan hisoblar. Hisob ixtiyoriy: u murojaatlarga javobni emailga olish va bir nechta qurilmani bogʻlash uchun.</p>
+<div class="card tw"><table><tr><th>Email</th><th>Usul</th><th>Qurilmalar</th><th>Roʻyxatdan oʻtgan</th><th>Oxirgi kirish</th></tr>
+{% for r in rows %}<tr><td>{{ r.email }}</td><td>{{ r.via }}</td><td>{{ r.ndev }}</td><td>{{ r.created|dt }}</td><td>{{ r.last|dt }}</td></tr>{% else %}<tr><td colspan="5" class="muted">Hali hisob yoʻq</td></tr>{% endfor %}</table></div>{% endblock %}

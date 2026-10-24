@@ -1,0 +1,29 @@
+/* Lugʻat roʻyxatida soʻz nomi bosiladigan koʻrinsin */
+#libList li > .en{cursor:pointer}
+#libList li > .en:active{opacity:.6}
+.ktfix{margin:8px 12px;padding:14px 16px;border:1px solid var(--md-error,#E5484D);border-radius:16px;background:var(--md-error-container,#fde8e8)}
+.ktfix p{margin:6px 0 10px}
+.ktfix .rowb{display:flex;gap:8px;flex-wrap:wrap}
+.qth.emp{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;background:linear-gradient(160deg,var(--md-primary-container,#DCE6FF),var(--md-tertiary-container,#CFF7EA))}
+.qth.emp .qthic{font-size:34px;line-height:1}
+.qth.emp p{font-size:12px;color:var(--muted);margin:0 8px}
+/* ext54 #wcard qoidasi ext51 dagi toʻliq ekran oʻramiga (.wcs) tushib, orqa fonni oq qilib qoʻyardi — tuzatish */
+#wcard.wcs{background:rgba(0,0,0,0);border:0;border-radius:0;box-shadow:none;padding:0;display:block;gap:0;text-align:left}
+#wcard.wcs.on{background:rgba(0,0,0,.32)}
+:root[data-theme="dark"] #wcard.wcs{box-shadow:none;border:0}
+#wcard.wcs .wcb{border-radius:28px 28px 0 0}
+#ktFix.ktfix{min-height:0!important;height:auto!important;display:block}
+#ktFix .rowb{display:flex!important;flex-direction:column;gap:8px;grid-template-columns:none!important}
+#ktFix .rowb .tb{width:100%;min-height:48px;height:auto;white-space:normal}
+/* banner choʻzilmasin (flex ustunda), «×» yopish */
+#ktFix.ktfix{flex:0 0 auto!important;max-height:none;position:relative;padding-right:52px;align-self:stretch}
+#ktFix .ktfx{position:absolute;top:6px;right:6px;width:44px;height:44px;border:0;border-radius:22px;background:transparent;color:var(--ink);font-size:26px;line-height:1;cursor:pointer}
+#ktFix .ktfx:active{background:rgba(0,0,0,.08)}
+#ktBody{flex:1 1 auto;min-height:0}
+/* muqovada «☆» sarlavhani yopmasin: fon yoʻq, kichik ikonka (tegish maydoni 40px) */
+.lbk:not(.ls) .st.ib{width:40px!important;height:40px!important;min-width:0!important;min-height:0!important;top:0!important;right:0!important;background:transparent!important;backdrop-filter:none!important;box-shadow:none!important;opacity:.8}
+.lbk:not(.ls) .st.ib svg{width:20px;height:20px;filter:drop-shadow(0 0 2px rgba(0,0,0,.65))}
+.lbk:not(.ls) .st.ib.on{opacity:1}
+.lbk.ls .st.ib{background:transparent!important;backdrop-filter:none!important;box-shadow:none!important;color:var(--muted)!important;filter:none!important;width:44px;height:44px}
+.lbk.ls .st.ib svg{width:22px;height:22px}
+.lbk.ls .st.ib.on{color:#E6A700!important}

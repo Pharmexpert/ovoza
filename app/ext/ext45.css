@@ -1,0 +1,17 @@
+/* Ovoza Premium oynasi */
+.pwm{position:fixed;inset:0;z-index:95;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center}
+.pwb{position:relative;background:var(--surface);color:var(--ink);width:100%;max-width:520px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:22px 18px calc(18px + env(safe-area-inset-bottom,0px))}
+#pwC{display:grid;gap:14px}.pwx{position:absolute;top:10px;right:10px;font-size:18px}
+.pwhd{text-align:center;display:grid;gap:6px;justify-items:center}.pwhd h3{margin:0;font-size:22px}
+.pwlogo{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font-size:28px;color:#fff;background:linear-gradient(135deg,#12A07B,#065A47)}
+.pwwhy{margin:0;color:var(--muted);font-size:14px}
+.pwf{margin:0;padding-left:22px;display:grid;gap:6px;font-size:15px}.pwf li::marker{content:'✓  ';color:var(--accent)}.pwf li:last-child{color:var(--muted)}
+.pwp{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.pwo{position:relative;display:grid;gap:2px;text-align:left;padding:12px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;min-height:84px}
+.pwo[aria-checked="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.pwo b{font-size:15px}.pwo span{font-size:18px;font-weight:700}.pwo small{color:var(--muted);font-size:12px}
+.pwo i{position:absolute;top:-9px;right:10px;font-style:normal;font-size:12px;font-weight:700;background:#F2A516;color:#2A1E00;border-radius:99px;padding:2px 8px}
+.pwbuy{width:100%;min-height:52px;font-size:17px}.pwbuy:disabled{opacity:.5}
+.pwlegal{margin:0;font-size:12px;line-height:1.45;color:var(--muted)}
+.pwlinks{justify-content:center;gap:4px 14px}.pwlinks .lnk{background:none;border:0;color:var(--accent);font:inherit;font-size:14px;min-height:40px;padding:0 4px}
+.pwld{text-align:center}

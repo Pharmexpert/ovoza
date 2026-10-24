@@ -1,0 +1,18 @@
+/* v10.0 · ext52: haftalik statistika, «Kamchiligim qayerda», kontent paketlari */
+.wk52 .wkh{display:flex;align-items:center;gap:8px;margin-bottom:6px}.wk52 .wkh .chips{margin-left:auto}
+.wk52 .wkg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0}
+.wk52 .wkk{background:var(--bg);border-radius:12px;padding:8px 6px;text-align:center}.wk52 .wkk b{display:block;font-size:1.05rem}.wk52 .wkk span{font-size:.68rem;color:var(--muted);display:block;line-height:1.2}
+.wk52 .wkk em{font-style:normal;font-size:.66rem;color:var(--muted)}.wk52 .wkk em.up{color:var(--accent)}.wk52 .wkk em.dn{color:var(--rec)}
+.wk52 .gsvg{width:100%;height:64px;display:block}.wk52 .gsvg .ga{fill:var(--accent-soft)}.wk52 .gsvg .gl{fill:none;stroke:var(--accent);stroke-width:2}
+.wk52 .wkw{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.wk52 .wkw .ic{width:36px;height:36px;border-radius:10px;background:var(--rec-soft);display:grid;place-items:center;font-size:1.1rem;flex:none}
+.wk52 .wkw.ok .ic{background:var(--accent-soft)}.wk52 .wkw>div{flex:1;min-width:0}.wk52 .wkw b{display:block;font-size:.92rem}.wk52 .wkw small{color:var(--muted);display:block}
+.wk52 .wkw .tb{height:36px;padding:0 10px;font-size:.78rem;flex:none}
+.wk52 .wksum{background:var(--accent-soft);border-radius:12px;padding:10px 12px;margin-top:8px;font-size:.88rem;line-height:1.45}
+.pk52 .pki{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.pk52 .pki:first-of-type{border-top:0}
+.pk52 .pki .ic{width:36px;height:36px;border-radius:10px;background:var(--accent-soft);display:grid;place-items:center;font-size:1.1rem;flex:none}
+.pk52 .pki>div{flex:1;min-width:0}.pk52 .pki b{display:block;font-size:.92rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pk52 .pki small{color:var(--muted);display:block}
+.pk52 .pki .tb{height:36px;padding:0 10px;font-size:.78rem;flex:none}.pk52 .pki .tb[disabled]{opacity:.5}
+.pknew{margin:8px 14px 12px;background:var(--surface);border-radius:22px;padding:14px 16px}.pknew h3{margin:0 0 6px;display:flex;align-items:center;gap:8px;font-size:1rem}
+.pknew p{margin:0 0 8px;color:var(--muted);font-size:.86rem}
+@media (max-width:380px){.wk52 .wkg{grid-template-columns:repeat(2,1fr)}}

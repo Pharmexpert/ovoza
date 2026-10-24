@@ -1,0 +1,8 @@
+app/build/
+app/keys/
+*.apk
+*.aab
+*.idsig
+__pycache__/
+*.pyc
+.ovoza_train_token

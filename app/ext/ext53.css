@@ -1,0 +1,42 @@
+/* v10.0 · ext53: rejimlar (simple / kids / elder) va bosh ekran ustuvorligi */
+.hubTop{margin:4px 0 10px}
+.hcont{display:grid;grid-template-columns:44px 1fr 28px;gap:12px;align-items:center;width:100%;text-align:left;padding:12px 14px;border-radius:20px;background:var(--surface);color:var(--ink);border:1px solid var(--line);margin-bottom:10px;min-height:68px;box-shadow:var(--md-elev,none)}
+.hcont .hci{font-size:1.6rem;width:44px;height:44px;border-radius:14px;background:var(--accent-soft);display:grid;place-items:center}.hcont .hct{display:flex;flex-direction:column;min-width:0}.hcont small{color:var(--muted);font-size:.74rem}.hcont b{font-size:1rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hcont em{font-style:normal;color:var(--muted);font-size:.78rem}.hcont svg{width:24px;height:24px;color:var(--accent)}
+.hbig{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.hbig button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:84px;border-radius:20px;background:var(--accent);color:#fff;font:inherit;font-weight:600;font-size:.9rem;padding:10px 6px;border:0}
+.hbig button:nth-child(2){background:var(--md-secondary,#FF6B35)}.hbig button:nth-child(3){background:var(--md-tertiary,#00B894)}.hbig svg{width:28px;height:28px;stroke:currentColor;fill:none;stroke-width:2}
+:root[data-theme="dark"] .hbig button{color:#0D0E0E}
+.hmore{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:44px;border-radius:14px;border:1px dashed var(--line);background:none;color:var(--muted);font:inherit;font-weight:600;margin:0 0 10px}
+#hubTiles.fold{display:none}
+@media(max-width:340px){.hbig{grid-template-columns:1fr 1fr}}
+/* --- Oddiy --- */
+/* shrift koʻpaytiruvchisi — ext54 bilan bir mexanizm (--mode-fs), html font-size ga tegilmaydi */
+:root{--mode-fs:1}.screen,#tabbar,.pksh .pkb,.modal .sheet{font-size:calc(1em*var(--mode-fs,1))}
+html:root[data-mode="simple"]{--mode-fs:1.15}
+html[data-mode="simple"] .tb{min-height:56px;font-size:1rem}html[data-mode="simple"] .ib{width:52px;height:52px}html[data-mode="simple"] .tiles{grid-template-columns:1fr 1fr;gap:12px}
+html[data-mode="simple"] .tile{min-height:112px;font-size:.95rem;padding:16px 10px}html[data-mode="simple"] .tile svg,html[data-mode="simple"] .tile .hti svg{width:32px;height:32px}html[data-mode="simple"] .tile small{font-size:.78rem}
+html[data-mode="simple"] #tabbar .tbl{display:block;font-size:.74rem}html[data-mode="simple"] .hbig button{min-height:96px;font-size:1rem}html[data-mode="simple"] .ib[aria-label]::after{content:none}
+html[data-mode="simple"] .chips button{min-height:40px;font-size:.9rem}html[data-mode="simple"] .row1{padding:14px 16px}
+/* --- Bolalar --- */
+/* ranglar — ext54 tokenlari (yorqin palitra) ustun; bu yerda faqat bezak */
+html[data-mode="kids"]{--accent-soft:#FFE3D6}
+html[data-mode="kids"] .tile,html[data-mode="kids"] .sec,html[data-mode="kids"] .card2,html[data-mode="kids"] .hcont,html[data-mode="kids"] .onbCard,html[data-mode="kids"] .onbOpt{border-radius:28px}
+html[data-mode="kids"] .tile{background:linear-gradient(160deg,var(--surface),var(--accent-soft));font-weight:600}html[data-mode="kids"] .tile .hti{border-radius:50%}
+html[data-mode="kids"] .tb.pri,html[data-mode="kids"] .hbig button{border-radius:999px;box-shadow:0 4px 0 rgba(0,0,0,.15)}html[data-mode="kids"] .tb.pri:active,html[data-mode="kids"] .hbig button:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.15)}
+html[data-mode="kids"] .plan li.ok .ck::before,html[data-mode="kids"] .pfplan button.ok span::before{content:"⭐"}html[data-mode="kids"] .plan li.ok .ck,html[data-mode="kids"] .pfplan button.ok span{font-size:0}html[data-mode="kids"] .plan li.ok .ck::before,html[data-mode="kids"] .pfplan button.ok span::before{font-size:1rem}
+html[data-mode="kids"] .bar{height:10px;border-radius:5px}html[data-mode="kids"] .bar i{background:linear-gradient(90deg,#FFB347,#FF6B35)}
+html[data-mode="kids"] .ltO button,html[data-mode="kids"] .plo button,html[data-mode="kids"] #drill .opts button{border-radius:999px;border-width:2px;font-weight:600}html[data-mode="kids"] .ltO button.ok::after{content:" ⭐"}
+html[data-mode="kids"] .pfbig b::after{content:" 🌟"}html[data-mode="kids"] h2,html[data-mode="kids"] h3{letter-spacing:.01em}
+/* --- Keksalar --- */
+html:root[data-mode="elder"]{--mode-fs:1.3;--ink:#000;--muted:#333;--line:#6B6B6B;--bg:#fff;--surface:#fff;--accent:#0B4FD6;--accent-soft:#DCE6FF;--md-on-surface:#000;--md-on-surface-var:#333;--md-outline:#6B6B6B}
+html:root[data-mode="elder"][data-theme="dark"]{--ink:#fff;--muted:#DDD;--line:#9A9A9A;--bg:#000;--surface:#0E0E0E;--accent:#9DB7FF;--accent-soft:#1D3A8A;--md-on-surface:#fff;--md-on-surface-var:#DDD;--md-outline:#9A9A9A}
+html[data-mode="elder"] *,html[data-mode="elder"] *::before,html[data-mode="elder"] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+html[data-mode="elder"] .tb,html[data-mode="elder"] .tile,html[data-mode="elder"] .sec,html[data-mode="elder"] .card2,html[data-mode="elder"] .hcont,html[data-mode="elder"] .onbCard,html[data-mode="elder"] .onbOpt,html[data-mode="elder"] .ltO button{border:2px solid var(--line)}
+html[data-mode="elder"] .tb{min-height:60px;font-size:1.05rem;font-weight:600}html[data-mode="elder"] .tb.pri{background:var(--accent);color:#fff;border-color:var(--accent)}html[data-mode="elder"] .ib{width:56px;height:56px;color:var(--ink)}
+html[data-mode="elder"] .tiles{grid-template-columns:1fr 1fr;gap:12px}html[data-mode="elder"] .tile{min-height:120px;font-size:1rem;font-weight:600}html[data-mode="elder"] .tile small{font-size:.8rem;color:var(--muted)}
+html[data-mode="elder"] .muted{color:var(--muted)}html[data-mode="elder"] #hubTop{margin:4px 0 2px}
+#tabbar{border-top:2px solid var(--line)}html[data-mode="elder"] #tabbar .tbl{display:block;font-size:.78rem;font-weight:600}
+html[data-mode="elder"] .hbig button{min-height:100px;font-size:1.05rem;border:2px solid var(--ink)}html[data-mode="elder"] .chips button{min-height:44px;font-size:.95rem;color:var(--ink)}
+html[data-mode="elder"] .bar{height:10px;background:#CFCFCF}html[data-mode="elder"] .row1{padding:16px}html[data-mode="elder"] .onbProg i{background:#BBB}
+/* Sozlamalar / Profil */
+.modeCh{flex-wrap:wrap;gap:8px;margin-bottom:8px}.modeCh button{min-height:42px;height:auto;padding:6px 14px;font-size:.9rem;color:var(--ink)}.modeCh button[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.pfpl .pfplg{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin:4px 0 10px}.pfpl .pfplg div{display:flex;flex-direction:column;gap:2px;min-width:0}.pfpl .pfplg span{font-size:.72rem;color:var(--muted)}.pfpl .pfplg b{font-size:.95rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pfpl .bar{margin:0 0 6px}.pfpl p{margin:4px 0 0}

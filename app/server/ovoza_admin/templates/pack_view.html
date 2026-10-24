@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}Paket · Ovoza{% endblock %}{% block body %}<h1>Paket: {{ p.title }}</h1>
+<p class="muted">ID <span class="mono">{{ p.id }}</span> · {{ p.kind }} · v{{ p.ver }} · {{ total }} ta yozuv (birinchi {{ items|length }} tasi) · <a href="{{ url_for('api_pack', pid=p.id) }}">JSON</a> · <a href="{{ url_for('content') }}#packs">← Kontent</a></p>
+<div class="card tw"><table><tr>{% for c in cols %}<th>{{ c }}</th>{% endfor %}</tr>
+{% for x in items %}<tr>{% for c in cols %}<td class="small wrap">{{ (x[c] if x[c] is string else x[c]|tojson) if c in x else '' }}</td>{% endfor %}</tr>{% endfor %}</table></div>{% endblock %}

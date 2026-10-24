@@ -1,0 +1,59 @@
+/* ===== v8.7 sayqal: kutubxona albomi va nomlar ===== */
+.lbk .cv{box-shadow:0 1px 2px rgba(0,0,0,.12),0 6px 16px rgba(0,0,0,.10)}
+.lbk .cv.img{background-size:cover;background-position:top center}
+.lbk .lbi b{font-size:.92rem;line-height:1.28;-webkit-line-clamp:2;color:var(--ink);overflow-wrap:anywhere}
+.lbk .lbi small{font-size:.74rem;margin-top:3px}
+.lbk.ls .lbi b{font-size:1rem;-webkit-line-clamp:2}
+.lbk.ls .cv{width:58px;aspect-ratio:3/4;box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.lbk .st{width:30px;height:30px;top:5px;right:5px;border-radius:50%;background:rgba(0,0,0,.22);display:grid;place-items:center}.lbk .st svg{width:18px;height:18px}
+/* ===== rangli ikonkalar: har boʻlimning oʻz rangi ===== */
+#tabbar button[data-t="hub"]{--tc:#0E9F6E}#tabbar button[data-t="kt"]{--tc:#F59E0B}#tabbar button[data-t="lib"]{--tc:#2563EB}
+#tabbar button[data-t="main"]{--tc:#E5484D}#tabbar button[data-t="qd"]{--tc:#9B4DFF}#tabbar button[data-t="pf"]{--tc:#DB2777}
+#tabbar button .tbi{color:color-mix(in srgb,var(--tc) 70%,var(--muted))}
+#tabbar button[aria-current="page"]{color:var(--tc)}
+#tabbar button[aria-current="page"] .tbi{background:color-mix(in srgb,var(--tc) 15%,transparent)!important;color:var(--tc)}
+#tabbar button[aria-current="page"] .tbi svg{fill:color-mix(in srgb,var(--tc) 22%,transparent)}
+.kttabs button[data-k]:nth-child(1) svg{color:#F59E0B}.kttabs button[data-k]:nth-child(2) svg{color:#0E9F6E}.kttabs button[data-k]:nth-child(3) svg{color:#2563EB}
+.kttabs button[data-k]:nth-child(4) svg{color:#EAB308}.kttabs button[data-k]:nth-child(5) svg{color:#DB2777}.kttabs button[data-k]:nth-child(6) svg{color:#7C3AED}.kttabs button[data-k]:nth-child(7) svg{color:#64748B}
+.kttabs button[aria-selected="true"] svg{color:inherit}
+.sec h4>svg{color:var(--accent)}
+/* sarlavha tugmalari */
+.top .ib svg{transition:transform .15s}.top .ib:active svg{transform:scale(.88)}
+/* Daftar va Lugʻat tugmalari */
+#wvT svg{color:#2563EB}#trToggle svg{color:#0E9F6E}#openSaved svg{color:#F59E0B}
+#paste svg{color:#0EA5E9}#copy svg{color:#7C3AED}#share svg{color:#0E9F6E}#toLib svg{color:#2563EB}#clear svg{color:#E5484D}
+#save svg{color:#F59E0B}#punct svg,#punct{color:#0E9F6E}
+#libDc svg{color:#E5484D}#libSyn svg{color:#9B4DFF}#libShare svg{color:#0E9F6E}#libAdd svg{color:#2563EB}
+.ib[aria-label="Tinglash"] svg,#wpSpeak svg,#rwSpk svg{color:#0EA5E9}.ib[aria-label="Diktant"] svg,#wpDc svg{color:#E5484D}
+.ib[aria-label="Misollar"] svg{color:#9B4DFF}.ib[aria-label="Oʻrganishga qoʻshish"] svg{color:#F59E0B}.ib[aria-label="Yod olindi deb belgilash"] svg{color:#0E9F6E}
+#hubSet svg,#pfSet svg{color:#64748B}#pfBell svg{color:#F59E0B}
+#qdS svg{color:#0EA5E9}#qeRead svg{color:#2563EB}#qeAdd svg{color:#0E9F6E}
+.qtb[data-b="chk"] svg{color:#0E9F6E}.qtb[data-b="ai"] svg{color:#9B4DFF}.qtb[data-b="col"] svg{color:#E5484D}.qtb[data-b="er"] svg{color:#64748B}
+#ktAdd svg{color:#0E9F6E}#ktView svg{color:#2563EB}
+/* ===== oʻquvchida qoʻlyozma ===== */
+.krink{position:absolute;left:0;top:0;z-index:4;pointer-events:none}
+.krink.on{pointer-events:auto;touch-action:none}
+#kr.inking .rdwrap{touch-action:none}
+#krInk.on{color:var(--accent);background:var(--accent-soft)}
+.krib{position:absolute;left:10px;right:10px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:12;background:var(--surface);border-radius:20px;box-shadow:0 8px 28px rgba(0,0,0,.22);padding:8px 10px;display:none;gap:6px;flex-direction:column}
+.krib.on{display:flex}
+.krib1{display:flex;justify-content:space-around;align-items:center}
+.krib1 button{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--ink)}.krib1 button svg{width:23px;height:23px}
+.krib1 button.on{background:color-mix(in srgb,var(--ink) 9%,transparent)}.krib1 .x{background:var(--accent);color:#fff}
+.krib2{display:flex;align-items:center;gap:8px;padding:2px 4px}.krib2 input{flex:1;min-width:60px}
+.krib2 .dot{width:28px;height:28px;border-radius:50%;background:var(--c);flex:none;border:2px solid color-mix(in srgb,var(--ink) 12%,transparent)}.krib2 .dot.on{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--c)}
+.qeb blockquote.qq{margin:6px 0;padding:8px 12px;border-left:4px solid #F5A524;background:color-mix(in srgb,#F5A524 10%,var(--surface));border-radius:0 10px 10px 0}
+.qeb .qloc{color:var(--muted);font-size:13px;margin-top:-2px}
+.qsel{position:fixed;z-index:45;display:flex;gap:2px;background:var(--ink);border-radius:12px;padding:4px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.qsel[hidden]{display:none}.qsel button{color:var(--bg);font-size:13.5px;padding:7px 10px;border-radius:9px;white-space:nowrap}
+#ap.on,#ap{z-index:40}
+.qvn small{color:var(--muted);font-size:11.5px;margin-left:auto}
+/* ===== skaner ===== */
+#scn{z-index:45;background:#111}#scn .top{background:#111;color:#fff}#scn .top h2{color:#fff;flex:1}#scn .ib{color:#fff}
+.scnv{flex:1;min-height:0;position:relative}.scnv canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.scnf{padding:8px 12px;justify-content:center}.scnf button{color:#ddd;border-color:#444;background:#1e1e1e}.scnf button.on{background:#fff;color:#111}
+.scnp{display:flex;gap:8px;padding:0 12px 8px;overflow-x:auto}.scnp button{flex:none;width:48px;height:64px;border-radius:6px;background-size:cover;background-position:center;border:2px solid transparent;position:relative}
+.scnp button.on{border-color:#3B9EFF}.scnp b{position:absolute;right:2px;bottom:2px;font-size:11px;background:rgba(0,0,0,.6);color:#fff;border-radius:4px;padding:0 4px}
+.scnb{padding:8px 12px calc(12px + env(safe-area-inset-bottom));background:#111}
+.qepg.qexport{background-image:none!important}
+.qeb img.qscan{box-shadow:0 1px 6px rgba(0,0,0,.25);border-radius:2px}

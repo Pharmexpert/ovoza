@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Tasdiqlash kodi · Ovoza{% endblock %}{% block body %}
+<form class="card" method="post" style="max-width:400px;margin:60px auto" action="{{ url_for('login_totp_post') }}"><h1>Ikki bosqichli tasdiqlash</h1>
+<p class="muted"><b>{{ pre }}</b> uchun autentifikator ilovasidagi (Google Authenticator, Aegis, 1Password…) 6 xonali kodni yoki zaxira kodini (XXXX-XXXX) kiriting.</p>
+<input type="hidden" name="token" value="{{ csrf }}">
+<label for="code">Kod<input id="code" name="code" inputmode="numeric" autocomplete="one-time-code" autofocus required maxlength="12" pattern="[0-9A-Za-z -]{6,12}"></label>
+{% if err %}<p class="err">{{ err }}</p>{% endif %}<button class="pri">Tasdiqlash</button><a class="btn" href="{{ url_for('login_page') }}">← Boshqa hisob</a></form>{% endblock %}

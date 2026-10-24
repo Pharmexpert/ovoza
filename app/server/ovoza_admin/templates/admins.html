@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% set active='admins' %}{% block body %}<h1>Administratorlar</h1>
+<p class="muted">Bosh administrator: <b>{{ super_email }}</b> — ilova sozlamalari, obuna kaliti va administratorlarni faqat u boshqaradi. Google bilan kirishda shu email avtomatik tanlanadi.</p>
+<form class="card" method="post" action="{{ url_for('admins_add') }}"><input type="hidden" name="token" value="{{ csrf }}"><h2>Administrator qoʻshish</h2>
+<div class="row"><label for="email">Email<input id="email" name="email" type="email" required></label><label for="pw">Parol (ixtiyoriy, kamida 12 belgi; boʻsh boʻlsa — faqat Google bilan kiradi)<input id="pw" name="pw" type="password" minlength="12"></label><button class="pri">Qoʻshish</button></div></form>
+<div class="card"><div class="tw"><table><tr><th>Email</th><th>Qoʻshilgan</th><th></th></tr>
+{% for r in rows %}<tr><td>{{ r.user }}{% if r.user|lower == super_email %} <span class="pill">bosh admin</span>{% endif %}</td><td class="mono">{{ r.created|dt }}</td>
+<td>{% if r.user|lower != super_email %}<form method="post" action="{{ url_for('admins_drop', email=r.user) }}"><input type="hidden" name="token" value="{{ csrf }}"><button class="dang">Olib tashlash</button></form>{% endif %}</td></tr>{% endfor %}</table></div></div>{% endblock %}

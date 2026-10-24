@@ -1,0 +1,642 @@
+"""Ovoza 10.0 App API: /api/config kengaytmasi, profil, manbalar, kontent paketlari, DjVu→PDF, OCR tessdata, haftalik statistika.
+
+Jadvallar: sources, packs, news, stats; accounts.profile_json (migratsiya ALTER TABLE).
+Fayllar: $OVOZA_DATA/packs/<id>.json, $OVOZA_DATA/tessdata/<lang>.traineddata (deploy skripti yuklaydi).
+"""
+import hashlib, json, os, re, secrets, shutil, subprocess, tempfile, time
+from pathlib import Path
+
+from fastapi import HTTPException, Request
+from fastapi.responses import FileResponse, JSONResponse
+from starlette.background import BackgroundTask
+
+from .app import CONFIG_EXTRA, DATA, _secret, app, audit, db, get_cfg, ip, limited
+from .control import DEV_RE, acct_of, now
+
+PACKS = DATA / "packs"; PACKS.mkdir(exist_ok=True)
+TESS = Path(os.environ.get("OVOZA_TESSDATA", DATA / "tessdata")); TESS.mkdir(exist_ok=True)
+LANGS = ("uz", "ru", "en")
+MODES = ("pro", "simple", "kids", "elder")
+LEVELS = ("", "A1", "A2", "B1", "B2", "C1", "C2")
+PACK_KINDS = ("dict", "course", "text", "news")
+SOURCE_KINDS = ("web", "opds")
+CONVERT_MAX = 100 * 1024 * 1024
+
+# /api/config qoʻshimcha maydonlarining odatiy qiymatlari (panel → /content da tahrirlanadi, config jadvalida 'app' kaliti ostida saqlanadi)
+DEFAULT_FEATURES = {"ocr": True, "sources": True, "djvu": True, "packs": True, "stats": True, "news": True, "google": True, "placement": True}
+DEFAULT_ONBOARDING = {
+    "purposes": [
+        {"id": "study", "uz": "Oʻqish va taʼlim", "ru": "Учёба", "en": "Study"},
+        {"id": "work", "uz": "Ish va hujjatlar", "ru": "Работа и документы", "en": "Work and documents"},
+        {"id": "lang", "uz": "Til oʻrganish", "ru": "Изучение языка", "en": "Language learning"},
+        {"id": "books", "uz": "Kitob oʻqish va tinglash", "ru": "Чтение и аудиокниги", "en": "Reading and audiobooks"},
+        {"id": "notes", "uz": "Ovozli qaydlar", "ru": "Голосовые заметки", "en": "Voice notes"},
+        {"id": "access", "uz": "Koʻrish/oʻqish qiyinligi", "ru": "Трудности со зрением/чтением", "en": "Vision or reading difficulty"},
+    ],
+    "modes": [
+        {"id": "pro", "uz": "Professional", "ru": "Профессиональный", "en": "Professional", "min": 0, "max": 0},
+        {"id": "simple", "uz": "Oddiy", "ru": "Простой", "en": "Simple", "min": 0, "max": 0},
+        {"id": "kids", "uz": "Bolalar", "ru": "Детский", "en": "Kids", "min": 0, "max": 11},
+        {"id": "elder", "uz": "Keksalar", "ru": "Для старшего возраста", "en": "Seniors", "min": 60, "max": 0},
+    ],
+}
+# Odatiy manbalar (15.10.2026 da tekshirildi: library.ziyonet.uz 200, mutolaa.com 200, natlib.uz 200, Gutenberg OPDS 200,
+# Standard Ebooks OPDS 401 (obunachilar uchun) → veb sahifa, Feedbooks jamoat-mulki feedi yoʻq → umumiy OPDS ildizi)
+DEFAULT_SOURCES = [
+    ("ziyonet", "ZiyoNET kutubxonasi", "Oʻzbekiston taʼlim portalining elektron kutubxonasi: darsliklar, badiiy va ilmiy adabiyot (PDF).",
+     "https://library.ziyonet.uz", "web", "uz", "📚", 1),
+    ("mutolaa", "Mutolaa", "Oʻzbek tilidagi audio va elektron kitoblar kutubxonasi.", "https://mutolaa.com/uz", "web", "uz", "🎧", 1),
+    ("natlib", "Oʻzbekiston Milliy kutubxonasi", "Alisher Navoiy nomidagi Milliy kutubxona elektron resurslari va raqamli toʻplamlari.",
+     "https://www.natlib.uz", "web", "uz", "🏛️", 1),
+    ("gutenberg", "Project Gutenberg (OPDS)", "70 000 dan ortiq bepul jamoat-mulki kitoblar (EPUB) — ingliz, rus va boshqa tillarda.",
+     "https://www.gutenberg.org/ebooks.opds/", "opds", "en", "📖", 1),
+    ("standardebooks", "Standard Ebooks", "Sifatli bezatilgan bepul jamoat-mulki EPUB kitoblar (ingliz tilida).",
+     "https://standardebooks.org/ebooks", "web", "en", "✒️", 1),
+    ("feedbooks", "Feedbooks (OPDS)", "Feedbooks/Cantook OPDS katalogi — jamoat-mulki boʻlimi bepul.",
+     "https://catalog.feedbooks.com/catalog/index.atom", "opds", "en", "🗂️", 1),
+]
+
+
+def init():
+    with db() as c:
+        c.executescript("""
+        CREATE TABLE IF NOT EXISTS sources(id TEXT PRIMARY KEY, title TEXT, desc TEXT, url TEXT, kind TEXT, lang TEXT, icon TEXT,
+            free INTEGER DEFAULT 1, active INTEGER DEFAULT 1, ord INTEGER DEFAULT 0, upd INTEGER);
+        CREATE TABLE IF NOT EXISTS packs(id TEXT PRIMARY KEY, title TEXT, kind TEXT, ver INTEGER DEFAULT 1, size INTEGER, lang TEXT, sha TEXT,
+            at INTEGER, active INTEGER DEFAULT 1, n INTEGER DEFAULT 0);
+        CREATE TABLE IF NOT EXISTS news(id INTEGER PRIMARY KEY AUTOINCREMENT, t_uz TEXT, t_ru TEXT, t_en TEXT, b_uz TEXT, b_ru TEXT, b_en TEXT,
+            url TEXT, at INTEGER, active INTEGER DEFAULT 1);
+        CREATE TABLE IF NOT EXISTS stats(devh TEXT, day TEXT, xp INTEGER, min INTEGER, words INTEGER, dict INTEGER, read INTEGER, err TEXT, at INTEGER,
+            PRIMARY KEY(devh, day));
+        """)
+        for col in ("profile_json TEXT", "profile_upd INTEGER DEFAULT 0"):
+            try:
+                c.execute(f"ALTER TABLE accounts ADD COLUMN {col}")
+            except Exception:
+                pass
+        if c.execute("SELECT COUNT(*) FROM sources").fetchone()[0] == 0:
+            for i, (sid, t, d, u, k, l, ic, fr) in enumerate(DEFAULT_SOURCES):
+                c.execute("INSERT INTO sources VALUES(?,?,?,?,?,?,?,?,1,?,?)", (sid, t, d, u, k, l, ic, fr, i, now()))
+
+
+init()
+
+
+# ======================= /api/config kengaytmasi =======================
+def cfg_features(cfg):
+    f = dict(DEFAULT_FEATURES); f.update(cfg.get("features") or {})
+    return {k: bool(v) for k, v in f.items()}
+
+
+def cfg_onboarding(cfg):
+    o = cfg.get("onboarding") or {}
+    return {"purposes": o.get("purposes") or DEFAULT_ONBOARDING["purposes"], "modes": o.get("modes") or DEFAULT_ONBOARDING["modes"]}
+
+
+def google_client_id(cfg):
+    if cfg.get("googleClientId"):
+        return cfg["googleClientId"]
+    auds = [a.strip() for a in os.environ.get("OVOZA_GOOGLE_AUDS", "").split(",") if a.strip()]
+    if auds:
+        return auds[0]
+    from .control import GOOGLE_WEB_CLIENT
+    return os.environ.get("GOOGLE_CLIENT_ID", "") or GOOGLE_WEB_CLIENT
+
+
+def news_list(limit=10):
+    with db() as c:
+        rows = [dict(r) for r in c.execute("SELECT * FROM news WHERE active=1 ORDER BY at DESC LIMIT ?", (limit,))]
+    return [{"id": r["id"], "at": r["at"], "url": r["url"] or "",
+             "title": {"uz": r["t_uz"] or "", "ru": r["t_ru"] or "", "en": r["t_en"] or ""},
+             "body": {"uz": r["b_uz"] or "", "ru": r["b_ru"] or "", "en": r["b_en"] or ""}} for r in rows]
+
+
+def versions():
+    with db() as c:
+        q = lambda s: c.execute(s).fetchone()[0] or 0
+        return {"sources": q("SELECT MAX(upd) FROM sources WHERE active=1"), "packs": q("SELECT MAX(at) FROM packs WHERE active=1"),
+                "news": q("SELECT MAX(at) FROM news WHERE active=1")}
+
+
+def config_extra(cfg):
+    v = versions()
+    out = {"googleClientId": google_client_id(cfg), "features": cfg_features(cfg),
+            "minCode": int(cfg.get("minCode") or 0), "news": news_list(), "newsVer": v["news"], "sourcesVer": v["sources"], "packsVer": v["packs"],
+            "versions": v}
+    # 10.1.4: onboarding roʻyxati faqat administrator panelda oʻzi saqlagan boʻlsa yuboriladi — aks holda ilova oʻz
+    # (toʻliq, ikonli, til bosqichlariga bogʻlangan) roʻyxatidan foydalanadi. Oldin standart roʻyxat ilovaniki ustiga yozilib, til/daraja bosqichlari tushib qolardi.
+    o = cfg.get("onboarding") or {}
+    if o.get("purposes") or o.get("modes"):
+        out["onboarding"] = cfg_onboarding(cfg)
+    return out
+
+
+CONFIG_EXTRA.append(config_extra)
+
+
+# ======================= Profil =======================
+def clean_profile(p):
+    """Ilovadan kelgan profilni tozalash: faqat ruxsat etilgan maydonlar, cheklangan uzunlik/qiymatlar."""
+    p = p if isinstance(p, dict) else {}
+    y = time.gmtime().tm_year
+    by = p.get("birthYear"); by = int(by) if isinstance(by, (int, float)) and 1900 <= int(by) <= y else 0
+    levels = p.get("levels") if isinstance(p.get("levels"), dict) else {}
+    goal = p.get("goal") if isinstance(p.get("goal"), dict) else {}
+    try:
+        months = max(0, min(int(goal.get("months") or 0), 60))
+    except Exception:
+        months = 0
+    return {
+        "name": str(p.get("name") or "")[:60].strip(),
+        "gender": p.get("gender") if p.get("gender") in ("m", "f") else "",
+        "birthYear": by,
+        "lang": p.get("lang") if p.get("lang") in LANGS else "uz",
+        "purposes": [str(x)[:20] for x in p.get("purposes", []) if isinstance(x, str)][:10] if isinstance(p.get("purposes"), list) else [],
+        "levels": {k: (levels.get(k) if levels.get(k) in LEVELS else "") for k in LANGS},
+        "goal": {"lang": goal.get("lang") if goal.get("lang") in LANGS else "en", "level": goal.get("level") if goal.get("level") in LEVELS[1:] else "",
+                 "months": months},
+        "mode": p.get("mode") if p.get("mode") in MODES else "pro",
+        "avatar": str(p.get("avatar") or "")[:200],
+    }
+
+
+@app.post("/api/profile")
+async def api_profile(req: Request):
+    j = await req.json(); dev = str(j.get("dev", "")); op = j.get("op", "get")
+    if not DEV_RE.match(dev) or limited("pf:" + dev, 60, 3600):
+        return {"ok": False, "err": "bad"}
+    email = acct_of(j.get("token"), dev)
+    if not email:
+        return JSONResponse({"ok": False, "err": "auth"}, 401)
+    with db() as c:
+        r = c.execute("SELECT profile_json, profile_upd FROM accounts WHERE email=?", (email,)).fetchone()
+        if not r:
+            return JSONResponse({"ok": False, "err": "auth"}, 401)
+        if op == "set":
+            prof = clean_profile(j.get("profile")); upd = now()
+            c.execute("UPDATE accounts SET profile_json=?, profile_upd=?, last=? WHERE email=?", (json.dumps(prof, ensure_ascii=False), upd, upd, email))
+            return {"ok": True, "profile": prof, "updated": upd}
+        prof = json.loads(r["profile_json"]) if r["profile_json"] else None
+        return {"ok": True, "profile": prof, "updated": r["profile_upd"] or 0, "email": email}
+
+
+# ======================= Manbalar =======================
+def source_rows(lang="", only_active=True):
+    with db() as c:
+        rows = [dict(r) for r in c.execute("SELECT * FROM sources ORDER BY ord, title")]
+    out = []
+    for r in rows:
+        if only_active and not r["active"]:
+            continue
+        if lang and r["lang"] not in (lang, "all", ""):
+            continue
+        out.append(r)
+    return out
+
+
+@app.get("/api/sources")
+def api_sources(lang: str = ""):
+    lang = lang if lang in LANGS else ""
+    rows = source_rows(lang)
+    return {"ok": True, "ver": versions()["sources"],
+            "sources": [{"id": r["id"], "title": r["title"], "desc": r["desc"] or "", "url": r["url"], "kind": r["kind"], "lang": r["lang"],
+                         "icon": r["icon"] or "", "free": bool(r["free"])} for r in rows]}
+
+
+# ======================= Paketlar =======================
+def validate_pack(data):
+    """Paket JSON: {kind:'dict',entries:[...]} | {kind:'course',lessons:[...]} | {kind:'text'|'news',items:[...]} → (kind, n)."""
+    if not isinstance(data, dict):
+        raise ValueError("Paket JSON obyekti boʻlishi kerak")
+    kind = data.get("kind")
+    if kind not in PACK_KINDS:
+        raise ValueError("kind faqat dict | course | text | news")
+    key = {"dict": "entries", "course": "lessons", "text": "items", "news": "items"}[kind]
+    lst = data.get(key)
+    if not isinstance(lst, list) or not lst:
+        raise ValueError(f"«{kind}» uchun «{key}» roʻyxati boʻsh boʻlmasligi kerak")
+    if kind == "dict" and not all(isinstance(x, dict) and x.get("en") for x in lst[:100]):
+        raise ValueError("dict: har yozuvda «en» maydoni kerak ({en,uz,ru,pos,lvl,t,ex})")
+    if kind in ("text", "news") and not all(isinstance(x, dict) and x.get("title") for x in lst[:100]):
+        raise ValueError(f"{kind}: har yozuvda «title» kerak")
+    if kind == "course" and not all(isinstance(x, dict) and (x.get("title") or x.get("id")) for x in lst[:100]):
+        raise ValueError("course: har darsda «title» yoki «id» kerak")
+    return kind, len(lst)
+
+
+@app.get("/api/packs")
+def api_packs(req: Request, since: int = 0, lang: str = ""):
+    with db() as c:
+        # 10.1.4: har doim toʻliq faol roʻyxat (ilova id/ver boʻyicha solishtiradi) — «since» filtri oʻrnatilmagan eski paketlarni yoʻqotardi
+        rows = [dict(r) for r in c.execute("SELECT * FROM packs WHERE active=1 ORDER BY at DESC")]
+    return {"ok": True, "ver": versions()["packs"],
+            "packs": [{"id": r["id"], "title": r["title"], "kind": r["kind"], "ver": r["ver"], "size": r["size"], "lang": r["lang"] or "",
+                       "n": r["n"], "sha": r["sha"], "at": r["at"], "url": f"/pack/{r['id']}.json"} for r in rows
+                      if not lang or r["lang"] in (lang, "all", "")]}
+
+
+@app.get("/api/pack/{pid}.json")
+def api_pack(pid: str):
+    if not re.match(r"^[A-Za-z0-9_-]{1,40}$", pid):
+        raise HTTPException(404)
+    with db() as c:
+        r = c.execute("SELECT * FROM packs WHERE id=? AND active=1", (pid,)).fetchone()
+    f = PACKS / f"{pid}.json"
+    if not r or not f.exists():
+        raise HTTPException(404)
+    return FileResponse(f, media_type="application/json", headers={"Cache-Control": "public, max-age=3600", "ETag": f'"{r["sha"]}"'})
+
+
+# ======================= DjVu → PDF =======================
+def ddjvu_path():
+    return shutil.which("ddjvu")
+
+
+@app.post("/api/convert")
+async def api_convert(req: Request):
+    """multipart: file (DjVu), dev → application/pdf. ddjvu (djvulibre-bin) boʻlmasa 503 {ok:false,err:'noconv'}."""
+    exe = ddjvu_path()
+    if not exe:
+        return JSONResponse({"ok": False, "err": "noconv"}, 503)
+    form = await req.form(); dev = str(form.get("dev", ""))
+    if not DEV_RE.match(dev):
+        return JSONResponse({"ok": False, "err": "dev"}, 400)
+    if limited("cv:" + dev, 5, 3600) or limited("cvi:" + ip(req), 20, 3600):
+        return JSONResponse({"ok": False, "err": "rate"}, 429)
+    up = form.get("file")
+    if up is None or not hasattr(up, "read"):
+        return JSONResponse({"ok": False, "err": "file"}, 400)
+    tmpdir = tempfile.mkdtemp(prefix="ovoza-djvu-")
+    src = Path(tmpdir) / "in.djvu"; dst = Path(tmpdir) / "out.pdf"; n = 0
+    try:
+        with src.open("wb") as o:
+            while True:
+                b = await up.read(1 << 20)
+                if not b:
+                    break
+                if n == 0 and not b.startswith(b"AT&TFORM"):
+                    shutil.rmtree(tmpdir, ignore_errors=True)
+                    return JSONResponse({"ok": False, "err": "format"}, 400)
+                n += len(b); o.write(b)
+                if n > CONVERT_MAX:
+                    shutil.rmtree(tmpdir, ignore_errors=True)
+                    return JSONResponse({"ok": False, "err": "size"}, 413)
+        try:
+            p = subprocess.run([exe, "-format=pdf", "-quality=80", str(src), str(dst)], capture_output=True, timeout=180)
+        except subprocess.TimeoutExpired:
+            shutil.rmtree(tmpdir, ignore_errors=True)
+            return JSONResponse({"ok": False, "err": "timeout"}, 504)
+        if p.returncode != 0 or not dst.exists():
+            shutil.rmtree(tmpdir, ignore_errors=True)
+            return JSONResponse({"ok": False, "err": "convert", "msg": p.stderr.decode(errors="replace")[-200:]}, 422)
+        name = re.sub(r"[^A-Za-z0-9._-]", "_", (getattr(up, "filename", "") or "book.djvu").rsplit(".", 1)[0])[:60] + ".pdf"
+        return FileResponse(dst, media_type="application/pdf", filename=name, background=BackgroundTask(shutil.rmtree, tmpdir, True))
+    except Exception:
+        shutil.rmtree(tmpdir, ignore_errors=True)
+        raise
+
+
+# ======================= OCR tessdata =======================
+@app.get("/api/ocr/{lang}.traineddata")
+def api_ocr(lang: str):
+    if not re.match(r"^[a-z_]{2,20}$", lang):
+        raise HTTPException(404)
+    f = TESS / f"{lang}.traineddata"
+    if not f.is_file():
+        raise HTTPException(404)
+    return FileResponse(f, media_type="application/octet-stream", filename=f"{lang}.traineddata", headers={"Cache-Control": "public, max-age=86400"})
+
+
+TESS_BEST = TESS / "best"
+
+
+@app.get("/api/ocr/best/{lang}.traineddata")
+def api_ocr_best(lang: str):
+    """10.1.5: aniq LSTM modellar (tessdata_best). Fayl boʻlmasa — 404 (ilova GitHub zaxirasiga oʻtadi)."""
+    if not re.match(r"^[a-z_]{2,20}$", lang):
+        raise HTTPException(404)
+    f = TESS_BEST / f"{lang}.traineddata"
+    if not f.is_file():
+        raise HTTPException(404)
+    return FileResponse(f, media_type="application/octet-stream", filename=f"{lang}.traineddata", headers={"Cache-Control": "public, max-age=86400"})
+
+
+@app.get("/api/ocr")
+def api_ocr_list():
+    return {"ok": True, "langs": sorted(p.stem for p in TESS.glob("*.traineddata")),
+            "best": sorted(p.stem for p in TESS_BEST.glob("*.traineddata")) if TESS_BEST.is_dir() else []}
+
+
+# ======================= Haftalik statistika =======================
+def dev_hash(dev):
+    return hashlib.sha256((dev + "|" + _secret()).encode()).hexdigest()[:16]
+
+
+@app.post("/api/stats")
+async def api_stats(req: Request):
+    """{dev, token?, week:{days:[{d:'YYYY-MM-DD', xp, min, words, dict, read, err:{...}}]}} → {ok}. Anonim: qurilma xeshlanadi."""
+    j = await req.json(); dev = str(j.get("dev", ""))
+    if not DEV_RE.match(dev):
+        return {"ok": False, "err": "dev"}
+    if limited("st:" + dev, 24, 86400) or limited("sti:" + ip(req), 500, 86400):
+        return JSONResponse({"ok": False, "err": "rate"}, 429)
+    days = (j.get("week") or {}).get("days") if isinstance(j.get("week"), dict) else None
+    if not isinstance(days, list):
+        return {"ok": False, "err": "week"}
+    h = dev_hash(dev); n = 0
+    with db() as c:
+        for d in days[:14]:
+            if not isinstance(d, dict) or not re.match(r"^\d{4}-\d{2}-\d{2}$", str(d.get("d", ""))):
+                continue
+            num = lambda k: max(0, min(int(d.get(k) or 0), 10 ** 7)) if isinstance(d.get(k), (int, float)) else 0
+            err = json.dumps(d.get("err"), ensure_ascii=False)[:2000] if isinstance(d.get("err"), dict) else "{}"
+            c.execute("INSERT OR REPLACE INTO stats VALUES(?,?,?,?,?,?,?,?,?)", (h, d["d"], num("xp"), num("min"), num("words"), num("dict"), num("read"), err, now()))
+            n += 1
+        c.execute("DELETE FROM stats WHERE at<?", (now() - 400 * 86400,))
+    return {"ok": True, "saved": n}
+
+
+# ======================= Model roʻyxati (ilova yuklab olishdan oldin xesh/hajmni tekshiradi) =======================
+MODELS_DEFAULT = {
+    "nllb_enc": {"url": "https://huggingface.co/Xenova/nllb-200-distilled-600M/resolve/main/onnx/encoder_model_quantized.onnx",
+                 "sha256": "5cde664eacba07a62f198857ec6c06e09572b1ebb77c8137f1fa99ac604a3a28", "size": 419120483},
+    "nllb_dec": {"url": "https://huggingface.co/Xenova/nllb-200-distilled-600M/resolve/main/onnx/decoder_model_merged_quantized.onnx",
+                 "sha256": "dd66608c2a4194e78f95548fa0e64f24302303698c5b09fa8e1f9e16ec00676b", "size": 475505771},
+    "mms_uz": {"url": "https://huggingface.co/davron112/mms-tts-uzb-cyrl-onnx/resolve/main/onnx/model.onnx",
+               "sha256": "13800c7f9d6abce31c7471e5677576a9cbd97e895825d42e0a716d28172d0a68", "size": 114291987},
+    "uz_text": {"url": None, "sha256": "4de11dec69ea3eeb64fe02b62828d33f1824efea134ecb10fb8ce0b3fdb6259f", "size": 29066085},
+    # 10.1.3: dekoder v3 (Colab 8000-qadam: DNSMOS P808 3,34→3,54, WER 16,3%→14,3%); eski fayl uz_dec_hq.onnx ham qoladi
+    # 10.2: «Yangi ovoz (sinov)» — Ovoza bazaviy modeli (noldan oʻqitilgan; model yangilanganda shu yerda versiya almashtiriladi)
+    "uz_base": {"url": "https://ovoza.cloud/ovoza/api/model/uz_base1.onnx", "sha256": "7e1f019aabfa8d7f45e48683252e33c428f3fd2fecb22e31407bbadc591fdd9d", "size": 61328067},
+    "uz_dec_hq": {"url": "https://ovoza.cloud/ovoza/api/model/uz_dec_hq3.onnx", "sha256": "77484f74641298f70fce20b4669b213e8616b42a52d7d9c915b031032087c37c", "size": 28751064},
+}
+
+
+@app.get("/api/models.json")
+def api_models():
+    """Panel sozlamalaridagi `models` (JSON) ustunlik qiladi; boʻlmasa oʻrnatilgan roʻyxat."""
+    out = dict(MODELS_DEFAULT)
+    try:
+        m = get_cfg().get("models")
+        if isinstance(m, dict):
+            for k, v in m.items():
+                if isinstance(v, dict) and "size" in v:
+                    out[k] = {"url": v.get("url"), "sha256": v.get("sha256"), "size": int(v["size"])}
+    except Exception:
+        pass
+    return out
+
+
+# ---------------- 10.0: ovoz modelini GPU bulutda (Colab) oʻqitish uchun fayl almashinuvi ----------------
+# Faqat $OVOZA_DATA/train.token dagi token bilan (X-Train-Token sarlavhasi yoki ?t=). Nomlar: [A-Za-z0-9._-], ≤ 120 MB.
+TRAIN = DATA / "train"; TRAIN.mkdir(exist_ok=True)
+TRAIN_NAME = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,80}$")
+TRAIN_MAX = 120 * 1024 * 1024
+
+
+def _train_ok(req: Request) -> bool:
+    f = DATA / "train.token"
+    if not f.exists():
+        return False
+    want = f.read_text().strip()
+    got = req.headers.get("x-train-token") or req.query_params.get("t") or ""
+    return bool(want) and secrets.compare_digest(want, got)
+
+
+@app.put("/api/train/f/{name}")
+async def train_put(name: str, req: Request):
+    if not _train_ok(req) or not TRAIN_NAME.match(name):
+        raise HTTPException(403, "ruxsat yoʻq")
+    tmp = TRAIN / (name + ".part"); n = 0
+    with open(tmp, "wb") as o:
+        async for chunk in req.stream():
+            n += len(chunk)
+            if n > TRAIN_MAX:
+                o.close(); tmp.unlink(missing_ok=True); raise HTTPException(413, "juda katta")
+            o.write(chunk)
+    tmp.replace(TRAIN / name)
+    return {"ok": True, "name": name, "size": n, "sha256": hashlib.sha256((TRAIN / name).read_bytes()).hexdigest()}
+
+
+@app.get("/api/train/f/{name}")
+def train_get(name: str, req: Request):
+    if not _train_ok(req) or not TRAIN_NAME.match(name) or not (TRAIN / name).is_file():
+        raise HTTPException(404, "topilmadi")
+    return FileResponse(TRAIN / name, media_type="application/octet-stream")
+
+
+@app.get("/api/train/ls")
+def train_ls(req: Request):
+    if not _train_ok(req):
+        raise HTTPException(403, "ruxsat yoʻq")
+    return {"ok": True, "files": [{"name": p.name, "size": p.stat().st_size, "mtime": int(p.stat().st_mtime)} for p in sorted(TRAIN.iterdir()) if p.is_file() and not p.name.endswith(".part")],
+            "disk_free": shutil.disk_usage(TRAIN).free, "cpu": os.cpu_count()}
+
+
+@app.get("/api/train/tickets")
+def train_tickets(req: Request, cat: str = "bug", n: int = 30):
+    """Dasturchi uchun: oxirgi xato hisobotlari (diag bilan). Faqat train.token egasi."""
+    if not _train_ok(req):
+        raise HTTPException(403, "ruxsat yo'q")
+    with db() as c:
+        rows = [dict(r) for r in c.execute("SELECT id, cat, text, ver, lang, ch, diag, at, status FROM tickets WHERE cat=? ORDER BY id DESC LIMIT ?", (cat, max(1, min(n, 100))))]
+    return {"ok": True, "tickets": rows}
+
+
+# ======================= Bosh sahifa va SEO (17.10.2026) =======================
+from fastapi.responses import HTMLResponse as _H, PlainTextResponse as _P, Response as _R
+_STATIC = Path(__file__).parent / "static"
+
+
+@app.get("/home", response_class=_H)
+def site_home():
+    return _H((_STATIC / "home.html").read_text("utf-8"), headers={"Cache-Control": "public, max-age=3600"})
+
+
+# SEO (22.10.2026): «nusxa, kanonik tanlanmagan» — har bir sahifaga Link: rel=canonical sarlavhasi (soʻrov parametrlarisiz)
+_CANON = {"/home": "https://ovoza.cloud/", "/privacy": "https://ovoza.cloud/privacy", "/terms": "https://ovoza.cloud/terms", "/delete-account": "https://ovoza.cloud/delete-account"}
+
+
+@app.middleware("http")
+async def _canon_hdr(request: Request, call_next):
+    resp = await call_next(request)
+    p, rp = request.scope.get("path", ""), request.scope.get("root_path", "")  # xizmat --root-path /ovoza bilan ishlaydi
+    c = _CANON.get(p[len(rp):] if rp and p.startswith(rp) else p)
+    if c and request.method in ("GET", "HEAD"):
+        resp.headers["Link"] = f'<{c}>; rel="canonical"'
+    return resp
+
+
+@app.get("/robots.txt", response_class=_P)
+def site_robots():
+    return _P("User-agent: *\nAllow: /$\nAllow: /privacy\nAllow: /terms\nAllow: /delete-account\nDisallow: /ovoza/\nDisallow: /api/\nSitemap: https://ovoza.cloud/sitemap.xml\n")
+
+
+@app.get("/sitemap.xml")
+def site_map():
+    d = time.strftime("%Y-%m-%d")
+    urls = "".join(f"<url><loc>https://ovoza.cloud{p}</loc><lastmod>{d}</lastmod></url>" for p in ("/", "/privacy", "/terms", "/delete-account"))
+    return _R('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + urls + "</urlset>", media_type="application/xml")
+
+
+# ======================= 10.1: oflayn ovoz modellari (ilova kerak boʻlganda yuklab oladi) =======================
+_MODEL_NAMES = {"uz_text.onnx", "uz_dec_hq.onnx", "uz_dec_hq3.onnx", "uz_dec_fast.onnx"}
+
+
+@app.get("/api/model/{name}")
+def model_file(name: str):
+    if name not in _MODEL_NAMES and not re.match(r"^uz_(base|fem|male)\d{1,4}\.onnx$", name):  # 10.3: «Yangi ovoz (sinov)», ayol va erkak ovozlari versiyalari
+        raise HTTPException(404, "topilmadi")
+    for d in (DATA / "models", DATA / "train"):
+        f = d / name
+        if f.is_file():
+            return FileResponse(f, media_type="application/octet-stream", filename=name, headers={"Cache-Control": "public, max-age=86400"})
+    raise HTTPException(404, "topilmadi")
+
+
+@app.get("/delete-account", response_class=_H)
+def site_delete_account():
+    return _H((Path(__file__).parent / "static" / "delete-account.html").read_text("utf-8"))
+
+
+# ======================= Hisobni o'chirish (Google Play talabi) =======================
+@app.post("/api/account/delete")
+async def api_account_delete(req: Request):
+    """Ilova ichidan hisobni va unga bog'liq ma'lumotlarni o'chirish.
+    O'chiriladi: hisob (email, profil), qurilma bog'lanishlari, statistika, murojaatlar va javoblar, ping/kunlik yozuvlar.
+    Saqlanadi: to'lov yozuvlari (purchases) va kirish kodlari — qonun va Google Play talabi bo'yicha."""
+    j = await req.json(); dev = str(j.get("dev", ""))
+    if not DEV_RE.match(dev) or limited("ad:" + dev, 5, 3600):
+        return {"ok": False, "err": "bad"}
+    email = acct_of(j.get("token"), dev)
+    if not email:
+        return JSONResponse({"ok": False, "err": "auth"}, 401)
+    n, devs = purge_account(email, dev)
+    audit("app", f"hisob o'chirildi (foydalanuvchi so'rovi) · qurilmalar {len(devs)} · murojaat {n['tickets']} · stat {n['stats']}")
+    return {"ok": True, "deleted": n}
+
+
+def purge_account(email, dev=None):
+    """Hisob va unga bogʻliq serverdagi maʼlumotlarni oʻchirish (ilova soʻrovi yoki bosh admin). To'lov yozuvlari saqlanadi."""
+    with db() as c:
+        r = c.execute("SELECT devs FROM accounts WHERE email=?", (email,)).fetchone()
+        devs = set(json.loads(r["devs"]) if r and r["devs"] else []) | ({dev} if dev else set())
+        n = {"tickets": 0, "stats": 0}
+        for d in devs:
+            ids = [x["id"] for x in c.execute("SELECT id FROM tickets WHERE dev=?", (d,))]
+            for i in ids:
+                c.execute("DELETE FROM replies WHERE tid=?", (i,))
+            n["tickets"] += c.execute("DELETE FROM tickets WHERE dev=?", (d,)).rowcount
+            n["stats"] += c.execute("DELETE FROM stats WHERE devh=?", (dev_hash(d),)).rowcount
+            c.execute("DELETE FROM pings WHERE dev=?", (d,))
+            c.execute("DELETE FROM daily WHERE dev=?", (d,))
+        ids = [x["id"] for x in c.execute("SELECT id FROM tickets WHERE lower(email)=?", (email,))]
+        for i in ids:
+            c.execute("DELETE FROM replies WHERE tid=?", (i,))
+        n["tickets"] += c.execute("DELETE FROM tickets WHERE lower(email)=?", (email,)).rowcount
+        c.execute("DELETE FROM otps WHERE email=?", (email,))
+        c.execute("DELETE FROM accounts WHERE email=?", (email,))
+    return n, devs
+
+# ======================= 10.2.1: «Xatoni belgilash» — diktovka tuzatishlari (faqat matn, rozilik bilan) =======================
+def _stt_fix_init():
+    with db() as c:
+        c.execute("CREATE TABLE IF NOT EXISTS stt_fix(id INTEGER PRIMARY KEY AUTOINCREMENT, dev TEXT, lang TEXT, raw TEXT, fixed TEXT, ver TEXT, eng TEXT, at INTEGER)")
+
+
+_stt_fix_init()
+
+
+@app.post("/api/stt_fix")
+async def api_stt_fix(req: Request):
+    j = await req.json(); dev = str(j.get("dev", ""))
+    if not DEV_RE.match(dev):
+        return {"ok": False, "err": "dev"}
+    raw = str(j.get("raw", "")).strip()[:6000]; fixed = str(j.get("fixed", "")).strip()[:6000]
+    lang = str(j.get("lang", ""))[:5]
+    if len(raw) < 2 or len(fixed) < 2 or lang not in ("uz", "ru", "en"):
+        return {"ok": False, "err": "text"}
+    if limited("fx:" + dev, 30, 86400) or limited("fxi:" + ip(req), 100, 86400):
+        return {"ok": False, "err": "rate"}
+    with db() as c:
+        c.execute("INSERT INTO stt_fix(dev,lang,raw,fixed,ver,eng,at) VALUES(?,?,?,?,?,?,?)",
+                  (dev, lang, raw, fixed, str(j.get("ver", ""))[:20], str(j.get("eng", ""))[:20], int(time.time())))
+    return {"ok": True}
+
+
+@app.get("/api/train/stt_fix")
+def train_stt_fix(req: Request, since: int = 0):
+    """Dasturchi/oʻqitish uchun: tuzatish juftliklari (qurilma ID siz)."""
+    if not _train_ok(req):
+        raise HTTPException(403, "ruxsat yoʻq")
+    with db() as c:
+        rows = [dict(r) for r in c.execute("SELECT id, lang, raw, fixed, ver, eng, at FROM stt_fix WHERE id>? ORDER BY id LIMIT 5000", (since,))]
+    return {"ok": True, "rows": rows}
+
+
+# ======================= 10.2.2: «Aniqlashtirish» — diktovkani serverda aniqroq qayta tanish (BuzzASR, bepul navbat) =======================
+# Ilova diktovka MP3 ini (rozilik bilan) yuboradi; stt_worker.py (alohida xizmat, past ustuvorlik) navbat bilan qayta taniydi.
+# Audio qayta ishlangach darhol oʻchiriladi; natija matni 24 soatdan soʻng oʻchiriladi.
+STTJ = DATA / "stt_jobs"; STTJ.mkdir(exist_ok=True)
+STT_MAX_B = 6 * 2**20      # ≈ 12 daqiqa (64 kbit/s MP3)
+STT_QUEUE = 8
+
+
+def _stt_jobs():
+    out = []
+    for f in STTJ.glob("*.json"):
+        try:
+            out.append(json.loads(f.read_text("utf-8")))
+        except Exception:
+            pass
+    return out
+
+
+def _refine_on():
+    return (Path(os.environ.get("OVOZA_DATA", "/var/lib/ovoza")) / "stt_refine_on").exists()
+
+
+@app.get("/api/stt_refine_on")
+def api_stt_refine_on():
+    """«Aniqlashtirish» yoqilganmi (fayl bayrogʻi; tez server ulanmaguncha oʻchiq)."""
+    return {"ok": True, "on": _refine_on()}
+
+
+@app.post("/api/stt_refine")
+async def api_stt_refine(req: Request, dev: str = "", lang: str = "uz"):
+    if not _refine_on():
+        return {"ok": False, "err": "off"}
+    if not DEV_RE.match(dev):
+        return {"ok": False, "err": "dev"}
+    if lang != "uz":
+        return {"ok": False, "err": "lang"}
+    body = await req.body()
+    if len(body) < 2000:
+        return {"ok": False, "err": "short"}
+    if len(body) > STT_MAX_B:
+        return {"ok": False, "err": "long"}
+    if limited("sr:" + dev, 15, 86400) or limited("sri:" + ip(req), 40, 86400):
+        return {"ok": False, "err": "rate"}
+    jobs = _stt_jobs(); pend = [j for j in jobs if j.get("st") in ("queued", "run")]
+    if len(pend) >= STT_QUEUE:
+        return {"ok": False, "err": "busy"}
+    jid = secrets.token_hex(8)
+    (STTJ / f"{jid}.mp3").write_bytes(body)
+    (STTJ / f"{jid}.json").write_text(json.dumps({"id": jid, "dev": dev, "lang": lang, "st": "queued", "at": int(time.time()), "bytes": len(body)}), "utf-8")
+    return {"ok": True, "id": jid, "pos": len(pend) + 1}
+
+
+@app.get("/api/stt_refine/{jid}")
+def api_stt_refine_get(jid: str, dev: str = ""):
+    if not re.match(r"^[0-9a-f]{16}$", jid):
+        return {"ok": False, "err": "id"}
+    f = STTJ / f"{jid}.json"
+    if not f.exists():
+        return {"ok": False, "err": "nf"}
+    j = json.loads(f.read_text("utf-8"))
+    if j.get("dev") != dev:
+        return {"ok": False, "err": "nf"}
+    pos = 0
+    if j.get("st") == "queued":
+        pos = 1 + sum(1 for x in _stt_jobs() if x.get("st") in ("queued", "run") and x.get("at", 0) < j.get("at", 0))
+    return {"ok": True, "st": j.get("st"), "text": j.get("text", ""), "pos": pos, "err": j.get("err", ""), "sec": j.get("sec")}

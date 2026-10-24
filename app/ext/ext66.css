@@ -1,0 +1,51 @@
+/* ext66: majburiy kirish ekrani */
+.gate{position:fixed;inset:0;z-index:66;background:var(--bg);display:none;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.gate.on{display:block;animation:gtIn .22s ease-out}
+@keyframes gtIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.gate.on{animation:none}}
+html.gated #tabbar{visibility:hidden}
+.gtw{position:relative;max-width:440px;margin:0 auto;padding:max(28px,env(safe-area-inset-top)) 20px calc(28px + env(safe-area-inset-bottom));box-sizing:border-box;min-height:100%;display:flex;flex-direction:column}
+.gtx{position:absolute;top:max(12px,env(safe-area-inset-top));right:8px;width:48px;height:48px;font-size:1.1rem;color:var(--muted)}
+.gtx.gtbk{right:auto;left:8px}
+.gthd{text-align:center;margin:18px 0 22px}
+.gtlogo{width:68px;height:68px;margin:0 auto 12px;border-radius:22px;display:grid;place-items:center;font-size:34px;font-weight:800;color:#fff;background:linear-gradient(135deg,#2F6BFF,#00B894);box-shadow:0 10px 26px -10px rgba(47,107,255,.55)}
+.gthd h2{margin:0 0 6px;font-size:1.7rem;font-weight:800;letter-spacing:-.02em;outline:none}
+.gtv{margin:0 auto;max-width:340px;color:var(--muted);font-size:.95rem;line-height:1.45}
+.gate .tb.big{width:100%;min-height:52px;justify-content:center;font-size:1rem;font-weight:600;border-radius:14px;margin:0}
+.gtg{background:var(--surface);border:1px solid var(--line);color:var(--ink);gap:10px}
+.gtg .gico{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:conic-gradient(#EA4335 0 25%,#FBBC05 0 50%,#34A853 0 75%,#4285F4 0)}
+.gtor{display:flex;align-items:center;gap:12px;margin:18px 0;color:var(--muted);font-size:.85rem}
+.gtor::before,.gtor::after{content:'';flex:1;height:1px;background:var(--line)}
+.gtseg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:14px;background:var(--surface);border:1px solid var(--line);margin-bottom:16px}
+.gtseg button{min-height:44px;border-radius:10px;border:0;background:none;color:var(--muted);font:inherit;font-weight:600;font-size:.95rem}
+.gtseg button[aria-selected="true"]{background:var(--accent-soft);color:var(--accent)}
+.gtf{display:flex;flex-direction:column}
+.gtl{font-size:.85rem;font-weight:600;color:var(--muted);margin:0 2px 6px}
+.gtf input{width:100%;box-sizing:border-box;min-height:50px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:1rem;margin-bottom:14px}
+.gtf input:focus{outline:2px solid var(--accent);outline-offset:0;border-color:transparent}
+.gtpw{position:relative}
+.gtpw input{padding-right:54px}
+.gteye{position:absolute;right:2px;top:1px;width:48px;height:48px;border:0;background:none;font-size:18px;border-radius:12px;color:var(--muted)}
+.gtstr{margin:-6px 2px 14px;font-size:.82rem;color:var(--muted);display:flex;align-items:center;gap:8px}
+.gtstr i{display:inline-flex;gap:3px}.gtstr i b{width:22px;height:5px;border-radius:3px;background:var(--line)}
+.gtstr.s1 i b:nth-child(1),.gtstr.s2 i b:nth-child(-n+2){background:#F59E0B}
+.gtstr.s3 i b{background:#16A34A}
+.gtstr.s0:not(:first-child){color:var(--rec)}
+.gterr{margin:-4px 2px 14px;padding:10px 12px;border-radius:12px;background:var(--rec-soft);color:var(--rec);font-size:.88rem;line-height:1.4}
+.gterr[hidden]{display:none}
+.gterr .lnk{color:inherit;font-weight:700;text-decoration:underline;min-height:0}
+.gate .tb.ld{opacity:.7;pointer-events:none}
+.gate .tb.ld::after{content:'';width:16px;height:16px;margin-left:10px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:gtSp .7s linear infinite}
+@keyframes gtSp{to{transform:rotate(360deg)}}
+.gtlink{align-self:center;margin-top:10px;min-height:44px;color:var(--accent);font-weight:600}
+.gtlink:disabled{color:var(--muted);opacity:1}
+.gtrow{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.gtcode{text-align:center;letter-spacing:.5em;font-size:1.5rem!important;font-weight:700;font-variant-numeric:tabular-nums}
+.gtstep{text-align:center;margin:0 0 16px}.gtstep h3{margin:0 0 6px;font-size:1.2rem}.gtstep p{margin:0;color:var(--muted);font-size:.92rem;line-height:1.45}
+.gtoff{display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center;padding:14px;border-radius:16px;background:var(--accent-soft);margin-bottom:16px}
+.gtoff b{font-weight:600;line-height:1.4}
+.gtoff .tb{min-height:44px}
+.gtlegal{margin:auto 0 0;padding-top:22px;text-align:center;font-size:.8rem;line-height:1.5;color:var(--muted)}
+.gtlegal .lnk{font-size:inherit;color:var(--accent);min-height:0;padding:0;text-decoration:underline}
+html[data-mode="elder"] .gate .tb.big,html[data-mode="elder"] .gtf input{min-height:58px;font-size:1.1rem}
+#accSec .accHow{margin-top:-4px}

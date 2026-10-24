@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% set active='activity' %}{% block body %}<h1>Faollik</h1>
+<p class="muted">Ilova kuniga bir marta anonim belgi yuboradi: tasodifiy qurilma ID, versiya, interfeys tili va oʻrnatish kanali. Ism, email, matn yoki joylashuv yuborilmaydi; foydalanuvchi buni Sozlamalar → Maxfiylik boʻlimida oʻchira oladi.</p>
+<div class="grid">
+<div class="card kpi"><b>{{ st.dau }}</b><span>Bugun faol (DAU)</span></div>
+<div class="card kpi"><b>{{ st.wau }}</b><span>7 kunda faol (WAU)</span></div>
+<div class="card kpi"><b>{{ st.mau }}</b><span>30 kunda faol (MAU)</span></div>
+<div class="card kpi"><b>{{ st.total }}</b><span>Jami qurilmalar · 7 kunda yangi {{ st.new7 }}</span></div></div>
+<div class="card"><h2>Kunlik faol qurilmalar (30 kun)</h2><div class="bars" role="img" aria-label="Kunlik faollik grafigi">{% for x in days %}<div style="height:{{ x.h }}%" title="{{ x.d }}: {{ x.n }}">{% if x.n %}<span>{{ x.n }}</span>{% endif %}</div>{% endfor %}</div>
+<div class="row muted" style="justify-content:space-between;font-size:12px"><span>{{ days[0].d }}</span><span>{{ days[-1].d }}</span></div></div>
+<div class="grid">{% for t,rows in [('Versiyalar',vers),('Tillar',langs),('Kanallar',chs)] %}<div class="card"><h2>{{ t }} (30 kun)</h2><table>{% for r in rows %}<tr><td>{{ r.k or '—' }}</td><td style="text-align:right">{{ r.n }}</td></tr>{% else %}<tr><td class="muted">Hali maʼlumot yoʻq</td></tr>{% endfor %}</table></div>{% endfor %}</div>
+{% endblock %}

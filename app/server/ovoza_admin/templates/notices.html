@@ -1,0 +1,29 @@
+{% extends "base.html" %}{% block title %}Bildirishnomalar · Ovoza{% endblock %}{% block body %}
+<h1>Bildirishnomalar</h1>
+<p class="muted">Ilova foydalanuvchilariga yangilik, maslahat va muhim eʼlonlar. Ilovada yuqoridagi 🔔 belgisida koʻrinadi; «Tizim xabari» belgilansa, ilova yopiq boʻlsa ham telefon bildirishnomasi chiqadi (taxminan 3 soat ichida).</p>
+<form class="card" method="post" action="{{ url_for('notices_save') }}"><input type="hidden" name="token" value="{{ csrf }}">{% if cur.id %}<input type="hidden" name="nid" value="{{ cur.id }}">{% endif %}
+<h2>{{ 'Tahrirlash #' ~ cur.id if cur.id else 'Yangi bildirishnoma' }}</h2>
+<div class="row"><label>Turi<select name="kind">{% for k, v in kinds.items() %}<option value="{{ k }}" {{ 'selected' if (cur.kind or 'news')==k }}>{{ v }}</option>{% endfor %}</select></label>
+<label>Kimga<select name="ch">{% for k, v in chs.items() %}<option value="{{ k }}" {{ 'selected' if (cur.ch or '')==k }}>{{ v }}</option>{% endfor %}</select></label>
+<label>Til<select name="lang">{% for k, v in langs.items() %}<option value="{{ k }}" {{ 'selected' if (cur.lang or '')==k }}>{{ v }}</option>{% endfor %}</select></label>
+<label>Versiya kodidan<input name="min_code" type="number" min="0" value="{{ cur.min_code or '' }}" placeholder="143" style="width:100px"></label>
+<label>…gacha<input name="max_code" type="number" min="0" value="{{ cur.max_code or '' }}" style="width:100px"></label>
+<label>Amal qilish (kun)<input name="days" type="number" min="0" max="365" placeholder="muddatsiz" style="width:110px"></label></div>
+<div class="grid2">
+<label>Sarlavha (oʻzbekcha) *<input name="t_uz" required maxlength="200" value="{{ cur.t_uz or '' }}"></label><label>Matn (oʻzbekcha)<textarea name="b_uz" maxlength="4000">{{ cur.b_uz or '' }}</textarea></label>
+<label>Sarlavha (ruscha)<input name="t_ru" maxlength="200" value="{{ cur.t_ru or '' }}"></label><label>Matn (ruscha)<textarea name="b_ru" maxlength="4000">{{ cur.b_ru or '' }}</textarea></label>
+<label>Sarlavha (inglizcha)<input name="t_en" maxlength="200" value="{{ cur.t_en or '' }}"></label><label>Matn (inglizcha)<textarea name="b_en" maxlength="4000">{{ cur.b_en or '' }}</textarea></label></div>
+<div class="row"><label style="flex:1 1 300px">Havola (https://, ixtiyoriy)<input name="url" type="url" maxlength="300" value="{{ cur.url or '' }}"></label>
+<label class="chk"><input type="checkbox" name="push" value="1" {{ 'checked' if cur.push }}> Tizim xabari (telefon bildirishnomasi)</label>
+<label class="chk"><input type="checkbox" name="pinned" value="1" {{ 'checked' if cur.pinned }}> Yuqorida qadash</label>
+{% if superadmin %}<label class="chk"><input type="checkbox" name="tg" value="1"> Telegram bot foydalanuvchilariga ham ({{ tg }})</label>{% endif %}
+<button class="pri">{{ 'Saqlash' if cur.id else 'Yuborish' }}</button>{% if cur.id %}<a class="btn" href="{{ url_for('notices_page') }}">Bekor</a>{% endif %}</div>
+<p class="small muted">Tarjima boʻlmasa, oʻzbekcha matn koʻrsatiladi. Maslahat: sarlavha 60 belgigacha, matn 2–3 gap.</p></form>
+<div class="card"><h2>Yuborilganlar</h2><div class="tw"><table><tr><th>#</th><th>Bildirishnoma</th><th>Auditoriya</th><th>Vaqt</th><th>Holat</th><th></th></tr>
+{% for r in rows %}<tr><td>{{ r.id }}</td><td>{{ kinds.get(r.kind or 'news') }} {% if r.pinned %}📌{% endif %}{% if r.push %} 🔔{% endif %}<br><b>{{ r.t_uz }}</b><div class="small muted wrap">{{ (r.b_uz or '')[:160] }}</div></td>
+<td class="small">{{ chs.get(r.ch or '') }} · {{ langs.get(r.lang or '') }}{% if r.min_code %} · ≥{{ r.min_code }}{% endif %}{% if r.max_code %} · ≤{{ r.max_code }}{% endif %}</td><td class="mono small">{{ r.at|dt }}{% if r.expires %}<br>→ {{ r.expires|dt }}{% endif %}</td>
+<td>{% if not r.active %}<span class="pill off">oʻchiq</span>{% elif r.expired %}<span class="pill off">muddati tugagan</span>{% else %}<span class="pill ok">faol</span>{% endif %}</td>
+<td style="white-space:nowrap"><a class="btn sm" href="?e={{ r.id }}">✎</a>
+<form method="post" action="{{ url_for('notices_toggle', nid=r.id) }}" style="display:inline"><input type="hidden" name="token" value="{{ csrf }}"><button class="sm">{{ 'Oʻchirish' if r.active else 'Yoqish' }}</button></form>
+<form method="post" action="{{ url_for('notices_drop', nid=r.id) }}" style="display:inline"><input type="hidden" name="token" value="{{ csrf }}"><button class="sm dang" aria-label="Butunlay oʻchirish">✕</button></form></td></tr>
+{% else %}<tr><td colspan="6" class="muted">Hali bildirishnoma yoʻq</td></tr>{% endfor %}</table></div></div>{% endblock %}

@@ -1,0 +1,4 @@
+Ph. Eur. = Yevropa farmakopeyasi
+HPLC = yuqori samarali suyuqlik xromatografiyasi
+COVID = kovid
+# izoh

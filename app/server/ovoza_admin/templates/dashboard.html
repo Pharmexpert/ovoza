@@ -1,0 +1,100 @@
+{% extends "base.html" %}{% block title %}Dashboard · Ovoza{% endblock %}{% block body %}
+<style>
+.dh>*{min-width:0}.dh{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:99px;padding:3px;background:var(--card)}.seg a{padding:6px 14px;border-radius:99px;text-decoration:none;color:var(--mute);font-weight:500;font-size:14px}
+.seg a.on{background:var(--accs);color:var(--md-on-primary-container)}
+.upd{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--mute)}.upd label{display:flex;flex-direction:row;align-items:center;gap:6px;color:var(--mute)}.upd input{min-height:0;width:16px;height:16px}
+.k8{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(165px,46%),1fr));gap:12px}
+.kpi{position:relative;overflow:hidden}.kpi .dl{font-size:12px;font-weight:600;border-radius:99px;padding:1px 8px;margin-left:6px;vertical-align:middle;background:var(--md-surface-2);color:var(--mute)}
+.kpi .dl.up{background:var(--md-tertiary-container);color:#005B47}.kpi .dl.down{background:var(--md-secondary-container);color:#6B2E14}
+.kpi a{color:inherit;text-decoration:none}.kpi .spark{position:absolute;right:12px;top:14px;width:70px;height:24px;opacity:.6}
+.spark polyline{fill:none;stroke:var(--acc);stroke-width:2;stroke-linejoin:round}
+.al{display:grid;gap:6px}.al a{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border-radius:12px;text-decoration:none;color:var(--ink);background:var(--md-surface-1);border:1px solid var(--line)}
+.al a.warn{border-color:#F3B49A;background:color-mix(in srgb,var(--md-secondary-container) 45%,var(--card))}.al a:hover{filter:brightness(.98)}
+.leg{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute)}.leg i{display:inline-block;width:12px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.chart .l.s1{stroke:var(--md-secondary)}.chart .l.s2{stroke:var(--md-tertiary)}.chart .d.s1{stroke:var(--md-secondary)}.chart .d.s2{stroke:var(--md-tertiary)}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:12px}.g3 .card,.k8 .card{align-content:start}.card>.btn,.card>.qa{justify-self:start}
+.mini{display:grid;grid-template-columns:1fr auto;gap:6px 12px;font-size:14px}.mini b{font-variant-numeric:tabular-nums;text-align:right}.mini.integ{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}.mini.integ b{text-align:left;color:var(--mute)}
+.st{display:flex;gap:8px;align-items:center}.dot{width:9px;height:9px;border-radius:50%;background:var(--md-tertiary);flex:none}.dot.no{background:var(--md-error)}
+.pb{height:10px;border-radius:99px;background:var(--md-surface-2);overflow:hidden}.pb i{display:block;height:100%;background:linear-gradient(90deg,var(--md-primary),var(--md-tertiary))}
+.qa{display:flex;gap:8px;flex-wrap:wrap}
+.vr{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;font-size:13px}.vr .pb{height:8px}
+</style>
+<div class="dh"><h1>Dashboard</h1>
+<div class="row" style="align-items:center">
+<span class="seg" role="tablist" aria-label="Davr">{% for x in ranges %}<a href="?r={{ x }}" class="{{ 'on' if D.r==x }}">{{ x }} kun</a>{% endfor %}</span>
+<span class="upd"><span>Yangilandi: <span class="mono">{{ D.at|dt }}</span></span><label><input type="checkbox" id="auto"> har 60 s</label></span></div></div>
+
+{% if D.alerts %}<div class="card"><h2>⚠ Eʼtibor talab qiladi <span class="muted small">({{ D.alerts|length }})</span></h2><div class="al">
+{% for a in D.alerts %}<a class="{{ a.lvl }}" href="{{ url_for(a.to) }}"><span>{{ '🟠' if a.lvl=='warn' else '🔵' }}</span><span>{{ a.text }}</span></a>{% endfor %}</div></div>{% endif %}
+
+<div class="k8">
+<div class="card kpi"><b>{{ st.dau }}<span class="dl {{ st.dau_d.cls }}">{{ st.dau_d.v }}</span></b><span>Bugun faol qurilmalar · kechagiga nisbatan</span>{{ spark.n|safe }}</div>
+<div class="card kpi"><b>{{ st.wau }}<span class="dl {{ st.wau_d.cls }}">{{ st.wau_d.v }}</span></b><span>7 kunda faol · 30 kunda {{ st.mau }}</span></div>
+<div class="card kpi"><b>{{ st.new }}<span class="dl {{ st.new_d.cls }}">{{ st.new_d.v }}</span></b><span>Yangi qurilmalar ({{ D.r }} kun) · jami {{ st.total }}</span>{{ spark.new|safe }}</div>
+<div class="card kpi"><a href="{{ url_for('users') }}"><b>{{ st.acc_new }}<span class="dl {{ st.acc_d.cls }}">{{ st.acc_d.v }}</span></b></a><span>Yangi hisoblar · jami {{ st.acc }} · parolli {{ st.acc_pw }}{% if st.acc_blocked %} · bloklangan {{ st.acc_blocked }}{% endif %}</span>{{ spark.acc|safe }}</div>
+<div class="card kpi s"><a href="{{ url_for('support') }}"><b>{{ st.open }}</b></a><span>Ochiq murojaatlar{% if D.sla.stale %} · 24 soatdan oshgan {{ D.sla.stale }}{% endif %}</span></div>
+<div class="card kpi t"><a href="{{ url_for('codes') }}"><b>{{ st.subs + st.codes }}</b></a><span>Premium · obuna {{ st.subs }} · kod {{ st.codes }}</span></div>
+<div class="card kpi"><b>{{ D.ret.d1 if D.ret.d1 is not none else '—' }}{% if D.ret.d1 is not none %}%{% endif %}</b><span>Saqlanish D1 · D7 {{ (D.ret.d7 ~ '%') if D.ret.d7 is not none else '—' }} · DAU/MAU {{ st.stick }}%</span></div>
+<div class="card kpi"><b>{{ st.min }}</b><span>Oʻqish/tinglash, daqiqa ({{ D.r }} kun) · {{ st.xp }} XP</span>{{ spark.min|safe }}</div>
+</div>
+
+<div class="card"><div class="dh"><h2>Kunlik dinamika ({{ D.r }} kun)</h2><span class="leg"><span><i style="background:var(--acc)"></i>faol qurilmalar</span><span><i style="background:var(--md-secondary)"></i>yangi qurilmalar</span><span><i style="background:var(--md-tertiary)"></i>yangi hisoblar</span></span></div>
+{{ main|safe }}</div>
+
+<div class="g3">
+<div class="card"><h2>Versiyalarga oʻtish <span class="muted small">(7 kun)</span></h2>
+{% if D.adop.rows %}<p class="small" style="margin:0">Eng yangi <b>{{ D.adop.latest }}</b> — qurilmalarning <b>{{ D.adop.pct }}%</b></p><div class="vr">
+{% for v in D.adop.rows %}<span class="mono">{{ v.k }}</span><div class="pb"><i style="width:{{ v.pct }}%"></i></div><span>{{ v.n }} · {{ v.pct }}%</span>{% endfor %}</div>
+{% else %}<p class="muted small">Hali maʼlumot yoʻq</p>{% endif %}</div>
+<div class="card"><h2>Murojaatlar xizmati</h2><div class="mini">
+<span>Birinchi javobgacha (median)</span><b>{{ (D.sla.median_h ~ ' soat') if D.sla.median_h is not none else '—' }}</b>
+<span>Javob berilgan (90 kun)</span><b>{{ D.sla.answered }}</b>
+<span>24 soatdan oshgan ochiqlar</span><b>{{ D.sla.stale }}</b>
+<span>Xato haqida (7 kun)</span><b>{{ D.sla.bugs }}</b>
+<span>Telegram bot foydalanuvchilari</span><b>{{ st.tg }}</b></div>
+<div class="qa"><a class="btn sm" href="{{ url_for('support') }}">Murojaatlar →</a><a class="btn sm" href="{{ url_for('tg_page') }}">Telegram →</a></div></div>
+<div class="card"><h2>Oʻquv faolligi ({{ D.r }} kun)</h2>{{ study|safe }}<p class="muted small" style="margin:0">Anonim kunlik statistika: daqiqalar (oʻqish, tinglash, mashq).</p></div>
+</div>
+
+<div class="g3">
+<div class="card"><h2>Server salomatligi</h2><div class="mini">
+{% for h in D.health %}<span class="st"><i class="dot {{ '' if h.ok else 'no' }}"></i>{{ h.k }}</span><b>{{ h.v }}</b>{% endfor %}
+<span class="st"><i class="dot {{ '' if D.backup and D.backup.age_h < 36 else 'no' }}"></i>Oxirgi zaxira</span><b>{{ (D.backup.age_h ~ ' soat oldin') if D.backup else 'topilmadi' }}</b></div>
+<a class="btn sm" href="{{ url_for('ops') }}">Boshqaruv markazi →</a></div>
+<div class="card"><h2>Integratsiyalar</h2><div class="mini integ">
+{% for i in D.integ %}<span class="st"><i class="dot {{ '' if i.ok else 'no' }}"></i>{% if i.k=='Play obuna tekshiruvi' %}<a href="{{ url_for('play_sa_page') }}">{{ i.k }}</a>{% else %}{{ i.k }}{% endif %}</span><b class="small" style="font-weight:500">{{ i.v }}</b>{% endfor %}</div></div>
+<div class="card"><h2>Ovoz modeli (oʻqitish)</h2>
+{% if D.train %}<div class="mini"><span>Holat</span><b><span class="pill {{ 'ok' if D.train.running else 'warn' }}">{{ 'ishlayapti' if D.train.running else 'toʻxtagan' }}</span>{% if D.train.age_h is not none %} · {{ D.train.age_h }} soat oldin{% endif %}</b>
+<span>Qadam</span><b>{{ D.train.step or '—' }}</b>
+<span>Eng yaxshi P808</span><b>{{ D.train.best.P808 if D.train.best else '—' }}{% if D.train.best %} ({{ D.train.best.step }}-qadam){% endif %}</b>
+<span>Maqsad</span><b>≥ {{ D.train.target }}</b></div>
+<div class="pb" title="Maqsadga yaqinlik"><i style="width:{{ D.train.pct }}%"></i></div><p class="muted small" style="margin:0">Maqsadga yaqinlik: {{ D.train.pct }}% (boshlangʻich 3,29 → 3,75)</p>
+{% else %}<p class="muted small">Oʻqitish maʼlumoti yoʻq</p>{% endif %}</div>
+</div>
+
+<div class="g3">{% for t, svg in dist %}<div class="card"><h2>{{ t }} <span class="muted small">({{ D.r }} kun)</span></h2>{{ svg|safe }}</div>{% endfor %}</div>
+
+<div class="g3">
+<div class="card"><h2>Soʻnggi murojaatlar</h2><div class="tw"><table><tr><th>#</th><th>Tur</th><th>Matn</th><th>Holat</th></tr>
+{% for t in D.tickets %}<tr><td><a href="{{ url_for('support') }}?st={{ t.status }}&t={{ t.id }}">{{ t.id }}</a>{% if t.ch=='tg' %} ✈{% endif %}</td><td>{{ cats.get(t.cat, t.cat) }}</td><td class="small">{{ t.text }}</td>
+<td><span class="pill {{ 'warn' if t.status=='open' else 'ok' if t.status=='answered' else 'off' }}">{{ {'open':'ochiq','answered':'javob berildi','closed':'yopiq'}.get(t.status, t.status) }}</span></td></tr>
+{% else %}<tr><td colspan="4" class="muted">Hali murojaat yoʻq</td></tr>{% endfor %}</table></div></div>
+<div class="card"><h2>Yangi hisoblar</h2><div class="tw"><table><tr><th>Email</th><th>Usul</th><th>Vaqt</th></tr>
+{% for a in D.acc %}<tr><td><a href="{{ url_for('user_card', email=a.email) }}">{{ a.email }}</a>{% if a.name %}<div class="muted small">{{ a.name }}</div>{% endif %}</td><td>{{ a.via }}</td><td class="mono small">{{ a.created|dt }}</td></tr>
+{% else %}<tr><td colspan="3" class="muted">Hali hisob yoʻq</td></tr>{% endfor %}</table></div><a class="btn sm" href="{{ url_for('users') }}">Barcha foydalanuvchilar →</a></div>
+<div class="card"><h2>Jurnal</h2><div class="tw"><table>
+{% for l in D.log %}<tr><td class="mono small" style="white-space:nowrap">{{ l.at|dt }}</td><td class="small"><b>{{ l.who }}</b> · {{ l.what }}</td></tr>{% endfor %}</table></div><a class="btn sm" href="{{ url_for('log') }}">Toʻliq jurnal →</a></div>
+</div>
+
+<div class="card"><h2>Tezkor amallar</h2><div class="qa">
+<a class="btn pri sm" href="{{ url_for('notices_page') }}">📣 Bildirishnoma yuborish</a><a class="btn sm" href="{{ url_for('codes') }}">🎟 Kirish kodi yaratish</a>
+<a class="btn sm" href="{{ url_for('users') }}?f=act7">👥 Faol foydalanuvchilar</a><a class="btn sm" href="{{ url_for('content') }}">🧩 Kontent va sozlamalar</a>
+<a class="btn sm" href="{{ url_for('dashboard_json') }}?r={{ D.r }}">{ } JSON</a>
+<a class="btn sm" href="https://play.google.com/console/u/0/developers/6949011632100771675/app/4973830915821079144/publishing" target="_blank" rel="noopener">▶ Play Console</a>
+<a class="btn sm" href="https://play.google.com/console/u/0/developers/6949011632100771675/app/4973830915821079144/vitals/crashes" target="_blank" rel="noopener">🩺 Android vitals</a></div>
+<p class="muted small" style="margin:0">Daromad va toʻlovlar — Play Console → Moliyaviy hisobotlar. Panel ilova holatini boshqaradi.</p></div>
+<script>(function(){var c=document.getElementById('auto'),k='dashAuto',t;try{c.checked=localStorage.getItem(k)==='1'}catch(e){}
+function arm(){clearTimeout(t);if(c.checked)t=setTimeout(function(){if(!document.hidden)location.reload();else arm()},60000)}
+c.addEventListener('change',function(){try{localStorage.setItem(k,c.checked?'1':'0')}catch(e){}arm()});arm()})();</script>
+{% endblock %}

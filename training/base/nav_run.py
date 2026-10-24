@@ -1,0 +1,192 @@
+"""Ovoza ayol ovozi (Navoiy TTS nutqi, referens lex.uz) — uz_base dan fine-tune. Kaggle/Colab GPU ishga tushirgichi.
+Avvalgi tavsif: Uzilsa qayta ishga tushiring: oxirgi yuklangan holatdan davom etadi.
+1) serverdan kod (b_code.tgz), lex.uz yozuvlari (p_data.tgz), USC tahlili; 2) USC ni Hugging Face dan yuklaydi; 3) manifest;
+4) train_base.py; har saqlashda holat (state_last.pt) va baholash serverga yuklanadi (fon oqimida, oʻqitish toʻxtamaydi).
+Foydalanish: python b_run.py --token ... [--steps 200000 --bs 32 --minutes 0]"""
+import os, sys, io, glob, json, time, argparse, subprocess, tarfile, threading, queue, requests
+
+ap = argparse.ArgumentParser()
+ap.add_argument('--token', required=True); ap.add_argument('--server', default='https://ovoza.cloud/ovoza/api/train')
+ap.add_argument('--steps', type=int, default=40000); ap.add_argument('--tag', default='nav_ds'); ap.add_argument('--pfx', default='n_'); ap.add_argument('--bs', type=int, default=32); ap.add_argument('--minutes', type=float, default=650)
+ap.add_argument('--work', default='/content/n' if os.path.isdir('/content') else '/kaggle/working/n'); ap.add_argument('--minu', type=float, default=2.4); ap.add_argument('--save', type=int, default=4000)
+a = ap.parse_args(); a.work = a.work + a.pfx.rstrip('_') if a.work.endswith('/n') else a.work; H = {'X-Train-Token': a.token}; W = a.work; os.makedirs(W, exist_ok=True); os.chdir(W)
+T0 = time.time()
+
+
+def log(*x): print(f'[{time.time() - T0:6.0f}s]', *x, flush=True)
+
+
+def get(name, dst=None, need=True):
+    dst = dst or os.path.join(W, name)
+    if os.path.exists(dst) and os.path.getsize(dst) > 0: return dst
+    for k in range(5):
+        try:
+            r = requests.get(f'{a.server}/f/{name}', headers=H, timeout=(30, 120), stream=True)
+            if r.status_code != 200:
+                if need and k < 4: time.sleep(10); continue
+                if need: raise SystemExit(f'yuklab boʻlmadi: {name} HTTP {r.status_code}')
+                return None
+            with open(dst + '.part', 'wb') as o:
+                for c in r.iter_content(1 << 20): o.write(c)
+            os.replace(dst + '.part', dst); return dst
+        except requests.RequestException as e:
+            log('get xato', name, e); time.sleep(15)
+    raise SystemExit(f'yuklab boʻlmadi: {name}')
+
+
+def get_parts(name, out=None):
+    n = int(open(get(name + '.parts')).read().strip()); out = out or os.path.join(W, name)
+    os.remove(os.path.join(W, name + '.parts'))
+    if not os.path.exists(out):
+        with open(out + '.tmp', 'wb') as o:
+            for i in range(n):
+                t1 = time.time(); p = get(f'{name}.{i:03d}'); log(f'olindi {name}.{i:03d} ({i + 1}/{n}) {time.time() - t1:.0f}s')
+                with open(p, 'rb') as f:
+                    while True:
+                        b = f.read(1 << 24)
+                        if not b: break
+                        o.write(b)
+                os.remove(p)
+        os.replace(out + '.tmp', out)
+    return out
+
+
+def put(name, path):
+    for k in range(6):
+        try:
+            with open(path, 'rb') as f: r = requests.put(f'{a.server}/f/{name}', headers=H, data=f, timeout=1800)
+            if r.status_code == 200: return True
+            log('put', name, r.status_code, r.text[:200])
+        except Exception as e: log('put xato', name, e)
+        time.sleep(15 * (k + 1))
+    return False
+
+
+def put_parts(name, path, part=95 * 1024 * 1024):
+    n = 0
+    with open(path, 'rb') as f:
+        while True:
+            b = f.read(part)
+            if not b: break
+            tmp = f'{path}.up{n:03d}'; open(tmp, 'wb').write(b); ok = put(f'{name}.{n:03d}', tmp); os.remove(tmp)
+            if not ok: return False
+            n += 1
+    pp = path + '.parts'; open(pp, 'w').write(str(n)); return put(name + '.parts', pp)
+
+
+# ---------- 1. kod ----------
+if True:  # kod har safar yangilanadi (kichik)
+    f = get_parts('b_code.tgz'); tarfile.open(f).extractall(W); os.remove(f); open('code.ok', 'w').write('1')
+    for fn in ('train_base.py',):
+        if os.path.exists(fn): os.remove(fn)
+        get('n_' + fn, os.path.join(W, fn))
+ma = os.path.join(W, 'finetune-hf-vits/monotonic_align')
+if not glob.glob(ma + '/monotonic_align/core*.so'):
+    os.makedirs(ma + '/monotonic_align', exist_ok=True)
+    subprocess.run([sys.executable, 'setup.py', 'build_ext', '--inplace'], cwd=ma, check=True, capture_output=True)
+    for so in glob.glob(ma + '/core*.so') + glob.glob(ma + '/build/**/core*.so', recursive=True):
+        if not glob.glob(ma + '/monotonic_align/core*.so'): os.replace(so, os.path.join(ma, 'monotonic_align', os.path.basename(so)))
+log('kod tayyor; monotonic_align:', bool(glob.glob(ma + '/monotonic_align/core*.so')))
+# Kaggle'ning yangi obrazida transformers 5.x — VITS kodi 4.x ga moslangan (config.pad_token_id): 4.51.3 ga qotiriladi
+_tv = subprocess.run([sys.executable, '-c', 'import transformers;print(transformers.__version__)'], capture_output=True, text=True).stdout.strip()
+if not _tv.startswith('4.'):
+    log('transformers', _tv, '-> 4.51.3'); subprocess.run([sys.executable, '-m', 'pip', '-q', 'install', 'transformers==4.51.3', 'tokenizers<0.22'], check=False)
+for pk in ('pystoi', 'soundfile', 'librosa'):
+    try: __import__(pk)
+    except ImportError: subprocess.run([sys.executable, '-m', 'pip', '-q', 'install', pk])
+
+# ---------- 2. maʼlumot: Navoiy TTS nutqi (nav_ds_*.tar) → 16 kHz, manifest ----------
+import re, json as _j
+def _ls():
+    r = requests.get(f'{a.server}/ls', headers=H, timeout=60).json(); return r if isinstance(r, list) else r.get('files', [])
+if not os.path.exists('manifest.jsonl'):
+    import soundfile as sf, numpy as np, librosa
+    sys.path.insert(0, W)
+    from transformers import VitsTokenizer
+    tok = VitsTokenizer.from_pretrained(os.path.join(W, 'config')); VOC = set(tok.get_vocab())
+    def ptext(t):
+        t = t.lower().replace('…', '.')
+        t = re.sub(r'\s*[,;:()«»"“”–—]+\s*', ' – ', t.strip())
+        end = re.search(r'([.!?])[\s.!?–]*$', t); mark = {'?': ' 0', '!': ' 1'}.get(end.group(1), '') if end else ''
+        t = re.sub(r'[.!?]+[\s–]*$', '', t)
+        t = re.sub(r'\s*\?+\s+', ' 0 — ', t); t = re.sub(r'\s*!+\s+', ' 1 — ', t)
+        t = re.sub(r'\s*[.!?]+\s+', ' — ', t)
+        return re.sub(r'(\s*–\s*)+', ' – ', t).strip(' –') + mark
+    def ids_of(cyr):
+        t = ptext(cyr)
+        if any(c not in VOC for c in t): return None
+        return tok(t, return_attention_mask=False)['input_ids']
+    D = os.path.join(W, 'nav'); os.makedirs(D, exist_ok=True); rows = []; drop = 0
+    tars = sorted(x['name'] for x in _ls() if x['name'].startswith(a.tag + '_s') and x['name'].endswith('.tar'))
+    log('Navoiy toʻplamlari:', len(tars))
+    for tn in tars:
+        p = get(tn); tf = tarfile.open(p); meta = {}
+        for m in tf.getmembers():
+            if m.name == 'meta.jsonl':
+                for l in tf.extractfile(m).read().decode().splitlines(): x = _j.loads(l); meta[x['id']] = x
+        for m in tf.getmembers():
+            if not m.name.endswith('.wav'): continue
+            k = m.name[:-4]; x = meta.get(k)
+            if not x: continue
+            w, sr = sf.read(io.BytesIO(tf.extractfile(m).read()), dtype='float32')
+            if sr != 16000: w = librosa.resample(w, orig_sr=sr, target_sr=16000)
+            # boshidagi/oxiridagi jimlikni qisqartirish
+            idx = np.where(np.abs(w) > 0.01 * max(1e-4, np.abs(w).max()))[0]
+            if len(idx): w = w[max(0, idx[0] - 1600):idx[-1] + 2400]
+            ids = ids_of(x['train'])
+            if ids is None or len(w) < 16000: drop += 1; continue
+            fp = os.path.join(D, k + '.wav'); sf.write(fp, w, 16000, subtype='PCM_16')
+            rows.append({'p': fp, 'ids': ids, 'spk': 0, 'n': len(w), 'src': 'lex'})
+        tf.close(); os.remove(p)
+    with open('manifest.jsonl', 'w') as o:
+        for r in rows: o.write(_j.dumps(r) + '\n')
+    log('manifest', len(rows), 'gap,', round(sum(r['n'] for r in rows) / 16000 / 3600, 2), 'soat; tashlandi', drop)
+get('b_held.json', os.path.join(W, 'held.json'))
+init = os.path.join(W, 'init.pt')
+if not os.path.exists(init): get_parts('b_last.pt', init)
+
+# ---------- 3. davom etish nuqtasi ----------
+st = {}
+try: st = requests.get(f'{a.server}/f/{a.pfx}state.json', headers=H, timeout=30).json()
+except Exception: pass
+done = int(st.get('step', 0)) if isinstance(st, dict) else 0
+os.makedirs('run', exist_ok=True); resume = ''
+if done:
+    resume = os.path.join(W, 'run/state_last.pt')
+    if not os.path.exists(resume) or json.load(open('run/info.json')).get('step', 0) < done:
+        get_parts(a.pfx + 'last.pt', resume + '.dl'); os.replace(resume + '.dl', resume)
+log('boshlanish qadami:', done)
+
+# ---------- 4. oʻqitish + fon yuklash ----------
+Q = queue.Queue()
+
+
+def uploader():
+    while True:
+        step = Q.get()
+        if step is None: break
+        t = time.time()
+        if put_parts(a.pfx + 'last.pt', 'run/state_last.pt'):
+            ok = put(a.pfx + 'eval.jsonl', 'run/eval.jsonl') if os.path.exists('run/eval.jsonl') else True
+            open('st.json', 'w').write(json.dumps({'step': step, 't': int(time.time())})); put(a.pfx + 'state.json', 'st.json')
+            log('YUKLANDI', step, f'{time.time() - t:.0f}s')
+        if step and step % 8000 == 0:  # bosqich nusxasi: faqat generator (eksport/solishtirish uchun)
+            import torch
+            s = torch.load('run/state_last.pt', map_location='cpu'); torch.save({'G': s['G'], 'step': s['step'], 'nspk': s['nspk']}, f'run/g{step}.pt'); del s
+            put_parts(f'{a.pfx}g{step}.pt', f'run/g{step}.pt'); os.remove(f'run/g{step}.pt'); log('bosqich nusxasi', step)
+
+
+up = threading.Thread(target=uploader, daemon=True); up.start()
+cmd = [sys.executable, '-u', 'train_base.py', '--manifest', 'manifest.jsonl', '--out', 'run', '--steps', str(a.steps), '--bs', str(a.bs),
+       '--save_every', str(a.save), '--eval_every', str(a.save * 2), '--held', 'held.json', '--lr', '1e-4', '--max_sec', '14', '--workers', str(min(8, os.cpu_count() or 4))]
+cmd += ['--resume', resume] if resume else ['--init', init]
+if a.minutes: cmd += ['--stop_after_min', str(a.minutes)]
+pr = subprocess.Popen(cmd, cwd=W, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+tail = []
+for line in pr.stdout:
+    if 'Warning' in line or 'warn(' in line or 'WeightNorm' in line: continue
+    print(line.rstrip(), flush=True); tail = (tail + [line])[-200:]
+    if line.startswith('saved'):
+        Q.put(int(line.split()[1]))
+        open('lg.txt', 'w').writelines(tail); put(a.pfx + 'log.txt', 'lg.txt')
+pr.wait(); Q.put(None); up.join(); log('TUGADI, kod', pr.returncode)

@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% set active='settings' %}{% block body %}<h1>Ilova sozlamalari</h1>
+<div class="card"><h2>Google Play obuna tekshiruvi</h2><p class="muted" style="margin:0">Xizmat hisobi kaliti, ulanish sinovi va yoʻriqnoma.</p><div><a class="btn pri sm" href="{{ url_for('play_sa_page') }}">Ochish →</a></div></div>
+<form class="card" method="post" action="{{ url_for('settings_save') }}"><input type="hidden" name="token" value="{{ csrf }}"><h2>Obuna talabi</h2>
+<label style="display:flex;gap:8px;align-items:center;color:var(--ink);font-size:16px" for="paywall"><input type="checkbox" id="paywall" name="paywall" {{ 'checked' if cfg.paywall }}> <b>Obuna talabini yoqish</b> — yoqilmaguncha barcha imkoniyatlar hamma uchun bepul</label>
+<h2>Premium imkoniyatlar (obuna yoqilganda)</h2>
+<p class="muted">Belgilanganlari obuna yoki kod talab qiladi. Qolganlari hamma uchun bepul. Oʻzgarish ilova keyingi safar ochilganda kuchga kiradi.</p>
+{% for k, n in features.items() %}<label style="display:flex;gap:8px;align-items:center;color:var(--ink);font-size:15px" for="f_{{k}}"><input type="checkbox" id="f_{{k}}" name="f_{{k}}" {{ 'checked' if k in cfg.premium }}> {{ n }}</label>{% endfor %}
+<h2>Yangilanish va eʼlon</h2><div class="row"><label for="min">Eng kichik versiya (undan eskisiga «yangilang» chiqadi)<input id="min" name="min" value="{{ cfg.min }}" placeholder="8.8"></label>
+<label for="terms" style="flex:1">Foydalanish shartlari havolasi<input id="terms" name="terms" value="{{ cfg.terms }}" placeholder="https://…"></label></div>
+<div class="row"><label for="n_id">Eʼlon ID (yangisini koʻrsatish uchun oʻzgartiring)<input id="n_id" name="n_id" value="{{ cfg.notice.id if cfg.notice else '' }}"></label></div>
+<label for="n_uz">Eʼlon (oʻzbekcha)<textarea id="n_uz" name="n_uz">{{ cfg.notice.uz if cfg.notice else '' }}</textarea></label>
+<label for="n_ru">Eʼlon (ruscha)<textarea id="n_ru" name="n_ru">{{ cfg.notice.ru if cfg.notice else '' }}</textarea></label>
+<label for="n_en">Eʼlon (inglizcha)<textarea id="n_en" name="n_en">{{ cfg.notice.en if cfg.notice else '' }}</textarea></label>
+<div>{% if superadmin %}<button class="pri">Saqlash</button>{% else %}<p class="muted">Faqat bosh administrator oʻzgartiradi.</p>{% endif %}</div></form>
+<form class="card" method="post" action="{{ url_for('releases_add') }}"><input type="hidden" name="token" value="{{ csrf }}"><h2>Versiya eʼloni</h2>
+<p class="muted">Ilovaning yangi versiyasi Google Play Console orqali chiqariladi; bu yerda uning «Nima yangi?» matni saqlanadi.</p>
+<div class="row"><label for="ver">Versiya<input id="ver" name="ver" required placeholder="8.8"></label></div>
+<label for="r_uz">Oʻzbekcha<textarea id="r_uz" name="r_uz"></textarea></label><label for="r_ru">Ruscha<textarea id="r_ru" name="r_ru"></textarea></label><label for="r_en">Inglizcha<textarea id="r_en" name="r_en"></textarea></label>
+<div><button class="pri">Eʼlon qilish</button></div>
+<div class="tw"><table><tr><th>Versiya</th><th>Sana</th><th>Matn (uz)</th></tr>{% for r in rel %}<tr><td class="mono">{{ r.ver }}</td><td class="mono">{{ r.at|dt }}</td><td>{{ r.notes.uz }}</td></tr>{% else %}<tr><td colspan="3" class="muted">Hali yoʻq</td></tr>{% endfor %}</table></div></form>{% endblock %}

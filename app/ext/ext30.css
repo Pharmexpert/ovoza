@@ -1,0 +1,15 @@
+/* v8.5 · ext30: oʻqilishi (WCAG AA) — ikkinchi darajali matn kontrasti ≥4.5:1 */
+:root{--muted:#626561}
+:root[data-theme="dark"]{--muted:#9AA09E}
+:root[data-theme="dark"] .lv{color:#0D0E0E}
+.pos,.pos *,span.pos{color:var(--ink)!important}
+#toast{width:max-content;max-width:min(88vw,520px)}
+/* audio roʻyxatidagi «Ulashish/Oʻchirish» belgilarining bosiladigan maydoni kattalashtirildi (koʻrinishi oʻzgarmaydi) */
+.auacts i{position:relative}.auacts i::after{content:"";position:absolute;inset:-3px -6px}
+/* tor ekran yoki katta shrift: sarlavha belgilari ekrandan chiqib ketmasin */
+html.tbshort header{gap:2px;padding-right:8px}
+html.tbshort header h1{min-width:0;flex:0 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html.tbshort header .ib{min-width:38px;width:38px}
+html.tbshort #eng{padding:0 8px;flex-shrink:1;min-width:0;overflow:hidden}
+/* planshet: matn ustunlari 720px dan kengaymaydi (oʻqish qulayligi) */
+@media (min-width:760px){section.screen>*:not(.top){padding-left:max(14px,calc((100% - 720px)/2))!important;padding-right:max(14px,calc((100% - 720px)/2))!important}}

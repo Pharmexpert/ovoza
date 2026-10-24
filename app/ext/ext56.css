@@ -1,0 +1,15 @@
+/* v10.0 · ext56: kitob lugʻati */
+#kvoc .kvh{margin:12px 16px 4px;font-size:14px}
+#kvoc .kvbt{display:flex;gap:8px;flex-wrap:wrap;margin:8px 16px 12px}
+#kvoc .kvl{list-style:none;margin:0;padding:0 12px 96px}
+#kvoc .kvl li{display:flex;align-items:center;gap:12px;min-height:56px;padding:10px 12px;margin:6px 0;border-radius:var(--md-radius-s,12px);background:var(--md-surface-1,#F3F5FC);cursor:pointer}
+#kvoc .kvl input{width:22px;height:22px;flex:none;accent-color:var(--md-primary,#2F6BFF)}
+#kvoc .kvl li>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+#kvoc .kvl b{font-size:16px;font-weight:600;color:var(--ink)}
+#kvoc .kvl b small{font-weight:400;color:var(--muted)}
+#kvoc .kvl span{font-size:14px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#kvoc .kvl em{font-style:normal;font-size:13px;color:var(--muted);display:flex;gap:6px;align-items:center;flex:none}
+#kvoc .kvl em i{font-style:normal;font-weight:600;font-size:12px;padding:2px 6px;border-radius:8px;background:var(--md-primary-container,#DCE6FF);color:var(--md-on-primary-container,#0A2A7A)}
+#kvoc .emp56{margin:16px;padding:20px}
+#wcard .wca{flex-wrap:nowrap;overflow-x:auto}
+#kvoc{z-index:40;background:var(--bg)}

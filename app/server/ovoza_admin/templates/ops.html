@@ -1,0 +1,58 @@
+{% extends "base.html" %}{% block title %}Boshqaruv markazi · Ovoza{% endblock %}{% block body %}
+<style>
+.prog{height:10px;border-radius:99px;background:var(--md-surface-2);overflow:hidden}.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--md-primary),var(--md-tertiary));border-radius:99px}
+.hl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}.hl div{border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:grid;gap:2px}
+.hl div b{font-size:15px}.hl div span{font-size:12px;color:var(--mute)}.hl .bad{border-color:var(--warn);background:color-mix(in srgb,var(--warn) 8%,transparent)}
+.tk td{vertical-align:middle}.tk select,.tk input{min-height:34px;padding:4px 8px;font-size:13px}.tk .t{font-weight:600}.tk .late{color:var(--warn);font-weight:600}
+.tk tr.done td{opacity:.55}.links{display:flex;flex-wrap:wrap;gap:6px}.sumrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+details.add summary{cursor:pointer;font-weight:600;color:var(--acc)}
+</style>
+<div class="sumrow"><h1 style="margin-right:auto">Boshqaruv markazi</h1>
+<span class="pill">{{ cnt.doing }} jarayonda</span><span class="pill warn">{{ cnt.todo }} navbatda</span><span class="pill off">{{ cnt.wait }} kutilmoqda</span><span class="pill ok">{{ cnt.done }} bajarildi</span>
+<a class="btn sm" href="{{ url_for('ops_json') }}">JSON</a></div>
+
+<div class="grid2">
+<div class="card"><h2>Yopiq test → production</h2>
+<p class="small muted">Talab: kamida {{ test.need }} tester 14 kun davomida. Boshlanish: <b>{{ test.start }}</b> · ariza berish mumkin: <b>{{ test.ready }}</b></p>
+<div class="small">Kunlar: {{ test.days }} / 14</div><div class="prog"><i style="width:{{ test.pct_days }}%"></i></div>
+<div class="small">Bugun faol Play qurilmalari: {{ test.d1 }} / {{ test.need }} · 7 kunda: {{ test.d7 }}</div><div class="prog"><i style="width:{{ test.pct_testers }}%"></i></div>
+<p class="small muted">Versiyalar (7 kun): {% for v in test.vers %}<span class="pill off">{{ v.k }} · {{ v.n }}</span> {% else %}hali maʼlumot yoʻq{% endfor %}<br>
+Ochiq murojaatlar: <b>{{ test.open }}</b> · 7 kunda xato xabarlari: <b>{{ test.bugs7 }}</b> — <a href="{{ url_for('support') }}">Murojaatlar →</a></p>
+{% if superadmin %}<details><summary class="small">Sozlash</summary><form method="post" action="{{ url_for('ops_test_cfg') }}" class="row" style="margin-top:8px"><input type="hidden" name="token" value="{{ csrf }}">
+<label>Boshlanish<input type="date" name="start" value="{{ test.start }}"></label><label>Tester maqsadi<input type="number" name="need" min="1" max="2000" value="{{ test.need }}" style="width:100px"></label><button class="sm">Saqlash</button></form></details>{% endif %}</div>
+
+<div class="card"><h2>Server salomatligi {% if health_bad %}<span class="pill warn">{{ health_bad }} ogohlantirish</span>{% else %}<span class="pill ok">hammasi joyida</span>{% endif %}</h2>
+<div class="hl">{% for h in health %}<div class="{{ '' if h.ok else 'bad' }}"><span>{{ h.k }}</span><b>{{ h.v }}</b></div>{% endfor %}</div></div>
+</div>
+
+<div class="card"><h2>Vazifalar</h2>
+<div class="tabs"><a href="?show=open" class="{{ 'on' if show=='open' }}">Ochiq</a><a href="?show=all" class="{{ 'on' if show!='open' }}">Hammasi</a></div>
+<div class="tw"><table class="tk"><tr><th>Vazifa</th><th>Masʼul</th><th>Holat</th><th>Muhimlik</th><th>Muddat</th><th></th></tr>
+{% for t in tasks %}{% set f = 'f' ~ t.id %}<tr class="{{ 'done' if t.status=='done' }}">
+<td><div class="t">{% if t.link %}<a href="{{ t.link }}" target="_blank" rel="noopener">{{ t.title }}</a>{% else %}{{ t.title }}{% endif %}</div>
+<div class="small muted">{{ t.area or '' }}{% if t.note %} · {{ t.note }}{% endif %}</div></td>
+<td><select form="{{ f }}" name="owner" aria-label="Masʼul">{% for o in owners %}<option {{ 'selected' if o==t.owner }}>{{ o }}</option>{% endfor %}</select></td>
+<td><select form="{{ f }}" name="status" aria-label="Holat">{% for k, v in status.items() %}<option value="{{ k }}" {{ 'selected' if k==t.status }}>{{ v }}</option>{% endfor %}</select></td>
+<td><select form="{{ f }}" name="prio" aria-label="Muhimlik">{% for k, v in prio.items() %}<option value="{{ k }}" {{ 'selected' if k==t.prio }}>{{ v }}</option>{% endfor %}</select></td>
+<td><input type="date" form="{{ f }}" name="due" value="{{ t.due or '' }}" class="{{ 'late' if t.late }}" aria-label="Muddat">{% if t.late %}<div class="small late">muddati oʻtgan</div>{% endif %}</td>
+<td style="white-space:nowrap"><form id="{{ f }}" method="post" action="{{ url_for('task_edit', tid=t.id) }}"><input type="hidden" name="token" value="{{ csrf }}"><button class="sm pri">Saqlash</button> <button class="sm dang" name="drop" value="1" title="Oʻchirish" aria-label="Oʻchirish">✕</button></form></td></tr>
+{% else %}<tr><td colspan="6" class="muted">Ochiq vazifa yoʻq 🎉</td></tr>{% endfor %}</table></div>
+<details class="add"><summary>+ Yangi vazifa</summary>
+<form method="post" action="{{ url_for('task_add') }}" class="row" style="margin-top:10px"><input type="hidden" name="token" value="{{ csrf }}">
+<label style="flex:2 1 260px">Sarlavha<input name="title" required maxlength="200"></label>
+<label>Yoʻnalish<input name="area" maxlength="60" placeholder="Ilova, Play, Sayt…"></label>
+<label>Masʼul<select name="owner">{% for o in owners %}<option>{{ o }}</option>{% endfor %}</select></label>
+<label>Muhimlik<select name="prio">{% for k, v in prio.items() %}<option value="{{ k }}" {{ 'selected' if k==3 }}>{{ v }}</option>{% endfor %}</select></label>
+<label>Muddat<input type="date" name="due"></label>
+<label style="flex:2 1 260px">Havola (https://)<input name="link" type="url" maxlength="500"></label>
+<label style="flex:1 1 100%">Izoh<textarea name="note" maxlength="1000"></textarea></label>
+<button class="pri">Qoʻshish</button></form></details></div>
+
+<div class="grid2">
+<div class="card"><h2>Oflayn ovoz modellari</h2><div class="tw"><table><tr><th>Model</th><th>Fayl</th><th>Hajm</th><th>SHA-256</th><th>Holat</th></tr>
+{% for m in models %}<tr><td>{{ m.name }}</td><td class="mono">{{ m.file }}</td><td class="mono">{{ m.size }}</td><td class="mono">{{ m.sha }}…</td>
+<td>{% if m.present and m.size_ok %}<span class="pill ok">serverda</span>{% else %}<span class="pill warn">yoʻq / hajm mos emas</span>{% endif %}</td></tr>{% endfor %}</table></div>
+<p class="small muted">Ilovalar roʻyxatni <a href="/api/models.json">/api/models.json</a> dan oladi.</p></div>
+<div class="card"><h2>Tezkor havolalar</h2><div class="links">{% for t, u in links %}<a class="btn sm" href="{{ u }}" target="_blank" rel="noopener">{{ t }}</a>{% endfor %}</div></div>
+</div>
+{% endblock %}
