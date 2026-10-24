@@ -311,3 +311,11 @@ Reja: docs/REJA_10.md; agent kelishuvi: docs/AGENT_BRIEF.md; server: docs/SERVER
 - Asosiy manba endi https://github.com/Pharmexpert/ovoza (xususiy, `main`). Oldingi lokal tarix (137 commit) tokenni o'z ichiga olgani uchun GitHub'ga toza boshlang'ich commit yuborildi.
 - Har sessiya: o'zgarishlarni commit + push; o'qitish skriptlari `training/` da tahrirlanadi va serverga PUT qilinadi (Kaggle ularni serverdan oladi).
 - Maxfiy fayllar `secrets.tar.gz.enc` da; parol Akmalda. `tools/setup_env.sh` SDK, kutubxonalar va (parol bilan) kalitlarni tiklaydi.
+
+## 24.10 — Akmal qarori: keyingi Play relizi (10.3.0)
+Ayol (va imkon bo'lsa erkak) ovozi o'qitilgach, bitta yangi versiyada Play'ga chiqariladi:
+1. Model: release_voice.py → ONNX, WER/RTF, MP3 namuna → Akmal tinglab tasdiqlaydi.
+2. Server: api2.py MODELS_DEFAULT ga uz_fem (/uz_male) + model faylini serverga joylash (ko'prik orqali deploy).
+3. Ilova: 10.3.0 — yangi ovozlar menyusi, Premium MP3 faqat tijorat ovozida (ext73), 10.2.3 dagi tester takliflari (o'qish rejimi, jadval, izohlar, karaoke).
+4. QA (qa/run_all.sh) + telefonda sinov APK → Akmal tasdig'i.
+5. AAB → Play: reliz eslatmalari (uz/ru/en), Data safety yangilash, nashr — Akmalning yakuniy tasdig'i bilan.
