@@ -306,3 +306,8 @@ Reja: docs/REJA_10.md; agent kelishuvi: docs/AGENT_BRIEF.md; server: docs/SERVER
 - ext33: «Oʻzbekcha ovoz (oflayn)» menyusida «Ovoza ayol ovozi» / «Ovoza erkak ovozi» — faqat server Models roʻyxatida uz_fem/uz_male boʻlsa koʻrinadi; ular boʻlsa «Yangi ovoz (sinov)» yashiriladi.
 - ext73: Premium MP3 (audiokitob, hujjatdan audio) — joriy ovoz v2/MMS (NC) boʻlsa, tayyor fem/male ga oʻtadi yoki yuklashni taklif qiladi. Roʻyxatda yoʻq boʻlsa — eski xatti-harakat.
 - Server: model tayyor boʻlgach api2 MODELS_DEFAULT ga uz_fem/uz_male (url, size, sha256) qoʻshiladi (/api/model/ nom regex: uz_fem\d+, uz_male\d+ ham ruxsat etilishi kerak). uz_base lokal faylda serverdagi uz_base1 ga qaytarildi.
+
+## 24.10 — GitHub va bulut ish tartibi
+- Asosiy manba endi https://github.com/Pharmexpert/ovoza (xususiy, `main`). Oldingi lokal tarix (137 commit) tokenni o'z ichiga olgani uchun GitHub'ga toza boshlang'ich commit yuborildi.
+- Har sessiya: o'zgarishlarni commit + push; o'qitish skriptlari `training/` da tahrirlanadi va serverga PUT qilinadi (Kaggle ularni serverdan oladi).
+- Maxfiy fayllar `secrets.tar.gz.enc` da; parol Akmalda. `tools/setup_env.sh` SDK, kutubxonalar va (parol bilan) kalitlarni tiklaydi.
