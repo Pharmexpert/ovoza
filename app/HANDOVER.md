@@ -322,3 +322,12 @@ Ayol (va imkon bo'lsa erkak) ovozi o'qitilgach, bitta yangi versiyada Play'ga ch
 - 25.10 02:15 — ayol ovozi n_ 2000-qadam: WER 18,5% (uz_base 120k: 26,6%), RTF 0,26, ONNX 114 MB (sha 012bc3ac…). Kaggle notebook25 v6, 1,53 s/qadam (T4 fp32, bs16). Namuna Akmalga yuborildi.
 - 25.10 03:20 — n_ 4000-qadam: ichki eval CER 10,1%, UTMOS 3,57; Vosk WER 17,3%, RTF 0,245 (sha 17d0bb1d…). Namuna yuborildi.
 - 25.10 ~05:00 — n_ 8000-qadam: CER 11,0%, UTMOS 3,64 (n_g8000.pt bosqich nusxasi serverda).
+
+## 25.10 05:00 — Akmal qarori: o'qituvchi–shogird (2-yo'l), joriy n_ o'qitish TO'XTATILDI
+- Sabab: shogird (16 kHz VITS, 10 soat, 8k qadam) asl Navoiy namunasidan (Navoiy_ayol_ovozi_asl / Navoiy_erkak_ovozi_asl) ancha past. n_ natijalari ilovaga CHIQARILMAYDI.
+- Referens tekshirildi: o'quv ma'lumoti aynan tasdiqlangan referenslar (nav_ref_lexuz.wav md5 c72db4a7…, nav_ref_seam180.wav md5 314548ba…) va bir xil «calm» ko'rsatmasi bilan yaratilgan.
+- Yangi reja:
+  1. Ma'lumot 10 → ~35 soat har ovoz uchun (lex.uz qolgan 6529 gap ≈7 soat + yangi lex.uz hujjatlari + mualliflik muammosiz o'zimiz yozgan kundalik/dialog/raqamli gaplar). Manbasi noma'lum raw_everyday.txt ISHLATILMAYDI.
+  2. Shogird 24 kHz da (16 kHz tembrni xiralashtiradi): matn kodlovchi uz_base dan, dekoder 24 kHz.
+  3. Ikki T4 (DDP), 150k+ qadam; Kaggle haftalik limitlari bo'yicha 2–3 hafta.
+  4. Baholash o'qituvchiga nisbatan: ushlab qolingan gaplarda MCD, so'zlovchi o'xshashligi, CER, UTMOS; har 20k qadamda Akmal tinglaydi (asl bilan yonma-yon).
