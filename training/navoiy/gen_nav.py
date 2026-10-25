@@ -2,7 +2,7 @@
 # Kaggle (2× T4) yoki Colab'da ishlaydi; har 100 gap tar bo'lib serverga yuklanadi; qayta ishga tushirilsa tayyor bo'laklar o'tkazib yuboriladi.
 import sys, subprocess, os, io, json, time, tarfile, requests
 TOK = sys.argv[1]; SRV = 'https://ovoza.cloud/ovoza/api/train'; H = {'X-Train-Token': TOK}
-W = '/content' if os.path.isdir('/content') else '/kaggle/working'
+W = os.environ.get('OVOZA_WORK') or ('/content' if os.path.isdir('/content') else '/kaggle/working')
 T0 = time.time(); LIMIT = float(os.environ.get('NAV_HOURS', '11.3')) * 3600
 def sh(c):
     print('$', c[:160], flush=True); r = subprocess.run(c, shell=True, capture_output=True, text=True); print((r.stdout + r.stderr)[-1200:], flush=True); return r.returncode
