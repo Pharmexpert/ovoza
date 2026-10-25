@@ -180,8 +180,11 @@ def uploader():
 
 
 up = threading.Thread(target=uploader, daemon=True); up.start()
-cmd = [sys.executable, '-u', 'train_base.py', '--manifest', 'manifest.jsonl', '--out', 'run', '--steps', str(a.steps), '--bs', str(a.bs),
-       '--save_every', str(a.save), '--eval_every', str(a.save * 2), '--held', 'held.json', '--lr', '1e-4', '--max_sec', '14', '--sr', str(a.sr), '--workers', str(min(8, os.cpu_count() or 4))]
+_ng = int(subprocess.run([sys.executable, '-c', 'import torch;print(torch.cuda.device_count())'], capture_output=True, text=True).stdout.strip() or 0)
+_launch = [sys.executable, '-u', '-m', 'torch.distributed.run', '--nproc_per_node', str(_ng)] if _ng >= 2 else [sys.executable, '-u']
+log('GPU soni', _ng, '— DDP' if _ng >= 2 else '')
+cmd = _launch + ['train_base.py', '--manifest', 'manifest.jsonl', '--out', 'run', '--steps', str(a.steps), '--bs', str(a.bs),
+       '--save_every', str(a.save), '--eval_every', str(a.save * 2), '--held', 'held.json', '--lr', '1e-4', '--max_sec', '14', '--sr', str(a.sr), '--workers', str(max(1, min(8, (os.cpu_count() or 4) // max(1, _ng))))]
 cmd += ['--resume', resume] if resume else ['--init', init]
 if a.minutes: cmd += ['--stop_after_min', str(a.minutes)]
 pr = subprocess.Popen(cmd, cwd=W, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
