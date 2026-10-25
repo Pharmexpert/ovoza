@@ -331,3 +331,4 @@ Ayol (va imkon bo'lsa erkak) ovozi o'qitilgach, bitta yangi versiyada Play'ga ch
   2. Shogird 24 kHz da (16 kHz tembrni xiralashtiradi): matn kodlovchi uz_base dan, dekoder 24 kHz.
   3. Ikki T4 (DDP), 150k+ qadam; Kaggle haftalik limitlari bo'yicha 2–3 hafta.
   4. Baholash o'qituvchiga nisbatan: ushlab qolingan gaplarda MCD, so'zlovchi o'xshashligi, CER, UTMOS; har 20k qadamda Akmal tinglaydi (asl bilan yonma-yon).
+- 25.10 06:40 — n_ o'qitish to'xtatildi (13k qadam). Kaggle GPU: 26:09/30 soat ishlatilgan. notebook25 v7: nav_ds2 (ayol, lexuz ref) + nav_dsm2 (erkak, seam180 ref), nav_texts2.json (lex.uz qolgan 4239 gap ≈6,4 soat); jurnal serverda gen_log.txt.

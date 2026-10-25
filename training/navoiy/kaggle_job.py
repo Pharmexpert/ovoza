@@ -6,9 +6,12 @@ W = '/content' if os.path.isdir('/content') else '/kaggle/working'; T0 = time.ti
 def get(n): return requests.get(f'{SRV}/f/{n}', headers=H, timeout=120)
 def ls():
     d = requests.get(f'{SRV}/ls', headers=H, timeout=60).json(); d = d if isinstance(d, list) else d.get('files', []); return {x['name'] for x in d}
-NT = len(json.loads(get('nav_texts.json').content))
-def gen_done(tag):
-    per = [(NT - s + 1) // 2 for s in (0, 1)]; need = sum((p + 99) // 100 for p in per)
+NTS = {}
+def nt(f):
+    if f not in NTS: NTS[f] = len(json.loads(get(f).content))
+    return NTS[f]
+def gen_done(tag, texts='nav_texts.json'):
+    NT = nt(texts); per = [(NT - s + 1) // 2 for s in (0, 1)]; need = sum((p + 99) // 100 for p in per)
     return sum(1 for n in ls() if n.startswith(tag + '_s') and n.endswith('.tar')) >= need
 def train_done(pfx, steps):
     r = get(pfx + 'state.json'); return r.status_code == 200 and r.json().get('step', 0) >= steps
@@ -24,15 +27,27 @@ def claim(pfx, sec=1800):
     except Exception as e: print('claim xato', e, flush=True)
 def heartbeat(pfx, stop):
     while not stop.wait(600): claim(pfx)
+def run_logged(cmd, env, name):
+    # chiqishni Kaggle jurnaliga ham, serverga ({name}, har 5 daqiqada) ham yozadi — sahifa qotsa ham holat ko'rinadi
+    p = subprocess.Popen(cmd, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True); tail = []; last = 0
+    def up():
+        try: requests.put(f'{SRV}/f/{name}', headers=H, data=''.join(tail).encode(), timeout=60)
+        except Exception: pass
+    for line in p.stdout:
+        print(line, end='', flush=True); tail = (tail + [line])[-150:]
+        if time.time() - last > 300: last = time.time(); up()
+    p.wait(); tail.append(f'TUGADI kod {p.returncode}\n'); up(); return p.returncode
 for f in ('gen_nav.py', 'nav_run.py'): open(f'{W}/{f}', 'wb').write(get(f).content)
-TASKS = [('gen', 'nav_ds', 'nav_ref_lexuz.wav'), ('train', 'nav_ds', 'n_'), ('gen', 'nav_dsm', 'nav_ref_seam180.wav'), ('train', 'nav_dsm', 'm_')]
-for kind, tag, x in TASKS:
+# 25.10: o'qituvchi-shogird — avval ma'lumotni ko'paytirish (asl tasdiqlangan referenslar bilan), shogird o'qitish keyin alohida
+TASKS = [('gen', 'nav_ds2', 'nav_ref_lexuz.wav', 'nav_texts2.json'), ('gen', 'nav_dsm2', 'nav_ref_seam180.wav', 'nav_texts2.json')]
+for kind, tag, x, *rest in TASKS:
+    texts = rest[0] if rest else 'nav_texts.json'
     if left_h() < 0.7: print('vaqt tugadi', flush=True); break
     if kind == 'gen':
-        if gen_done(tag): print('tayyor:', tag, flush=True); continue
-        env = dict(os.environ, NAV_TAG=tag, NAV_REF=x, NAV_HOURS=str(max(0.5, left_h() - 0.3)))
-        print('>>> nutq:', tag, x, flush=True); subprocess.run([sys.executable, '-u', f'{W}/gen_nav.py', TOK], env=env)
-        if not gen_done(tag): break
+        if gen_done(tag, texts): print('tayyor:', tag, flush=True); continue
+        env = dict(os.environ, NAV_TAG=tag, NAV_REF=x, NAV_TEXTS=texts, NAV_HOURS=str(max(0.5, left_h() - 0.3)))
+        print('>>> nutq:', tag, x, flush=True); run_logged([sys.executable, '-u', f'{W}/gen_nav.py', TOK], env, 'gen_log.txt')
+        if not gen_done(tag, texts): break
     else:
         if train_done(x, 20000): print('tayyor:', x, flush=True); continue
         if claimed(x): print('band (boshqa notebook oʻqitmoqda):', x, flush=True); continue
