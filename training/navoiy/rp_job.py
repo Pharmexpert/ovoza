@@ -22,13 +22,16 @@ def gen_done(tag, texts):
 def train_done(pfx):
     r = get(pfx + 'state.json'); return r.status_code == 200 and r.json().get('step', 0) >= STEPS
 def run(cmd, env=None, name='rp_sub_log.txt'):
-    p = subprocess.Popen(cmd, env=env or os.environ.copy(), stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True); tail = []; last = 0
-    for line in p.stdout:
-        print(line, end='', flush=True); tail = (tail + [line])[-200:]
-        if time.time() - last > 300:
-            last = time.time()
-            try: requests.put(f'{SRV}/f/{name}', headers=H, data=''.join(tail).encode(), timeout=60)
+    import threading
+    p = subprocess.Popen(cmd, env=env or os.environ.copy(), stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True); tail = []
+    def pusher():  # jim bosqichlarda ham (yuklab olish, manifest) holat ko'rinsin: har 3 daqiqada
+        while p.poll() is None:
+            time.sleep(180)
+            try: requests.put(f'{SRV}/f/{name}', headers=H, data=(''.join(tail[-200:]) + f'[jonli {(time.time() - T0) / 60:.0f} daq]\n').encode(), timeout=60)
             except Exception: pass
+    threading.Thread(target=pusher, daemon=True).start()
+    for line in p.stdout:
+        print(line, end='', flush=True); tail.append(line); del tail[:-200]
     p.wait(); tail.append(f'TUGADI kod {p.returncode}\n')
     try: requests.put(f'{SRV}/f/{name}', headers=H, data=''.join(tail).encode(), timeout=60)
     except Exception: pass

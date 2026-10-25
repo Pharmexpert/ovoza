@@ -129,7 +129,8 @@ if not os.path.exists('manifest.jsonl'):
     D = os.path.join(W, 'nav'); os.makedirs(D, exist_ok=True); rows = []; drop = 0
     tars = sorted(x['name'] for x in _ls() if any(x['name'].startswith(t + '_s') for t in a.tag.split(',')) and x['name'].endswith('.tar'))  # bir nechta to'plam: nav_ds,nav_ds2
     log('Navoiy toʻplamlari:', len(tars))
-    for tn in tars:
+    for ti, tn in enumerate(tars):
+        if ti % 10 == 0: log(f'toʻplam {ti}/{len(tars)}', len(rows) if 'rows' in dir() else '')
         p = get(tn); tf = tarfile.open(p); meta = {}
         for m in tf.getmembers():
             if m.name == 'meta.jsonl':
