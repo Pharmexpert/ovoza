@@ -96,9 +96,14 @@ if 'OK' not in _r.stdout and subprocess.run('nvidia-smi', shell=True, capture_ou
     log('torch GPU ni ko\'rmayapti — cu124 torch 2.6.0 o\'rnatilmoqda')
     subprocess.run([sys.executable, '-m', 'pip', '-q', 'install', 'torch==2.6.0', 'torchaudio==2.6.0', '--index-url', 'https://download.pytorch.org/whl/cu124'], check=False)
     _r = subprocess.run([sys.executable, '-c', _chk], capture_output=True, text=True); log('GPU (qayta):', (_r.stdout + _r.stderr)[-600:])
-for pk in ('pystoi', 'soundfile', 'librosa'):
-    try: __import__(pk)
-    except ImportError: subprocess.run([sys.executable, '-m', 'pip', '-q', 'install', pk])
+# o'qitish bog'liqliklari (faqat o'qitish podida gen_nav ishlamaydi — transformers ham shu yerda o'rnatiladi)
+for mod, pk in (('pystoi', 'pystoi'), ('soundfile', 'soundfile'), ('librosa', 'librosa'), ('transformers', 'transformers>=4.46'),
+                ('accelerate', 'accelerate'), ('matplotlib', 'matplotlib'), ('scipy', 'scipy'), ('sentencepiece', 'sentencepiece')):
+    try: __import__(mod)
+    except ImportError:
+        for _ in range(3):
+            if subprocess.run([sys.executable, '-m', 'pip', '-q', 'install', '--retries', '10', '--timeout', '60', pk]).returncode == 0: break
+        log('o\'rnatildi:', pk)
 
 # ---------- 2. maʼlumot: Navoiy TTS nutqi (nav_ds_*.tar) → 16 kHz, manifest ----------
 import re, json as _j
