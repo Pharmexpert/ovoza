@@ -59,7 +59,7 @@ try:
                 if gen_done(tag, texts): log('tayyor:', tag); continue
                 log('>>> nutq:', tag, ref, texts)
                 env = dict(os.environ, NAV_TAG=tag, NAV_REF=ref, NAV_TEXTS=texts, NAV_HOURS='40')
-                run([sys.executable, '-u', f'{W}/gen_nav.py', TOK], env, 'gen_log.txt')
+                run([sys.executable, '-u', f'{W}/gen_nav.py', TOK], env, 'rp_gen_log.txt')
                 if not gen_done(tag, texts): log('nutq tugallanmadi:', tag); ok = False; break
         else:
             pfx, tags = PLAN[step]
