@@ -342,3 +342,6 @@ Ayol (va imkon bo'lsa erkak) ovozi o'qitilgach, bitta yangi versiyada Play'ga ch
 - rp_job: xatoda pod o'chmaydi, 30 daqiqa `rp_cmd.txt` (retry|stop) ni kutadi — yuklangan ma'lumot saqlanadi.
 - Server ovoza.cloud uzatish tezligi past (~0.65–1.2 MB/s): 4 GB ma'lumot ≈ 60–100 daq.
 - f24_ tezligi 0.24–0.26 s/qadam (bs32, 24 kHz) → 100k qadam ≈ 7 soat ≈ $6.4. Navbat: f24_ → m24_. Balans ~$17.
+- 25.10 22:40 — Play: 10.3.0 (150) yopiq test (Alpha) Google tekshiruviga yuborildi (eslatmalar en-US/ru-RU; 148 qoralamadan olib tashlandi; mapping.txt qo'lda yuklandi).
+- 25.10 22:45 — f24_ 40k (f24_g40000.pt → uzfem_f24_40k.onnx, 24 kHz, 114 MB): Vosk WER 15,2% (eval_onnx endi 24k→16k resample qiladi; avvalgi 40% — xato o'lchov), RTF 0,31 (2 ip). Namuna Akmalga yuborildi.
+- Pod ichidagi CER/UTMOS: f24 da ascii locale xatosi; train_base held/manifest UTF-8 bilan tuzatildi (m24 uchun).
