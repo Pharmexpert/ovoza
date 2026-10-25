@@ -19,7 +19,9 @@ def setup():
         sh("grep -viE '^(torch|torchaudio|deepspeed|tensorrt|fastapi|fastapi-cli|gradio|grpcio|grpcio-tools|uvicorn|onnxruntime-gpu|openai-whisper|pyarrow|networkx|numpy|protobuf|transformers)' CosyVoice/requirements.txt | sed 's/==.*//' > req.txt")
         # mavjud torch/torchaudio versiyasini qotirish: bog'liqliklar torch ni yangilab torchaudio bilan nomuvofiqlik keltirmasin (RunPod obrazi)
         sh(sys.executable + " -c \"import torch,importlib.metadata as m;v=lambda p:m.version(p);open('cons.txt','w').write('torch=='+v('torch')+'\\n'+('torchaudio=='+v('torchaudio')+'\\n' if True else ''))\" || true")
-        sh('pip -q install -c cons.txt -r req.txt "transformers==4.51.3" onnxruntime openai-whisper')
+        for _t in range(3):  # PyPI ulanishi uzilishi mumkin — qayta urinish
+            if sh('pip -q --default-timeout=180 --retries 10 install -c cons.txt -r req.txt "transformers==4.51.3" onnxruntime openai-whisper pyarrow networkx protobuf') == 0: break
+        sh('pip -q --default-timeout=180 install -U brotli zstandard')  # httpx dekoderi (HF yuklash) eski brotli bilan ishlamaydi
         if subprocess.run([sys.executable, '-c', 'import torchaudio'], capture_output=True).returncode != 0:
             tv = subprocess.run([sys.executable, '-c', 'import torch;print(torch.__version__.split("+")[0], (torch.version.cuda or "").replace(".", ""))'], capture_output=True, text=True).stdout.split()
             sh(f'pip -q install torchaudio=={tv[0]} --index-url https://download.pytorch.org/whl/cu{tv[1]}' if len(tv) > 1 and tv[1] else f'pip -q install torchaudio=={tv[0]}')
@@ -33,7 +35,7 @@ def setup():
         import re as _re
         m = _re.findall(r"No module named '([^'.]+)", r.stderr)
         if not m: print('import xato:', r.stderr[-800:], flush=True); break
-        mod = m[-1]; print('yetishmaydi:', mod, flush=True); sh(f'pip -q install -c cons.txt {MAP.get(mod, mod)}')
+        mod = m[-1]; print('yetishmaydi:', mod, flush=True); sh(f'pip -q --default-timeout=180 --retries 10 install -c cons.txt {MAP.get(mod, mod)}')
     from huggingface_hub import snapshot_download, hf_hub_download
     base = snapshot_download('FunAudioLLM/CosyVoice2-0.5B', revision='eec1ae6c79877dbd9379285cf8789c9e0879293d')
     nav = snapshot_download('aisha-org/navoiy-tts')
