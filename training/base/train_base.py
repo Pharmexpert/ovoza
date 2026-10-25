@@ -35,7 +35,7 @@ if not MAIN:
 AMP = bool(DEV == 'cuda' and a.amp and torch.cuda.get_device_capability(0)[0] >= 8)  # T4 (7.5) da bf16 emulyatsiya — 10x sekin; u yerda fp32  # bf16 VITS ni noldan oʻqitishda beqaror boʻlishi mumkin — odatiy holatda fp32 + TF32
 print('qurilma:', DEV, torch.__version__, torch.cuda.get_device_name(0) if DEV == 'cuda' else '', 'bf16' if AMP else 'fp32', flush=True)
 
-items = [json.loads(l) for l in open(a.manifest)]
+items = [json.loads(l) for l in open(a.manifest, encoding='utf-8')]
 SR = a.sr
 items = [it for it in items if SR <= it['n'] <= a.max_sec * SR and 3 <= len(it['ids']) <= 400]
 NSPK = max(it['spk'] for it in items) + 1
@@ -149,7 +149,7 @@ class Ev:
     """Har eval_every qadamda: ushlab qolingan lex.uz gaplarini soʻzlovchi 0 ovozida sintez → MMS-1b CER (diksiya) + UTMOS (tabiiylik)."""
     def __init__(self):
         import evalq, c2l
-        self.c2l = c2l.c2l; self.held = json.load(open(a.held))[:20]
+        self.c2l = c2l.c2l; self.held = json.load(open(a.held, encoding='utf-8'))[:20]
         self.q = evalq.QEval.__new__(evalq.QEval); self.q.dev = DEV; self.q.log = print
         self.ev = evalq
         saved = {k: sys.modules.pop(k) for k in list(sys.modules) if k == 'speechmos' or k.startswith('speechmos.')}
