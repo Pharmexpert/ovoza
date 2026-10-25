@@ -23,6 +23,17 @@ def setup():
         if subprocess.run([sys.executable, '-c', 'import torchaudio'], capture_output=True).returncode != 0:
             tv = subprocess.run([sys.executable, '-c', 'import torch;print(torch.__version__.split("+")[0], (torch.version.cuda or "").replace(".", ""))'], capture_output=True, text=True).stdout.split()
             sh(f'pip -q install torchaudio=={tv[0]} --index-url https://download.pytorch.org/whl/cu{tv[1]}' if len(tv) > 1 and tv[1] else f'pip -q install torchaudio=={tv[0]}')
+    # o'z-o'zini tuzatish: CosyVoice importida yetishmagan modullarni o'rnatish (obrazlar har xil — Kaggle/Colab/RunPod)
+    if not os.path.exists('cons.txt'): open('cons.txt', 'w').write('')
+    MAP = {'yaml': 'pyyaml', 'sklearn': 'scikit-learn', 'cv2': 'opencv-python-headless', 'google': 'protobuf', 'whisper': 'openai-whisper'}
+    chk = f"import sys; sys.path[:0]=['{W}/CosyVoice','{W}/CosyVoice/third_party/Matcha-TTS']; from cosyvoice.cli.cosyvoice import CosyVoice2; import cosyvoice.dataset.processor, torchaudio"
+    for _ in range(8):
+        r = subprocess.run([sys.executable, '-c', chk], capture_output=True, text=True)
+        if r.returncode == 0: print('CosyVoice import OK', flush=True); break
+        import re as _re
+        m = _re.findall(r"No module named '([^'.]+)", r.stderr)
+        if not m: print('import xato:', r.stderr[-800:], flush=True); break
+        mod = m[-1]; print('yetishmaydi:', mod, flush=True); sh(f'pip -q install -c cons.txt {MAP.get(mod, mod)}')
     from huggingface_hub import snapshot_download, hf_hub_download
     base = snapshot_download('FunAudioLLM/CosyVoice2-0.5B', revision='eec1ae6c79877dbd9379285cf8789c9e0879293d')
     nav = snapshot_download('aisha-org/navoiy-tts')
