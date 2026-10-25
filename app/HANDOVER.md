@@ -335,3 +335,10 @@ Ayol (va imkon bo'lsa erkak) ovozi o'qitilgach, bitta yangi versiyada Play'ga ch
 - 25.10 07:47 — Akmal yangi ma'lumot namunasini (nav_ds2, ayol) tinglab tasdiqladi: asl Navoiy ovozi bilan bir xil.
 - 25.10 — nav_texts3.json: o'zimiz yozgan 5994 gap (kundalik 30%, dialog 20%, raqam 15%, fan/tibbiyot 15%, hikoya 10%, nom/qisqartma 10%) ≈7,6 soat; raqamlar uznorm bilan so'zga ochilgan (o'qituvchi va shogird bir xil so'zlarni ko'radi). Navbat: nav_ds2 → nav_ds3 → nav_dsm2 → nav_dsm3.
 - 25.10 10:30 — RunPod pod 5jme1dtnubz5ha (RTX 4090, $0,89/soat, balans $25): rp_job — nav_ds3 → nav_ds2 qoldig'i → f24_ (24 kHz, 100k qadam) → erkak. Jurnal: rp_log.txt, gen_log.txt, f24_rp.txt.
+
+## 2026-10-25 — RunPod o'qitish (f24_/m24_)
+- Pod e81g67d8refv7b (RTX 4090, EU-RO-1, $0.89/s). nav_dsm3 (60 tar) RunPod'da yaratildi; nav_dsm2 Kaggle'da tayyor edi.
+- Tuzatishlar: nav_run o'zi transformers va boshqa bog'liqliklarni o'rnatadi; torch<2.6 → 2.6.0 cu124; buzilgan torchvision olib tashlanadi.
+- rp_job: xatoda pod o'chmaydi, 30 daqiqa `rp_cmd.txt` (retry|stop) ni kutadi — yuklangan ma'lumot saqlanadi.
+- Server ovoza.cloud uzatish tezligi past (~0.65–1.2 MB/s): 4 GB ma'lumot ≈ 60–100 daq.
+- f24_ tezligi 0.24–0.26 s/qadam (bs32, 24 kHz) → 100k qadam ≈ 7 soat ≈ $6.4. Navbat: f24_ → m24_. Balans ~$17.
