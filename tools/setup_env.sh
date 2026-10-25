@@ -27,7 +27,11 @@ mkdir -p /mnt/user-data/outputs 2>/dev/null || true
 if [ -n "${OVOZA_SECRETS_PASS:-}" ]; then
   T=$(mktemp -d); openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:OVOZA_SECRETS_PASS -in $REPO/secrets.tar.gz.enc | tar -xz -C $T
   mkdir -p $REPO/app/keys; cp $T/sec/ovozxat.jks $T/sec/pass.txt $T/sec/grant_ec.pem $REPO/app/keys/
-  install -m 600 $T/sec/train.token $H/.ovoza_train_token; rm -rf $T
+  install -m 600 $T/sec/train.token $H/.ovoza_train_token
+  [ -f $T/sec/runpod.key ] && install -m 600 $T/sec/runpod.key ~/.runpod_key
+  [ -f $T/sec/play_sa.json ] && install -m 600 $T/sec/play_sa.json ~/.play_sa.json
+  pip install -q --break-system-packages google-api-python-client google-auth requests 2>/dev/null || true
+  rm -rf $T
   echo "kalitlar: app/keys/, server tokeni: ~/.ovoza_train_token"
 fi
 echo "TAYYOR: cd $H/app && python3 ext/build.py && ./build_all.sh <versiya> <kod>"
