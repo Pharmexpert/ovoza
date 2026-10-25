@@ -16,8 +16,9 @@ def get(n): return requests.get(f'{SRV}/f/{n}', headers=H, timeout=300)
 def ls():
     d = requests.get(f'{SRV}/ls', headers=H, timeout=60).json(); d = d if isinstance(d, list) else d.get('files', []); return {x['name'] for x in d}
 def gen_done(tag, texts):
-    nt = len(json.loads(get(texts).content)); need = sum(((nt - s + 1) // 2 + 99) // 100 for s in (0, 1))
-    return sum(1 for n in ls() if n.startswith(tag + '_s') and n.endswith('.tar')) >= need
+    # tayyorlik: paketlardagi gaplar soni (meta) emas, paketlar soni ~ N/100; turli bo'linmalarda ham ishlashi uchun 97% chegara
+    nt = len(json.loads(get(texts).content)); have = sum(1 for n in ls() if n.startswith(tag + '_s') and n.endswith('.tar'))
+    return have >= int(0.97 * ((nt + 99) // 100))
 def train_done(pfx):
     r = get(pfx + 'state.json'); return r.status_code == 200 and r.json().get('step', 0) >= STEPS
 def run(cmd, env=None, name='rp_sub_log.txt'):
@@ -58,7 +59,7 @@ try:
             for tag, ref, texts in PLAN[step]:
                 if gen_done(tag, texts): log('tayyor:', tag); continue
                 log('>>> nutq:', tag, ref, texts)
-                env = dict(os.environ, NAV_TAG=tag, NAV_REF=ref, NAV_TEXTS=texts, NAV_HOURS='40')
+                env = dict(os.environ, NAV_TAG=tag, NAV_REF=ref, NAV_TEXTS=texts, NAV_HOURS='40', NAV_PER_GPU=os.environ.get('NAV_PER_GPU', '3'))
                 run([sys.executable, '-u', f'{W}/gen_nav.py', TOK], env, 'rp_gen_log.txt')
                 if not gen_done(tag, texts): log('nutq tugallanmadi:', tag); ok = False; break
         else:

@@ -89,7 +89,7 @@ if __name__ == '__main__':
         worker(int(sys.argv[3]), int(sys.argv[4]), sys.argv[5], sys.argv[6]); sys.exit()
     base, nav = setup()
     import torch
-    n = max(1, torch.cuda.device_count()); print('GPU:', n, flush=True)
-    ps = [subprocess.Popen([sys.executable, '-u', os.path.abspath(__file__), TOK, 'worker', str(i), str(n), base, nav], env=dict(os.environ, CUDA_VISIBLE_DEVICES=str(i))) for i in range(n)]
+    g = max(1, torch.cuda.device_count()); k = int(os.environ.get('NAV_PER_GPU', '1')); n = g * k; print('GPU:', g, 'jarayon/GPU:', k, flush=True)
+    ps = [subprocess.Popen([sys.executable, '-u', os.path.abspath(__file__), TOK, 'worker', str(i), str(n), base, nav], env=dict(os.environ, CUDA_VISIBLE_DEVICES=str(i % g))) for i in range(n)]
     for p in ps: p.wait()
     print('NAV_GEN_DONE', flush=True)
