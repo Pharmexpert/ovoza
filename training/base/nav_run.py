@@ -92,7 +92,11 @@ log('kod tayyor; monotonic_align:', bool(glob.glob(ma + '/monotonic_align/core*.
 # GPU tekshiruvi: Kaggle'ning yangi obrazida torch T4 (sm_75) ni qo'llamasligi mumkin — unda CPU da 12x sekin ketadi
 _chk = "import torch;print(torch.__version__, torch.version.cuda, torch.cuda.is_available());x=torch.ones(4,device='cuda');print('OK', float((x*2).sum()), torch.cuda.get_device_name(0), torch.cuda.get_device_capability(0))"
 _r = subprocess.run([sys.executable, '-c', _chk], capture_output=True, text=True); log('GPU:', (_r.stdout + _r.stderr)[-600:])
-if 'OK' not in _r.stdout and subprocess.run('nvidia-smi', shell=True, capture_output=True).returncode == 0:
+_old = False
+try: _old = tuple(int(x) for x in _r.stdout.split()[0].split('+')[0].split('.')[:2]) < (2, 6)
+except Exception: pass
+if _old: log('torch < 2.6 — transformers 5 uni talab qiladi')
+if (_old or 'OK' not in _r.stdout) and subprocess.run('nvidia-smi', shell=True, capture_output=True).returncode == 0:
     log('torch GPU ni ko\'rmayapti — cu124 torch 2.6.0 o\'rnatilmoqda')
     subprocess.run([sys.executable, '-m', 'pip', '-q', 'install', 'torch==2.6.0', 'torchaudio==2.6.0', '--index-url', 'https://download.pytorch.org/whl/cu124'], check=False)
     _r = subprocess.run([sys.executable, '-c', _chk], capture_output=True, text=True); log('GPU (qayta):', (_r.stdout + _r.stderr)[-600:])
