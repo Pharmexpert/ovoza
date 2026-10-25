@@ -83,7 +83,9 @@ if True:  # kod har safar yangilanadi (kichik)
 ma = os.path.join(W, 'finetune-hf-vits/monotonic_align')
 if not glob.glob(ma + '/monotonic_align/core*.so'):
     os.makedirs(ma + '/monotonic_align', exist_ok=True)
-    subprocess.run([sys.executable, 'setup.py', 'build_ext', '--inplace'], cwd=ma, check=True, capture_output=True)
+    subprocess.run([sys.executable, '-m', 'pip', '-q', 'install', 'cython', 'numpy'], check=False)  # RunPod obrazida Cython yo'q
+    _b = subprocess.run([sys.executable, 'setup.py', 'build_ext', '--inplace'], cwd=ma, capture_output=True, text=True)
+    if _b.returncode: log('monotonic_align build xato:', (_b.stdout + _b.stderr)[-1500:]); raise SystemExit(1)
     for so in glob.glob(ma + '/core*.so') + glob.glob(ma + '/build/**/core*.so', recursive=True):
         if not glob.glob(ma + '/monotonic_align/core*.so'): os.replace(so, os.path.join(ma, 'monotonic_align', os.path.basename(so)))
 log('kod tayyor; monotonic_align:', bool(glob.glob(ma + '/monotonic_align/core*.so')))
