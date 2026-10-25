@@ -100,6 +100,9 @@ if (_old or 'OK' not in _r.stdout) and subprocess.run('nvidia-smi', shell=True, 
     log('torch GPU ni ko\'rmayapti — cu124 torch 2.6.0 o\'rnatilmoqda')
     subprocess.run([sys.executable, '-m', 'pip', '-q', 'install', 'torch==2.6.0', 'torchaudio==2.6.0', '--index-url', 'https://download.pytorch.org/whl/cu124'], check=False)
     _r = subprocess.run([sys.executable, '-c', _chk], capture_output=True, text=True); log('GPU (qayta):', (_r.stdout + _r.stderr)[-600:])
+# torch yangilangach eski torchvision buziladi (torchvision::nms) — VITS ga kerak emas, olib tashlaymiz
+if subprocess.run([sys.executable, '-c', 'import torchvision'], capture_output=True).returncode != 0:
+    subprocess.run([sys.executable, '-m', 'pip', '-q', 'uninstall', '-y', 'torchvision'], check=False); log('torchvision olib tashlandi (mos emas)')
 # o'qitish bog'liqliklari (faqat o'qitish podida gen_nav ishlamaydi — transformers ham shu yerda o'rnatiladi)
 for mod, pk in (('pystoi', 'pystoi'), ('soundfile', 'soundfile'), ('librosa', 'librosa'), ('transformers', 'transformers>=4.46'),
                 ('accelerate', 'accelerate'), ('matplotlib', 'matplotlib'), ('scipy', 'scipy'), ('sentencepiece', 'sentencepiece')):
