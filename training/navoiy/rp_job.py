@@ -46,7 +46,9 @@ def terminate():
                 log('delete', r.status_code); break
             except Exception as e: log('delete xato', e); time.sleep(20)
 
-for f in ('gen_nav.py', 'nav_run.py'): open(f'{W}/{f}', 'wb').write(get(f).content)
+def fetch():
+    for f in ('gen_nav.py', 'nav_run.py'): open(f'{W}/{f}', 'wb').write(get(f).content)
+fetch()
 subprocess.run(['nvidia-smi', '--query-gpu=name,memory.total', '--format=csv'], check=False)
 FEM = 'nav_ds,nav_ds2,nav_ds3'; MALE = 'nav_dsm,nav_dsm2,nav_dsm3'
 PLAN = {
@@ -55,8 +57,22 @@ PLAN = {
     'gen_m': [('nav_dsm2', 'nav_ref_seam180.wav', 'nav_texts2.json'), ('nav_dsm3', 'nav_ref_seam180.wav', 'nav_texts3.json')],
     'train_m': ('m24_', MALE),
 }
-ok = True
-try:
+def wait_cmd(mins=30):
+    # xato bo'lsa podni darhol o'chirmaymiz (yuklangan ma'lumot saqlanadi): serverdagi rp_cmd.txt ni kutamiz — retry | stop
+    log('XATO: buyruq kutilmoqda (rp_cmd.txt: retry|stop),', mins, 'daqiqa')
+    t = time.time()
+    while time.time() - t < mins * 60:
+        time.sleep(30)
+        try: r = get('rp_cmd.txt'); c = r.text.strip() if r.status_code == 200 else ''
+        except Exception: c = ''
+        if c in ('retry', 'stop'):
+            try: requests.put(f'{SRV}/f/rp_cmd.txt', headers=H, data=b'-', timeout=60)
+            except Exception: pass
+            log('buyruq:', c); return c == 'retry'
+    return False
+
+def job():
+    ok = True
     for step in os.environ.get('RP_TASKS', 'gen_f,train_f,gen_m,train_m').split(','):
         if step.startswith('gen'):
             for tag, ref, texts in PLAN[step]:
@@ -64,7 +80,7 @@ try:
                 log('>>> nutq:', tag, ref, texts)
                 env = dict(os.environ, NAV_TAG=tag, NAV_REF=ref, NAV_TEXTS=texts, NAV_HOURS='40', NAV_PER_GPU=os.environ.get('NAV_PER_GPU', '3'))
                 run([sys.executable, '-u', f'{W}/gen_nav.py', TOK], env, 'rp_gen_log.txt')
-                if not gen_done(tag, texts): log('nutq tugallanmadi:', tag); ok = False; break
+                if not gen_done(tag, texts): log('nutq tugallanmadi:', tag); return False
         else:
             pfx, tags = PLAN[step]
             if train_done(pfx): log('tayyor:', pfx); continue
@@ -72,10 +88,15 @@ try:
             rc = run([sys.executable, '-u', f'{W}/nav_run.py', '--token', TOK, '--tag', tags, '--pfx', pfx, '--sr', '24000',
                       '--steps', str(STEPS), '--bs', os.environ.get('RP_BS', '32'), '--save', '5000', '--minutes', '0'],
                      None, pfx + 'rp.txt')
-            if not train_done(pfx): log('o\'qitish tugallanmadi:', pfx, 'kod', rc); ok = False
-        if not ok: break
+            if not train_done(pfx): log('o\'qitish tugallanmadi:', pfx, 'kod', rc); return False
+    return ok
+
+try:
+    while True:
+        try: ok = job()
+        except Exception as e: log('RP_JOB xato:', repr(e)); ok = False
+        if ok or not wait_cmd(): break
+        fetch()
     log('RP_JOB_END', 'OK' if ok else 'XATO', round((time.time() - T0) / 3600, 2), 'soat')
-except Exception as e:
-    log('RP_JOB xato:', repr(e))
 finally:
     if os.environ.get('RP_KEEP') != '1': terminate()
