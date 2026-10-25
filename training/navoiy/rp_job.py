@@ -46,7 +46,7 @@ for f in ('gen_nav.py', 'nav_run.py'): open(f'{W}/{f}', 'wb').write(get(f).conte
 subprocess.run(['nvidia-smi', '--query-gpu=name,memory.total', '--format=csv'], check=False)
 FEM = 'nav_ds,nav_ds2,nav_ds3'; MALE = 'nav_dsm,nav_dsm2,nav_dsm3'
 PLAN = {
-    'gen_f': [('nav_ds2', 'nav_ref_lexuz.wav', 'nav_texts2.json'), ('nav_ds3', 'nav_ref_lexuz.wav', 'nav_texts3.json')],
+    'gen_f': [('nav_ds3', 'nav_ref_lexuz.wav', 'nav_texts3.json'), ('nav_ds2', 'nav_ref_lexuz.wav', 'nav_texts2.json')],  # ds2 ni Kaggle tugatyapti
     'train_f': ('f24_', FEM),
     'gen_m': [('nav_dsm2', 'nav_ref_seam180.wav', 'nav_texts2.json'), ('nav_dsm3', 'nav_ref_seam180.wav', 'nav_texts3.json')],
     'train_m': ('m24_', MALE),
