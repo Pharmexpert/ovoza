@@ -23,7 +23,7 @@ def setup():
     nav = snapshot_download('aisha-org/navoiy-tts')
     hf_hub_download('aisha-org/navoiy-tts', 'emotions_40h.json', force_download=True, local_dir=f'{W}/navemo')
     open(f'{W}/ref.wav', 'wb').write(requests.get(f"{SRV}/f/{os.environ.get('NAV_REF', 'nav_ref_lexuz.wav')}", headers=H, timeout=60).content)
-    open(f'{W}/texts.json', 'wb').write(requests.get(f'{SRV}/f/nav_texts.json', headers=H, timeout=120).content)
+    open(f'{W}/texts.json', 'wb').write(requests.get(f"{SRV}/f/{os.environ.get('NAV_TEXTS', 'nav_texts.json')}", headers=H, timeout=120).content)
     return base, nav
 
 def worker(shard, nshard, base, nav):
