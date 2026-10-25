@@ -26,7 +26,7 @@ final class UzTts {
     static final String URL_MODEL = "https://huggingface.co/davron112/mms-tts-uzb-cyrl-onnx/resolve/main/onnx/model.onnx";
     static final long SIZE = 114291987L;
     static final int SR = 16000;       // MMS va v1/v2 modellari
-    private static int rateHq = 16000, rateFast = 16000;
+    private static int rateHq = 16000, rateFast = 16000, rateMono = 16000;
     private static final Map<Character, Integer> V = new HashMap<>();
     static {
         String[] kv = {" 44","0 36","1 37","2 38","3 42","4 39","5 43","6 40","а 1","б 9","в 24","г 8","д 6","е 19","ж 30","з 16","и 2","й 20","к 15","л 4","м 11","н 3","о 7","п 28","р 5","с 13","т 12","у 10","ф 31","х 23","ч 22","ш 18","ъ 35","ь 41","э 25","ю 34","я 27","ё 26","ў 17","ғ 29","қ 14","ҳ 21","– 32","— 33"};
@@ -142,7 +142,7 @@ final class UzTts {
     }
     /** Jonli (batch=false) yoki MP3 (batch=true) uchun chiqish chastotasi; kerak boʻlsa modellarni yuklaydi. */
     static synchronized int outRate(Context c, boolean batch) {
-        try { session(c); if (mono) return SR; OrtSession d = dec(c, batch); return d == decFast ? rateFast : rateHq; } catch (Throwable e) { return SR; }
+        try { session(c); if (mono) return rateMono; OrtSession d = dec(c, batch); return d == decFast ? rateFast : rateHq; } catch (Throwable e) { return SR; }
     }
     private static OrtSession.SessionOptions opts(File model) throws Exception {
         OrtSession.SessionOptions o = new OrtSession.SessionOptions();
@@ -158,9 +158,9 @@ final class UzTts {
         if (sess != null) return sess;
         if (!ready(c)) throw new IOException("Oʻzbekcha ovoz modeli yuklab olinmagan");
         env = OrtEnvironment.getEnvironment();
-        String av = activeVoice(c); if (av != null) { File bf = voiceFile(c, av); sess = env.createSession(bf.getAbsolutePath(), opts(bf)); mono = true; return sess; }
+        String av = activeVoice(c); if (av != null) { File bf = voiceFile(c, av); sess = env.createSession(bf.getAbsolutePath(), opts(bf)); mono = true; rateMono = srOf(sess); return sess; }
         File mms = file(c); boolean useMms = "mms".equals(offlineModel(c)) && mms.exists() && mms.length() == SIZE;
-        if (useMms || !bundled(c)) { sess = env.createSession(mms.getAbsolutePath(), opts(mms)); mono = true; return sess; }
+        if (useMms || !bundled(c)) { sess = env.createSession(mms.getAbsolutePath(), opts(mms)); mono = true; rateMono = srOf(sess); return sess; }
         File t = ensureBundled(c, A_TEXT);
         sess = env.createSession(t.getAbsolutePath(), opts(t)); mono = false;
         return sess;
@@ -195,7 +195,7 @@ final class UzTts {
                 try (OrtSession.Result r2 = dec(c, batch).run(in)) { w = ((float[][]) r2.get(0).getValue())[0]; }
             }
         }
-        w = trim(w, mono ? SR : (dec(c, batch) == decFast ? rateFast : rateHq));
+        w = trim(w, mono ? rateMono : (dec(c, batch) == decFast ? rateFast : rateHq));
         byte[] o = new byte[w.length * 2];
         for (int i = 0; i < w.length; i++) { int v = Math.round(Math.max(-1f, Math.min(1f, w[i])) * 32767f); o[2 * i] = (byte) v; o[2 * i + 1] = (byte) (v >> 8); }
         return o;
