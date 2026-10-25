@@ -23,7 +23,15 @@ ap.add_argument('--init', default='', help='moslashtirish: bazaviy holatdan faqa
 ap.add_argument('--stop_after_min', type=float, default=0, help='shuncha daqiqadan soʻng saqlab toʻxtash (Colab cheklovi)')
 a = ap.parse_args()
 torch.backends.cuda.matmul.allow_tf32 = True; torch.backends.cudnn.allow_tf32 = True
-DEV = 'cuda' if torch.cuda.is_available() else 'cpu'; os.makedirs(a.out, exist_ok=True)
+# Ikki va undan ko'p GPU: torchrun bilan DDP (har GPU o'z partiyasi; samarali partiya = bs × GPU soni)
+WORLD = int(os.environ.get('WORLD_SIZE', '1')); RANK = int(os.environ.get('RANK', '0')); LRANK = int(os.environ.get('LOCAL_RANK', '0'))
+if WORLD > 1:
+    import torch.distributed as dist; dist.init_process_group('nccl' if torch.cuda.is_available() else 'gloo')
+    if torch.cuda.is_available(): torch.cuda.set_device(LRANK)
+DEV = (f'cuda:{LRANK}' if WORLD > 1 else 'cuda') if torch.cuda.is_available() else 'cpu'; os.makedirs(a.out, exist_ok=True)
+MAIN = RANK == 0
+if not MAIN:
+    import builtins; _p = builtins.print; builtins.print = lambda *x, **k: None
 AMP = bool(DEV == 'cuda' and a.amp and torch.cuda.get_device_capability(0)[0] >= 8)  # T4 (7.5) da bf16 emulyatsiya — 10x sekin; u yerda fp32  # bf16 VITS ni noldan oʻqitishda beqaror boʻlishi mumkin — odatiy holatda fp32 + TF32
 print('qurilma:', DEV, torch.__version__, torch.cuda.get_device_name(0) if DEV == 'cuda' else '', 'bf16' if AMP else 'fp32', flush=True)
 
@@ -44,6 +52,7 @@ G = VitsModelForPreTraining(cfg)
 D = G.discriminator; G.discriminator = None
 for d in D.discriminators: d.apply_weight_norm()
 G.to(DEV).train(); D.to(DEV).train()
+Gd, Dd = G, D  # DDP o'ramlari (quyida, og'irliklar yuklangandan keyin)
 fe = VitsFeatureExtractor(sampling_rate=SR)
 oG = torch.optim.AdamW(G.parameters(), a.lr, betas=(0.8, 0.99), eps=1e-9)
 oD = torch.optim.AdamW(D.parameters(), a.lr, betas=(0.8, 0.99), eps=1e-9)
@@ -63,6 +72,10 @@ if a.init and not (a.resume and os.path.exists(a.resume)):
     if 'D' in st: D.load_state_dict(st['D'])
 for o in (oG, oD):
     for g in o.param_groups: g['lr'] = a.lr * GAMMA ** step
+if WORLD > 1:
+    from torch.nn.parallel import DistributedDataParallel as DDP
+    _dv = [LRANK] if torch.cuda.is_available() else None
+    Gd = DDP(G, device_ids=_dv, find_unused_parameters=True); Dd = DDP(D, device_ids=_dv, find_unused_parameters=True)
 print('G parametrlari M', round(sum(p.numel() for p in G.parameters()) / 1e6, 1), 'D M', round(sum(p.numel() for p in D.parameters()) / 1e6, 1), flush=True)
 
 
@@ -89,7 +102,7 @@ def sampler(epoch):
     for k in range(0, len(idx), a.bs * 50):
         g = sorted(idx[k:k + a.bs * 50], key=lambda j: items[j]['n'])
         out += [g[j:j + a.bs] for j in range(0, len(g), a.bs) if len(g[j:j + a.bs]) == a.bs]
-    rnd.shuffle(out); return out
+    rnd.shuffle(out); return out[RANK::WORLD] if WORLD > 1 else out
 
 
 def collate(b):
@@ -123,6 +136,7 @@ def fm_loss(fr, fg): return 2 * sum(torch.mean(torch.abs(r.float().detach() - g.
 
 
 def save(tag='last'):
+    if not MAIN: return
     p = os.path.join(a.out, f'state_{tag}.pt')
     torch.save({'G': G.state_dict(), 'D': D.state_dict(), 'oG': oG.state_dict(), 'oD': oD.state_dict(), 'step': step, 'nspk': NSPK, 'sr': SR}, p + '.tmp')
     os.replace(p + '.tmp', p)
@@ -178,18 +192,19 @@ while step < a.steps:
         lam = (torch.arange(Tm, device=DEV)[None] < T[:, None]).long()
         spec = spec * lam[:, None]; mel = mel * lam[:, None]
         with torch.autocast('cuda', dtype=torch.bfloat16, enabled=AMP):
-            out = G(input_ids=ids, attention_mask=am, labels=spec, labels_attention_mask=lam, speaker_id=spk, return_dict=True,
+            out = Gd(input_ids=ids, attention_mask=am, labels=spec, labels_attention_mask=lam, speaker_id=spk, return_dict=True,
                     monotonic_alignment_function=lambda nc, m: maximum_path(nc.float(), m.float()).to(nc.dtype))
         y_hat = out.waveform.float()
         y = slice_seg(wav[:, None], out.ids_slice * 256, cfg.segment_size)
         # --- diskriminator
         with torch.autocast('cuda', dtype=torch.bfloat16, enabled=AMP):
-            dr, _ = D(y); dg, _ = D(y_hat.detach())
+            B = y.shape[0]; o2, _ = Dd(torch.cat([y, y_hat.detach()], 0))  # bitta oldinga o'tish (DDP uchun)
+            dr = [t[:B] for t in o2]; dg = [t[B:] for t in o2]
         lD = d_loss(dr, dg)
         oD.zero_grad(set_to_none=True); (3.0 * lD).backward(); torch.nn.utils.clip_grad_norm_(D.parameters(), 1000.0); oD.step()
         # --- generator
         with torch.autocast('cuda', dtype=torch.bfloat16, enabled=AMP):
-            _, fr = D(y); dg, fg = D(y_hat)
+            _, fr = D(y); dg, fg = D(y_hat)  # generator qadamida D sinxronlanmaydi (D grad keyingi qadamda nollanadi)
         mel_t = slice_seg(mel, out.ids_slice, SEG); mel_g = fe._torch_extract_fbank_features(y_hat.squeeze(1))[1]
         l_mel = torch.nn.functional.l1_loss(mel_t, mel_g)
         l_kl = kl_loss(out.prior_latents.float(), out.posterior_log_variances.float(), out.prior_means.float(), out.prior_log_variances.float(), out.labels_padding_mask.float())
@@ -206,7 +221,7 @@ while step < a.steps:
             h = np.mean(hist[-a.log_every:], 0)
             print(f'step {step} mel {h[0]:.3f} kl {h[1]:.3f} dur {h[2]:.2f} fm {h[3]:.2f} gen {h[4]:.2f} disc {h[5]:.2f} '
                   f'{(time.time() - t0) / len(hist):.2f}s/qadam', flush=True)
-        if a.held and step % a.eval_every == 0:
+        if MAIN and a.held and step % a.eval_every == 0:
             try:
                 ev = EV if 'EV' in globals() else None
                 if ev is None: EV = Ev(); ev = EV
