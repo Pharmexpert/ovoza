@@ -334,3 +334,4 @@ Ayol (va imkon bo'lsa erkak) ovozi o'qitilgach, bitta yangi versiyada Play'ga ch
 - 25.10 06:40 — n_ o'qitish to'xtatildi (13k qadam). Kaggle GPU: 26:09/30 soat ishlatilgan. notebook25 v7: nav_ds2 (ayol, lexuz ref) + nav_dsm2 (erkak, seam180 ref), nav_texts2.json (lex.uz qolgan 4239 gap ≈6,4 soat); jurnal serverda gen_log.txt.
 - 25.10 07:47 — Akmal yangi ma'lumot namunasini (nav_ds2, ayol) tinglab tasdiqladi: asl Navoiy ovozi bilan bir xil.
 - 25.10 — nav_texts3.json: o'zimiz yozgan 5994 gap (kundalik 30%, dialog 20%, raqam 15%, fan/tibbiyot 15%, hikoya 10%, nom/qisqartma 10%) ≈7,6 soat; raqamlar uznorm bilan so'zga ochilgan (o'qituvchi va shogird bir xil so'zlarni ko'radi). Navbat: nav_ds2 → nav_ds3 → nav_dsm2 → nav_dsm3.
+- 25.10 10:30 — RunPod pod 5jme1dtnubz5ha (RTX 4090, $0,89/soat, balans $25): rp_job — nav_ds3 → nav_ds2 qoldig'i → f24_ (24 kHz, 100k qadam) → erkak. Jurnal: rp_log.txt, gen_log.txt, f24_rp.txt.
