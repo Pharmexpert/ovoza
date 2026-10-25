@@ -7,7 +7,7 @@ import os, sys, io, glob, json, time, argparse, subprocess, tarfile, threading, 
 
 ap = argparse.ArgumentParser()
 ap.add_argument('--token', required=True); ap.add_argument('--server', default='https://ovoza.cloud/ovoza/api/train')
-ap.add_argument('--steps', type=int, default=20000); ap.add_argument('--tag', default='nav_ds'); ap.add_argument('--pfx', default='n_'); ap.add_argument('--bs', type=int, default=16); ap.add_argument('--minutes', type=float, default=650)
+ap.add_argument('--sr', type=int, default=16000); ap.add_argument('--steps', type=int, default=20000); ap.add_argument('--tag', default='nav_ds'); ap.add_argument('--pfx', default='n_'); ap.add_argument('--bs', type=int, default=16); ap.add_argument('--minutes', type=float, default=650)
 ap.add_argument('--work', default='/content/n' if os.path.isdir('/content') else '/kaggle/working/n'); ap.add_argument('--minu', type=float, default=2.4); ap.add_argument('--save', type=int, default=2000)
 a = ap.parse_args(); a.work = a.work + a.pfx.rstrip('_') if a.work.endswith('/n') else a.work; H = {'X-Train-Token': a.token}; W = a.work; os.makedirs(W, exist_ok=True); os.chdir(W)
 T0 = time.time()
@@ -120,7 +120,7 @@ if not os.path.exists('manifest.jsonl'):
         if any(c not in VOC for c in t): return None
         return tok(t, return_attention_mask=False)['input_ids']
     D = os.path.join(W, 'nav'); os.makedirs(D, exist_ok=True); rows = []; drop = 0
-    tars = sorted(x['name'] for x in _ls() if x['name'].startswith(a.tag + '_s') and x['name'].endswith('.tar'))
+    tars = sorted(x['name'] for x in _ls() if any(x['name'].startswith(t + '_s') for t in a.tag.split(',')) and x['name'].endswith('.tar'))  # bir nechta to'plam: nav_ds,nav_ds2
     log('Navoiy toʻplamlari:', len(tars))
     for tn in tars:
         p = get(tn); tf = tarfile.open(p); meta = {}
@@ -132,18 +132,18 @@ if not os.path.exists('manifest.jsonl'):
             k = m.name[:-4]; x = meta.get(k)
             if not x: continue
             w, sr = sf.read(io.BytesIO(tf.extractfile(m).read()), dtype='float32')
-            if sr != 16000: w = librosa.resample(w, orig_sr=sr, target_sr=16000)
+            if sr != a.sr: w = librosa.resample(w, orig_sr=sr, target_sr=a.sr)
             # boshidagi/oxiridagi jimlikni qisqartirish
             idx = np.where(np.abs(w) > 0.01 * max(1e-4, np.abs(w).max()))[0]
             if len(idx): w = w[max(0, idx[0] - 1600):idx[-1] + 2400]
             ids = ids_of(x['train'])
-            if ids is None or len(w) < 16000: drop += 1; continue
-            fp = os.path.join(D, k + '.wav'); sf.write(fp, w, 16000, subtype='PCM_16')
+            if ids is None or len(w) < a.sr: drop += 1; continue
+            fp = os.path.join(D, k + '.wav'); sf.write(fp, w, a.sr, subtype='PCM_16')
             rows.append({'p': fp, 'ids': ids, 'spk': 0, 'n': len(w), 'src': 'lex'})
         tf.close(); os.remove(p)
     with open('manifest.jsonl', 'w') as o:
         for r in rows: o.write(_j.dumps(r) + '\n')
-    log('manifest', len(rows), 'gap,', round(sum(r['n'] for r in rows) / 16000 / 3600, 2), 'soat; tashlandi', drop)
+    log('manifest', len(rows), 'gap,', round(sum(r['n'] for r in rows) / a.sr / 3600, 2), 'soat; tashlandi', drop)
 get('b_held.json', os.path.join(W, 'held.json'))
 init = os.path.join(W, 'init.pt')
 if not os.path.exists(init): get_parts('b_last.pt', init)
@@ -181,7 +181,7 @@ def uploader():
 
 up = threading.Thread(target=uploader, daemon=True); up.start()
 cmd = [sys.executable, '-u', 'train_base.py', '--manifest', 'manifest.jsonl', '--out', 'run', '--steps', str(a.steps), '--bs', str(a.bs),
-       '--save_every', str(a.save), '--eval_every', str(a.save * 2), '--held', 'held.json', '--lr', '1e-4', '--max_sec', '14', '--workers', str(min(8, os.cpu_count() or 4))]
+       '--save_every', str(a.save), '--eval_every', str(a.save * 2), '--held', 'held.json', '--lr', '1e-4', '--max_sec', '14', '--sr', str(a.sr), '--workers', str(min(8, os.cpu_count() or 4))]
 cmd += ['--resume', resume] if resume else ['--init', init]
 if a.minutes: cmd += ['--stop_after_min', str(a.minutes)]
 pr = subprocess.Popen(cmd, cwd=W, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)

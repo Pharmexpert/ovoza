@@ -18,6 +18,7 @@ ap.add_argument('--save_every', type=int, default=4000); ap.add_argument('--log_
 ap.add_argument('--workers', type=int, default=6); ap.add_argument('--max_sec', type=float, default=10.0); ap.add_argument('--lex_w', type=float, default=2.0)
 ap.add_argument('--eval_every', type=int, default=8000); ap.add_argument('--held', default='')
 ap.add_argument('--amp', type=int, default=1)
+ap.add_argument('--sr', type=int, default=16000, help='audio chastotasi (24000 — o\'qituvchi Navoiy bilan bir xil)')
 ap.add_argument('--init', default='', help='moslashtirish: bazaviy holatdan faqat G/D ogʻirliklari (qadam 0 dan); yangi soʻzlovchilar oʻrtacha vektor bilan qoʻshiladi')
 ap.add_argument('--stop_after_min', type=float, default=0, help='shuncha daqiqadan soʻng saqlab toʻxtash (Colab cheklovi)')
 a = ap.parse_args()
@@ -27,13 +28,14 @@ AMP = bool(DEV == 'cuda' and a.amp and torch.cuda.get_device_capability(0)[0] >=
 print('qurilma:', DEV, torch.__version__, torch.cuda.get_device_name(0) if DEV == 'cuda' else '', 'bf16' if AMP else 'fp32', flush=True)
 
 items = [json.loads(l) for l in open(a.manifest)]
-items = [it for it in items if 16000 <= it['n'] <= a.max_sec * 16000 and 3 <= len(it['ids']) <= 400]
+SR = a.sr
+items = [it for it in items if SR <= it['n'] <= a.max_sec * SR and 3 <= len(it['ids']) <= 400]
 NSPK = max(it['spk'] for it in items) + 1
-print('gaplar', len(items), 'soat', round(sum(i['n'] for i in items) / 16000 / 3600, 1), 'soʻzlovchi', NSPK,
-      'lex soat', round(sum(i['n'] for i in items if i['spk'] == 0) / 16000 / 3600, 1), flush=True)
+print('gaplar', len(items), 'soat', round(sum(i['n'] for i in items) / SR / 3600, 1), 'soʻzlovchi', NSPK,
+      'lex soat', round(sum(i['n'] for i in items if i['spk'] == 0) / SR / 3600, 1), flush=True)
 
 cfg = VitsConfig.from_pretrained(os.path.join(HERE, 'config'))
-cfg.num_speakers = NSPK; cfg.speaker_embedding_size = 256
+cfg.num_speakers = NSPK; cfg.speaker_embedding_size = 256; cfg.sampling_rate = SR
 # transformers 5.x: PretrainedConfig endi pad/bos/eos ni avtomatik bermaydi — VITS kodi uchun aniq beriladi
 for _k, _v in (('pad_token_id', 0), ('bos_token_id', None), ('eos_token_id', None)):
     if _k not in cfg.__dict__: setattr(cfg, _k, _v)
@@ -42,7 +44,7 @@ G = VitsModelForPreTraining(cfg)
 D = G.discriminator; G.discriminator = None
 for d in D.discriminators: d.apply_weight_norm()
 G.to(DEV).train(); D.to(DEV).train()
-fe = VitsFeatureExtractor(sampling_rate=16000)
+fe = VitsFeatureExtractor(sampling_rate=SR)
 oG = torch.optim.AdamW(G.parameters(), a.lr, betas=(0.8, 0.99), eps=1e-9)
 oD = torch.optim.AdamW(D.parameters(), a.lr, betas=(0.8, 0.99), eps=1e-9)
 GAMMA = 0.5 ** (1 / 200000)  # 200 ming qadamda lr ikki baravar kamayadi (VITS: 0.999875/davr)
@@ -70,8 +72,8 @@ class DS(torch.utils.data.Dataset):
         it = items[i]
         x, sr = sf.read(it['p'], dtype='float32')
         if x.ndim > 1: x = x.mean(1)
-        if sr != 16000:
-            import librosa; x = librosa.resample(x, orig_sr=sr, target_sr=16000)
+        if sr != SR:
+            import librosa; x = librosa.resample(x, orig_sr=sr, target_sr=SR)
         pk = np.abs(x).max()
         if pk > 0: x = x * min(1.0, 0.95 / pk)
         return it['ids'], x, it['spk']
@@ -122,7 +124,7 @@ def fm_loss(fr, fg): return 2 * sum(torch.mean(torch.abs(r.float().detach() - g.
 
 def save(tag='last'):
     p = os.path.join(a.out, f'state_{tag}.pt')
-    torch.save({'G': G.state_dict(), 'D': D.state_dict(), 'oG': oG.state_dict(), 'oD': oD.state_dict(), 'step': step, 'nspk': NSPK}, p + '.tmp')
+    torch.save({'G': G.state_dict(), 'D': D.state_dict(), 'oG': oG.state_dict(), 'oD': oD.state_dict(), 'step': step, 'nspk': NSPK, 'sr': SR}, p + '.tmp')
     os.replace(p + '.tmp', p)
     cfg.save_pretrained(a.out)
     json.dump({'step': step, 'nspk': NSPK, 't': int(time.time())}, open(os.path.join(a.out, 'info.json'), 'w'))
@@ -153,6 +155,8 @@ class Ev:
             for h in self.held:
                 ids = torch.tensor([h['ids']], device=DEV)
                 w = G(input_ids=ids, attention_mask=torch.ones_like(ids), speaker_id=torch.tensor([spk], device=DEV)).waveform[0].float().cpu().numpy()
+                if SR != 16000:
+                    import librosa; w = librosa.resample(w, orig_sr=SR, target_sr=16000)
                 ref = self.ev._norm(self.c2l(h['text'])); hyp = self.q._asr(w.astype(np.float32))
                 E += self.ev._edit(ref, hyp); N += len(ref)
                 if self.ut is not None: U.append(float(self.ut(torch.tensor(w, device=DEV)[None], 16000).item()))
