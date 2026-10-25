@@ -39,7 +39,8 @@ def run_logged(cmd, env, name):
     p.wait(); tail.append(f'TUGADI kod {p.returncode}\n'); up(); return p.returncode
 for f in ('gen_nav.py', 'nav_run.py'): open(f'{W}/{f}', 'wb').write(get(f).content)
 # 25.10: o'qituvchi-shogird — avval ma'lumotni ko'paytirish (asl tasdiqlangan referenslar bilan), shogird o'qitish keyin alohida
-TASKS = [('gen', 'nav_ds2', 'nav_ref_lexuz.wav', 'nav_texts2.json'), ('gen', 'nav_dsm2', 'nav_ref_seam180.wav', 'nav_texts2.json')]
+TASKS = [('gen', 'nav_ds2', 'nav_ref_lexuz.wav', 'nav_texts2.json'), ('gen', 'nav_ds3', 'nav_ref_lexuz.wav', 'nav_texts3.json'),
+         ('gen', 'nav_dsm2', 'nav_ref_seam180.wav', 'nav_texts2.json'), ('gen', 'nav_dsm3', 'nav_ref_seam180.wav', 'nav_texts3.json')]
 for kind, tag, x, *rest in TASKS:
     texts = rest[0] if rest else 'nav_texts.json'
     if left_h() < 0.7: print('vaqt tugadi', flush=True); break
