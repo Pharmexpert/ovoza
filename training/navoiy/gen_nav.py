@@ -17,7 +17,12 @@ def setup():
     if not os.path.exists('CosyVoice/cosyvoice'):
         sh('git clone -q --recursive https://github.com/FunAudioLLM/CosyVoice.git && cd CosyVoice && git checkout -q 074ca6dc9e80a2f424f1f74b48bdd7d3fea531cc && git submodule update -q --init --recursive')
         sh("grep -viE '^(torch|torchaudio|deepspeed|tensorrt|fastapi|fastapi-cli|gradio|grpcio|grpcio-tools|uvicorn|onnxruntime-gpu|openai-whisper|pyarrow|networkx|numpy|protobuf|transformers)' CosyVoice/requirements.txt | sed 's/==.*//' > req.txt")
-        sh('pip -q install -r req.txt "transformers==4.51.3" onnxruntime openai-whisper')
+        # mavjud torch/torchaudio versiyasini qotirish: bog'liqliklar torch ni yangilab torchaudio bilan nomuvofiqlik keltirmasin (RunPod obrazi)
+        sh(sys.executable + " -c \"import torch,importlib.metadata as m;v=lambda p:m.version(p);open('cons.txt','w').write('torch=='+v('torch')+'\\n'+('torchaudio=='+v('torchaudio')+'\\n' if True else ''))\" || true")
+        sh('pip -q install -c cons.txt -r req.txt "transformers==4.51.3" onnxruntime openai-whisper')
+        if subprocess.run([sys.executable, '-c', 'import torchaudio'], capture_output=True).returncode != 0:
+            tv = subprocess.run([sys.executable, '-c', 'import torch;print(torch.__version__.split("+")[0], (torch.version.cuda or "").replace(".", ""))'], capture_output=True, text=True).stdout.split()
+            sh(f'pip -q install torchaudio=={tv[0]} --index-url https://download.pytorch.org/whl/cu{tv[1]}' if len(tv) > 1 and tv[1] else f'pip -q install torchaudio=={tv[0]}')
     from huggingface_hub import snapshot_download, hf_hub_download
     base = snapshot_download('FunAudioLLM/CosyVoice2-0.5B', revision='eec1ae6c79877dbd9379285cf8789c9e0879293d')
     nav = snapshot_download('aisha-org/navoiy-tts')
