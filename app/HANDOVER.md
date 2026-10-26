@@ -361,3 +361,8 @@ Ayol (va imkon bo'lsa erkak) ovozi o'qitilgach, bitta yangi versiyada Play'ga ch
 - 26.10 08:50 — uz_fem1.onnx serverda (/var/lib/ovoza/models; api2 MODELS_DEFAULT «uz_fem»; /api/model regex uz_(base|fem|male) serverda ham tuzatildi; 138-fem, 140-rx). Akmalga sinov APK yuborildi: Ovoza-10.3.0.apk (150, 158 MB, sha 80b82e8b…) + PC: Документы\Ovoza\Ovoza-10.3.0-sinov.apk. m24: 85k, eval 70k CER 5,8% UTMOS 3,60; 80k CER 9,1% UTMOS 3,57.
 - 26.10 17:20 — O'QITISH YAKUNLANDI. RunPod pod e81g67d8refv7b o'zini o'chirdi (18,03 soat); RunPod jami $20,62 ($25 dan ~$4,4 qoldi).
   m24 100k: pod-eval CER 8,5% UTMOS 3,68 (90k: 7,7%/3,65); lokal: /home/claude/ttstrain/m24/uz_male1.onnx — 57 859 184 B, sha256 ec38c94a425a79ad83c3dbb6d536a0bf8a1ad5b981ff291aa8d4491d911431d5, Vosk WER 15,1%, RTF 0,39. Namuna Ovoza_erkak_m24_100000qadam.mp3 Akmalga yuborildi; Akmal tasdig'idan keyin serverga (138-fem.sh namunasi bo'yicha, kalit «uz_male»).
+
+## 27.10 — AUDIO O'QITISH TO'XTATILDI (Akmal qarori), endi Android ilovani takomillashtirish
+- Modellar Akmal kompyuteriga saqlandi: D:\Project\Ovoz dvijok\{ayol,erkak}\ — to'liq holat (f24/m24_last_100k.pt, 1 GB), ONNX fp32 (114 MB) va fp16 (58 MB) + README.txt (sha256 lar). Barcha sha256 tekshirildi.
+- Serverda: uz_fem1 (ilovada). uz_male1 serverga QO'YILMAGAN (Akmal tasdig'i kerak). RunPod pod yo'q, balans ~$4,4.
+- O'qitishni keyin Akmal o'zi so'raganda davom ettiriladi.
