@@ -357,3 +357,4 @@ Ayol (va imkon bo'lsa erkak) ovozi o'qitilgach, bitta yangi versiyada Play'ga ch
   3. m24 tugagach: xuddi shu (uz_male1.onnx), namuna Navoiy_erkak_ovozi_asl.mp3 bilan solishtirish.
   4. Akmal tinglab tasdiqlagach — yakuniy tester versiyasi (dastur kamchiliklari tuzatilgan) 10.3.1 tayyorlash.
 - Play AAB yuklash: brauzer kengaytmasi ≤10 MB fayl yuklaydi → AAB'ni 25 MB bo'laklarda device_commit_files bilan Документы\Ovoza ga yig'ib, Akmal o'zi «Загрузить» qiladi. Mapping: Документы\Ovoza\Ovoza-10.3.0-mapping.txt.
+- 26.10 07:20 — f24 100k TAYYOR (lokal): /home/claude/ttstrain/f24/uz_fem1.onnx — 57 859 184 B, sha256 b2cd6d404e816ab29739a260fb4035db7d07265ffc48a7db195c5decc111a54e, Vosk WER 13,4%, RTF 0,39. Namuna Ovoza_ayol_f24_100000qadam.mp3 Akmalga yuborildi. Serverga HALI qo'yilmagan (Akmal sessiyani to'xtatdi).
