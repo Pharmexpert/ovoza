@@ -345,3 +345,15 @@ Ayol (va imkon bo'lsa erkak) ovozi o'qitilgach, bitta yangi versiyada Play'ga ch
 - 25.10 22:40 — Play: 10.3.0 (150) yopiq test (Alpha) Google tekshiruviga yuborildi (eslatmalar en-US/ru-RU; 148 qoralamadan olib tashlandi; mapping.txt qo'lda yuklandi).
 - 25.10 22:45 — f24_ 40k (f24_g40000.pt → uzfem_f24_40k.onnx, 24 kHz, 114 MB): Vosk WER 15,2% (eval_onnx endi 24k→16k resample qiladi; avvalgi 40% — xato o'lchov), RTF 0,31 (2 ip). Namuna Akmalga yuborildi.
 - Pod ichidagi CER/UTMOS: f24 da ascii locale xatosi; train_base held/manifest UTF-8 bilan tuzatildi (m24 uchun).
+
+## 26.10 07:00 — SESSIYA SAQLANDI (keyingi qadamlar shu yerdan)
+- Play: 10.3.0 (150) yopiq test (Alpha) — 25.10 22:40 Google tekshiruviga yuborildi («Изменения на проверке»). Natijani Обзор публикации'da tekshirish.
+- RunPod pod e81g67d8refv7b ishlayapti: f24_ 100k TUGADI (f24_last.pt serverda); m24_ ~65k/100k (0,23 s/qadam) → ~09:00 tugaydi, pod o'zini o'chiradi. m24 pod-eval: 50k CER 7,9% UTMOS 3,71; 60k CER 6,6% UTMOS 3,69. Nusxalar: f24_g40000/g80000, m24_g40000 (+ m24_g80000 keladi).
+- f24 40k: Vosk WER 15,2% (fp32) / 11,3% (fp16 og'irlik, 57,9 MB) — namuna Akmalga yuborilgan (Ovoza_ayol_f24_40000qadam.mp3).
+- fp16: training/base/fp16w.py (og'irliklar fp16 + Cast, hisob fp32; avtomatik float16 konvertor ORT tur xatosi bergani uchun).
+- Navbatdagi ish:
+  1. /home/claude/ttstrain/f24/last.pt (f24_last.pt 11 bo'lak) → export_base.py --sr 24000 → fp16w.py → eval_onnx.py (24k→16k resample tuzatilgan) → namuna MP3.
+  2. Serverga: train API PUT uz_fem1.onnx (≤95 MB) → ko'prik (Документы\Ovozxat-APK\Ovoza\deploy\skom\NNN-x.sh, oxirgi raqam 137; ishlayapti) bilan /var/lib/ovoza/train → /var/lib/ovoza/models ga ko'chirish, /opt/ovoza/ovoza_admin/api2.py MODELS_DEFAULT ga "uz_fem" (url https://ovoza.cloud/ovoza/api/model/uz_fem1.onnx, sha256, size) qo'shish (zaxira nusxa bilan), systemctl restart ovoza, /api/models.json tekshirish.
+  3. m24 tugagach: xuddi shu (uz_male1.onnx), namuna Navoiy_erkak_ovozi_asl.mp3 bilan solishtirish.
+  4. Akmal tinglab tasdiqlagach — yakuniy tester versiyasi (dastur kamchiliklari tuzatilgan) 10.3.1 tayyorlash.
+- Play AAB yuklash: brauzer kengaytmasi ≤10 MB fayl yuklaydi → AAB'ni 25 MB bo'laklarda device_commit_files bilan Документы\Ovoza ga yig'ib, Akmal o'zi «Загрузить» qiladi. Mapping: Документы\Ovoza\Ovoza-10.3.0-mapping.txt.
