@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Ovozxat UI build: ext/index.base.html (8.4 interfeysi) + ext/ext*.js + ext/ext*.css → assets/index.html"""
+"""Ovozxat UI build: ext/index.base.html (8.4 interfeysi) + ext/ext*.js + ext/ext*.css → assets/index.html
+Mahsulot varianti (ilovalar oilasi): PRODUCT=reader python3 ext/build.py  — products/<id>.json oʻqiladi va
+window.OVZ_PRODUCT sifatida sahifaga qoʻshiladi (ext75 ilovani shu mahsulotga moslaydi). OUT_HTML=<yoʻl> — natija fayli."""
 import re, glob, os
 here = os.path.dirname(os.path.abspath(__file__))
 base = open(os.path.join(here, 'index.base.html'), encoding='utf-8').read()
@@ -14,6 +16,16 @@ for a, b in patches.PATCHES:
     assert out.count(a) == 1, ('patch not found or ambiguous: ' + a[:70], out.count(a))
     out = out.replace(a, b)
 print('patches applied:', len(patches.PATCHES))
+# --- ilovalar oilasi: mahsulot tavsifi (odatiy — kompleks Ovoza) ---
+import json
+PID = os.environ.get('PRODUCT', 'ovoza')
+prod = json.load(open(os.path.join(here, '..', 'products', PID + '.json'), encoding='utf-8'))
+for a, b in [("const TABS=[", "const TABS=(window.OVZ_PRODUCT&&OVZ_PRODUCT.tabs)||["),
+             ("const ROOTS=new Set(['hub','kt','lib','au','pf']);", "const ROOTS=new Set(['hub','kt','lib','au','pf'].concat(((window.OVZ_PRODUCT&&OVZ_PRODUCT.tabs)||[]).map(x=>x[0])));")]:
+    assert out.count(a) == 1, ('product patch', a, out.count(a)); out = out.replace(a, b)
+assert out.count('<head>') == 1
+out = out.replace('<head>', '<head>\n<script>window.OVZ_PRODUCT=' + json.dumps(prod, ensure_ascii=False) + ';</script>', 1)
+print('product:', PID, prod['package'])
 if css:
     assert out.count('</head>') == 1
     out = out.replace('</head>', '<style>\n' + css + '</style>\n</head>')
@@ -22,10 +34,11 @@ if js:
     END = '\nObject.assign(window.App,App2);prHook();\n})();\n</script>\n</body>'
     assert out.count(END) == 1, out.count(END)
     out = out.replace(END, '\n' + js + END)
-open(os.path.join(here, '..', 'assets', 'index.html'), 'w', encoding='utf-8').write(out)
+OUTP = os.environ.get('OUT_HTML') or os.path.join(here, '..', 'assets', 'index.html')
+open(OUTP, 'w', encoding='utf-8').write(out)
 print('index.html', len(out), 'bytes; js files:', len(glob.glob(os.path.join(here, 'ext*.js'))))
 
 import subprocess
-chk = subprocess.run(['node','-e',"const fs=require('fs');const h=fs.readFileSync(process.argv[1],'utf8');let bad=0;[...h.matchAll(/<script>([\\s\\S]*?)<\\/script>/g)].forEach((m,i)=>{try{new Function(m[1])}catch(e){bad=1;console.log('JS SYNTAX ERROR in script',i,':',e.message)}});process.exit(bad)", os.path.join(here,'..','assets','index.html')],capture_output=True,text=True)
+chk = subprocess.run(['node','-e',"const fs=require('fs');const h=fs.readFileSync(process.argv[1],'utf8');let bad=0;[...h.matchAll(/<script>([\\s\\S]*?)<\\/script>/g)].forEach((m,i)=>{try{new Function(m[1])}catch(e){bad=1;console.log('JS SYNTAX ERROR in script',i,':',e.message)}});process.exit(bad)", OUTP],capture_output=True,text=True)
 print(chk.stdout.strip() or 'JS syntax OK')
 if chk.returncode: raise SystemExit(1)

@@ -366,3 +366,10 @@ Ayol (va imkon bo'lsa erkak) ovozi o'qitilgach, bitta yangi versiyada Play'ga ch
 - Modellar Akmal kompyuteriga saqlandi: D:\Project\Ovoz dvijok\{ayol,erkak}\ — to'liq holat (f24/m24_last_100k.pt, 1 GB), ONNX fp32 (114 MB) va fp16 (58 MB) + README.txt (sha256 lar). Barcha sha256 tekshirildi.
 - Serverda: uz_fem1 (ilovada). uz_male1 serverga QO'YILMAGAN (Akmal tasdig'i kerak). RunPod pod yo'q, balans ~$4,4.
 - O'qitishni keyin Akmal o'zi so'raganda davom ettiriladi.
+
+## 30.10 — Ovoza ilovalar oilasi: 0-bosqich (Akmal rejani tasdiqladi)
+- Reja (Claude Docs): https://claude.ai/artifact/2HhfVuWS1djSs1RqxWYt93 — Ovoza + Reader, English, Diary, Yoz, Pharma; 12 tester/14 kun har ilova uchun; takroriy kontent siyosati.
+- Mahsulot variantlari: app/products/<id>.json (package, label, brand, tabs, start, hub, purposes, dropAssets).
+  `PRODUCT=reader ./build_all.sh 10.4.0 160` — paket/nom/rang/"uz.ovoza.*" amallari almashtiriladi, ext/build.py OVZ_PRODUCT bilan index.html yigʻadi, dropAssets olib tashlanadi.
+- ext75.js — mahsulot qobigʻi (tabbar, start ekran, HUB filtri, Profil → «Ovoza oilasi»); __o75.nav/hub QA uchun. qa/t75.py — 4 variant, 0 xato.
+- Keyingi: Reader/English birinchi ekranlari va onboarding, ikonkalar, Google OAuth mijozlari (har paket), Play Console'da yangi ilovalar, tester Google Group (Akmal).

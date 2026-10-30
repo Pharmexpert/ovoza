@@ -3,6 +3,7 @@
 #   VARIANT=test  — alohida sinov ilovasi (uz.ovoza.test, «Ovoza Test»), WebView debugging yoqiq
 #   ABIS="arm64-v8a"  — faqat 64-bit (test APK kichik boʻlsin uchun); odatiy: arm64-v8a + armeabi-v7a
 #   LITE=1        — modelsiz kichik APK
+#   PRODUCT=reader — ilovalar oilasidan bittasi (products/<id>.json: paket, nom, rang, boʻlimlar, keraksiz assets)
 # Jarayon: AAR/JAR kutubxonalar (libs/*) nom boʻyicha dedupe (eng yuqori versiya) → aapt2 → javac → R8 (proguard/ovoza.pro,
 # mapping.txt) → .so (ikki ABI, siqilmagan, extractNativeLibs=false) → zipalign -P 16 → apksigner.
 set -e
@@ -29,6 +30,22 @@ if [ "$VARIANT" = "test" ]; then
   sed -i 's/"uz.ovoza.audio"/"uz.ovoza.test.audio"/' $B/src/uz/ovozxat/AudioProvider.java
   sed -i 's/"uz.ovoza.REMIND"/"uz.ovoza.test.REMIND"/g' $B/src/uz/ovozxat/Reminder.java
   NAME=Ovoza-Test-$VER
+fi
+
+# PRODUCT=<id>: Ovoza oilasidagi alohida ilova (uz.ovoza.<id>) — products/<id>.json
+PRODUCT=${PRODUCT:-ovoza}; RES=res
+if [ "$PRODUCT" != "ovoza" ]; then
+  PJ=products/$PRODUCT.json; test -f $PJ
+  pj(){ python3 -c "import json,sys;print(json.load(open('$PJ'))[sys.argv[1]])" "$1"; }
+  PKG=$(pj package); LBL=$(pj label); BRAND=$(pj brand)
+  # avval "uz.ovoza.<amal>" satrlari (authority, intent amallari), soʻng paketning oʻzi — ikki ilova yonma-yon oʻrnatilganda toʻqnashmasin
+  sed -i -e "s/\"uz\.ovoza\./\"$PKG./g" -e "s/package=\"uz\.ovoza\"/package=\"$PKG\"/" -e "s/android:label=\"Ovoza\"/android:label=\"$LBL\"/g" $B/AndroidManifest.xml
+  if [ "$SRC" = "src" ]; then rm -rf $B/src && cp -r src $B/src && SRC=$B/src; fi
+  grep -rl '"uz\.ovoza\.' $SRC | xargs -r sed -i "s/\"uz\.ovoza\./\"$PKG./g"
+  rm -rf $B/resp && cp -r res $B/resp && RES=$B/resp
+  sed -i "s/<color name=\"brand\">[^<]*</<color name=\"brand\">$BRAND</" $RES/values/colors.xml
+  NAME=$(echo "$LBL" | tr ' ' '-')-$VER; [ "$VARIANT" = "test" ] && NAME=$(echo "$LBL" | tr ' ' '-')-Test-$VER
+  echo "Mahsulot: $PRODUCT · $PKG · «$LBL» · $BRAND"
 fi
 
 # ---------- Kutubxonalar: libs/{play,ocr,cred,webkit}/*.aar|*.jar ----------
@@ -62,7 +79,7 @@ while IFS='|' read n v f; do
   esac
 done < $B/libs_sel.txt
 PLJARS=${PLJARS#:}; PKGS=${PKGS#:}
-$BT/aapt2 compile --dir res -o $B/res.zip
+$BT/aapt2 compile --dir $RES -o $B/res.zip
 $BT/aapt2 link -o $B/base.apk -I $AJ --manifest $B/AndroidManifest.xml $PLRES -R $B/res.zip --java $B/gen --custom-package uz.ovozxat --extra-packages $PKGS --auto-add-overlay
 
 find $SRC $B/gen -name "*.java" > $B/srcs.txt
@@ -82,6 +99,11 @@ echo "R8 OK: $(ls $B/apk/*.dex | wc -l) dex, mapping $(wc -l < $B/mapping.txt) q
 cp $B/mapping.txt $OUT/$NAME-mapping.txt
 
 cp -r assets $B/apk/assets
+# mahsulot: oʻz interfeysi (OVZ_PRODUCT) bilan index.html qayta yigʻiladi; keraksiz katta fayllar olib tashlanadi
+if [ "$PRODUCT" != "ovoza" ]; then
+  PRODUCT=$PRODUCT OUT_HTML=$B/apk/assets/index.html python3 ext/build.py
+  for g in $(python3 -c "import json;print(' '.join(json.load(open('$PJ')).get('dropAssets',[])))"); do rm -f $B/apk/assets/$g; done
+fi
 # LITE=1: modelsiz kichik APK (<30 MB) — oʻzbekcha oflayn ovoz fayllari ilovada «fayldan oʻrnatish» orqali qoʻshiladi
 if [ "$LITE" = "1" ]; then rm -f $B/apk/assets/*.onnx; NAME=$NAME-lite; fi
 for abi in $ABIS; do mkdir -p $B/apk/lib/$abi; for n in vosk jna ort; do cp /home/claude/$n/jni/$abi/*.so $B/apk/lib/$abi/; done; done
