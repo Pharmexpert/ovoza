@@ -373,3 +373,10 @@ Ayol (va imkon bo'lsa erkak) ovozi o'qitilgach, bitta yangi versiyada Play'ga ch
   `PRODUCT=reader ./build_all.sh 10.4.0 160` — paket/nom/rang/"uz.ovoza.*" amallari almashtiriladi, ext/build.py OVZ_PRODUCT bilan index.html yigʻadi, dropAssets olib tashlanadi.
 - ext75.js — mahsulot qobigʻi (tabbar, start ekran, HUB filtri, Profil → «Ovoza oilasi»); __o75.nav/hub QA uchun. qa/t75.py — 4 variant, 0 xato.
 - Keyingi: Reader/English birinchi ekranlari va onboarding, ikonkalar, Google OAuth mijozlari (har paket), Play Console'da yangi ilovalar, tester Google Group (Akmal).
+
+## 30.10 kech — testerlar e'loni, PRO kanal, Artemis
+- E'lonlar (muqova: Ibrat doda / TEHNIKUM dasturchi uslubi, HTML→Playwright 1080×1350): @Ovoza1_bot 16/16 (tgbot.announce target=all), Instagram @instruktor.ai https://www.instagram.com/p/DfIJBGIFFM1/ (+izoh: bot havolasi, javob: Play test), t.me/instruktorai va TEHNIKUM.FAMILY — Akmalning Telegram Desktop'i orqali (computer use). Matnlar: scratchpad posts/*.txt; muqovalar PC: Документы\Ovozxat-APK\Ovoza\elon\.
+- Server: Apache sites-ENABLED/ovoza.cloud-le-ssl.conf alohida fayl (symlink EMAS) — tahrirni o'sha faylda qilish kerak. Ochiq rasm: https://ovoza.cloud/ovz-tester.jpg, /ovz-tehnikum.jpg (/var/lib/ovoza/pub). Ko'prik 141–145.
+- tgbot importi: `cd /opt/ovoza && python -c "from ovoza_admin import tgbot"` (nisbiy import).
+- PRO kanal (Instruktor.ai PRO, -1004297735174): /opt/ovoza/pro_grant.py — tester_chats() ga @instruktorai_bot (/opt/instruktorai-bot/.env) nomidan bir martalik 14 kunlik taklif havolasi, @Ovoza1_bot DM. Holat /var/lib/ovoza/pro_granted.json; cron /etc/cron.d/ovoza-pro (*/30); log /var/log/ovoza-pro.log. 30.10: 12/12 yuborildi.
+- Artemis (google/artemis, Apache-2.0): Документы\Ovozxat-APK\Ovoza\artemis\1-ornatish.bat (zip yuklaydi, Gemini kalitini Akmal kiritadi → artemis\.env, start.ps1 < nul) va 2-ovoza-test.bat (natija\ovoza_test.log). Telefon: Galaxy S25 Ultra (USB). Bulutda KVM yo'q — emulyator ishlamaydi.
