@@ -1,0 +1,12 @@
+{
+  "id": "reader",
+  "package": "uz.ovoza.reader",
+  "label": "Ovoza Reader",
+  "brand": "#2F6BD8",
+  "tagline": {"uz": "Har qanday kitob va hujjatni o'zbekcha ovoz bilan tinglang", "ru": "Слушайте любые книги и документы на узбекском", "en": "Listen to any book or document in Uzbek"},
+  "tabs": [["kt", "library", "Kutubxona"], ["lib", "book", "Lugʻat"], ["qd", "notes", "Qaydlar"], ["pf", "user", "Profil"]],
+  "start": "kt",
+  "hub": ["Matnni ovoz bilan oʻqish", "Kutubxona", "Lugʻat", "Sozlamalar", "Zaxira"],
+  "purposes": ["read", "audio"],
+  "dropAssets": ["deck_*.json"]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "english",
+  "package": "uz.ovoza.english",
+  "label": "Ovoza English",
+  "brand": "#D9572B",
+  "tagline": {"uz": "Ingliz tilini o'zbekcha tushuntirish bilan kuniga 10 daqiqada o'rganing", "ru": "Английский за 10 минут в день с объяснениями на узбекском", "en": "Learn English in 10 minutes a day, explained in Uzbek"},
+  "tabs": [["hub", "grid", "Oʻquv markazi"], ["lib", "book", "Lugʻat"], ["pf", "user", "Profil"]],
+  "start": "hub",
+  "hub": ["Kurs (darslik)", "Lugʻat", "Oʻrganish", "Takrorlash", "Mashqlar", "Diktant", "Talaffuz", "Grammatika", "Oʻqish", "IELTS", "Natijalar", "Daraja testi", "Sozlamalar", "Zaxira"],
+  "purposes": ["en", "vocab", "pron"],
+  "dropAssets": ["uz_text.onnx", "uz_dec_hq.onnx"]
+}

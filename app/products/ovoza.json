@@ -1,0 +1,11 @@
+{
+  "id": "ovoza",
+  "package": "uz.ovoza",
+  "label": "Ovoza",
+  "brand": "#0B7A5F",
+  "tagline": {"uz": "Yozish, o'qish va o'rganish — hammasi bitta joyda", "ru": "Писать, читать и учиться — всё в одном", "en": "Write, read and learn — all in one place"},
+  "tabs": null,
+  "start": null,
+  "hub": null,
+  "dropAssets": []
+}
