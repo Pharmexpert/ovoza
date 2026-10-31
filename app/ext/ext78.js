@@ -58,7 +58,10 @@ try{const _ps=pickSheet;pickSheet=function(ttl,items,c,cb){if(ttl==='Ilova tili'
     const i=items.findIndex(x=>x[0]==='uz');items.splice(i+1,0,['uzc','Ўзбекча (кирилл)']);c=cur()}
   return _ps.call(this,ttl,items,c,cb)}}catch(e){}
 /* Sozlamalardagi chip qatori (#setUi) va onboarding (#onbLg) */
-function chipFix(){const box=document.getElementById('setUi')||null;
+/* Artemis 10.5.0 topilmasi: kirill rejimida «Илова тили» qatori qiymati «Oʻzbekcha» koʻrinardi */
+function rowFix(){const e=document.querySelector('#sgLang em');if(!e)return;const want=uzCyr&&uiLang==='uz'?'Ўзбекча (кирилл)':null;
+  if(want&&e.textContent!==want){e.dataset.o78=e.textContent;e.textContent=want}else if(!want&&e.dataset.o78){e.textContent=e.dataset.o78;delete e.dataset.o78}}
+function chipFix(){rowFix();const box=document.getElementById('setUi')||null;
   [box,document.getElementById('onbLg')].forEach(b=>{if(!b||b.querySelector('[data-u="uzc"],[data-l="uzc"]'))return;
     const uz=b.querySelector('[data-u="uz"],[data-l="uz"]');if(!uz)return;const nb=uz.cloneNode(true);
     if(nb.dataset.u)nb.dataset.u='uzc';else nb.dataset.l='uzc';

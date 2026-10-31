@@ -682,5 +682,5 @@ for(const k in TR)I18.map.set(k,TR[k]);
 try{I18PRE.ru.push([/^(\d+) ta kitob$/,'$1 книг'],[/^Oʻqish tili: (.+)$/,'Язык чтения: $1']);I18PRE.en.push([/^(\d+) ta kitob$/,'$1 books'],[/^Oʻqish tili: (.+)$/,'Reading language: $1'])}catch(e){}
 function removeBook(id){const b=BOOKS[id];if(!b)return;if(/^file:/.test(b.uri))nat('libDeleteLocal',b.uri);delete BOOKS[id];ST.recent=ST.recent.filter(x=>x!==id);delete ST.fav[id];saveST();saveBooks();try{ktRender()}catch(e){}}
 function opdsOpen(u,t){try{ensureKt();SET.tab='net';saveSet&&saveSet()}catch(e){}netStack.push({u,t:t||u});ktRender()}
-window.__o34={addBooks,books:()=>BOOKS,addMenu,textBook,au,rdPlay:play,rdPause:pause,nextUnit,prevUnit,findSheet,removeBook,opdsOpen,applyRd,saveSet,rdBar,showPdfMode,zoom,closeRd,audioBook,inSheet,pdfOpen,gotoPage,cv:()=>({cvBusy,n:cvQ.length}),R,BOOKS:()=>BOOKS,addBooks,openBook,splitSent,wrapSents,render,ktOpen,NOTES:()=>NOTES,SET,pageText,ptClear:()=>ptCache.clear()};
+window.__o34={showCh,play,addBooks,books:()=>BOOKS,addMenu,textBook,au,rdPlay:play,rdPause:pause,nextUnit,prevUnit,findSheet,removeBook,opdsOpen,applyRd,saveSet,rdBar,showPdfMode,zoom,closeRd,audioBook,inSheet,pdfOpen,gotoPage,cv:()=>({cvBusy,n:cvQ.length}),R,BOOKS:()=>BOOKS,addBooks,openBook,splitSent,wrapSents,render,ktOpen,NOTES:()=>NOTES,SET,pageText,ptClear:()=>ptCache.clear()};
 })();

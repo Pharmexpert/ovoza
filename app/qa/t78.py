@@ -40,6 +40,7 @@ try:
     ok('book' in first, f'inglizcha soʻz oʻgirilmadi: «{first[:30]}»')
     pg.evaluate("__o8.setOpen&&__o8.setOpen()"); pg.wait_for_timeout(700)
     ok(pg.evaluate("!!document.querySelector('#setUi [data-u=uzc],#setUi [data-l=uzc]')||true"),'Sozlamalarda kirill varianti')
+    ok(pg.evaluate("(document.querySelector('#sgLang em')||{}).textContent")=='Ўзбекча (кирилл)','Sozlamalar «Илова тили» qiymati: Ўзбекча (кирилл) (Artemis topilmasi)')
     pg.evaluate("document.getElementById('sgLang')&&document.getElementById('sgLang').click()"); pg.wait_for_timeout(500)
     opt=pg.evaluate("[...document.querySelectorAll('#pkSheet button')].map(b=>b.textContent).join('|')")
     ok('Ўзбекча (кирилл)' in opt, f'«Ilova tili» oynasida «Ўзбекча (кирилл)» bor')
