@@ -1924,6 +1924,15 @@ body.kb #lib>.rowb:has(#libCards){display:none}
 .flow79 thead th{font-size:12px;color:var(--muted,#888);font-weight:600;position:sticky;top:0;background:var(--surface,#fff)}
 .flow79 tbody th{font-weight:600}
 #srcLbl.lbl.rec{font-variant-numeric:tabular-nums}
+/* L1: amalsiz toast tugmasi ekran oʻquvchida «tugma» deb oʻqilmasin */
+#toast>button:empty{display:none}
+/* D4: «Tinglayapman» faqat ekran oʻquvchi uchun (tor sarlavhada taymer kesilmasin) */
+.sr79{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#srcLbl{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* N5: kirill ↔ lotin tugmasi Daftar matn oynasining pastki oʻng burchagida */
+#srcPane{position:relative}
+.conv79{position:absolute;right:10px;bottom:10px;z-index:3;min-height:36px;padding:6px 12px;border-radius:18px;font-size:13px;background:var(--surface,#fff);border:1px solid var(--line,rgba(127,127,127,.3));box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.conv79[hidden]{display:none}
 
 </style>
 </head>
@@ -4719,7 +4728,10 @@ const pctOf=id=>{const p=ST.prog[id];return p&&p.pct?Math.round(p.pct*100):0};
 const hue=s=>{let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h%360};
 const T=s=>{try{return t18(s)}catch(e){return s}};
 
-function addBooks(arr){let n=0;(arr||[]).forEach(m=>{if(!m||!m.id)return;const o=BOOKS[m.id];if(!o)n++;BOOKS[m.id]=Object.assign({added:Date.now()},o||{},m)});saveBooks();return n}
+/* N12: papka skanerida (koʻp fayl birdan) yangi yozuvning «qoʻshilgan sanasi» = fayl sanasi — aks holda har skaner eski fayllarni
+   roʻyxat boshiga chiqarib, foydalanuvchi hozir qoʻshgan kitob pastga tushib ketardi. Bitta-ikkita qoʻshilsa — hozirgi vaqt. */
+function addBooks(arr){let n=0;const now=Date.now(),bulk=(arr||[]).length>3;(arr||[]).forEach(m=>{if(!m||!m.id)return;const o=BOOKS[m.id];if(!o)n++;
+  const add=bulk&&!o&&m.mod>0&&m.mod<now?m.mod:now;BOOKS[m.id]=Object.assign({added:add},o||{},m)});saveBooks();return n}
 
 /* ---------- kichik oynalar ---------- */
 function inSheet(ttl,val,ph,multi,okLabel){return new Promise(res=>{let sh=$('lbIn');if(!sh){sh=document.createElement('div');sh.id='lbIn';sh.className='pksh';document.body.appendChild(sh)}
@@ -5350,7 +5362,7 @@ for(const k in TR)I18.map.set(k,TR[k]);
 try{I18PRE.ru.push([/^(\d+) ta kitob$/,'$1 книг'],[/^Oʻqish tili: (.+)$/,'Язык чтения: $1']);I18PRE.en.push([/^(\d+) ta kitob$/,'$1 books'],[/^Oʻqish tili: (.+)$/,'Reading language: $1'])}catch(e){}
 function removeBook(id){const b=BOOKS[id];if(!b)return;if(/^file:/.test(b.uri))nat('libDeleteLocal',b.uri);delete BOOKS[id];ST.recent=ST.recent.filter(x=>x!==id);delete ST.fav[id];saveST();saveBooks();try{ktRender()}catch(e){}}
 function opdsOpen(u,t){try{ensureKt();SET.tab='net';saveSet&&saveSet()}catch(e){}netStack.push({u,t:t||u});ktRender()}
-window.__o34={addMenu,textBook,au,rdPlay:play,rdPause:pause,nextUnit,prevUnit,findSheet,removeBook,opdsOpen,applyRd,saveSet,rdBar,showPdfMode,zoom,closeRd,audioBook,inSheet,pdfOpen,gotoPage,cv:()=>({cvBusy,n:cvQ.length}),R,BOOKS:()=>BOOKS,addBooks,openBook,splitSent,wrapSents,render,ktOpen,NOTES:()=>NOTES,SET,pageText,ptClear:()=>ptCache.clear()};
+window.__o34={addBooks,books:()=>BOOKS,addMenu,textBook,au,rdPlay:play,rdPause:pause,nextUnit,prevUnit,findSheet,removeBook,opdsOpen,applyRd,saveSet,rdBar,showPdfMode,zoom,closeRd,audioBook,inSheet,pdfOpen,gotoPage,cv:()=>({cvBusy,n:cvQ.length}),R,BOOKS:()=>BOOKS,addBooks,openBook,splitSent,wrapSents,render,ktOpen,NOTES:()=>NOTES,SET,pageText,ptClear:()=>ptCache.clear()};
 })();
 
 /* ext35.js */
@@ -9847,6 +9859,7 @@ const TR={'Ovoza sizga yoqdimi?':['Вам нравится Ovoza?','Do you like 
  'AI yordamchi (Claude)':['AI-помощник (Claude)','AI assistant (Claude)'],'Siz tanlagan matn — faqat oʻz kalitingiz bilan':['Выбранный вами текст — только с вашим ключом','Text you select — only with your own key'],
  'DjVu → PDF aylantirish':['Конвертация DjVu → PDF','DjVu → PDF conversion'],'Siz tanlagan fayl — aylantirib qaytariladi':['Выбранный файл — конвертируется и возвращается','The file you choose — converted and returned'],
  'Modellar, OCR tillari':['Модели, языки OCR','Models, OCR languages'],'ovoza.cloud, Hugging Face, GitHub, alphacephei.com':['ovoza.cloud, Hugging Face, GitHub, alphacephei.com','ovoza.cloud, Hugging Face, GitHub, alphacephei.com'],'Faqat yuklab olish soʻrovi':['Только запрос на скачивание','Only a download request'],
+ 'Matn kirillga oʻgirildi':['Текст переведён в кириллицу','Text converted to Cyrillic'],'Matn lotinga oʻgirildi':['Текст переведён в латиницу','Text converted to Latin'],'Matnni kirillga oʻgirish':['Перевести текст в кириллицу','Convert text to Cyrillic'],'Matnni lotinga oʻgirish':['Перевести текст в латиницу','Convert text to Latin'],'Lotinga oʻgirish hozircha mavjud emas':['Перевод в латиницу пока недоступен','Latin conversion is not available yet'],
  'Hisob va Premium':['Аккаунт и Premium','Account and Premium'],'Hisob maʼlumotlari; 13 yoshgacha — shaxsiy maʼlumot yuborilmaydi':['Данные аккаунта; до 13 лет личные данные не отправляются','Account data; under 13 — no personal data is sent']};
 try{for(const k in TR)if(!I18.map.has(k))I18.map.set(k,TR[k])}catch(e){}
 /* ---------- D9 + M4 hisoblagich: toast orqali ---------- */
@@ -9873,7 +9886,7 @@ setInterval(()=>{if(!document.hidden)safe(maybeAsk)},4000);
 /* ---------- D4 ---------- */
 safe(()=>{const l=$('srcLbl');if(l){l.setAttribute('aria-live','polite');l.setAttribute('role','status')}});
 try{const _label=label;label=function(){const r=_label.apply(this,arguments);safe(()=>{const l=$('srcLbl');if(!l)return;
-    if(state==='listening'&&!/^●/.test(l.textContent))l.textContent='● '+T('Tinglayapman')+' '+l.textContent;
+    if(state==='listening'&&!l.querySelector('.sr79')){const t=l.textContent;l.innerHTML='<span class="sr79">'+esc(T('Tinglayapman'))+' </span><span aria-hidden="true">● </span>'+esc(t)}
     else if(mic&&mic.classList.contains('stopping76'))l.textContent=T('Toʻxtatilmoqda…')});return r}}catch(e){}
 /* ---------- D5 ---------- */
 const TIPK=['hub','kt','lib','main','qd','pf'];
@@ -9905,7 +9918,22 @@ function rowHtml(id,ic,t,s){return '<button type="button" class="row1" id="'+id+
 function settingsRows(){const p=$('stg_priv');if(p&&!$('flow79')){p.insertAdjacentHTML('beforeend',rowHtml('flow79','🛡️','Maʼlumotlar qayerga boradi','Har funksiya: telefonda yoki serverda, nima yuboriladi'));$('flow79').onclick=flowOpen}
   const h=$('stg_help');if(h&&!$('tips79')){h.insertAdjacentHTML('beforeend',rowHtml('tips79','💡','Maslahatlarni qayta koʻrsatish','«?» koʻrsatmalari har boʻlimda yana bir marta chiqadi'));$('tips79').onclick=tipsReset}}
 try{new MutationObserver(()=>{if($('stg_priv')||$('stg_help'))settingsRows()}).observe(document.body,{childList:true,subtree:true})}catch(e){}
-window.__o79={due,maybeAsk,R,okSave,FLOW,flowOpen,tipsMute,tipsReset};
+
+/* ---------- N5: Daftar matnini kirill ↔ lotin oʻgirish (oʻzbekcha oynada) ---------- */
+function scriptOf(t){const c=(t.match(/[Ѐ-ӿ]/g)||[]).length,l=(t.match(/[A-Za-z]/g)||[]).length;return c>l?'c':'l'}
+function convText(){const ta=$('text');if(!ta)return;const o=ta.value;if(!o.trim())return;
+  let r=o;if(scriptOf(o)==='c'){const U=window.__o51&&__o51.uzLat;if(!U){toast(T('Lotinga oʻgirish hozircha mavjud emas'));return}r=U(o)}else{const C=window.__o78&&__o78.cyr;if(!C)return;r=C(o)}
+  if(r===o)return;ta.value=r;ta.dispatchEvent(new Event('input'));vib(12);
+  toast(scriptOf(r)==='c'?T('Matn kirillga oʻgirildi'):T('Matn lotinga oʻgirildi'),T('Qaytarish'),()=>{ta.value=o;ta.dispatchEvent(new Event('input'))});paintConv()}
+function paintConv(){const p=$('srcPane'),ta=$('text');if(!p||!ta)return;let b=$('conv79');
+  if(!b){b=document.createElement('button');b.id='conv79';b.type='button';b.className='tb sm conv79';b.onclick=convText;p.appendChild(b)}
+  const uz=typeof cur==='undefined'||cur==='uz',has=/[A-Za-zЀ-ӿ]{3}/.test(ta.value);
+  b.hidden=!(uz&&has&&state==='idle');const toC=scriptOf(ta.value)!=='c';
+  b.textContent=toC?'Lotin → Кирилл':'Кирилл → Lotin';b.classList.add('noi18n');b.setAttribute('aria-label',T(toC?'Matnni kirillga oʻgirish':'Matnni lotinga oʻgirish'))}
+safe(()=>{const ta=$('text');if(ta)ta.addEventListener('input',()=>setTimeout(paintConv,0))});
+setInterval(()=>{if(!document.hidden)safe(paintConv)},1500);setTimeout(()=>safe(paintConv),800);
+
+window.__o79={convText,paintConv,due,maybeAsk,R,okSave,FLOW,flowOpen,tipsMute,tipsReset};
 })();
 
 
