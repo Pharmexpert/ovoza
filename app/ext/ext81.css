@@ -17,3 +17,7 @@
 @media (prefers-reduced-motion:no-preference){#cv81 .cvm.rec .cvmi{animation:cv81p 1.2s ease-in-out infinite}}
 @keyframes cv81p{50%{box-shadow:0 0 0 10px rgba(255,255,255,.18)}}
 #cv81 .cvmid{flex:none;display:flex;justify-content:center;gap:18px;padding:6px;border-block:1px solid var(--line);background:var(--surface)}
+#cv81 .cvbar{align-items:center;gap:10px}
+#cv81 .cvw{font-size:13px;color:var(--muted);font-weight:600}
+#cv81 .cvt.err81{font-size:16px;font-weight:500;color:var(--muted)}
+#cv81 .cvt .e81{display:block;margin-bottom:10px}
