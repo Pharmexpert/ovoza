@@ -25,6 +25,7 @@ const TR={'Ovoza sizga yoqdimi?':['Вам нравится Ovoza?','Do you like 
  'AI yordamchi (Claude)':['AI-помощник (Claude)','AI assistant (Claude)'],'Siz tanlagan matn — faqat oʻz kalitingiz bilan':['Выбранный вами текст — только с вашим ключом','Text you select — only with your own key'],
  'DjVu → PDF aylantirish':['Конвертация DjVu → PDF','DjVu → PDF conversion'],'Siz tanlagan fayl — aylantirib qaytariladi':['Выбранный файл — конвертируется и возвращается','The file you choose — converted and returned'],
  'Modellar, OCR tillari':['Модели, языки OCR','Models, OCR languages'],'ovoza.cloud, Hugging Face, GitHub, alphacephei.com':['ovoza.cloud, Hugging Face, GitHub, alphacephei.com','ovoza.cloud, Hugging Face, GitHub, alphacephei.com'],'Faqat yuklab olish soʻrovi':['Только запрос на скачивание','Only a download request'],
+ 'Matn kirillga oʻgirildi':['Текст переведён в кириллицу','Text converted to Cyrillic'],'Matn lotinga oʻgirildi':['Текст переведён в латиницу','Text converted to Latin'],'Matnni kirillga oʻgirish':['Перевести текст в кириллицу','Convert text to Cyrillic'],'Matnni lotinga oʻgirish':['Перевести текст в латиницу','Convert text to Latin'],'Lotinga oʻgirish hozircha mavjud emas':['Перевод в латиницу пока недоступен','Latin conversion is not available yet'],
  'Hisob va Premium':['Аккаунт и Premium','Account and Premium'],'Hisob maʼlumotlari; 13 yoshgacha — shaxsiy maʼlumot yuborilmaydi':['Данные аккаунта; до 13 лет личные данные не отправляются','Account data; under 13 — no personal data is sent']};
 try{for(const k in TR)if(!I18.map.has(k))I18.map.set(k,TR[k])}catch(e){}
 /* ---------- D9 + M4 hisoblagich: toast orqali ---------- */
@@ -51,7 +52,7 @@ setInterval(()=>{if(!document.hidden)safe(maybeAsk)},4000);
 /* ---------- D4 ---------- */
 safe(()=>{const l=$('srcLbl');if(l){l.setAttribute('aria-live','polite');l.setAttribute('role','status')}});
 try{const _label=label;label=function(){const r=_label.apply(this,arguments);safe(()=>{const l=$('srcLbl');if(!l)return;
-    if(state==='listening'&&!/^●/.test(l.textContent))l.textContent='● '+T('Tinglayapman')+' '+l.textContent;
+    if(state==='listening'&&!l.querySelector('.sr79')){const t=l.textContent;l.innerHTML='<span class="sr79">'+esc(T('Tinglayapman'))+' </span><span aria-hidden="true">● </span>'+esc(t)}
     else if(mic&&mic.classList.contains('stopping76'))l.textContent=T('Toʻxtatilmoqda…')});return r}}catch(e){}
 /* ---------- D5 ---------- */
 const TIPK=['hub','kt','lib','main','qd','pf'];
@@ -83,5 +84,20 @@ function rowHtml(id,ic,t,s){return '<button type="button" class="row1" id="'+id+
 function settingsRows(){const p=$('stg_priv');if(p&&!$('flow79')){p.insertAdjacentHTML('beforeend',rowHtml('flow79','🛡️','Maʼlumotlar qayerga boradi','Har funksiya: telefonda yoki serverda, nima yuboriladi'));$('flow79').onclick=flowOpen}
   const h=$('stg_help');if(h&&!$('tips79')){h.insertAdjacentHTML('beforeend',rowHtml('tips79','💡','Maslahatlarni qayta koʻrsatish','«?» koʻrsatmalari har boʻlimda yana bir marta chiqadi'));$('tips79').onclick=tipsReset}}
 try{new MutationObserver(()=>{if($('stg_priv')||$('stg_help'))settingsRows()}).observe(document.body,{childList:true,subtree:true})}catch(e){}
-window.__o79={due,maybeAsk,R,okSave,FLOW,flowOpen,tipsMute,tipsReset};
+
+/* ---------- N5: Daftar matnini kirill ↔ lotin oʻgirish (oʻzbekcha oynada) ---------- */
+function scriptOf(t){const c=(t.match(/[Ѐ-ӿ]/g)||[]).length,l=(t.match(/[A-Za-z]/g)||[]).length;return c>l?'c':'l'}
+function convText(){const ta=$('text');if(!ta)return;const o=ta.value;if(!o.trim())return;
+  let r=o;if(scriptOf(o)==='c'){const U=window.__o51&&__o51.uzLat;if(!U){toast(T('Lotinga oʻgirish hozircha mavjud emas'));return}r=U(o)}else{const C=window.__o78&&__o78.cyr;if(!C)return;r=C(o)}
+  if(r===o)return;ta.value=r;ta.dispatchEvent(new Event('input'));vib(12);
+  toast(scriptOf(r)==='c'?T('Matn kirillga oʻgirildi'):T('Matn lotinga oʻgirildi'),T('Qaytarish'),()=>{ta.value=o;ta.dispatchEvent(new Event('input'))});paintConv()}
+function paintConv(){const p=$('srcPane'),ta=$('text');if(!p||!ta)return;let b=$('conv79');
+  if(!b){b=document.createElement('button');b.id='conv79';b.type='button';b.className='tb sm conv79';b.onclick=convText;p.appendChild(b)}
+  const uz=typeof cur==='undefined'||cur==='uz',has=/[A-Za-zЀ-ӿ]{3}/.test(ta.value);
+  b.hidden=!(uz&&has&&state==='idle');const toC=scriptOf(ta.value)!=='c';
+  b.textContent=toC?'Lotin → Кирилл':'Кирилл → Lotin';b.classList.add('noi18n');b.setAttribute('aria-label',T(toC?'Matnni kirillga oʻgirish':'Matnni lotinga oʻgirish'))}
+safe(()=>{const ta=$('text');if(ta)ta.addEventListener('input',()=>setTimeout(paintConv,0))});
+setInterval(()=>{if(!document.hidden)safe(paintConv)},1500);setTimeout(()=>safe(paintConv),800);
+
+window.__o79={convText,paintConv,due,maybeAsk,R,okSave,FLOW,flowOpen,tipsMute,tipsReset};
 })();

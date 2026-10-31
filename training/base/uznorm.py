@@ -184,6 +184,12 @@ def dates(t):
         suf = to_cyr(m.group(4)) if m.group(4) else ""
         return " " + ord_(num(int(m.group(3)))) + " йил " + ord_(num(d)) + " " + MON[mo - 1] + suf + " "
     t = re.sub(r"(?<![\d.])(\d{1,2})\.(\d{1,2})\.((?:19|20)\d{2})(?:\s*(?:й\.|y\.|йил|yil)(даги|dagi|да|da|дан|dan)?(?!" + L + "))?", f, t)
+    def hm(h, m):
+        r = num(int(h)); mi = int(m)
+        return r if mi == 0 else r + " " + ("нол " if mi < 10 else "") + num(mi)
+    # vaqt oraligʻi: 10:00–18:00 → ўндан ўн саккизгача (UzNorm.java times() bilan bir xil)
+    t = re.sub(r"(?<![\d:.,])([01]?\d|2[0-3]):([0-5]\d)\s*[–—-]\s*([01]?\d|2[0-3]):([0-5]\d)(?![\d:])(?:\s*(?:gacha|гача)(?!" + L + "))?",
+               lambda m: " " + hm(m.group(1), m.group(2)) + "дан " + hm(m.group(3), m.group(4)) + "гача ", t)
     def g(m):
         mm = int(m.group(2))
         return " " + num(int(m.group(1))) + (" нол нол" if mm == 0 else (" нол " if mm < 10 else " ") + num(mm)) + " "

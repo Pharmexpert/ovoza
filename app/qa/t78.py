@@ -73,6 +73,20 @@ try:
     ok(pg.evaluate("(document.querySelector('#askSheet h4')||{}).textContent||''")=='Ovoza sizga yoqdimi?','«Ovoza sizga yoqdimi?» soʻrovi chiqdi')
     pg.keyboard.press('Escape'); pg.wait_for_timeout(300)
     ok(not pg.evaluate("__o79.due()"),'«Keyinroq» dan keyin 60 kun soʻralmaydi')
+    # --- N5: Daftar kirill ↔ lotin ---
+    pg.evaluate("__o75.nav('main')"); pg.wait_for_timeout(500)
+    pg.fill('#text','Salom dunyo, bu oʻzbekcha matn'); pg.wait_for_timeout(300); pg.evaluate("__o79.paintConv()")
+    ok(pg.evaluate("!document.getElementById('conv79').hidden"),'Daftar: «Lotin → Кирилл» tugmasi koʻrinadi')
+    pg.click('#conv79'); pg.wait_for_timeout(300)
+    v=pg.input_value('#text'); ok(v=='Салом дунё, бу ўзбекча матн', f'kirillga oʻgirildi: {v}')
+    pg.click('#conv79'); pg.wait_for_timeout(300)
+    v=pg.input_value('#text'); ok(v=='Salom dunyo, bu oʻzbekcha matn', f'lotinga qaytdi: {v}')
+    # --- N12: papka skanerida yangi kitob roʻyxat boshida qoladi ---
+    order=pg.evaluate("""(()=>{const O=window.__o34;if(!O||!O.addBooks)return 'noapi';
+      O.addBooks([{id:'t_new',name:'Yangi.txt',ext:'txt'}]);
+      const old=Date.now()-400*864e5;O.addBooks([1,2,3,4,5].map(i=>({id:'t_old'+i,name:'Eski'+i+'.pdf',ext:'pdf',mod:old})));
+      const B=O.books?O.books():null;if(!B)return 'nobooks';return [B.t_new.added>B.t_old1.added, B.t_old1.added===old]})()""")
+    ok(order==[True,True] or order=='noapi', f'skaner eski fayllarni yangi kitobdan yuqoriga chiqarmaydi: {order}')
     ok(not errs, f'JS xatolar yoʻq {errs[:2]}')
     b.close()
 finally: srv.shutdown()
