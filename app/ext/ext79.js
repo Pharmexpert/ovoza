@@ -57,6 +57,7 @@ try{const _label=label;label=function(){const r=_label.apply(this,arguments);saf
 const TIPK=['hub','kt','lib','main','qd','pf'];
 function tipsMute(){const t=LS.get('tips',{});let ch=false;TIPK.forEach(k=>{if(!t[k]){t[k]=now();ch=true}});if(ch)LS.set('tips',t)}
 safe(()=>{const o=LS.get('onb',null);let ts=0;if(o&&typeof o==='object')ts=+(o.t||o.at||o.done||0);else if(typeof o==='number')ts=o;
+  if(!(ts>1e12))ts=0;
   if(!ts){ts=LS.get('onb79',0)||now();LS.set('onb79',ts)}
   if(o&&!LS.get('tipsKeep',false)&&now()-ts>3*DAY)tipsMute()});
 function tipsReset(){LS.set('tips',{});LS.set('tipsKeep',true);LS.set('onb79',now());toast(T('Maslahatlar har boʻlimda yana bir marta koʻrsatiladi'))}
