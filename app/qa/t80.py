@@ -18,7 +18,7 @@ try:
     b=p.chromium.launch(); pg=b.new_context(viewport={'width':412,'height':915}).new_page(); errs=[]
     pg.on('pageerror',lambda e: errs.append(str(e)))
     pg.add_init_script(path=os.path.join(HERE,'mock_native.js')); pg.add_init_script(path=os.path.join(HERE,'mock_lib.js'))
-    pg.add_init_script("localStorage.setItem('onb','1');localStorage.setItem('onboard',JSON.stringify({done:1}));localStorage.setItem('profile',JSON.stringify({name:'Akmal Zaynidinov'}));localStorage.setItem('tips',JSON.stringify({hub:1,kt:1,lib:1,main:1,qd:1,pf:1}))")
+    pg.add_init_script("localStorage.setItem('onb','1');localStorage.setItem('onboard',JSON.stringify({done:1}));localStorage.setItem('profile',JSON.stringify({name:'Akmal Zaynidinov',purposes:['en','dict']}));localStorage.setItem('tips',JSON.stringify({hub:1,kt:1,lib:1,main:1,qd:1,pf:1}))")
     pg.goto(f'http://127.0.0.1:{PORT}/{PAGE}'); pg.wait_for_timeout(2200)
     pg.evaluate("__o75.nav('hub')"); pg.wait_for_timeout(400)
     ok(pg.evaluate("!!document.getElementById('hero80')&&!!document.getElementById('orb80').offsetParent"),'bosh ekranda ovoz orbi')

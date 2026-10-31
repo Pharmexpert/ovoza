@@ -1,0 +1,19 @@
+/* ext86 · Jonli subtitr: yuqori kontrast, katta shrift */
+#cap86.cap86{display:none;position:fixed;inset:0;z-index:61;background:#0B1530;color:#fff;flex-direction:column}
+#cap86.cap86.on{display:flex}
+#cap86 .c86top{display:flex;align-items:center;gap:10px;padding:12px 14px;padding-top:calc(12px + env(safe-area-inset-top))}
+#cap86 .c86top b{flex:1;font-size:17px;font-weight:650}
+#cap86 .c86top .ib{color:#fff}
+#cap86 .c86l{min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.3);color:#fff;font-weight:600}
+#cap86 .c86txt{flex:1;overflow:auto;padding:8px 20px 20px;line-height:1.25;font-weight:650;letter-spacing:-.005em}
+#cap86 .c86txt p{margin:0 0 .35em}
+#cap86 .c86txt p:not(:last-child){opacity:.55}
+#cap86 .c86txt p.live86{color:#7FE6E1;font-size:1em;background:none;padding:0;border-radius:0}
+#cap86 .c86txt p.ph{opacity:.5;font-weight:500;font-size:.6em}
+#cap86 .c86bar{display:flex;align-items:center;justify-content:center;gap:12px;padding:12px 14px calc(14px + env(safe-area-inset-bottom));border-top:1px solid rgba(255,255,255,.12)}
+#cap86 .c86b{min-width:52px;min-height:52px;border-radius:16px;border:1px solid rgba(255,255,255,.25);color:#fff;font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 12px}
+#cap86 .c86b svg{width:20px;height:20px;stroke:#fff}
+#cap86 .c86go{min-height:60px;padding:0 22px 0 14px;border-radius:999px;display:flex;align-items:center;gap:10px;color:#fff;font-weight:650;font-size:16px;
+  background:radial-gradient(120% 120% at 30% 25%,#0FA3A3 0%,#1F3FA8 60%,#13286F 100%)}
+#cap86 .c86go svg{width:26px;height:26px;stroke:#fff}
+#cap86 .c86go.rec{background:#E5484D}

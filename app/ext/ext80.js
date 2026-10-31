@@ -25,18 +25,19 @@ function startDict(){safe(()=>vib(18));try{navTo('main')}catch(e){try{scr('hub',
 function render(){const H=document.getElementById('hub');if(!H)return;const sc=H.querySelector('.scroll');if(!sc)return;
   let h=document.getElementById('hero80');
   if(!h){h=document.createElement('div');h.id='hero80';sc.insertBefore(h,sc.firstChild)}
-  const n=nameOf(),g=T(greet())+(n?', '+n:'');
-  const key=g+'|'+dateStr()+'|'+(typeof uiLang!=='undefined'?uiLang:'')+'|'+(window.__o78&&__o78.isCyr&&__o78.isCyr()?'c':'l');if(h.dataset.k===key)return;h.dataset.k=key;
+  const n=nameOf(),g=T(greet())+(n?', '+n:'');const lrn=!(window.__o84&&__o84.learner)||safe(()=>__o84.learner())!==false;
+  const key=g+'|'+dateStr()+'|'+(typeof uiLang!=='undefined'?uiLang:'')+'|'+(window.__o78&&__o78.isCyr&&__o78.isCyr()?'c':'l')+'|'+lrn;if(h.dataset.k===key)return;h.dataset.k=key;
   h.innerHTML='<p class="h80g">'+esc(g)+'</p><p class="h80d">'+esc(T(dateStr()))+'</p>'+
    '<button type="button" id="orb80" aria-label="'+esc(T('Ovozli yozishni boshlash'))+'">'+girih()+'<span class="o80">'+micSvg()+'</span></button>'+
    '<p class="h80c">'+esc(T('Gapiring — yozib beraman'))+'</p>'+
    '<div class="h80q"><button type="button" class="q80" id="q80read">'+svg('speaker')+'<span>'+esc(T('Matnni oʻqib ber'))+'</span></button>'+
    '<button type="button" class="q80" id="q80conv">'+svg('lang')+'<span>'+esc(T('Suhbat tarjimoni'))+'</span></button>'+
-   '<button type="button" class="q80" id="q80learn">'+svg('target')+'<span>'+esc(T('Soʻz oʻrganish'))+'</span></button></div>';
+   (lrn?'<button type="button" class="q80" id="q80learn">'+svg('target')+'<span>'+esc(T('Soʻz oʻrganish'))+'</span></button>':'<button type="button" class="q80" id="q80cap">'+svg('eye')+'<span>'+esc(T('Jonli subtitr'))+'</span></button>')+'</div>';
   document.getElementById('orb80').onclick=startDict;
   document.getElementById('q80read').onclick=()=>{safe(()=>vib(10));try{navTo('kt')}catch(e){}setTimeout(()=>safe(()=>window.__o76.readSheet()),300)};
   document.getElementById('q80conv').onclick=()=>{safe(()=>window.__o81.open())};
-  document.getElementById('q80learn').onclick=()=>{safe(()=>vib(10));try{studyRender();scr('study')}catch(e){}};
+  const qc=document.getElementById('q80cap');if(qc)qc.onclick=()=>safe(()=>window.__o86.open());
+  const ql=document.getElementById('q80learn');if(ql)ql.onclick=()=>{safe(()=>vib(10));try{studyRender();scr('study')}catch(e){}};
   safe(()=>i18Tree(h))}
 /* pastki menyu: Daftar — koʻtarilgan mikrofon */
 function fab(){const b=document.querySelector('#tabbar button[data-t=main]');if(b&&!b.classList.contains('fab80'))b.classList.add('fab80')}
