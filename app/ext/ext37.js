@@ -29,7 +29,7 @@ const NOW=()=>Date.now(),uid=()=>Date.now().toString(36)+Math.random().toString(
 /* ---------- saqlash ---------- */
 let DB={folders:[],notes:[]};
 function load(){try{const t=N.load('qd_index.json');if(t)DB=Object.assign({folders:[],notes:[]},JSON.parse(t))}catch(e){}
-  if(!DB.inited){DB.inited=1;const f=[['English','#3DDC97'],['Ish','#7CC4FA'],['Shaxsiy','#F28CB1']];
+  if(!DB.inited){DB.inited=1;const f=[[T('Ingliz tili'),'#3DDC97'],[T('Ish'),'#7CC4FA'],[T('Shaxsiy'),'#F28CB1']];
     f.forEach(([n,c])=>DB.folders.push({id:uid(),name:n,color:c,parent:null}));saveDB()}}
 let svT=0;function saveDB(){clearTimeout(svT);svT=setTimeout(()=>{try{N.save('qd_index.json',JSON.stringify(DB))}catch(e){}try{N.backupChanged&&N.backupChanged()}catch(e){}},250)}
 /* media (rasm, audio, eskiz) alohida fayllarda: qdm_<xesh>.txt — qayd JSON kichik qoladi, avtosaqlash faqat matnni yozadi */
@@ -91,7 +91,9 @@ function ensure(){if($('qd'))return;const s=document.createElement('section');s.
   $('qdSelX').onclick=()=>{sel=null;render()};
   $('qdSelFav').onclick=()=>{const all=[...sel].every(id=>DB.notes.find(n=>n.id===id).fav);sel.forEach(id=>{DB.notes.find(n=>n.id===id).fav=!all});saveDB();sel=null;render()};
   $('qdSelMv').onclick=()=>pickFolder(f=>{sel.forEach(id=>{DB.notes.find(n=>n.id===id).folder=f});saveDB();sel=null;render();toast(T('Koʻchirildi'))});
-  $('qdSelDel').onclick=()=>{const n=sel.size;sel.forEach(id=>del(id,ST.fold==='trash'));sel=null;render();toast(n+' '+T('ta qayd oʻchirildi'))};
+  $('qdSelDel').onclick=()=>{if(!sel||!sel.size)return;const n=sel.size,hard=ST.fold==='trash',ids=[...sel];ids.forEach(id=>del(id,hard));sel=null;render();
+    /* 10.4 (Artemis testi): korzinaga o'chirilganda «Qaytarish» */
+    if(hard)toast(n+' '+T('ta qayd oʻchirildi'));else toast(n+' '+T('ta qayd korzinaga oʻtkazildi'),T('Qaytarish'),()=>{ids.forEach(id=>{const x=DB.notes.find(z=>z.id===id);if(x){delete x.trash;x.updated=NOW()}});saveDB();render()})};
   $('qdDr').onclick=e=>{if(e.target.id==='qdDr')$('qdDr').classList.remove('on')};i18Tree(s)}
 function title(){if(ST.fold==='all')return T('Barcha qaydlar');if(ST.fold==='fav')return T('Saralangan');if(ST.fold==='trash')return T('Korzina');if(ST.fold==='books')return T('Kitob qaydlari');const f=fById(ST.fold);return f?f.name:T('Qaydlar')}
 function crumbs(){if(!fById(ST.fold))return '';const path=[];for(let f=fById(ST.fold);f;f=fById(f.parent))path.unshift(f);
@@ -363,7 +365,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&E)saveNote
 const TR={'Matn hali yoʻq — ochib, yozing yoki tinglang':['Текста пока нет — откройте, чтобы написать или прослушать','No text yet — open to write or listen'],'Qaydlar':['Заметки','Notes'],'Barcha qaydlar':['Все заметки','All notes'],'Saralangan':['Избранное','Favourites'],'Korzina':['Корзина','Trash'],'Kitob qaydlari':['Заметки к книгам','Book notes'],'Papkalar':['Папки','Folders'],
  'Papka yaratish':['Создать папку','Create folder'],'Diktovka':['Диктовка','Dictation'],'Hujjatdan audio':['Аудио из документа','Audio from document'],'Audiolar':['Аудио','Audio'],'Nomsiz qayd':['Без названия','Untitled'],
  'Hozircha qayd yoʻq. Pastdagi qalam tugmasini bosib birinchi qaydni yarating — matn, qoʻlyozma, rasm, PDF yoki ovoz qoʻshish mumkin.':['Заметок пока нет. Нажмите на карандаш внизу — можно добавить текст, рукопись, фото, PDF или голос.','No notes yet. Tap the pen button to create one — add text, handwriting, photos, PDF or voice.'],
- 'Korzina boʻsh':['Корзина пуста','Trash is empty'],'Hech narsa topilmadi':['Ничего не найдено','Nothing found'],'ta tanlandi':['выбрано','selected'],'Koʻchirildi':['Перемещено','Moved'],'ta qayd oʻchirildi':['заметок удалено','notes deleted'],
+ 'Korzina boʻsh':['Корзина пуста','Trash is empty'],'Hech narsa topilmadi':['Ничего не найдено','Nothing found'],'ta tanlandi':['выбрано','selected'],'Koʻchirildi':['Перемещено','Moved'],'Ish':['Работа','Work'],'Shaxsiy':['Личное','Personal'],'ta qayd korzinaga oʻtkazildi':['заметок перемещено в корзину','notes moved to trash'],'ta qayd oʻchirildi':['заметок удалено','notes deleted'],
  'Yangi papka nomi':['Название новой папки','New folder name'],'Ichki papka':['Вложенная папка','Subfolder'],'Papka yaratildi':['Папка создана','Folder created'],'Ochish':['Открыть','Open'],'Ichki papka yaratish':['Создать вложенную папку','Create subfolder'],
  'Nomini oʻzgartirish':['Переименовать','Rename'],'Rangini oʻzgartirish':['Изменить цвет','Change colour'],'Boshqa papkaga koʻchirish':['Переместить в другую папку','Move to another folder'],'Papkani oʻchirish':['Удалить папку','Delete folder'],
  'Ichidagi qaydlar «Barcha qaydlar»da qoladi':['Заметки останутся во «Всех заметках»','Notes stay in All notes'],'Papka nomi':['Название папки','Folder name'],'Rang':['Цвет','Colour'],'Papkani oʻz ichiga koʻchirib boʻlmaydi':['Нельзя переместить папку в саму себя','Cannot move a folder into itself'],

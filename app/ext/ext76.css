@@ -1,0 +1,17 @@
+/* 10.4 · ext76 */
+.hid76{visibility:hidden!important}
+#mic.stopping76{opacity:.55;transform:scale(.94);transition:opacity .15s,transform .15s}
+/* kutubxona: yulduzcha muqova matni ustida o'qiladigan bo'lsin, format belgisi o'ng pastda */
+.lbk .st{top:4px;right:4px;width:30px;height:30px;border-radius:50%;background:rgba(0,0,0,.30);display:grid;place-items:center;filter:none}
+.lbk .st svg{width:18px;height:18px}
+.lbk .cv.img .fx{left:auto;right:6px;bottom:6px}
+.lbk .cvt{padding-right:26px}
+.lbk.ls .st{background:none;width:32px;height:32px}
+/* klaviatura ochiq: pastki panel va yordam kartasi yashiriladi — ro'yxat uchun joy (Lug'at qidiruvi, qaydlar) */
+body.kb #tabbar,body.kb #tipC{display:none!important}
+body.tabs.kb section.on.root{bottom:0}
+body.tabs.kb:not(:has(section.on)){padding-bottom:0}
+/* ekran oxiridagi tugmalar tizim navigatsiya paneli ostida qolmasin */
+section.screen.on>.scroll::after{content:'';display:block;height:calc(16px + env(safe-area-inset-bottom,0px))}
+/* uzun tanlov oynasi: pastda yana bandlar borligi ko'rinsin */
+.pksh .pkb.more76{-webkit-mask-image:linear-gradient(#000 calc(100% - 56px),transparent);mask-image:linear-gradient(#000 calc(100% - 56px),transparent)}
