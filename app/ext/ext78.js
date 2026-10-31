@@ -30,6 +30,7 @@ function word(w){
     if((c==='o'||c==='g')&&AP1.test(n)){r=c==='o'?'ў':'ғ';k=2}
     else if(c==='s'&&n==='h'){r='ш';k=2}
     else if(c==='c'&&n==='h'){r='ч';k=2}
+    else if(c==='k'&&n==='h'){r='х';k=2}  /* Akmalkhodja → Акмалходжа (inglizcha «kh» = oʻzbekcha «x») */
     else if(c==='y'&&n==='o'&&!AP1.test(L[i+2]||'')){r='ё';k=2}
     else if(c==='y'&&n==='u'){r='ю';k=2}
     else if(c==='y'&&n==='a'){r='я';k=2}

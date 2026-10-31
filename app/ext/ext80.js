@@ -26,7 +26,7 @@ function render(){const H=document.getElementById('hub');if(!H)return;const sc=H
   let h=document.getElementById('hero80');
   if(!h){h=document.createElement('div');h.id='hero80';sc.insertBefore(h,sc.firstChild)}
   const n=nameOf(),g=T(greet())+(n?', '+n:'');
-  const key=g+'|'+dateStr()+'|'+(typeof uiLang!=='undefined'?uiLang:'');if(h.dataset.k===key)return;h.dataset.k=key;
+  const key=g+'|'+dateStr()+'|'+(typeof uiLang!=='undefined'?uiLang:'')+'|'+(window.__o78&&__o78.isCyr&&__o78.isCyr()?'c':'l');if(h.dataset.k===key)return;h.dataset.k=key;
   h.innerHTML='<p class="h80g">'+esc(g)+'</p><p class="h80d">'+esc(T(dateStr()))+'</p>'+
    '<button type="button" id="orb80" aria-label="'+esc(T('Ovozli yozishni boshlash'))+'">'+girih()+'<span class="o80">'+micSvg()+'</span></button>'+
    '<p class="h80c">'+esc(T('Gapiring — yozib beraman'))+'</p>'+
@@ -61,7 +61,9 @@ setTimeout(()=>{const A=window.App;if(!A)return;
   const o=A.onOcr;A.onOcr=function(ev,a,b){const f=CP[a];if(f&&(ev==='done'||ev==='error')){delete CP[a];let j=null;try{j=ev==='done'?JSON.parse(b||'{}'):null}catch(e){}f(j);return}return o&&o.apply(this,arguments)}},400);
 function ocrInst(){try{const j=JSON.parse(N.ocrLangs()||'{}');return j.installed||[]}catch(e){return []}}
 async function camRead(){if(!N.qPick||!N.ocrRun){toast(T('Bu funksiya ilovaning yangi versiyasida ishlaydi'));return}
-  const inst=ocrInst();if(!inst.length){toast(T('Matnni tanish uchun avval oʻzbek tili fayli yuklanadi (~10 MB)'));try{N.ocrDownload('uzb')}catch(e){}return}
+  let inst=ocrInst();if(!inst.length){toast(T('Matnni tanish uchun avval oʻzbek tili fayli yuklanadi (~10 MB)'));try{N.ocrDownload('uzb')}catch(e){}
+    /* Artemis 10.5.0: yuklab boʻlingach kamera oʻzi ochiladi (ilgari qayta bosish kerak edi) */
+    for(let i=0;i<180&&!inst.length;i++){await new Promise(r=>setTimeout(r,1000));inst=ocrInst()}if(!inst.length)return}
   const pref=['uzb','uzb_cyrl','rus','eng'].filter(l=>inst.includes(l)).slice(0,2);const langs=(pref.length?pref:inst.slice(0,2)).join('+');
   const r='k80c'+(++cn);const img=await new Promise(res=>{CP[r]=res;try{N.qPick('camera',r)}catch(e){delete CP[r];res(null)}});if(!img)return;
   const b64=String(img).split('\n')[0].replace(/^data:[^,]+,/,'');toast(T('Matn aniqlanmoqda…'));
@@ -72,5 +74,7 @@ async function camRead(){if(!N.qPick||!N.ocrRun){toast(T('Bu funksiya ilovaning 
 try{const _ps=pickSheet;pickSheet=function(ttl,items,c,cb){if(ttl===T('Ovozli oʻqish')&&Array.isArray(items)&&items.some(x=>x[0]==='clip')&&!items.some(x=>x[0]==='cam')){
     items=[['cam','📷 '+T('Kameradan oʻqish'),T('Kitob, hujjat yoki yozuvni suratga oling — ovozda oʻqiladi')]].concat(items);const f=cb;cb=k=>{if(k==='cam'){camRead();return}return f&&f(k)}}
   return _ps.call(this,ttl,items,c,cb)}}catch(e){}
+/* Artemis 10.5.0 topilmasi (D2): til almashtirilganda orb ostidagi yozuvlar eski yozuvda qolardi */
+try{const _sul=setUiLang;setUiLang=function(){const r=_sul.apply(this,arguments);setTimeout(()=>safe(render),0);return r};if(window.__o8)window.__o8.setUiLang=setUiLang}catch(e){}
 window.__o80={camRead,lvLoop,render,startDict,greet,girih};
 })();

@@ -38,7 +38,9 @@ function paint(){const s=el('cv81');if(!s)return;['a','b'].forEach(w=>{const h=s
 const TL={'Gapirish uchun bosing':{uz:'Gapirish uchun bosing',ru:'Нажмите, чтобы говорить',en:'Tap to speak'},'Tinglayapman…':{uz:'Tinglayapman…',ru:'Слушаю…',en:'Listening…'},'Tarjima qilinmoqda…':{uz:'Tarjima qilinmoqda…',ru:'Перевожу…',en:'Translating…'}};
 function tIn(L,k){const v=TL[k]&&TL[k][L];if(L==='uz'&&v)return T(v);return v||T(k)}
 function pickLang(w){pickSheet(T('Til'),Object.keys(LN).filter(k=>k!==lang(other(w))).map(k=>[k,LN[k]]),lang(w),k=>{if(w==='a')C.a=k;else C.b=k;save();paint()})}
-function open(){ensure();C.log=[];C.buf='';['a','b'].forEach(w=>{const h=el('cv81').querySelector('.cvh[data-w="'+w+'"]');h.querySelector('.cvt').textContent='';h.querySelector('.cvs').textContent=''});
+function open(){ensure();C.buf='';
+  /* suhbat qayta ochilganda davom etadi; 30 daqiqadan eski boʻlsa — yangi suhbat */
+  const last=C.log.length?C.log[C.log.length-1].at:0;if(!last||Date.now()-last>30*60e3){C.log=[];['a','b'].forEach(w=>{const h=el('cv81').querySelector('.cvh[data-w="'+w+'"]');h.querySelector('.cvt').textContent='';h.querySelector('.cvs').textContent=''})}
   paint();scr('cv81');safe(()=>vib(12))}
 function close(){if(C.on)stop();try{N.stopSpeak()}catch(e){}scr('cv81',false)}
 function tap(w){if(C.busy)return;if(C.on){if(C.who===w)stop();return}
@@ -47,14 +49,18 @@ function tap(w){if(C.busy)return;if(C.on){if(C.who===w)stop();return}
   const h=el('cv81').querySelector('.cvh[data-w="'+w+'"]');h.querySelector('.cvs').textContent='';
   try{N.start(L,!onl)}catch(e){C.on=false;paint();toast(T('Mikrofonni ishga tushirib boʻlmadi'))}}
 function stop(){if(!C.on)return;const w=C.who,t=C.buf.trim();C.on=false;C.mute=Date.now()+1500;try{N.stop()}catch(e){}paint();if(t)deliver(w,t)}
-function deliver(w,t){const o=other(w),src=lang(w),dst=lang(o),S=el('cv81');
+function deliver(w,t,retry){const o=other(w),src=lang(w),dst=lang(o),S=el('cv81');
   S.querySelector('.cvh[data-w="'+w+'"] .cvs').textContent=t;
+  /* Artemis 10.5.0 (D4): yozuv tarjimadan OLDIN jurnalga qoʻshiladi — tarjima kechiksa yoki xato boʻlsa ham suhbat saqlanadi */
+  const ent=retry||{w,src,dst,t,tr:'',at:Date.now()};if(!retry)C.log.push(ent);
   const tgt=S.querySelector('.cvh[data-w="'+o+'"] .cvt');tgt.textContent=tIn(dst,'Tarjima qilinmoqda…');C.busy=true;paint();
-  const done=(ok,out)=>{C.busy=false;if(ok==='ok'&&out){tgt.textContent=out;C.log.push({w,src,dst,t,tr:out,at:Date.now()});try{N.speak(out,dst)}catch(e){}}
+  const done=(ok,out)=>{C.busy=false;
+    if(ok==='ok'&&out){ent.tr=out;tgt.textContent=out;try{N.speak(out,dst)}catch(e){}}
+    else if(ok==='skip'&&!retry){setTimeout(()=>deliver(w,t,ent),300);return}
     else{tgt.textContent='';toast(T('Tarjima qilib boʻlmadi'))}paint()};
   try{tr(t,src,dst,(ok,out)=>done(ok,out),false)}catch(e){done('err','')}}
 function saveNote(){if(!C.log.length){toast(T('Hali hech narsa aytilmadi'));return}
-  const html=C.log.map(x=>'<p><b>'+esc(LN[x.src])+':</b> '+esc(x.t)+'<br><b>'+esc(LN[x.dst])+':</b> '+esc(x.tr)+'</p>').join('');
+  const html=C.log.map(x=>'<p><b>'+esc(LN[x.src])+':</b> '+esc(x.t)+(x.tr?'<br><b>'+esc(LN[x.dst])+':</b> '+esc(x.tr):'')+'</p>').join('');
   const Q=window.__o37;if(Q&&Q.edit){close();setTimeout(()=>{try{Q.edit(null,{title:T('Suhbat')+' · '+new Date().toLocaleDateString(),html});Q.dirty&&Q.dirty();toast(T('Suhbat Qaydlarga saqlandi'))}catch(e){}},150);return}
   try{N.copy(C.log.map(x=>x.t+' — '+x.tr).join('\n'));toast(T('Matn nusxalandi'))}catch(e){}}
 /* nutq hodisalari: suhbat rejimi faol boʻlsa Daftarga emas, shu yerga */

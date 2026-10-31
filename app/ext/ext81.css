@@ -6,7 +6,7 @@
 #cv81 .cva{background:color-mix(in srgb,var(--lapis) 8%,var(--bg))}
 #cv81 .cvbar{width:100%;display:flex;justify-content:center}
 #cv81 .cvl{min-height:40px;padding:6px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-weight:600;font-size:15px}
-#cv81 .cvt{margin:8px 0;font-size:clamp(22px,6.4vw,34px);line-height:1.25;font-weight:600;color:var(--ink);overflow:auto;max-height:40%;width:100%}
+#cv81 .cvt{margin:8px 0;font-size:clamp(28px,8.4vw,46px);line-height:1.2;font-weight:650;letter-spacing:-.01em;color:var(--ink);overflow:auto;max-height:40%;width:100%}
 #cv81 .cvs{margin:0 0 8px;font-size:15px;color:var(--muted);max-height:20%;overflow:auto;width:100%}
 #cv81 .cvm{display:flex;align-items:center;gap:10px;min-height:64px;padding:10px 26px 10px 12px;border-radius:999px;color:#fff;font-size:16px;font-weight:600;
   background:radial-gradient(120% 120% at 30% 25%,var(--firuza) 0%,var(--lapis) 60%,var(--lapis-deep) 100%)}
