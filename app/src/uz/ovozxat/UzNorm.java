@@ -222,6 +222,7 @@ final class UzNorm {
             m.appendReplacement(b, Matcher.quoteReplacement(r));
         }
         m.appendTail(b); t = b.toString();
+        t = times(t);
         // 14:30 → ўн тўрт ўттиз
         m = Pattern.compile("(?<![\\d:])([01]?\\d|2[0-3]):([0-5]\\d)(?![\\d:])").matcher(t); b = new StringBuffer();
         while (m.find()) { int mm = Integer.parseInt(m.group(2)); m.appendReplacement(b, Matcher.quoteReplacement(" " + num(Integer.parseInt(m.group(1))) + (mm == 0 ? " нол нол" : (mm < 10 ? " нол " : " ") + num(mm)) + " ")); }
@@ -254,6 +255,16 @@ final class UzNorm {
         "(?:-(?=\\p{L})([\\p{L}ʻ']+))?(?:\\s*(%|‰))?");
 
     private static final Pattern PHONE = Pattern.compile("(\\+?\\d{3})[ -](\\d{2})[ -](\\d{3})[ -](\\d{2})[ -](\\d{2})(?!\\d)|(\\(?\\d{2}\\)?)[ -](\\d{3})[ -](\\d{2})[ -](\\d{2})(?!\\d)");
+    private static final Pattern TIME = Pattern.compile("(?<![\\d:.,])([01]?\\d|2[0-3]):([0-5]\\d)\\s*[–—-]\\s*([01]?\\d|2[0-3]):([0-5]\\d)(?![\\d:])(?:\\s*(?:gacha|гача)(?![\\p{L}]))?");
+    private static String hm(String h, String m) { String r = numStr(String.valueOf(Integer.parseInt(h))); int mi = Integer.parseInt(m);
+        if (mi == 0) return r; return r + " " + (mi < 10 ? "нол " : "") + numStr(String.valueOf(mi)); }
+    /** Vaqt oraligʻi: 10:00–18:00 → «ўндан ўн саккизгача», 9:30–13:00 → «тўққиз ўттиздан ўн учгача» (yakka vaqt — dates() da) */
+    private static String times(String t) {
+        Matcher m = TIME.matcher(t); StringBuffer b = new StringBuffer();
+        while (m.find()) { String r = hm(m.group(1), m.group(2)) + "дан " + hm(m.group(3), m.group(4)) + "гача";
+            m.appendReplacement(b, Matcher.quoteReplacement(" " + r + " ")); }
+        m.appendTail(b); return b.toString();
+    }
     private static String numbers(String t) {
         // telefon raqamlari: guruhma-guruh
         Matcher ph = PHONE.matcher(t); StringBuffer pb = new StringBuffer();

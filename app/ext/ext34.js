@@ -48,7 +48,10 @@ const pctOf=id=>{const p=ST.prog[id];return p&&p.pct?Math.round(p.pct*100):0};
 const hue=s=>{let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h%360};
 const T=s=>{try{return t18(s)}catch(e){return s}};
 
-function addBooks(arr){let n=0;(arr||[]).forEach(m=>{if(!m||!m.id)return;const o=BOOKS[m.id];if(!o)n++;BOOKS[m.id]=Object.assign({added:Date.now()},o||{},m)});saveBooks();return n}
+/* N12: papka skanerida (koʻp fayl birdan) yangi yozuvning «qoʻshilgan sanasi» = fayl sanasi — aks holda har skaner eski fayllarni
+   roʻyxat boshiga chiqarib, foydalanuvchi hozir qoʻshgan kitob pastga tushib ketardi. Bitta-ikkita qoʻshilsa — hozirgi vaqt. */
+function addBooks(arr){let n=0;const now=Date.now(),bulk=(arr||[]).length>3;(arr||[]).forEach(m=>{if(!m||!m.id)return;const o=BOOKS[m.id];if(!o)n++;
+  const add=bulk&&!o&&m.mod>0&&m.mod<now?m.mod:now;BOOKS[m.id]=Object.assign({added:add},o||{},m)});saveBooks();return n}
 
 /* ---------- kichik oynalar ---------- */
 function inSheet(ttl,val,ph,multi,okLabel){return new Promise(res=>{let sh=$('lbIn');if(!sh){sh=document.createElement('div');sh.id='lbIn';sh.className='pksh';document.body.appendChild(sh)}
@@ -679,5 +682,5 @@ for(const k in TR)I18.map.set(k,TR[k]);
 try{I18PRE.ru.push([/^(\d+) ta kitob$/,'$1 книг'],[/^Oʻqish tili: (.+)$/,'Язык чтения: $1']);I18PRE.en.push([/^(\d+) ta kitob$/,'$1 books'],[/^Oʻqish tili: (.+)$/,'Reading language: $1'])}catch(e){}
 function removeBook(id){const b=BOOKS[id];if(!b)return;if(/^file:/.test(b.uri))nat('libDeleteLocal',b.uri);delete BOOKS[id];ST.recent=ST.recent.filter(x=>x!==id);delete ST.fav[id];saveST();saveBooks();try{ktRender()}catch(e){}}
 function opdsOpen(u,t){try{ensureKt();SET.tab='net';saveSet&&saveSet()}catch(e){}netStack.push({u,t:t||u});ktRender()}
-window.__o34={addMenu,textBook,au,rdPlay:play,rdPause:pause,nextUnit,prevUnit,findSheet,removeBook,opdsOpen,applyRd,saveSet,rdBar,showPdfMode,zoom,closeRd,audioBook,inSheet,pdfOpen,gotoPage,cv:()=>({cvBusy,n:cvQ.length}),R,BOOKS:()=>BOOKS,addBooks,openBook,splitSent,wrapSents,render,ktOpen,NOTES:()=>NOTES,SET,pageText,ptClear:()=>ptCache.clear()};
+window.__o34={addBooks,books:()=>BOOKS,addMenu,textBook,au,rdPlay:play,rdPause:pause,nextUnit,prevUnit,findSheet,removeBook,opdsOpen,applyRd,saveSet,rdBar,showPdfMode,zoom,closeRd,audioBook,inSheet,pdfOpen,gotoPage,cv:()=>({cvBusy,n:cvQ.length}),R,BOOKS:()=>BOOKS,addBooks,openBook,splitSent,wrapSents,render,ktOpen,NOTES:()=>NOTES,SET,pageText,ptClear:()=>ptCache.clear()};
 })();
