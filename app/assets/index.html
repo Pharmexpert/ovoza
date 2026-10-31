@@ -2022,6 +2022,45 @@ body>footer #mic.listening{box-shadow:0 0 0 calc(6px + var(--lv,0) * 22px) color
 #pf .sec84{margin:22px 20px 8px;font-size:13px;font-weight:650;color:var(--muted);letter-spacing:.02em}
 #hubTiles .tile.hid84t{display:none!important}
 
+/* ext85 · yagona dizayn tili */
+.dup85{display:none!important}
+/* Daftar: matn oynasi asboblari va sarlavha — bir rang */
+body.ds85 #srcPane .ph .tools .ib svg,body.ds85 #dstPane .ph .tools .ib svg,body.ds85>header .ib svg{color:var(--ink);stroke:currentColor;opacity:.78}
+body.ds85 #srcPane .ph .tools #clear:active svg{color:var(--rec);opacity:1}
+body.ds85>header #mainNtc{display:none!important}
+body.ds85 #srcPane .fix85 svg{width:20px;height:20px}
+/* Daftar pastki qatori: Saqlash · mikrofon · Avto tinish — teng va simmetrik */
+body.ds85>footer{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;justify-items:center;gap:8px}
+body.ds85>footer #save{grid-column:1}body.ds85>footer #mic{grid-column:2}body.ds85>footer #punct{grid-column:3}
+body.ds85>footer .fb svg{color:var(--lapis,var(--accent))}
+/* Kutubxona sarlavhasi: bir rangli ikonkalar */
+#kt .top .ib svg{color:var(--ink);stroke:currentColor;opacity:.8}
+#ktWnb svg{width:22px;height:22px}
+body.ds85>header .ib svg,body.ds85>header .ib svg *{stroke:var(--ink)!important;color:var(--ink)!important}
+body.ds85>footer .fb svg,body.ds85>footer .fb svg *{stroke:var(--lapis,var(--accent))!important;color:var(--lapis,var(--accent))!important}
+body.ds85>footer .fb span{color:var(--ink)}
+body.ds85>footer #punct.on span{color:var(--lapis,var(--accent));font-weight:600}
+
+/* ext86 · Jonli subtitr: yuqori kontrast, katta shrift */
+#cap86.cap86{display:none;position:fixed;inset:0;z-index:61;background:#0B1530;color:#fff;flex-direction:column}
+#cap86.cap86.on{display:flex}
+#cap86 .c86top{display:flex;align-items:center;gap:10px;padding:12px 14px;padding-top:calc(12px + env(safe-area-inset-top))}
+#cap86 .c86top b{flex:1;font-size:17px;font-weight:650}
+#cap86 .c86top .ib{color:#fff}
+#cap86 .c86l{min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.3);color:#fff;font-weight:600}
+#cap86 .c86txt{flex:1;overflow:auto;padding:8px 20px 20px;line-height:1.25;font-weight:650;letter-spacing:-.005em}
+#cap86 .c86txt p{margin:0 0 .35em}
+#cap86 .c86txt p:not(:last-child){opacity:.55}
+#cap86 .c86txt p.live86{color:#7FE6E1;font-size:1em;background:none;padding:0;border-radius:0}
+#cap86 .c86txt p.ph{opacity:.5;font-weight:500;font-size:.6em}
+#cap86 .c86bar{display:flex;align-items:center;justify-content:center;gap:12px;padding:12px 14px calc(14px + env(safe-area-inset-bottom));border-top:1px solid rgba(255,255,255,.12)}
+#cap86 .c86b{min-width:52px;min-height:52px;border-radius:16px;border:1px solid rgba(255,255,255,.25);color:#fff;font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 12px}
+#cap86 .c86b svg{width:20px;height:20px;stroke:#fff}
+#cap86 .c86go{min-height:60px;padding:0 22px 0 14px;border-radius:999px;display:flex;align-items:center;gap:10px;color:#fff;font-weight:650;font-size:16px;
+  background:radial-gradient(120% 120% at 30% 25%,#0FA3A3 0%,#1F3FA8 60%,#13286F 100%)}
+#cap86 .c86go svg{width:26px;height:26px;stroke:#fff}
+#cap86 .c86go.rec{background:#E5484D}
+
 </style>
 </head>
 <body>
@@ -10071,18 +10110,19 @@ function startDict(){safe(()=>vib(18));try{navTo('main')}catch(e){try{scr('hub',
 function render(){const H=document.getElementById('hub');if(!H)return;const sc=H.querySelector('.scroll');if(!sc)return;
   let h=document.getElementById('hero80');
   if(!h){h=document.createElement('div');h.id='hero80';sc.insertBefore(h,sc.firstChild)}
-  const n=nameOf(),g=T(greet())+(n?', '+n:'');
-  const key=g+'|'+dateStr()+'|'+(typeof uiLang!=='undefined'?uiLang:'')+'|'+(window.__o78&&__o78.isCyr&&__o78.isCyr()?'c':'l');if(h.dataset.k===key)return;h.dataset.k=key;
+  const n=nameOf(),g=T(greet())+(n?', '+n:'');const lrn=!(window.__o84&&__o84.learner)||safe(()=>__o84.learner())!==false;
+  const key=g+'|'+dateStr()+'|'+(typeof uiLang!=='undefined'?uiLang:'')+'|'+(window.__o78&&__o78.isCyr&&__o78.isCyr()?'c':'l')+'|'+lrn;if(h.dataset.k===key)return;h.dataset.k=key;
   h.innerHTML='<p class="h80g">'+esc(g)+'</p><p class="h80d">'+esc(T(dateStr()))+'</p>'+
    '<button type="button" id="orb80" aria-label="'+esc(T('Ovozli yozishni boshlash'))+'">'+girih()+'<span class="o80">'+micSvg()+'</span></button>'+
    '<p class="h80c">'+esc(T('Gapiring — yozib beraman'))+'</p>'+
    '<div class="h80q"><button type="button" class="q80" id="q80read">'+svg('speaker')+'<span>'+esc(T('Matnni oʻqib ber'))+'</span></button>'+
    '<button type="button" class="q80" id="q80conv">'+svg('lang')+'<span>'+esc(T('Suhbat tarjimoni'))+'</span></button>'+
-   '<button type="button" class="q80" id="q80learn">'+svg('target')+'<span>'+esc(T('Soʻz oʻrganish'))+'</span></button></div>';
+   (lrn?'<button type="button" class="q80" id="q80learn">'+svg('target')+'<span>'+esc(T('Soʻz oʻrganish'))+'</span></button>':'<button type="button" class="q80" id="q80cap">'+svg('eye')+'<span>'+esc(T('Jonli subtitr'))+'</span></button>')+'</div>';
   document.getElementById('orb80').onclick=startDict;
   document.getElementById('q80read').onclick=()=>{safe(()=>vib(10));try{navTo('kt')}catch(e){}setTimeout(()=>safe(()=>window.__o76.readSheet()),300)};
   document.getElementById('q80conv').onclick=()=>{safe(()=>window.__o81.open())};
-  document.getElementById('q80learn').onclick=()=>{safe(()=>vib(10));try{studyRender();scr('study')}catch(e){}};
+  const qc=document.getElementById('q80cap');if(qc)qc.onclick=()=>safe(()=>window.__o86.open());
+  const ql=document.getElementById('q80learn');if(ql)ql.onclick=()=>{safe(()=>vib(10));try{studyRender();scr('study')}catch(e){}};
   safe(()=>i18Tree(h))}
 /* pastki menyu: Daftar — koʻtarilgan mikrofon */
 function fab(){const b=document.querySelector('#tabbar button[data-t=main]');if(b&&!b.classList.contains('fab80'))b.classList.add('fab80')}
@@ -10418,6 +10458,76 @@ function tileTag(){const t=document.getElementById('hubTiles');if(!t)return;let 
     const hide=DUP.includes(nm)||(!L&&LRN.includes(nm));b.classList.toggle('hid84t',hide)})}
 try{const _hr=hubRender;hubRender=function(){const r=_hr.apply(this,arguments);safe(tileTag);return r}}catch(e){}
 window.__o84={tileTag,learner,uses,mark,streak:()=>streak(),longest,plan:()=>todayPlan(),A,pfTidy,hubTidy};
+})();
+
+/* ext85.js */
+/* 10.7 · ext85: yagona dizayn tili (31.10.2026, Akmal: «dizayn va qulaylikni tubdan qayta koʻrib chiq»).
+   1) Daftar: «Xatoni belgilash» pastki qatordan matn oynasi asboblariga koʻchdi (bayroqcha) — mikrofon qatori toza: Saqlash · 🎙 · Avto tinish.
+      Sarlavhadagi qoʻngʻiroqcha olib tashlandi (bildirishnomalar Bosh menyuda). Asboblar bir rangda (kamalak ranglar oʻrniga).
+   2) Kutubxona boʻsh holati: ikkita rasm va ikki marta takrorlangan «qoʻshish» tugmasi oʻrniga — bitta rasm, bitta asosiy tugma.
+      Sarlavhadagi 📒 emoji — chiziqli ikonka.
+   3) Barcha ekranlarda: ikonka ranglari lojuvard/oddiy matn rangida; xavfli amal (oʻchirish) bosilganda qizil. */
+(function(){
+const safe=f=>{try{return f()}catch(e){}};
+const T=s=>{try{return t18(s)}catch(e){return s}};
+function daftar(){const fx=document.getElementById('sttFix'),tools=document.querySelector('#srcPane .ph .tools');
+  if(fx&&tools&&fx.parentElement!==tools){fx.classList.remove('fb');fx.classList.add('ib','fix85');
+    const lab=fx.querySelector('span');if(lab)lab.classList.add('sr79');if(!fx.querySelector('svg'))fx.insertAdjacentHTML('afterbegin',svg('flag'));
+    fx.setAttribute('aria-label',T('Xatoni belgilash'));const cl=document.getElementById('clear');if(cl)cl.before(fx);else tools.appendChild(fx)}
+  document.body.classList.add('ds85')}
+function kutub(){const w=document.getElementById('ktWnb');if(w&&!w.dataset.d85){w.dataset.d85='1';w.textContent='';w.innerHTML=svg('book')}
+  const add=document.getElementById('e51Add'),body=document.getElementById('ktBody');
+  if(add&&body&&[...body.querySelectorAll('.tb.pri')].some(b=>b!==add)){add.classList.add('dup85');let p=add.parentElement;for(let i=0;i<3&&p;i++,p=p.parentElement){const big=p.querySelector(':scope>.big');if(big){big.classList.add('dup85');break}}}}
+let q=0;try{new MutationObserver(()=>{clearTimeout(q);q=setTimeout(()=>{safe(daftar);safe(kutub)},80)}).observe(document.body,{childList:true,subtree:true})}catch(e){}
+setTimeout(()=>{safe(daftar);safe(kutub)},400);
+window.__o85={daftar,kutub};
+})();
+
+/* ext86.js */
+/* 10.7 · ext86: «Jonli subtitr» (31.10.2026) — atrofdagi nutq ekranda katta harflar bilan uzluksiz chiqadi.
+   Eshitishi zaif foydalanuvchilar, maʼruza va yigʻilishlar uchun. Yuqori kontrast (qora fon, oq matn), shrift oʻlchami A−/A+,
+   til: oʻzbek/rus/ingliz. Tanish toʻxtasa — oʻzi qayta boshlanadi. «Saqlash» — butun matn Qaydlarga. Daftar matniga tegilmaydi.
+   Kirish: Bosh menyu tezkor tugmasi (til oʻrganmaydiganlarda) va «Barcha boʻlimlar» plitkasi. */
+(function(){
+const safe=f=>{try{return f()}catch(e){}};
+const T=s=>{try{return t18(s)}catch(e){return s}};
+const TR={'Jonli subtitr':['Живые субтитры','Live captions'],'Gapirilgan soʻzlar shu yerda katta harflar bilan chiqadi':['Сказанное появится здесь крупным шрифтом','Speech appears here in large letters'],
+ 'Tinglanmoqda':['Слушаю','Listening'],'Toʻxtatildi':['Остановлено','Stopped'],'Davom ettirish':['Продолжить','Resume'],'Toʻxtatish':['Стоп','Stop'],'Saqlash':['Сохранить','Save'],
+ 'Subtitr Qaydlarga saqlandi':['Субтитры сохранены в Заметки','Captions saved to Notes'],'Atrofdagi nutq — katta harflarda':['Речь вокруг — крупным шрифтом','Speech around you — in large letters']};
+try{for(const k in TR)if(!I18.map.has(k))I18.map.set(k,TR[k])}catch(e){}
+const LN={uz:'Oʻzbekcha',ru:'Русский',en:'English'};
+const C={on:false,want:false,lang:LS.get('cap86L','uz'),fs:LS.get('cap86F',40),lines:[],live:'',t0:0};
+const el=id=>document.getElementById(id);
+function ensure(){if(el('cap86'))return;const s=document.createElement('section');s.id='cap86';s.className='screen cap86';s.setAttribute('aria-label',T('Jonli subtitr'));
+  s.innerHTML='<div class="c86top"><button type="button" class="ib" id="c86x" aria-label="'+esc(T('Yopish'))+'">✕</button><b>'+esc(T('Jonli subtitr'))+'</b><button type="button" class="c86l noi18n" id="c86lang"></button></div>'+
+   '<div class="c86txt" id="c86t" aria-live="polite"></div>'+
+   '<div class="c86bar"><button type="button" class="c86b" id="c86m" aria-label="A−">A−</button><button type="button" class="c86go" id="c86go"></button><button type="button" class="c86b" id="c86p" aria-label="A+">A+</button><button type="button" class="c86b" id="c86s">'+svg('bookmarkPlus')+'<span>'+esc(T('Saqlash'))+'</span></button></div>';
+  document.body.appendChild(s);
+  el('c86x').onclick=close;el('c86go').onclick=()=>C.want?stop():start();
+  el('c86m').onclick=()=>{C.fs=Math.max(24,C.fs-6);LS.set('cap86F',C.fs);paint()};el('c86p').onclick=()=>{C.fs=Math.min(72,C.fs+6);LS.set('cap86F',C.fs);paint()};
+  el('c86lang').onclick=()=>pickSheet(T('Til'),Object.keys(LN).map(k=>[k,LN[k]]),C.lang,k=>{const was=C.want;if(was)stop();C.lang=k;LS.set('cap86L',k);paint();if(was)setTimeout(start,300)});
+  el('c86s').onclick=saveNote}
+function paint(){const s=el('cap86');if(!s)return;const t=el('c86t');t.style.fontSize=C.fs+'px';
+  const body=C.lines.slice(-30).map(x=>'<p>'+esc(x)+'</p>').join('')+(C.live?'<p class="live86">'+esc(C.live)+'</p>':'');
+  t.innerHTML=body||'<p class="ph">'+esc(T('Gapirilgan soʻzlar shu yerda katta harflar bilan chiqadi'))+'</p>';t.scrollTop=t.scrollHeight;
+  el('c86lang').textContent=LN[C.lang]+' ▾';const g=el('c86go');g.classList.toggle('rec',C.want);g.innerHTML=svg(C.want?'stop':'mic')+'<span>'+esc(T(C.want?'Toʻxtatish':'Davom ettirish'))+'</span>'}
+function open(){ensure();scr('cap86');paint();safe(()=>vib(12));start()}
+function close(){stop();scr('cap86',false)}
+function start(){const onl=N.isOnline&&N.isOnline();if(!onl&&N.hasModel&&!N.hasModel(C.lang)){toast(T('Internetsiz tanish uchun nutq modeli kerak'));return}
+  try{N.stopSpeak()}catch(e){}C.want=true;C.on=true;C.t0=Date.now();paint();try{N.start(C.lang,!onl)}catch(e){C.want=false;C.on=false;paint()}}
+function stop(){if(!C.want)return;C.want=false;C.on=false;C.mute=Date.now()+1500;try{N.stop()}catch(e){}if(C.live){C.lines.push(C.live);C.live=''}paint()}
+function saveNote(){const all=C.lines.concat(C.live?[C.live]:[]);if(!all.length){toast(T('Hali hech narsa aytilmadi'));return}
+  const Q=window.__o37;if(Q&&Q.edit){close();setTimeout(()=>{try{Q.edit(null,{title:'💬 '+T('Jonli subtitr')+' · '+new Date().toLocaleString(),html:all.map(x=>'<p>'+esc(x)+'</p>').join('')});Q.dirty&&Q.dirty();toast(T('Subtitr Qaydlarga saqlandi'))}catch(e){}},150)}}
+setTimeout(()=>{const A=window.App;if(!A)return;const oP=A.onPartial,oR=A.onResult,oS=A.onState;
+  A.onPartial=function(j){if(C.on){C.live=parse(j,'partial');paint();return}if(!C.want&&C.mute>Date.now())return;return oP&&oP.apply(this,arguments)};
+  A.onResult=function(j){if(C.on){const t=parse(j,'text').trim();if(t){C.lines.push(t);C.live='';paint()}return}if(!C.want&&C.mute>Date.now())return;return oR&&oR.apply(this,arguments)};
+  A.onState=function(s,msg){const S=el('cap86');if(S&&S.classList.contains('on')&&(C.on||C.want||C.mute>Date.now())){
+      if(s==='denied'){C.want=false;C.on=false;toast(T('Mikrofonga ruxsat berilmadi'))}
+      else if(s==='error'&&C.want){setTimeout(()=>{if(C.want)safe(()=>N.start(C.lang,!(N.isOnline&&N.isOnline())))},700)}
+      else if(s==='idle'&&C.want){setTimeout(()=>{if(C.want)safe(()=>N.start(C.lang,!(N.isOnline&&N.isOnline())))},250)}  /* uzluksiz: tanish toʻxtasa qayta boshlanadi */
+      paint();return}
+    return oS&&oS.apply(this,arguments)}},900);
+window.__o86={open,close,start,stop,state:()=>C};
 })();
 
 
