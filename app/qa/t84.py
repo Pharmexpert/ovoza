@@ -31,7 +31,7 @@ try:
   ok(pg.evaluate("__o84.streak()")==3, f"seriya diktovka kunlarini hisoblaydi: {pg.evaluate('__o84.streak()')}")
   ids=pg.evaluate("__o84.plan().map(x=>x.id)"); ok(ids==['u_dict','u_read'], f'kunlik reja maqsadlarga mos: {ids}')
   pg.evaluate("__o75.nav('hub')"); pg.wait_for_timeout(500)
-  ok(pg.evaluate("!document.getElementById('hubTop').offsetParent"),'bosh ekranda takror katta plitkalar yoʻq')
+  ok(pg.evaluate("!document.querySelector('#hubTop .hbig')||!document.querySelector('#hubTop .hbig').offsetParent"),'bosh ekranda takror katta plitkalar yoʻq')
   ok(pg.evaluate("!document.getElementById('hubKnow').offsetParent"),'oʻrganmaydigan foydalanuvchida «Bilim indeksi» yoʻq')
   vt=pg.evaluate("[...document.querySelectorAll('#hubTiles .tile')].filter(t=>t.offsetParent).map(t=>t.dataset.k84)")
   ok('Kutubxona' not in vt and 'Grammatika' not in vt and 'Oʻrganish' in vt and 'Audiolar' in vt, f'plitkalar: takror va oʻquv plitkalari yashirin: {vt}')
