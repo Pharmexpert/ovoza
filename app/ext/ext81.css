@@ -1,0 +1,19 @@
+/* ext81 · Jonli suhbat tarjimoni: ikki yarim ekran, yuqorisi 180° burilgan (stol ustida yuzma-yuz) */
+#cv81.cv81{display:none;position:fixed;inset:0;z-index:60;background:var(--bg);flex-direction:column}
+#cv81.cv81.on{display:flex}
+#cv81 .cvh{flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:18px 20px calc(18px + env(safe-area-inset-bottom));min-height:0;text-align:center}
+#cv81 .cvb{transform:rotate(180deg);background:color-mix(in srgb,var(--firuza) 10%,var(--bg))}
+#cv81 .cva{background:color-mix(in srgb,var(--lapis) 8%,var(--bg))}
+#cv81 .cvbar{width:100%;display:flex;justify-content:center}
+#cv81 .cvl{min-height:40px;padding:6px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-weight:600;font-size:15px}
+#cv81 .cvt{margin:8px 0;font-size:clamp(22px,6.4vw,34px);line-height:1.25;font-weight:600;color:var(--ink);overflow:auto;max-height:40%;width:100%}
+#cv81 .cvs{margin:0 0 8px;font-size:15px;color:var(--muted);max-height:20%;overflow:auto;width:100%}
+#cv81 .cvm{display:flex;align-items:center;gap:10px;min-height:64px;padding:10px 26px 10px 12px;border-radius:999px;color:#fff;font-size:16px;font-weight:600;
+  background:radial-gradient(120% 120% at 30% 25%,var(--firuza) 0%,var(--lapis) 60%,var(--lapis-deep) 100%)}
+#cv81 .cvm .cvmi{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.18)}
+#cv81 .cvm .cvmi svg{width:24px;height:24px;stroke:#fff}
+#cv81 .cvm.rec{background:var(--rec)}
+#cv81 .cvm:disabled{opacity:.45}
+@media (prefers-reduced-motion:no-preference){#cv81 .cvm.rec .cvmi{animation:cv81p 1.2s ease-in-out infinite}}
+@keyframes cv81p{50%{box-shadow:0 0 0 10px rgba(255,255,255,.18)}}
+#cv81 .cvmid{flex:none;display:flex;justify-content:center;gap:18px;padding:6px;border-block:1px solid var(--line);background:var(--surface)}

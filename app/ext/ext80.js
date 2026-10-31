@@ -31,9 +31,11 @@ function render(){const H=document.getElementById('hub');if(!H)return;const sc=H
    '<button type="button" id="orb80" aria-label="'+esc(T('Ovozli yozishni boshlash'))+'">'+girih()+'<span class="o80">'+micSvg()+'</span></button>'+
    '<p class="h80c">'+esc(T('Gapiring — yozib beraman'))+'</p>'+
    '<div class="h80q"><button type="button" class="q80" id="q80read">'+svg('speaker')+'<span>'+esc(T('Matnni oʻqib ber'))+'</span></button>'+
+   '<button type="button" class="q80" id="q80conv">'+svg('lang')+'<span>'+esc(T('Suhbat tarjimoni'))+'</span></button>'+
    '<button type="button" class="q80" id="q80learn">'+svg('target')+'<span>'+esc(T('Soʻz oʻrganish'))+'</span></button></div>';
   document.getElementById('orb80').onclick=startDict;
   document.getElementById('q80read').onclick=()=>{safe(()=>vib(10));try{navTo('kt')}catch(e){}setTimeout(()=>safe(()=>window.__o76.readSheet()),300)};
+  document.getElementById('q80conv').onclick=()=>{safe(()=>window.__o81.open())};
   document.getElementById('q80learn').onclick=()=>{safe(()=>vib(10));try{studyRender();scr('study')}catch(e){}};
   safe(()=>i18Tree(h))}
 /* pastki menyu: Daftar — koʻtarilgan mikrofon */

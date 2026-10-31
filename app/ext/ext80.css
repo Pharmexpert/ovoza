@@ -28,9 +28,9 @@
   50%{box-shadow:0 14px 34px -12px color-mix(in srgb,var(--lapis) 70%,transparent),0 0 0 14px color-mix(in srgb,var(--firuza) 14%,transparent)}}
 #hero80 .h80c{margin:6px 0 0;font-size:17px;font-weight:600;color:var(--ink)}
 #hero80 .h80q{display:flex;gap:10px;margin-top:16px;width:100%;max-width:420px}
-#hero80 .q80{flex:1 1 0;min-height:52px;display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 12px;border-radius:16px;
-  background:var(--surface);border:1px solid var(--line);font-size:15px;font-weight:550;color:var(--ink)}
-#hero80 .q80 svg{width:20px;height:20px;flex:none;stroke:var(--lapis)}
+#hero80 .q80{flex:1 1 0;min-width:0;min-height:72px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px 6px;border-radius:16px;
+  background:var(--surface);border:1px solid var(--line);font-size:13.5px;line-height:1.2;font-weight:550;color:var(--ink);text-align:center}
+#hero80 .q80 svg{width:22px;height:22px;flex:none;stroke:var(--lapis)}
 #hero80 .q80:active{background:var(--accent-soft)}
 
 /* Pastki menyu: Daftar — koʻtarilgan yumaloq mikrofon (ikonka doirasi kattalashadi, yozuv ostida qoladi) */
