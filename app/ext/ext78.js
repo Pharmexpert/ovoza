@@ -8,17 +8,23 @@ let uzCyr=!!LS.get('uiCyr',false);
 const AP1=/[ʻ‘`']/,AP=/[ʻʼ‘’`']/;
 const M={a:'а',b:'б',d:'д',f:'ф',g:'г',h:'ҳ',i:'и',j:'ж',k:'к',l:'л',m:'м',n:'н',o:'о',p:'п',q:'қ',r:'р',s:'с',t:'т',u:'у',v:'в',x:'х',y:'й',z:'з',c:'с',w:'в'};
 const VOW=/[aeiouаеиоуўэёюяoʻ]/i;
+const ABBR=new Set(['EPUB','DOCX','HTML','IELTS','CEFR','TOEFL','JSON','HTTP','HTTPS','MOBI','DJVU','UTMOS','ONNX','VOSK','NLLB','UNESCO','UNICEF','ISBN','OPDS']);
+/* inglizcha soʻz belgilari: undosh+y+undosh, ph/ee/ck/ght, -tion */
+const ENPAT=/[bdfghjklmnpqrstvxz]y(?:[bdfghjklmnpqrstvxz]|$)|ph|ee|ck|tion$|ght/i;  /* th/oo/ou — oʻzbekchada ham bor (sath, inshoot, noutbuk) */
+const ENFN=/(^|\s)(and|the|of|with|for|from|your|this|that)(\s|$)/i;
 const BRAND=new Set(['google','play','drive','telegram','youtube','android','gemini','claude','vosk','whatsapp','instagram','facebook','gmail','chrome','windows','iphone','ios','english','premium','ielts','cefr','toefl','oxford','cambridge']);
 let ENX=null;
+const UZF=new Set(['professional','oyoq','toʻy','boy','tayyor','ishlaydi']);
 function enSet(){if(ENX)return ENX;ENX=new Set();try{baseLoad();(base||[]).forEach(e=>{const w=String(e&&e.en||'').toLowerCase();if(/^[a-z]+$/.test(w))ENX.add(w)})}catch(e){}
   /* oʻzbekcha UI soʻzlari bilan ustma-ust tushganlar (men, bor, top…) oʻgiriladi */
   try{const uz=new Set(['ham','men','bor','top','son','tom','tun','kun','bet','sut','dam','yer','bob','jon','ot','ol','oy','bu','u','yo','tor','bo','pul','tog','soy','kim','nima','sen','biz','siz','bil','bol','qol','tan','ter','tik','tish','yol','ana','mana','pan','dan','pas','bas','sir','mol','non','nur','bel','gul','tol']);for(const k in I18D)String(k).toLowerCase().split(/[^a-zʻʼ]+/).forEach(w=>w&&uz.add(w));uz.forEach(w=>ENX.delete(w))}catch(e){}
   return ENX}
 function word(w){
-  if(w.length>1&&w===w.toUpperCase())return w;            /* PDF, PRO, TXT */
+  if(w.length>1&&w===w.toUpperCase()){                      /* PDF, PRO, TXT — qoladi; AVTO, SERTIFIKAT — oʻgiriladi */
+    if(w.length<4||ABBR.has(w)||(w.match(/[AEIOU]/g)||[]).length<2)return w;return word(w.toLowerCase()).toUpperCase()}
   if(/[a-z][A-Z]/.test(w))return w;                         /* YouTube, iPhone */
   const lw=w.toLowerCase().replace(/[ʼ’'`‘ʻ]/g,'');
-  if(/c(?!h)|w/i.test(w)||BRAND.has(lw)||enSet().has(lw))return w;
+  if(/c(?!h)|w/i.test(w)||BRAND.has(lw)||ENPAT.test(lw)&&!UZF.has(lw)||enSet().has(lw)&&!UZF.has(lw))return w;
   let o='',i=0;const L=w.toLowerCase();
   while(i<w.length){const c=L[i],n=L[i+1]||'',src=w[i];let r='',k=1;
     if((c==='o'||c==='g')&&AP1.test(n)){r=c==='o'?'ў':'ғ';k=2}
@@ -34,7 +40,10 @@ function word(w){
     o+=src!==c&&src.toLowerCase()===c?r.toUpperCase():r;i+=k}
   return o}
 function cyr(s){if(!s||!/[A-Za-z]/.test(s))return s;
-  return s.replace(/[A-Za-z][A-Za-zʻʼ‘’`']*/g,(m,off)=>{const a=s[off-1]||'',z=s[off+m.length]||'';if(/\d/.test(z)||/\d/.test(a)||/[.@\/:_-]/.test(a)&&/\S/.test(s[off-2]||'')||/^[.@\/_]\w/.test(s.slice(off+m.length,off+m.length+2))||/^:\/\//.test(s.slice(off+m.length)))return m;let tail='';while(m.length>1&&AP.test(m[m.length-1])&&!/[og]/i.test(m[m.length-2])){tail=m[m.length-1]+tail;m=m.slice(0,-1)}return word(m)+tail})}
+  /* « · », « — » bilan ajratilgan boʻlaklar: inglizcha boʻlak (and/the/of…) oʻgirilmaydi */
+  if(/\s[·—|]\s/.test(s))return s.split(/(\s[·—|]\s)/).map((p,i)=>i%2?p:cyr1(p)).join('');return cyr1(s)}
+function cyr1(s){if(!s||!/[A-Za-z]/.test(s))return s;if(ENFN.test(s)&&!/[ʻʼ]/.test(s))return s;
+  return s.replace(/[A-Za-z][A-Za-zʻʼ‘’`']*/g,(m,off)=>{const a=s[off-1]||'',z=s[off+m.length]||'';if(/\d/.test(z)||/\d/.test(a)||/[.@\/:_]/.test(a)&&/\S/.test(s[off-2]||'')||/^[.@\/_]\w/.test(s.slice(off+m.length,off+m.length+2))||/^:\/\//.test(s.slice(off+m.length)))return m;let tail='';while(m.length>1&&AP.test(m[m.length-1])&&!/[og]/i.test(m[m.length-2])){tail=m[m.length-1]+tail;m=m.slice(0,-1)}return word(m)+tail})}
 /* t18 ustiga: oʻzbek UI + kirill rejimi → transliteratsiya */
 const _t18=t18;
 t18=function(s){if(uzCyr&&uiLang==='uz')return cyr(s);return _t18(s)};

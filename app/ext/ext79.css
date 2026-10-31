@@ -12,5 +12,5 @@
 #srcLbl{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* N5: kirill ↔ lotin tugmasi Daftar matn oynasining pastki oʻng burchagida */
 #srcPane{position:relative}
-.conv79{position:absolute;right:10px;bottom:10px;z-index:3;min-height:36px;padding:6px 12px;border-radius:18px;font-size:13px;background:var(--surface,#fff);border:1px solid var(--line,rgba(127,127,127,.3));box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.conv79{position:absolute;right:10px;bottom:10px;z-index:3;min-height:36px;padding:6px 12px;border-radius:999px;font-size:13px;color:var(--text,inherit);background:var(--surface,#fff);border:1px solid var(--line,rgba(127,127,127,.3));box-shadow:0 1px 3px rgba(0,0,0,.08)}
 .conv79[hidden]{display:none}
