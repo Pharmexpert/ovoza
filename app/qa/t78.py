@@ -26,6 +26,8 @@ try:
     hub0=pg.evaluate("document.getElementById('tabbar').innerText")
     w=pg.evaluate("__o78.cyr('Oʻzbekcha ovozli yozish · Maʼlumotlar · Yoʻl · A1 PDF · book · Google Play')")
     ok(w=='Ўзбекча овозли ёзиш · Маълумотлар · Йўл · A1 PDF · book · Google Play', f'transliteratsiya: {w}')
+    for src,want in [('AVTO','АВТО'),('SERTIFIKAT OLISH','СЕРТИФИКАТ ОЛИШ'),('Yashil-koʻk','Яшил-кўк'),('Professional','Профессионал'),('illness and symptoms · 19 soʻz','illness and symptoms · 19 сўз'),('PDF, EPUB','PDF, EPUB')]:
+        got=pg.evaluate("s=>__o78.cyr(s)",src); ok(got==want, f'kirill (telefon sinovi topilmasi): {src} → {got}')
     pg.evaluate("__o8.setUiLang('uzc')"); pg.wait_for_timeout(600)
     hubc=pg.evaluate("document.getElementById('tabbar').innerText")
     ok(hubc!=hub0 and pg.evaluate(f"{CYR}(document.getElementById('tabbar').innerText)")>5, f'pastki menyu kirillda: {hubc[:40]!r}')

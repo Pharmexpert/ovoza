@@ -26,6 +26,7 @@ const TR={'Ovoza sizga yoqdimi?':['Вам нравится Ovoza?','Do you like 
  'DjVu → PDF aylantirish':['Конвертация DjVu → PDF','DjVu → PDF conversion'],'Siz tanlagan fayl — aylantirib qaytariladi':['Выбранный файл — конвертируется и возвращается','The file you choose — converted and returned'],
  'Modellar, OCR tillari':['Модели, языки OCR','Models, OCR languages'],'ovoza.cloud, Hugging Face, GitHub, alphacephei.com':['ovoza.cloud, Hugging Face, GitHub, alphacephei.com','ovoza.cloud, Hugging Face, GitHub, alphacephei.com'],'Faqat yuklab olish soʻrovi':['Только запрос на скачивание','Only a download request'],
  'Matn kirillga oʻgirildi':['Текст переведён в кириллицу','Text converted to Cyrillic'],'Matn lotinga oʻgirildi':['Текст переведён в латиницу','Text converted to Latin'],'Matnni kirillga oʻgirish':['Перевести текст в кириллицу','Convert text to Cyrillic'],'Matnni lotinga oʻgirish':['Перевести текст в латиницу','Convert text to Latin'],'Lotinga oʻgirish hozircha mavjud emas':['Перевод в латиницу пока недоступен','Latin conversion is not available yet'],
+ 'Soʻz, ibora yoki gap':['Слово, фраза или предложение','Word, phrase or sentence'],
  'Hisob va Premium':['Аккаунт и Premium','Account and Premium'],'Hisob maʼlumotlari; 13 yoshgacha — shaxsiy maʼlumot yuborilmaydi':['Данные аккаунта; до 13 лет личные данные не отправляются','Account data; under 13 — no personal data is sent']};
 try{for(const k in TR)if(!I18.map.has(k))I18.map.set(k,TR[k])}catch(e){}
 /* ---------- D9 + M4 hisoblagich: toast orqali ---------- */
@@ -92,12 +93,15 @@ function convText(){const ta=$('text');if(!ta)return;const o=ta.value;if(!o.trim
   if(r===o)return;ta.value=r;ta.dispatchEvent(new Event('input'));vib(12);
   toast(scriptOf(r)==='c'?T('Matn kirillga oʻgirildi'):T('Matn lotinga oʻgirildi'),T('Qaytarish'),()=>{ta.value=o;ta.dispatchEvent(new Event('input'))});paintConv()}
 function paintConv(){const p=$('srcPane'),ta=$('text');if(!p||!ta)return;let b=$('conv79');
-  if(!b){b=document.createElement('button');b.id='conv79';b.type='button';b.className='tb sm conv79';b.onclick=convText;p.appendChild(b)}
+  if(!b){b=document.createElement('button');b.id='conv79';b.type='button';b.className='conv79 noi18n';b.onclick=convText;p.appendChild(b)}
   const uz=typeof cur==='undefined'||cur==='uz',has=/[A-Za-zЀ-ӿ]{3}/.test(ta.value);
-  b.hidden=!(uz&&has&&state==='idle');const toC=scriptOf(ta.value)!=='c';
-  b.textContent=toC?'Lotin → Кирилл':'Кирилл → Lotin';b.classList.add('noi18n');b.setAttribute('aria-label',T(toC?'Matnni kirillga oʻgirish':'Matnni lotinga oʻgirish'))}
+  /* DOM faqat oʻzgarganda yangilanadi — aks holda har 1,5 s da body kuzatuvchilari (onBodyChange) behuda ishga tushadi */
+  const hid=!(uz&&has&&state==='idle');if(b.hidden!==hid)b.hidden=hid;const toC=scriptOf(ta.value)!=='c',txt=toC?'Lotin → Кирилл':'Кирилл → Lotin';
+  if(b.textContent!==txt){b.textContent=txt;b.setAttribute('aria-label',T(toC?'Matnni kirillga oʻgirish':'Matnni lotinga oʻgirish'))}}
 safe(()=>{const ta=$('text');if(ta)ta.addEventListener('input',()=>setTimeout(paintConv,0))});
 setInterval(()=>{if(!document.hidden)safe(paintConv)},1500);setTimeout(()=>safe(paintConv),800);
 
+/* Telefon sinovi: Lugʻat qidiruv maydonidagi uzun yozuv tor ekranda kesilardi — qisqaroq */
+safe(()=>{const q=$('q');if(q&&/^Qidirish: soʻz, ibora/.test(q.getAttribute('placeholder')||''))q.setAttribute('placeholder','Soʻz, ibora yoki gap')});
 window.__o79={convText,paintConv,due,maybeAsk,R,okSave,FLOW,flowOpen,tipsMute,tipsReset};
 })();
