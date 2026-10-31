@@ -51,6 +51,8 @@ final class DictRec {
         th = new Thread(new Runnable() { public void run() { loop(); } }, "dictrec");
         th.start();
     }
+    /** 10.4: mikrofon sathi 0..1 (Daftardagi toʻlqin uchun, Bridge.micLevel orqali) */
+    static volatile float LEVEL = 0f;
     private void loop() {
         byte[] b = new byte[3200]; // 100 ms
         while (run) {
@@ -58,6 +60,8 @@ final class DictRec {
             if (n <= 0) { if (n < 0) break; continue; }
             if (paused) continue;
             bytes += n;
+            { long acc = 0; int cnt = n / 2; for (int i = 0; i + 1 < n; i += 2) { int v = (short) ((b[i] & 0xff) | (b[i + 1] << 8)); acc += (long) v * v; }
+              double rms = cnt > 0 ? Math.sqrt(acc / (double) cnt) : 0; LEVEL = (float) Math.min(1.0, rms / 6000.0); }
             if (enc != null) try { enc.write(b, 0, n); } catch (Throwable e) { enc = null; }
             Sink s = sink; if (s != null) try { s.pcm(b, n); } catch (Throwable ignored) {}
         }
@@ -73,7 +77,7 @@ final class DictRec {
     }
     /** Stops the microphone and the capture thread (the recogniser can then be flushed). */
     void halt() {
-        run = false;
+        run = false; LEVEL = 0f;
         try { if (th != null && th != Thread.currentThread()) th.join(1500); } catch (InterruptedException ignored) {}
         try { if (ar != null) { ar.stop(); ar.release(); } } catch (Throwable ignored) {}
         ar = null; sink = null;

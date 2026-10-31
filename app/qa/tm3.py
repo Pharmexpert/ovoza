@@ -33,7 +33,7 @@ with sync_playwright() as p:
         missing=[t for t in TOKENS if not pg.evaluate(VAR,t)]
         ok(not missing,'M3 tokenlar mavjud ('+str(len(TOKENS))+')'+(': yoʻq '+','.join(missing) if missing else ''))
         ok(pg.evaluate("document.documentElement.dataset.m3")=='54','html[data-m3] oʻrnatilgan')
-        ok(pg.evaluate("document.documentElement.dataset.accent") in ('blue','teal','coral','violet'),'html[data-accent] oʻrnatilgan')
+        ok(pg.evaluate("document.documentElement.dataset.accent") in ('lapis','blue','teal','coral','violet'),'html[data-accent] oʻrnatilgan')
         ff=pg.evaluate("getComputedStyle(document.body).fontFamily"); ok('Golos' in ff,'shrift Golos: '+ff[:30])
         # 2. tabbar
         pg.evaluate("__o20.navTo('hub')"); pg.wait_for_timeout(500)
@@ -49,7 +49,7 @@ with sync_playwright() as p:
         rr=pg.evaluate("getComputedStyle(document.querySelector('.grp')).borderRadius"); ok(rr=='20px',f'karta radius 20px (={rr})')
         tb=pg.evaluate("(()=>{const t=document.querySelector('.tb');if(!t)return null;return [t.getBoundingClientRect().height,getComputedStyle(t).borderRadius]})()")
         if tb: ok(tb[0]>=44 and tb[0]<=56 and tb[1].startswith('999'),f'.tb {tb[0]:.0f}px, pill radius {tb[1]}')
-        ok(pg.evaluate("!!document.getElementById('sgAcc')&&document.querySelectorAll('#sgAcc .accd').length===4"),'Sozlamalarda «Asosiy rang» qatori (4 preset)')
+        ok(pg.evaluate("!!document.getElementById('sgAcc')&&document.querySelectorAll('#sgAcc .accd').length===5"),'Sozlamalarda «Asosiy rang» qatori (5 preset)')
         acc=pg.evaluate("(()=>{const b=document.querySelector('#sgAcc .accd');const r=b.getBoundingClientRect();return [r.width,r.height]})()"); ok(min(acc)>=44,f'rang tugmasi ≥44px ({acc[0]:.0f}×{acc[1]:.0f})')
         # 4. preset almashtirish
         base=pg.evaluate(VAR,'--md-primary')

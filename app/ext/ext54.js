@@ -2,11 +2,11 @@
 (function(){
 const T=s=>{try{return t18(s)}catch(e){return s}};
 const R=document.documentElement;
-const ACC=[['blue','#2458E6','Koʻk'],['teal','#00796B','Yashil-koʻk'],['coral','#C2410C','Marjon'],['violet','#6A3DE8','Binafsha']];
+const ACC=[['lapis','#1F3FA8','Lojuvard'],['blue','#2458E6','Koʻk'],['teal','#00796B','Yashil-koʻk'],['coral','#C2410C','Marjon'],['violet','#6A3DE8','Binafsha']];
 const reduced=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}};
 /* --- rang preset --- */
-function getAccent(){const a=LS.get('accent','blue');return ACC.some(x=>x[0]===a)?a:'blue'}
-function setAccent(a,quiet){if(!ACC.some(x=>x[0]===a))a='blue';LS.set('accent',a);R.dataset.accent=a;
+function getAccent(){const a=LS.get('accent','lapis');return ACC.some(x=>x[0]===a)?a:'lapis'}
+function setAccent(a,quiet){if(!ACC.some(x=>x[0]===a))a='lapis';LS.set('accent',a);R.dataset.accent=a;
   try{const c=getComputedStyle(R).getPropertyValue('--md-primary').trim();if(c&&N.setStatusColor)N.setStatusColor(c)}catch(e){}
   if(!quiet){try{vib(15)}catch(e){}}}
 R.dataset.accent=getAccent();R.dataset.m3='54';

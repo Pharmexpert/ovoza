@@ -511,3 +511,7 @@ body.kb #toast{bottom:16px}
 @media (min-width:1000px){
   .tiles{grid-template-columns:repeat(6,1fr)}
 }
+
+/* 10.4 «Samarqand koshinlari»: Lojuvard (lapis) — odatiy rang; firuza va zaʼfaron — ext80 */
+:root[data-accent="lapis"]{--md-primary:#1F3FA8;--md-on-primary:#fff;--md-primary-container:#DDE5FF;--md-on-primary-container:#0A1D5C;--md-inverse-primary:#AFC2FF}
+:root[data-theme="dark"][data-accent="lapis"]{--md-primary:#AFC2FF;--md-on-primary:#0E2470;--md-primary-container:#253F9C;--md-on-primary-container:#DDE5FF;--md-inverse-primary:#1F3FA8}
