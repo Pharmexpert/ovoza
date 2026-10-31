@@ -47,7 +47,7 @@ with sync_playwright() as p:
         pg.evaluate("document.getElementById('hubSet').click()"); pg.wait_for_timeout(500)
         tg=pg.evaluate("(()=>{const t=document.querySelector('.tgl');const r=t.getBoundingClientRect();return [r.width,r.height,getComputedStyle(t).borderRadius]})()"); ok(abs(tg[0]-52)<1 and abs(tg[1]-32)<1,f'switch 52×32 (={tg[0]:.0f}×{tg[1]:.0f})')
         rr=pg.evaluate("getComputedStyle(document.querySelector('.grp')).borderRadius"); ok(rr=='20px',f'karta radius 20px (={rr})')
-        tb=pg.evaluate("(()=>{const t=document.querySelector('.tb');if(!t)return null;return [t.getBoundingClientRect().height,getComputedStyle(t).borderRadius]})()")
+        tb=pg.evaluate("(()=>{const t=[...document.querySelectorAll('.tb')].find(x=>x.offsetParent);if(!t)return null;return [t.getBoundingClientRect().height,getComputedStyle(t).borderRadius]})()")
         if tb: ok(tb[0]>=44 and tb[0]<=56 and tb[1].startswith('999'),f'.tb {tb[0]:.0f}px, pill radius {tb[1]}')
         ok(pg.evaluate("!!document.getElementById('sgAcc')&&document.querySelectorAll('#sgAcc .accd').length===5"),'Sozlamalarda «Asosiy rang» qatori (5 preset)')
         acc=pg.evaluate("(()=>{const b=document.querySelector('#sgAcc .accd');const r=b.getBoundingClientRect();return [r.width,r.height]})()"); ok(min(acc)>=44,f'rang tugmasi ≥44px ({acc[0]:.0f}×{acc[1]:.0f})')
