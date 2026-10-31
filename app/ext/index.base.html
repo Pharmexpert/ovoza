@@ -1092,7 +1092,7 @@ function studyRender(){
   stCur=sc.find(e=>stOf(e)===0&&!stSkip.has(e.k))||null;stOpen=false;
   const has=!!stCur;['sLearn','sKnow','sSpeak','sSkip'].forEach(i=>$(i).disabled=!has);
   if(!has){$('sWord').textContent=c[0]?'Oʻtkazib yuborilganlar qoldi':'Bu boʻlim tugadi';$('sMeta').textContent=c[0]?'Qaytadan koʻrish uchun kartani bosing':'Boshqa daraja yoki mavzuni tanlang';$('sTr').innerHTML='';$('sEx').innerHTML='';$('sAll').style.display='none'}
-  else{const e=stCur;$('sWord').textContent=e.en;$('sMeta').textContent=[e.g&&e.g.toLowerCase(),e.pos,e.lvl&&e.k?e.lvl+' · № '+lvNo(e):e.lvl,e.t&&e.k?e.t+' · '+tpNo(e):e.t].filter(Boolean).join(' · ');
+  else{const e=stCur;$('sWord').textContent=e.en;$('sMeta').textContent=[e.g&&e.g.toLowerCase(),e.pos&&window.__o51pos?window.__o51pos(e.pos):e.pos,e.lvl&&e.k?e.lvl+' · № '+lvNo(e):e.lvl,e.t&&e.k?(window.__o51top?window.__o51top(e.t):e.t)+' · '+tpNo(e):e.t].filter(Boolean).join(' · ');
     $('sTr').innerHTML='<span class="tip">Tarjimani koʻrish uchun kartani bosing</span>';$('sEx').innerHTML=exHtml(e.x,xkey(e));const n=xrInfo(xkey(e)).total;$('sAll').style.display=n?'':'none';$('sAll').lastChild.textContent='Barcha misollar · '+n}
   let known=0;for(const k in prog)if(prog[k][0]===2)known++;const t=stats[dkey()]||{n:0,r:0,k:0},s=streak();
   $('stDay').textContent='Bugun: '+t.n+' yangi · '+t.r+' takror · '+t.k+' «bilaman»'+(s>1?' · ketma-ket '+s+' kun':'')+' · umumiy '+(100*known/base.length).toFixed(1)+'%';

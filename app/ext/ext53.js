@@ -26,7 +26,7 @@ function recent(){const C=[];
   safe(()=>{const k=LS.get('lastKs',null);if(!k||!k.ts)return;C.push({ts:k.ts,ic:'🎓',k:'Dars',t:k.L+' · '+k.n+'-'+T('boʻlim')+' '+k.c,sub:T('Kurs'),go:()=>{try{ksLv=k.L}catch(e){}scr('ks');ksLesson(k.n,k.c)}})});
   return C.sort((a,b)=>b.ts-a.ts)[0]||null}
 /* ---------- maqsadga qarab katta tugmalar ---------- */
-const BIG={dict:['mic','Diktovka',()=>navTo('main')],read:['library','Kutubxona',()=>navTo('kt')],audio:['speaker','Ovozli oʻqish',()=>navTo('kt')],vocab:['book','Lugʻat',()=>navTo('lib')],en:['grad','Kurs',()=>safe(()=>ksOpen())],
+const BIG={dict:['mic','Diktovka',()=>navTo('main')],read:['library','Kutubxona',()=>navTo('kt')],audio:['speaker','Ovozli oʻqish',()=>{navTo('kt');setTimeout(()=>safe(()=>window.__o76.readSheet()),250)}],vocab:['book','Lugʻat',()=>navTo('lib')],en:['grad','Kurs',()=>safe(()=>ksOpen())],
   ru:['library','Kutubxona',()=>navTo('kt')],uz:['library','Kutubxona',()=>navTo('kt')],notes:['notes','Qaydlar',()=>navTo('qd')],ielts:['award','IELTS',()=>safe(()=>ieOpen())],gram:['rule','Grammatika',()=>safe(()=>grOpen())],pron:['mic2','Talaffuz',()=>safe(()=>prStart())],school:['grad','Kurs',()=>safe(()=>ksOpen())],work:['notes','Qaydlar',()=>navTo('qd')]};
 function bigs(){const P=(prof&&prof.purposes)||[];const out=[],seen=new Set();const add=b=>{if(b&&!seen.has(b[1])&&out.length<3){seen.add(b[1]);out.push(b)}};
   P.forEach(k=>add(BIG[k]));[BIG.dict,BIG.read,BIG.vocab].forEach(add);return out}

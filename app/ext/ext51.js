@@ -68,10 +68,16 @@ function ensureCard(){if($('wcard'))return;const d=document.createElement('div')
   i18Tree(d)}
 function cardClose(){const d=$('wcard');if(d){d.classList.remove('on');d.classList.remove('full')}WC=null;wcHistory=[];try{N.stopSpeak&&N.stopSpeak()}catch(e){}}
 function speakW(w,lang){try{if(typeof say==='function')say(w,lang);else N.speak(w,lang)}catch(e){}}
-function entHtml(e,lang){const lv=e.lvl||'',pos=e.pos||(e.g?'':'');const ip=e.ipa||e.ph||'';
+/* 10.4 (Artemis testi): so'z turi va mavzu interfeys tilida — ilgari «noun · books and literature» inglizcha chiqardi */
+const POS76={noun:['ot','сущ.','noun'],verb:['feʼl','глаг.','verb'],adjective:['sifat','прил.','adj.'],adverb:['ravish','нареч.','adv.'],'phrasal verb':['frazali feʼl','фраз. глаг.','phr. verb'],phrase:['ibora','фраза','phrase'],
+ preposition:['koʻmakchi','предл.','prep.'],pronoun:['olmosh','мест.','pron.'],conjunction:['bogʻlovchi','союз','conj.'],determiner:['aniqlovchi','опред.','det.'],number:['son','числ.','num.'],exclamation:['undov','межд.','excl.'],'modal verb':['modal feʼl','мод. глаг.','modal']};
+const posU=p=>{const v=POS76[p];return v?v[uiL()==='ru'?1:uiL()==='en'?2:0]:p};
+const topU=t=>{try{const v=window.__o36&&window.__o36.TL&&window.__o36.TL[t];if(v)return uiL()==='ru'?v[1]:uiL()==='en'?t:v[0]}catch(x){}return t};
+window.__o51pos=posU;window.__o51top=topU;
+function entHtml(e,lang){const lv=e.lvl||'',pos=posU(e.pos||'');const ip=e.ipa||e.ph||'';
   const row=(k,v)=>v?'<div class="o"><i>'+LN[k]+'</i><span class="noi18n">'+esc(v)+'</span></div>':'';
   const ord=[lang].concat(TG[lang]||[]);
-  let h='<div class="wce"><div class="wcl">'+(lv?'<b class="wlv">'+esc(lv)+'</b>':'')+(pos?'<span class="noi18n">'+esc(pos)+'</span>':'')+(ip?'<span class="noi18n">'+esc(ip)+'</span>':'')+(e.t?'<span class="noi18n">· '+esc(e.t)+'</span>':'')+'</div>';
+  let h='<div class="wce"><div class="wcl">'+(lv?'<b class="wlv">'+esc(lv)+'</b>':'')+(pos?'<span class="noi18n">'+esc(pos)+'</span>':'')+(ip?'<span class="noi18n">'+esc(ip)+'</span>':'')+(e.t?'<span class="noi18n">· '+esc(topU(e.t))+'</span>':'')+'</div>';
   ord.forEach(k=>{h+=row(k,e[k])});
   const xs=(e.x||[]).slice(0,2);if(xs.length){h+='<div class="wcx">'+xs.map((x,j)=>{const t=uiL()==='ru'?(e.xr&&e.xr[j]):(e.xu&&e.xu[j]);return '<p class="noi18n">'+esc(x).replace(/\*([^*]+)\*/g,'<b>$1</b>')+(t?'<br><span>'+esc(t)+'</span>':'')+'</p>'}).join('')+'</div>'}
   return h+'</div>'}
