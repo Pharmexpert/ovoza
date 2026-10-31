@@ -36,6 +36,8 @@ try:
     pg.click('#clear'); pg.wait_for_timeout(200)
     ok(pg.input_value('#text')=='sinov matni','yozish paytida «Tozalash» matnni oʻchirmadi')
     pg.evaluate("App.onState('idle','')"); pg.wait_for_timeout(100); pg.click('#clear'); pg.wait_for_timeout(200)
+    ok(pg.input_value('#text')=='sinov matni','toʻxtatilgandan keyin 2 s ichida «Tozalash» ham oʻchirmaydi')
+    pg.wait_for_timeout(2100); pg.click('#clear'); pg.wait_for_timeout(200)
     ok(pg.input_value('#text')=='','toʻxtagach «Tozalash» ishlaydi')
     # 4) «Ovozli o'qish» katta tugmasi
     pg.click('#tabbar button[data-t=hub]'); pg.wait_for_timeout(600)
@@ -76,6 +78,13 @@ try:
     ok('korzinaga' in tt and 'Qaytarish' in tt, f'qayd korzinaga — toastda «Qaytarish» ({tt[:60]})')
     pg.evaluate("document.getElementById('toast').lastElementChild.click()"); pg.wait_for_timeout(300)
     ok(pg.evaluate("!__o37.DB().notes.find(n=>n.id==='t76a').trash"),'«Qaytarish» qaydni tikladi')
+    # 12) yordam kartasi o'zi yopilganda bosish ostiga o'tmaydi
+    pg.evaluate("document.getElementById('tipC').classList.add('on')"); pg.wait_for_timeout(300)
+    r=pg.evaluate("(()=>{const b=document.getElementById('tipC').getBoundingClientRect();return [b.left+b.width/2,b.top+b.height/2,b.width]})()")
+    pg.evaluate("document.getElementById('tipC').classList.remove('on')")
+    pg.wait_for_timeout(50); pg.evaluate("window.__hit76=0;document.addEventListener('click',()=>window.__hit76++)")
+    pg.mouse.click(r[0],r[1]); ok(pg.evaluate("window.__hit76")==0,'yopilgan yordam kartasi joyidagi bosish yutildi')
+    pg.wait_for_timeout(800); pg.mouse.click(r[0],r[1]); ok(pg.evaluate("window.__hit76")==1,'700 ms dan keyin bosish odatdagidek')
     ok(not errs, f'JS xatolar yoʻq {errs[:2]}')
     b.close()
 finally:
