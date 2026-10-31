@@ -8,6 +8,7 @@ const safe=f=>{try{return f()}catch(e){}};
 const T=s=>{try{return t18(s)}catch(e){return s}};
 const TR={'Xayrli tong':['Доброе утро','Good morning'],'Xayrli kun':['Добрый день','Good afternoon'],'Xayrli kech':['Добрый вечер','Good evening'],'Xayrli tun':['Доброй ночи','Good night'],
  'Gapiring — yozib beraman':['Говорите — я запишу','Speak — I’ll write it down'],'Ovozli yozishni boshlash':['Начать голосовую запись','Start voice typing'],
+ 'Kameradan oʻqish':['Читать с камеры','Read from camera'],'Kitob, hujjat yoki yozuvni suratga oling — ovozda oʻqiladi':['Сфотографируйте книгу, документ или надпись — прочитаю вслух','Photograph a book, document or sign — I’ll read it aloud'],'Matn aniqlanmoqda…':['Распознаю текст…','Recognising text…'],'Rasmda matn topilmadi — yorugʻroq joyda, yaqinroqdan suratga oling':['Текст не найден — снимите ближе и при лучшем свете','No text found — take the photo closer and in better light'],'Matnni tanish uchun avval oʻzbek tili fayli yuklanadi (~10 MB)':['Для распознавания сначала загрузится узбекский языковой файл (~10 МБ)','The Uzbek language file (~10 MB) will be downloaded first'],
  'Matnni oʻqib ber':['Прочитать текст вслух','Read text aloud'],'Soʻz oʻrganish':['Учить слова','Learn words'],'Bugun':['Сегодня','Today']};
 try{for(const k in TR)if(!I18.map.has(k))I18.map.set(k,TR[k])}catch(e){}
 const MON=['yanvar','fevral','mart','aprel','may','iyun','iyul','avgust','sentabr','oktabr','noyabr','dekabr'];
@@ -49,5 +50,25 @@ function lvLoop(){const m=document.getElementById('mic');if(!m)return;
   if(!on){lv=0;m.style.removeProperty('--lv');raf=0;return}
   let v=0;try{v=+N.micLevel()||0}catch(e){}lv=lv*.6+Math.min(1,v)*.4;m.style.setProperty('--lv',lv.toFixed(3));raf=requestAnimationFrame(lvLoop)}
 safe(()=>{const m=document.getElementById('mic');if(!m)return;new MutationObserver(()=>{if(m.classList.contains('listening')&&!raf)raf=requestAnimationFrame(lvLoop)}).observe(m,{attributes:true,attributeFilter:['class']})});
-window.__o80={lvLoop,render,startDict,greet,girih};
+
+/* S2 «Koʻzoynak rejimi»: kamera → OCR (qurilmada) → matn tahrir oynasi → ovozda oʻqish.
+   «Ovozli oʻqish» menyusiga birinchi qator boʻlib qoʻshiladi. Tasvir hech qayerga yuborilmaydi. */
+const CP={};let cn=0;
+setTimeout(()=>{const A=window.App;if(!A)return;
+  const q=A.onQPick;A.onQPick=function(r,st,v){const f=CP[r];if(f){delete CP[r];if(st==='err')toast(v||T('Xatolik'));f(st==='ok'?v:null);return}return q&&q.apply(this,arguments)};
+  const o=A.onOcr;A.onOcr=function(ev,a,b){const f=CP[a];if(f&&(ev==='done'||ev==='error')){delete CP[a];let j=null;try{j=ev==='done'?JSON.parse(b||'{}'):null}catch(e){}f(j);return}return o&&o.apply(this,arguments)}},400);
+function ocrInst(){try{const j=JSON.parse(N.ocrLangs()||'{}');return j.installed||[]}catch(e){return []}}
+async function camRead(){if(!N.qPick||!N.ocrRun){toast(T('Bu funksiya ilovaning yangi versiyasida ishlaydi'));return}
+  const inst=ocrInst();if(!inst.length){toast(T('Matnni tanish uchun avval oʻzbek tili fayli yuklanadi (~10 MB)'));try{N.ocrDownload('uzb')}catch(e){}return}
+  const pref=['uzb','uzb_cyrl','rus','eng'].filter(l=>inst.includes(l)).slice(0,2);const langs=(pref.length?pref:inst.slice(0,2)).join('+');
+  const r='k80c'+(++cn);const img=await new Promise(res=>{CP[r]=res;try{N.qPick('camera',r)}catch(e){delete CP[r];res(null)}});if(!img)return;
+  const b64=String(img).split('\n')[0].replace(/^data:[^,]+,/,'');toast(T('Matn aniqlanmoqda…'));
+  const id='k80o'+(++cn);const j=await new Promise(res=>{CP[id]=res;try{N.ocrRun(id,b64,langs)}catch(e){delete CP[id];res(null)}setTimeout(()=>{if(CP[id]){delete CP[id];res(null)}},120000)});
+  const t=String(j&&j.text||'').replace(/[ \t]+\n/g,'\n').replace(/\n{3,}/g,'\n\n').trim();
+  if(!t){toast(T('Rasmda matn topilmadi — yorugʻroq joyda, yaqinroqdan suratga oling'));return}
+  safe(()=>vib(15));try{window.__o34.textBook(t)}catch(e){}}
+try{const _ps=pickSheet;pickSheet=function(ttl,items,c,cb){if(ttl===T('Ovozli oʻqish')&&Array.isArray(items)&&items.some(x=>x[0]==='clip')&&!items.some(x=>x[0]==='cam')){
+    items=[['cam','📷 '+T('Kameradan oʻqish'),T('Kitob, hujjat yoki yozuvni suratga oling — ovozda oʻqiladi')]].concat(items);const f=cb;cb=k=>{if(k==='cam'){camRead();return}return f&&f(k)}}
+  return _ps.call(this,ttl,items,c,cb)}}catch(e){}
+window.__o80={camRead,lvLoop,render,startDict,greet,girih};
 })();
