@@ -1,0 +1,47 @@
+/* ext80 · «Samarqand koshinlari» — bosh ekran orbi va koʻtarilgan Daftar tugmasi.
+   Ranglar: lojuvard #1F3FA8, firuza #0FA3A3, zaʼfaron #E9A23B (faqat girih chiziqlarida), tungi lojuvard #0B1530. */
+:root{--lapis:#1F3FA8;--firuza:#0FA3A3;--zafaron:#E9A23B;--lapis-deep:#13286F}
+:root[data-theme="dark"]{--lapis:#5B7BE8;--firuza:#3CC9C4;--zafaron:#F2B95C;--lapis-deep:#0B1530}
+
+#hero80{display:flex;flex-direction:column;align-items:center;text-align:center;padding:10px 16px 18px;margin:0 0 6px}
+#hero80 .h80g{margin:4px 0 0;font-size:28px;line-height:1.15;font-weight:650;letter-spacing:-.01em;color:var(--ink)}
+#hero80 .h80d{margin:4px 0 0;font-size:15px;color:var(--muted)}
+#orb80{position:relative;width:188px;height:188px;margin:18px 0 6px;padding:0;border-radius:50%;background:none;display:grid;place-items:center;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#orb80 .g80{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#orb80 .g80s rect{fill:none;stroke:var(--zafaron);stroke-width:1.6;opacity:.85}
+#orb80 .g80r line{stroke:var(--firuza);stroke-width:1.6;stroke-linecap:round;opacity:.45}
+#orb80 .g80c{fill:none;stroke:var(--lapis);stroke-width:1;opacity:.25}
+#orb80 .o80{position:relative;width:112px;height:112px;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(120% 120% at 30% 25%,var(--firuza) 0%,var(--lapis) 58%,var(--lapis-deep) 100%);
+  box-shadow:0 14px 34px -12px color-mix(in srgb,var(--lapis) 70%,transparent),inset 0 1px 0 rgba(255,255,255,.25)}
+#orb80 .m80{width:44px;height:44px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#orb80 .m80 rect{fill:rgba(255,255,255,.18)}
+#orb80:active .o80{transform:scale(.95)}
+#orb80:focus-visible{outline:3px solid var(--firuza);outline-offset:6px}
+@media (prefers-reduced-motion:no-preference){
+  #orb80 .g80{animation:g80spin 60s linear infinite}
+  #orb80 .o80{animation:o80breathe 4.2s ease-in-out infinite;transition:transform .15s ease}
+}
+@keyframes g80spin{to{transform:rotate(360deg)}}
+@keyframes o80breathe{0%,100%{box-shadow:0 14px 34px -12px color-mix(in srgb,var(--lapis) 70%,transparent),0 0 0 0 color-mix(in srgb,var(--firuza) 0%,transparent)}
+  50%{box-shadow:0 14px 34px -12px color-mix(in srgb,var(--lapis) 70%,transparent),0 0 0 14px color-mix(in srgb,var(--firuza) 14%,transparent)}}
+#hero80 .h80c{margin:6px 0 0;font-size:17px;font-weight:600;color:var(--ink)}
+#hero80 .h80q{display:flex;gap:10px;margin-top:16px;width:100%;max-width:420px}
+#hero80 .q80{flex:1 1 0;min-height:52px;display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 12px;border-radius:16px;
+  background:var(--surface);border:1px solid var(--line);font-size:15px;font-weight:550;color:var(--ink)}
+#hero80 .q80 svg{width:20px;height:20px;flex:none;stroke:var(--lapis)}
+#hero80 .q80:active{background:var(--accent-soft)}
+
+/* Pastki menyu: Daftar — koʻtarilgan yumaloq mikrofon (ikonka doirasi kattalashadi, yozuv ostida qoladi) */
+#tabbar button.fab80 .tbi{width:52px!important;height:52px!important;min-width:52px;margin-top:-22px;border-radius:50%!important;
+  background:radial-gradient(120% 120% at 30% 25%,var(--firuza) 0%,var(--lapis) 60%,var(--lapis-deep) 100%)!important;
+  box-shadow:0 8px 18px -8px color-mix(in srgb,var(--lapis) 80%,transparent),0 0 0 4px var(--bg);display:grid;place-items:center}
+#tabbar button.fab80 .tbi svg{stroke:#fff!important;color:#fff;width:24px;height:24px}
+#tabbar button.fab80[aria-current="true"] .tbi{box-shadow:0 8px 18px -8px color-mix(in srgb,var(--lapis) 80%,transparent),0 0 0 4px var(--bg),0 0 0 6px color-mix(in srgb,var(--firuza) 55%,transparent)}
+#tabbar button.fab80::before,#tabbar button.fab80::after{display:none!important}
+
+/* Daftar mikrofoni: orb gradiyenti; yozishda ovoz sathiga qarab qizil toʻlqin halqasi (--lv 0..1) */
+body>footer #mic:not(.listening):not(.loading):not(.stopping76){background:radial-gradient(120% 120% at 30% 25%,var(--firuza) 0%,var(--lapis) 60%,var(--lapis-deep) 100%)}
+body>footer #mic.listening{box-shadow:0 0 0 calc(6px + var(--lv,0) * 22px) color-mix(in srgb,var(--rec) 22%,transparent),0 0 0 calc(2px + var(--lv,0) * 8px) color-mix(in srgb,var(--rec) 35%,transparent);transition:box-shadow 90ms linear}
+@media (prefers-reduced-motion:reduce){body>footer #mic.listening{transition:none}}

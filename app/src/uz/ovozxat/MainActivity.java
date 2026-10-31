@@ -1028,6 +1028,7 @@ public class MainActivity extends Activity implements RecognitionListener {
 
                 @Override // android.speech.RecognitionListener
                 public void onEndOfSpeech() {
+                    DictRec.LEVEL = 0f;
                 }
 
                 @Override // android.speech.RecognitionListener
@@ -1040,6 +1041,7 @@ public class MainActivity extends Activity implements RecognitionListener {
 
                 @Override // android.speech.RecognitionListener
                 public void onRmsChanged(float f) {
+                    DictRec.LEVEL = Math.max(0f, Math.min(1f, (f + 2f) / 12f));
                 }
 
                 @Override // android.speech.RecognitionListener
@@ -3088,6 +3090,9 @@ public class MainActivity extends Activity implements RecognitionListener {
             try { String ins = MainActivity.this.getPackageManager().getInstallerPackageName(pk); if ("com.android.vending".equals(ins)) return "play"; } catch (Throwable ignored) {}
             return "side";
         }
+        /** 10.4: mikrofon sathi 0..1 (Daftar toʻlqini) */
+        @JavascriptInterface
+        public float micLevel() { return DictRec.LEVEL; }
         @JavascriptInterface
         public void openPlay() {
             try { MainActivity.this.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=" + MainActivity.this.getPackageName())).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); }

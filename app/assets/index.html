@@ -1611,6 +1611,10 @@ body.kb #toast{bottom:16px}
   .tiles{grid-template-columns:repeat(6,1fr)}
 }
 
+/* 10.4 «Samarqand koshinlari»: Lojuvard (lapis) — odatiy rang; firuza va zaʼfaron — ext80 */
+:root[data-accent="lapis"]{--md-primary:#1F3FA8;--md-on-primary:#fff;--md-primary-container:#DDE5FF;--md-on-primary-container:#0A1D5C;--md-inverse-primary:#AFC2FF}
+:root[data-theme="dark"][data-accent="lapis"]{--md-primary:#AFC2FF;--md-on-primary:#0E2470;--md-primary-container:#253F9C;--md-on-primary-container:#DDE5FF;--md-inverse-primary:#1F3FA8}
+
 /* Lugʻat roʻyxatida soʻz nomi bosiladigan koʻrinsin */
 #libList li > .en{cursor:pointer}
 #libList li > .en:active{opacity:.6}
@@ -1933,6 +1937,54 @@ body.kb #lib>.rowb:has(#libCards){display:none}
 #srcPane{position:relative}
 .conv79{position:absolute;right:10px;bottom:10px;z-index:3;min-height:36px;padding:6px 12px;border-radius:999px;font-size:13px;color:var(--text,inherit);background:var(--surface,#fff);border:1px solid var(--line,rgba(127,127,127,.3));box-shadow:0 1px 3px rgba(0,0,0,.08)}
 .conv79[hidden]{display:none}
+
+/* ext80 · «Samarqand koshinlari» — bosh ekran orbi va koʻtarilgan Daftar tugmasi.
+   Ranglar: lojuvard #1F3FA8, firuza #0FA3A3, zaʼfaron #E9A23B (faqat girih chiziqlarida), tungi lojuvard #0B1530. */
+:root{--lapis:#1F3FA8;--firuza:#0FA3A3;--zafaron:#E9A23B;--lapis-deep:#13286F}
+:root[data-theme="dark"]{--lapis:#5B7BE8;--firuza:#3CC9C4;--zafaron:#F2B95C;--lapis-deep:#0B1530}
+
+#hero80{display:flex;flex-direction:column;align-items:center;text-align:center;padding:10px 16px 18px;margin:0 0 6px}
+#hero80 .h80g{margin:4px 0 0;font-size:28px;line-height:1.15;font-weight:650;letter-spacing:-.01em;color:var(--ink)}
+#hero80 .h80d{margin:4px 0 0;font-size:15px;color:var(--muted)}
+#orb80{position:relative;width:188px;height:188px;margin:18px 0 6px;padding:0;border-radius:50%;background:none;display:grid;place-items:center;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#orb80 .g80{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#orb80 .g80s rect{fill:none;stroke:var(--zafaron);stroke-width:1.6;opacity:.85}
+#orb80 .g80r line{stroke:var(--firuza);stroke-width:1.6;stroke-linecap:round;opacity:.45}
+#orb80 .g80c{fill:none;stroke:var(--lapis);stroke-width:1;opacity:.25}
+#orb80 .o80{position:relative;width:112px;height:112px;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(120% 120% at 30% 25%,var(--firuza) 0%,var(--lapis) 58%,var(--lapis-deep) 100%);
+  box-shadow:0 14px 34px -12px color-mix(in srgb,var(--lapis) 70%,transparent),inset 0 1px 0 rgba(255,255,255,.25)}
+#orb80 .m80{width:44px;height:44px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#orb80 .m80 rect{fill:rgba(255,255,255,.18)}
+#orb80:active .o80{transform:scale(.95)}
+#orb80:focus-visible{outline:3px solid var(--firuza);outline-offset:6px}
+@media (prefers-reduced-motion:no-preference){
+  #orb80 .g80{animation:g80spin 60s linear infinite}
+  #orb80 .o80{animation:o80breathe 4.2s ease-in-out infinite;transition:transform .15s ease}
+}
+@keyframes g80spin{to{transform:rotate(360deg)}}
+@keyframes o80breathe{0%,100%{box-shadow:0 14px 34px -12px color-mix(in srgb,var(--lapis) 70%,transparent),0 0 0 0 color-mix(in srgb,var(--firuza) 0%,transparent)}
+  50%{box-shadow:0 14px 34px -12px color-mix(in srgb,var(--lapis) 70%,transparent),0 0 0 14px color-mix(in srgb,var(--firuza) 14%,transparent)}}
+#hero80 .h80c{margin:6px 0 0;font-size:17px;font-weight:600;color:var(--ink)}
+#hero80 .h80q{display:flex;gap:10px;margin-top:16px;width:100%;max-width:420px}
+#hero80 .q80{flex:1 1 0;min-height:52px;display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 12px;border-radius:16px;
+  background:var(--surface);border:1px solid var(--line);font-size:15px;font-weight:550;color:var(--ink)}
+#hero80 .q80 svg{width:20px;height:20px;flex:none;stroke:var(--lapis)}
+#hero80 .q80:active{background:var(--accent-soft)}
+
+/* Pastki menyu: Daftar — koʻtarilgan yumaloq mikrofon (ikonka doirasi kattalashadi, yozuv ostida qoladi) */
+#tabbar button.fab80 .tbi{width:52px!important;height:52px!important;min-width:52px;margin-top:-22px;border-radius:50%!important;
+  background:radial-gradient(120% 120% at 30% 25%,var(--firuza) 0%,var(--lapis) 60%,var(--lapis-deep) 100%)!important;
+  box-shadow:0 8px 18px -8px color-mix(in srgb,var(--lapis) 80%,transparent),0 0 0 4px var(--bg);display:grid;place-items:center}
+#tabbar button.fab80 .tbi svg{stroke:#fff!important;color:#fff;width:24px;height:24px}
+#tabbar button.fab80[aria-current="true"] .tbi{box-shadow:0 8px 18px -8px color-mix(in srgb,var(--lapis) 80%,transparent),0 0 0 4px var(--bg),0 0 0 6px color-mix(in srgb,var(--firuza) 55%,transparent)}
+#tabbar button.fab80::before,#tabbar button.fab80::after{display:none!important}
+
+/* Daftar mikrofoni: orb gradiyenti; yozishda ovoz sathiga qarab qizil toʻlqin halqasi (--lv 0..1) */
+body>footer #mic:not(.listening):not(.loading):not(.stopping76){background:radial-gradient(120% 120% at 30% 25%,var(--firuza) 0%,var(--lapis) 60%,var(--lapis-deep) 100%)}
+body>footer #mic.listening{box-shadow:0 0 0 calc(6px + var(--lv,0) * 22px) color-mix(in srgb,var(--rec) 22%,transparent),0 0 0 calc(2px + var(--lv,0) * 8px) color-mix(in srgb,var(--rec) 35%,transparent);transition:box-shadow 90ms linear}
+@media (prefers-reduced-motion:reduce){body>footer #mic.listening{transition:none}}
 
 </style>
 </head>
@@ -7858,11 +7910,11 @@ try{for(const k in TR)if(!I18.map.has(k))I18.map.set(k,TR[k])}catch(e){}
 (function(){
 const T=s=>{try{return t18(s)}catch(e){return s}};
 const R=document.documentElement;
-const ACC=[['blue','#2458E6','Koʻk'],['teal','#00796B','Yashil-koʻk'],['coral','#C2410C','Marjon'],['violet','#6A3DE8','Binafsha']];
+const ACC=[['lapis','#1F3FA8','Lojuvard'],['blue','#2458E6','Koʻk'],['teal','#00796B','Yashil-koʻk'],['coral','#C2410C','Marjon'],['violet','#6A3DE8','Binafsha']];
 const reduced=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}};
 /* --- rang preset --- */
-function getAccent(){const a=LS.get('accent','blue');return ACC.some(x=>x[0]===a)?a:'blue'}
-function setAccent(a,quiet){if(!ACC.some(x=>x[0]===a))a='blue';LS.set('accent',a);R.dataset.accent=a;
+function getAccent(){const a=LS.get('accent','lapis');return ACC.some(x=>x[0]===a)?a:'lapis'}
+function setAccent(a,quiet){if(!ACC.some(x=>x[0]===a))a='lapis';LS.set('accent',a);R.dataset.accent=a;
   try{const c=getComputedStyle(R).getPropertyValue('--md-primary').trim();if(c&&N.setStatusColor)N.setStatusColor(c)}catch(e){}
   if(!quiet){try{vib(15)}catch(e){}}}
 R.dataset.accent=getAccent();R.dataset.m3='54';
@@ -9947,6 +9999,61 @@ setInterval(()=>{if(!document.hidden)safe(paintConv)},1500);setTimeout(()=>safe(
 /* Telefon sinovi: Lugʻat qidiruv maydonidagi uzun yozuv tor ekranda kesilardi — qisqaroq */
 safe(()=>{const q=$('q');if(q&&/^Qidirish: soʻz, ibora/.test(q.getAttribute('placeholder')||''))q.setAttribute('placeholder','Soʻz, ibora yoki gap')});
 window.__o79={convText,paintConv,due,maybeAsk,R,okSave,FLOW,flowOpen,tipsMute,tipsReset};
+})();
+
+/* ext80.js */
+/* 10.4 · ext80: «Samarqand koshinlari» — bosh ekran qayta dizayni (31.10.2026, Akmal: «tubdan qayta koʻrib chiq»).
+   Bitta yorqin element — «ovoz orbi»: lojuvard→firuza gradiyent, atrofida sakkiz qirrali girih yulduzi (Samarqand koshinlari).
+   Bir bosishda Daftar ochiladi va yozish boshlanadi. Ostida — salomlashuv, bugungi sana va ikki tezkor amal.
+   Pastki menyuda Daftar tugmasi koʻtarilgan yumaloq mikrofonga aylanadi. Qolgan hammasi tinch: diqqat faqat orbda.
+   Harakat: orb sekin «nafas oladi»; prefers-reduced-motion da toʻxtaydi. */
+(function(){
+const safe=f=>{try{return f()}catch(e){}};
+const T=s=>{try{return t18(s)}catch(e){return s}};
+const TR={'Xayrli tong':['Доброе утро','Good morning'],'Xayrli kun':['Добрый день','Good afternoon'],'Xayrli kech':['Добрый вечер','Good evening'],'Xayrli tun':['Доброй ночи','Good night'],
+ 'Gapiring — yozib beraman':['Говорите — я запишу','Speak — I’ll write it down'],'Ovozli yozishni boshlash':['Начать голосовую запись','Start voice typing'],
+ 'Matnni oʻqib ber':['Прочитать текст вслух','Read text aloud'],'Soʻz oʻrganish':['Учить слова','Learn words'],'Bugun':['Сегодня','Today']};
+try{for(const k in TR)if(!I18.map.has(k))I18.map.set(k,TR[k])}catch(e){}
+const MON=['yanvar','fevral','mart','aprel','may','iyun','iyul','avgust','sentabr','oktabr','noyabr','dekabr'];
+const DAYS=['Yakshanba','Dushanba','Seshanba','Chorshanba','Payshanba','Juma','Shanba'];
+function greet(){const h=new Date().getHours();return h>=5&&h<11?'Xayrli tong':h>=11&&h<17?'Xayrli kun':h>=17&&h<23?'Xayrli kech':'Xayrli tun'}
+function dateStr(){const d=new Date();try{if(typeof uiLang!=='undefined'&&uiLang!=='uz')return d.toLocaleDateString(uiLang==='ru'?'ru-RU':'en-GB',{weekday:'long',day:'numeric',month:'long'})}catch(e){}return DAYS[d.getDay()]+', '+d.getDate()+'-'+MON[d.getMonth()]}
+function nameOf(){try{const p=LS.get('profile',{})||{};const n=String(p.name||'').trim().split(/\s+/)[0];return n}catch(e){return ''}}
+/* sakkiz qirrali girih yulduzi: ikki kvadrat 45° ga burilgan, ichida 16 nurli halqa */
+function girih(){let rays='';for(let i=0;i<16;i++){const a=i*Math.PI/8,x1=100+Math.cos(a)*62,y1=100+Math.sin(a)*62,x2=100+Math.cos(a)*74,y2=100+Math.sin(a)*74;rays+='<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'"/>'}
+  return '<svg class="g80" viewBox="0 0 200 200" aria-hidden="true"><g class="g80s"><rect x="38" y="38" width="124" height="124" rx="6"/><rect x="38" y="38" width="124" height="124" rx="6" transform="rotate(45 100 100)"/></g><g class="g80r">'+rays+'</g><circle class="g80c" cx="100" cy="100" r="88"/></svg>'}
+function micSvg(){return '<svg class="m80" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg>'}
+function startDict(){safe(()=>vib(18));try{navTo('main')}catch(e){try{scr('hub',false)}catch(_){}}
+  setTimeout(()=>{safe(()=>{if(typeof state!=='undefined'&&state==='idle'){const m=document.getElementById('mic');m&&m.click()}})},420)}
+function render(){const H=document.getElementById('hub');if(!H)return;const sc=H.querySelector('.scroll');if(!sc)return;
+  let h=document.getElementById('hero80');
+  if(!h){h=document.createElement('div');h.id='hero80';sc.insertBefore(h,sc.firstChild)}
+  const n=nameOf(),g=T(greet())+(n?', '+n:'');
+  const key=g+'|'+dateStr()+'|'+(typeof uiLang!=='undefined'?uiLang:'');if(h.dataset.k===key)return;h.dataset.k=key;
+  h.innerHTML='<p class="h80g">'+esc(g)+'</p><p class="h80d">'+esc(T(dateStr()))+'</p>'+
+   '<button type="button" id="orb80" aria-label="'+esc(T('Ovozli yozishni boshlash'))+'">'+girih()+'<span class="o80">'+micSvg()+'</span></button>'+
+   '<p class="h80c">'+esc(T('Gapiring — yozib beraman'))+'</p>'+
+   '<div class="h80q"><button type="button" class="q80" id="q80read">'+svg('speaker')+'<span>'+esc(T('Matnni oʻqib ber'))+'</span></button>'+
+   '<button type="button" class="q80" id="q80learn">'+svg('target')+'<span>'+esc(T('Soʻz oʻrganish'))+'</span></button></div>';
+  document.getElementById('orb80').onclick=startDict;
+  document.getElementById('q80read').onclick=()=>{safe(()=>vib(10));try{navTo('kt')}catch(e){}setTimeout(()=>safe(()=>window.__o76.readSheet()),300)};
+  document.getElementById('q80learn').onclick=()=>{safe(()=>vib(10));try{studyRender();scr('study')}catch(e){}};
+  safe(()=>i18Tree(h))}
+/* pastki menyu: Daftar — koʻtarilgan mikrofon */
+function fab(){const b=document.querySelector('#tabbar button[data-t=main]');if(b&&!b.classList.contains('fab80'))b.classList.add('fab80')}
+function tick(){safe(render);safe(fab)}
+try{new MutationObserver(()=>{if(!document.getElementById('hero80')||!document.querySelector('#tabbar .fab80'))tick()}).observe(document.body,{childList:true,subtree:true})}catch(e){}
+setTimeout(tick,300);setInterval(()=>{if(!document.hidden)safe(render)},60e3);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)safe(render)});
+
+/* Daftar: mikrofon atrofida jonli ovoz toʻlqini (native micLevel bor boʻlsa) + orb uslubidagi mikrofon */
+let lv=0,raf=0;
+function lvLoop(){const m=document.getElementById('mic');if(!m)return;
+  const on=typeof state!=='undefined'&&state==='listening'&&typeof N!=='undefined'&&N.micLevel;
+  if(!on){lv=0;m.style.removeProperty('--lv');raf=0;return}
+  let v=0;try{v=+N.micLevel()||0}catch(e){}lv=lv*.6+Math.min(1,v)*.4;m.style.setProperty('--lv',lv.toFixed(3));raf=requestAnimationFrame(lvLoop)}
+safe(()=>{const m=document.getElementById('mic');if(!m)return;new MutationObserver(()=>{if(m.classList.contains('listening')&&!raf)raf=requestAnimationFrame(lvLoop)}).observe(m,{attributes:true,attributeFilter:['class']})});
+window.__o80={lvLoop,render,startDict,greet,girih};
 })();
 
 
