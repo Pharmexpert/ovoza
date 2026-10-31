@@ -1,0 +1,69 @@
+/* 10.5 · ext81: S1 «Jonli suhbat tarjimoni» (31.10.2026, Akmal tasdiqlagan super taklif).
+   Telefon stolda turadi: ekranning pastki yarmi — sizniki (masalan, oʻzbekcha), yuqori yarmi 180° burilgan — suhbatdoshniki
+   (ruscha yoki inglizcha). Har kim oʻz mikrofonini bosib gapiradi → gap tanilgach yozuv toʻxtaydi → tarjima qilinadi →
+   suhbatdosh tomonida katta harflar bilan chiqadi va ovozda oʻqiladi. Navbat bilan ishlaydi (oʻz ovozini eshitib qolmaydi).
+   Dvigatellar mavjudlari: N.start/N.stop (nutq), tr() (tarjima), N.speak (ovoz). Suhbat Qaydlarga matn sifatida saqlanadi. */
+(function(){
+const safe=f=>{try{return f()}catch(e){}};
+const T=s=>{try{return t18(s)}catch(e){return s}};
+const LN={uz:'Oʻzbekcha',ru:'Русский',en:'English'};
+const TR={'Suhbat tarjimoni':['Переводчик беседы','Conversation translator'],'Gapirish uchun bosing':['Нажмите, чтобы говорить','Tap to speak'],
+ 'Tinglayapman…':['Слушаю…','Listening…'],'Tarjima qilinmoqda…':['Перевожу…','Translating…'],'Suhbatni saqlash':['Сохранить беседу','Save conversation'],
+ 'Suhbat Qaydlarga saqlandi':['Беседа сохранена в Заметки','Conversation saved to Notes'],'Hali hech narsa aytilmadi':['Пока ничего не сказано','Nothing has been said yet'],
+ 'Tarjima qilib boʻlmadi':['Не удалось перевести','Could not translate'],'Internetsiz tanish uchun nutq modeli kerak':['Для работы без интернета нужна речевая модель','A speech model is needed to work offline'],
+ 'Suhbat':['Беседа','Conversation'],'Til':['Язык','Language'],'Matn nusxalandi':['Текст скопирован','Text copied'],
+ 'Tillarni almashtirish':['Поменять языки','Swap languages'],'Yopish':['Закрыть','Close']};
+try{for(const k in TR)if(!I18.map.has(k))I18.map.set(k,TR[k])}catch(e){}
+const C={on:false,who:null,a:LS.get('cv81a','uz'),b:LS.get('cv81b','ru'),log:[],buf:'',busy:false};
+const other=w=>w==='a'?'b':'a';
+function el(id){return document.getElementById(id)}
+function ensure(){if(el('cv81'))return;const s=document.createElement('section');s.id='cv81';s.className='screen cv81';s.setAttribute('aria-label',T('Suhbat tarjimoni'));
+  s.innerHTML='<div class="cvh cvb" data-w="b"><div class="cvbar"><button type="button" class="cvl" data-w="b"></button></div><p class="cvt" aria-live="polite"></p><p class="cvs"></p>'+
+   '<button type="button" class="cvm" data-w="b"><span class="cvmi"></span><span class="cvml"></span></button></div>'+
+   '<div class="cvmid"><button type="button" class="ib" id="cv81x" aria-label="'+esc(T('Yopish'))+'">✕</button><button type="button" class="ib" id="cv81sw" aria-label="'+esc(T('Tillarni almashtirish'))+'">⇅</button><button type="button" class="ib" id="cv81sv" aria-label="'+esc(T('Suhbatni saqlash'))+'">💾</button></div>'+
+   '<div class="cvh cva" data-w="a"><div class="cvbar"><button type="button" class="cvl" data-w="a"></button></div><p class="cvt" aria-live="polite"></p><p class="cvs"></p>'+
+   '<button type="button" class="cvm" data-w="a"><span class="cvmi"></span><span class="cvml"></span></button></div>';
+  document.body.appendChild(s);
+  s.querySelectorAll('.cvm').forEach(b=>b.onclick=()=>tap(b.dataset.w));
+  s.querySelectorAll('.cvl').forEach(b=>b.onclick=()=>pickLang(b.dataset.w));
+  el('cv81x').onclick=close;el('cv81sw').onclick=()=>{const x=C.a;C.a=C.b;C.b=x;save();paint()};el('cv81sv').onclick=saveNote}
+function save(){LS.set('cv81a',C.a);LS.set('cv81b',C.b)}
+function lang(w){return w==='a'?C.a:C.b}
+function paint(){const s=el('cv81');if(!s)return;['a','b'].forEach(w=>{const h=s.querySelector('.cvh[data-w="'+w+'"]'),L=lang(w);
+    h.querySelector('.cvl').textContent=LN[L]+' ▾';h.querySelector('.cvl').classList.add('noi18n');
+    const m=h.querySelector('.cvm'),on=C.on&&C.who===w;m.classList.toggle('rec',on);m.disabled=C.busy||(C.on&&C.who!==w);
+    m.querySelector('.cvml').textContent=on?tIn(L,'Tinglayapman…'):tIn(L,'Gapirish uchun bosing');m.classList.add('noi18n');
+    m.querySelector('.cvmi').innerHTML=svg(on?'stop':'mic')})}
+/* har yarmidagi yozuvlar oʻsha tomonning tilida */
+const TL={'Gapirish uchun bosing':{uz:'Gapirish uchun bosing',ru:'Нажмите, чтобы говорить',en:'Tap to speak'},'Tinglayapman…':{uz:'Tinglayapman…',ru:'Слушаю…',en:'Listening…'},'Tarjima qilinmoqda…':{uz:'Tarjima qilinmoqda…',ru:'Перевожу…',en:'Translating…'}};
+function tIn(L,k){const v=TL[k]&&TL[k][L];if(L==='uz'&&v)return T(v);return v||T(k)}
+function pickLang(w){pickSheet(T('Til'),Object.keys(LN).filter(k=>k!==lang(other(w))).map(k=>[k,LN[k]]),lang(w),k=>{if(w==='a')C.a=k;else C.b=k;save();paint()})}
+function open(){ensure();C.log=[];C.buf='';['a','b'].forEach(w=>{const h=el('cv81').querySelector('.cvh[data-w="'+w+'"]');h.querySelector('.cvt').textContent='';h.querySelector('.cvs').textContent=''});
+  paint();scr('cv81');safe(()=>vib(12))}
+function close(){if(C.on)stop();try{N.stopSpeak()}catch(e){}scr('cv81',false)}
+function tap(w){if(C.busy)return;if(C.on){if(C.who===w)stop();return}
+  const L=lang(w),onl=N.isOnline&&N.isOnline();if(!onl&&N.hasModel&&!N.hasModel(L)){toast(T('Internetsiz tanish uchun nutq modeli kerak'));return}
+  try{N.stopSpeak()}catch(e){}C.on=true;C.who=w;C.buf='';paint();safe(()=>vib(15));
+  const h=el('cv81').querySelector('.cvh[data-w="'+w+'"]');h.querySelector('.cvs').textContent='';
+  try{N.start(L,!onl)}catch(e){C.on=false;paint();toast(T('Mikrofonni ishga tushirib boʻlmadi'))}}
+function stop(){if(!C.on)return;const w=C.who,t=C.buf.trim();C.on=false;C.mute=Date.now()+1500;try{N.stop()}catch(e){}paint();if(t)deliver(w,t)}
+function deliver(w,t){const o=other(w),src=lang(w),dst=lang(o),S=el('cv81');
+  S.querySelector('.cvh[data-w="'+w+'"] .cvs').textContent=t;
+  const tgt=S.querySelector('.cvh[data-w="'+o+'"] .cvt');tgt.textContent=tIn(dst,'Tarjima qilinmoqda…');C.busy=true;paint();
+  const done=(ok,out)=>{C.busy=false;if(ok==='ok'&&out){tgt.textContent=out;C.log.push({w,src,dst,t,tr:out,at:Date.now()});try{N.speak(out,dst)}catch(e){}}
+    else{tgt.textContent='';toast(T('Tarjima qilib boʻlmadi'))}paint()};
+  try{tr(t,src,dst,(ok,out)=>done(ok,out),false)}catch(e){done('err','')}}
+function saveNote(){if(!C.log.length){toast(T('Hali hech narsa aytilmadi'));return}
+  const html=C.log.map(x=>'<p><b>'+esc(LN[x.src])+':</b> '+esc(x.t)+'<br><b>'+esc(LN[x.dst])+':</b> '+esc(x.tr)+'</p>').join('');
+  const Q=window.__o37;if(Q&&Q.edit){close();setTimeout(()=>{try{Q.edit(null,{title:T('Suhbat')+' · '+new Date().toLocaleDateString(),html});Q.dirty&&Q.dirty();toast(T('Suhbat Qaydlarga saqlandi'))}catch(e){}},150);return}
+  try{N.copy(C.log.map(x=>x.t+' — '+x.tr).join('\n'));toast(T('Matn nusxalandi'))}catch(e){}}
+/* nutq hodisalari: suhbat rejimi faol boʻlsa Daftarga emas, shu yerga */
+setTimeout(()=>{const A=window.App;if(!A)return;const oP=A.onPartial,oR=A.onResult,oS=A.onState;
+  A.onPartial=function(j){if(!C.on&&C.mute>Date.now())return;if(C.on){const p=parse(j,'partial');const h=el('cv81').querySelector('.cvh[data-w="'+C.who+'"] .cvs');if(h)h.textContent=(C.buf+' '+p).trim();return}return oP&&oP.apply(this,arguments)};
+  A.onResult=function(j){if(!C.on&&C.mute>Date.now())return;if(C.on){const t=parse(j,'text').trim();if(t){C.buf=(C.buf+' '+t).trim();stop()}return}return oR&&oR.apply(this,arguments)};
+  A.onState=function(s,msg){const S=el('cv81');if(S&&S.classList.contains('on')&&(C.on||C.who)){
+      if(s==='denied'){C.on=false;toast(T('Mikrofonga ruxsat berilmadi'))}else if(s==='error'&&C.on){C.on=false;toast(msg||T('Nutqni tanishda xato'))}
+      else if(s==='idle'&&C.on){stop()}paint();return}
+    return oS&&oS.apply(this,arguments)}},700);
+window.__o81={open,close,tap,stop,deliver,state:()=>C};
+})();
