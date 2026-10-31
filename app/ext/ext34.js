@@ -93,7 +93,9 @@ function addMenu(){menu('Kutubxonaga qoʻshish',[
   else if(k==='type')textBook('')})}
 async function textBook(t){const v=await inSheet('Matn',t,'Matnni shu yerga yozing yoki joylang',true,'Saqlash va oʻqish');if(v==null||!v.trim())return;
   const ttl=v.trim().split(/\n/)[0].slice(0,50);const m=nat('libSaveText',ttl,v);
-  if(!m){toast('Saqlab boʻlmadi');return}const b=JSON.parse(m);b.title=ttl;addBooks([b]);ktRender();openBook(b.id)}
+  if(!m){toast('Saqlab boʻlmadi');return}const b=JSON.parse(m);b.title=ttl;addBooks([b]);ktRender();openBook(b.id);
+  /* Artemis 10.5.0 (D5): «Saqlash va oʻqish» — oʻquvchi tayyor boʻlgach oʻqish avtomatik boshlanadi */
+  let n=0;const go=()=>{if(R.b&&R.b.id===b.id&&R.sents&&R.sents.length){if(!R.playing)play(0);return}if(++n<40)setTimeout(go,150)};setTimeout(go,300)}
 function sortMenu(){const S=[['added','Qoʻshilgan sana'],['read','Oxirgi oʻqilgan'],['name','Nomi'],['author','Muallif'],['size','Hajmi'],['mod','Fayl sanasi'],['ext','Format']];
   pickSheet('Saralash',S.map(x=>[x[0],T(x[1])+(SET.sort===x[0]?(SET.dir<0?' ↓':' ↑'):'')]),SET.sort,k=>{if(SET.sort===k)SET.dir=-SET.dir;else{SET.sort=k;SET.dir=(k==='name'||k==='author'||k==='ext')?1:-1}saveSet();ktRender()})}
 function sorted(arr){const k=SET.sort,d=SET.dir;const key=b=>k==='name'?title(b).toLowerCase():k==='author'?(b.author||'~').toLowerCase():k==='size'?b.size||0:k==='mod'?b.mod||0:k==='ext'?fx(b):k==='read'?((ST.prog[b.id]||{}).ts||0):b.added||0;

@@ -31,7 +31,7 @@ const fmt=d=>pad(d.getDate())+'.'+pad(d.getMonth()+1)+'.'+d.getFullYear();
 function offline(text,topic,people,now){now=now||new Date();const S=sents(text);
   const tasks=S.filter(s=>TASK.test(s)).slice(0,15).map(s=>({t:s,d:due(s,now)}));
   const rest=S.filter(s=>!TASK.test(s)).join(' ');
-  let key=[];try{key=window.__o37&&__o37.summary?__o37.summary(rest||text,Math.max(2,Math.min(7,Math.round(S.length/5)))):[]}catch(e){}
+  let key=[];try{key=window.__o37&&__o37.summary?__o37.summary(rest||text,Math.max(3,Math.min(8,Math.round(S.length/3)))):[]}catch(e){}
   if(!key.length)key=S.filter(s=>!TASK.test(s)).slice(0,5);
   return {topic,people,date:now,key,tasks}}
 function html(P){const e=s=>esc(String(s||''));
@@ -42,8 +42,8 @@ function html(P){const e=s=>esc(String(s||''));
   if(P.ai){return h+'<div>'+P.ai+'</div>'}
   h+='<h3>1. '+e(T('Muhokama qilindi'))+'</h3><ul>'+P.key.map(s=>'<li>'+e(s)+'</li>').join('')+'</ul>';
   h+='<h3>2. '+e(T('Topshiriqlar'))+'</h3>';
-  if(P.tasks.length)h+='<table style="width:100%;border-collapse:collapse"><tr><th style="text-align:left">№</th><th style="text-align:left">'+e(T('Topshiriq'))+'</th><th style="text-align:left">'+e(T('Muddat'))+'</th></tr>'+
-    P.tasks.map((x,i)=>'<tr><td>'+(i+1)+'</td><td>'+e(x.t)+'</td><td>'+(x.d?e(fmt(x.d)):e(T('belgilanmagan')))+'</td></tr>').join('')+'</table>';
+  if(P.tasks.length)h+='<table style="width:100%;border-collapse:collapse"><tr><th style="text-align:left">№</th><th style="text-align:left">'+e(T('Topshiriq'))+'</th><th style="text-align:left;white-space:nowrap">'+e(T('Muddat'))+'</th></tr>'+
+    P.tasks.map((x,i)=>'<tr><td>'+(i+1)+'</td><td>'+e(x.t)+'</td><td style="white-space:nowrap">'+(x.d?e(fmt(x.d)):e(T('belgilanmagan')))+'</td></tr>').join('')+'</table>';
   else h+='<p>—</p>';
   return h+'<p style="margin-top:18px"><b>'+e(T('Rais'))+':</b> ____________ &nbsp;&nbsp; <b>'+e(T('Kotib'))+':</b> ____________</p>'}
 const SYS='You are the secretary of an Uzbek state institution. From the meeting transcript, write official meeting minutes in Uzbek (Latin script), official administrative register (idoraviy uslub), third person. Structure exactly: "Kun tartibi" (numbered), "Muhokama qilindi" (concise paragraphs per agenda item), "Qaror qilindi" (numbered decisions), "Topshiriqlar" as an HTML table with columns №, Topshiriq, Ijrochi, Muddat (dd.mm.yyyy or "belgilanmagan"). Do not invent facts, names or dates that are not in the transcript. Output only HTML fragments (h3, p, ol, table).';
