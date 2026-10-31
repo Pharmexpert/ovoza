@@ -38,7 +38,8 @@ function goTo(h,read){const O=window.__o34;const R=O.R;
     if(i>=0&&R.spans[i]&&R.spans[i][0]){R.spans[i][0].scrollIntoView({block:'start'});R.spans[i].forEach(s=>{s.classList.add('found');setTimeout(()=>s.classList.remove('found'),2500)});
       if(read)safe(()=>O.play(i));else toast(T('Shu joydan oʻqish')+'?',T('Oʻqish'),()=>safe(()=>O.play(i)))}},120)}
 async function sheet(orig){const O=window.__o34;const R=O.R;if(R.kind==='pdf')toast(T('Tuzilma aniqlanmoqda…'));const L=await heads();
-  if(L.length<3){orig&&orig();return}
+  /* faqat meʼyoriy hujjatlarda (modda/статья/§ ≥ 3): oddiy kitobda odatiy mundarija qoladi */
+  if(L.filter(h=>h.lv===2).length<3){orig&&orig();return}
   const it=[['_toc','📑 '+T('Boblar (mundarija)'),'']].concat(L.map((h,i)=>[String(i),(h.lv===0?'':h.lv===1?'  ':'    ')+h.t,h.pg?T('sahifa')+' '+h.pg:((R.data&&R.data.chapters[h.ch]&&R.data.chapters[h.ch].t)||'')]));
   pickSheet(T('Hujjat tuzilmasi')+' · '+L.length,it,null,k=>{if(k==='_toc'){orig&&orig();return}goTo(L[+k],false)})}
 /* «Mundarija» tugmasini kengaytirish */
