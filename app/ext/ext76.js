@@ -3,7 +3,8 @@
       TalkBack/avtotestlar uchun «inert» — ilgari ular ustidagi ekran ostida bosiladigan bo'lib qolardi.
    2) Mikrofon: «To'xtatish» bosilgach 1,5 s ichidagi takroriy bosish yozuvni qayta boshlamaydi; tugma darhol
       «to'xtatilmoqda» holatini ko'rsatadi (sekin telefonda ikki marta bosish muammosi).
-   3) Yozish davomida «Tozalash» (savat) bosilsa matn o'chirilmaydi — tasodifiy «Oyna tozalandi» oldi olinadi.
+   3) Yozish davomida va to'xtatilgandan keyingi 2 s ichida «Tozalash» (savat) matnni o'chirmaydi — tasodifiy «Oyna tozalandi» oldi olinadi
+      (Artemis 2-tekshiruvi: sekin telefonda to'xtatish va tozalash bir vaqtga to'g'ri kelgan).
    4) Bosh ekrandagi «Ovozli o'qish» tugmasi — kutubxona o'rniga tez menyu: buferdan matn, matn kiritish, fayl, kutubxona. */
 (function(){
 const T=s=>{try{return t18(s)}catch(e){return s}};
@@ -13,7 +14,9 @@ const q=s=>document.querySelector(s);
 const PARTS=['body>header','#langs','body>main','body>footer'];
 function syncHidden(){const ov=!!document.querySelector('section.screen.on,section#saved.on');
   PARTS.forEach(s=>{const e=q(s);if(!e)return;if(e.inert!==ov)e.inert=ov;e.classList.toggle('hid76',ov);if(ov)e.setAttribute('aria-hidden','true');else e.removeAttribute('aria-hidden')})}
-let syT=0;const mo=new MutationObserver(()=>{if(!syT)syT=requestAnimationFrame(()=>{syT=0;syncHidden()})});
+let syT=0,recOn=false,recEnd=0;
+const recNow=()=>{const m=$('mic');return !!m&&/listening|loading|stopping76/.test(m.className)||(typeof state!=='undefined'&&state!=='idle')};
+const mo=new MutationObserver(()=>{const r=recNow();if(recOn&&!r)recEnd=Date.now();recOn=r;if(!syT)syT=requestAnimationFrame(()=>{syT=0;syncHidden()})});
 safe(()=>mo.observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']}));
 setTimeout(syncHidden,0);
 /* 2) mikrofon: to'xtatishdan keyingi takroriy bosish */
@@ -25,7 +28,7 @@ safe(()=>{const m=$('mic'),orig=m.onclick;if(!orig)return;
     return orig.call(this,e)}});
 /* 3) yozish paytida tozalash yo'q */
 safe(()=>{const c=$('clear'),orig=c.onclick;if(!orig)return;
-  c.onclick=function(e){if(typeof state!=='undefined'&&state!=='idle'){toast(T('Yozish paytida matnni tozalab boʻlmaydi — avval toʻxtating'));return}return orig.call(this,e)}});
+  c.onclick=function(e){if(recNow()||Date.now()-recEnd<2000){toast(T('Yozish paytida matnni tozalab boʻlmaydi — avval toʻxtating'));return}return orig.call(this,e)}});
 /* 4) «Ovozli o'qish» tez menyusi */
 function readSheet(){const o=window.__o34;if(!o)return;
   const go=k=>{if(k==='clip'){const t=safe(()=>N.paste())||'';if(!t.trim()){toast(T('Buferda matn yoʻq'));return}o.textBook(t)}
@@ -40,5 +43,15 @@ safe(()=>{for(const k in TR)I18.map.set(k,TR[k])});
 /* 5) uzun tanlov oynasi (masalan, qayd menyusi: «O'chirish» eng pastda) — pastki qism xiralashadi, oxirigacha aylantirilganda yo'qoladi */
 safe(()=>{const _ps=pickSheet;pickSheet=function(){const r=_ps.apply(this,arguments);
   requestAnimationFrame(()=>{const b=q('#pkSheet .pkb');if(!b)return;const f=()=>b.classList.toggle('more76',b.scrollHeight-b.clientHeight-b.scrollTop>24);f();b.onscroll=f});return r}});
+/* 6) yordam kartasi («Tushunarli») 12 s da o'zi yopiladi — barmoq ostida yo'qolsa, bosish ostidagi tugmaga o'tib ketardi
+      (Artemis: Lug'atda tasodifan boshqa bo'limga o'tish). Yopilgandan keyin 700 ms davomida o'sha joydagi bosish yutiladi. */
+let tipGone=null;
+let tipRect=null,lastPtr=0;document.addEventListener('pointerdown',()=>{lastPtr=Date.now()},true);
+function tipWatch(ms){for(const m of ms){const c=m.target;if(!c||c.id!=='tipC')continue;
+  if(c.classList.contains('on')){tipRect=c.getBoundingClientRect();setTimeout(()=>{if(c.classList.contains('on'))tipRect=c.getBoundingClientRect()},350)}
+  else if(m.oldValue&&/\bon\b/.test(m.oldValue)&&tipRect&&Date.now()-lastPtr>2000)tipGone={r:tipRect,t:Date.now()}}}
+safe(()=>new MutationObserver(tipWatch).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class'],attributeOldValue:true}));
+['pointerdown','click'].forEach(ev=>document.addEventListener(ev,e=>{if(ev==='pointerdown'&&tipGone&&Date.now()-tipGone.t>700)tipGone=null;if(!tipGone||Date.now()-tipGone.t>700)return;const r=tipGone.r;
+  if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom){e.preventDefault();e.stopPropagation()}},true));
 window.__o76={syncHidden,readSheet,pick:(...a)=>pickSheet(...a)};
 })();
