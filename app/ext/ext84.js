@@ -31,22 +31,22 @@ safe(()=>{new MutationObserver(()=>{const qe=document.getElementById('qe');if(qe
   const cv=document.getElementById('cv81');if(cv&&cv.classList.contains('on')&&!cv.dataset.m84){cv.dataset.m84='1';mark('conv')}else if(cv&&!cv.classList.contains('on'))delete cv.dataset.m84}).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']})});
 /* --- seriya: istalgan foydali faoliyat --- */
 const _streak=streak;
-function activeOn(d){const k=dkey(d);const s=stats[k];if(s&&(s.n||s.r||s.k||s.d||s.g||s.rd||s.il))return true;const o=A()[k];return !!(o&&(o.dict||o.read>=60||o.notes||o.conv))}
+function activeOn(d){const k=dkey(d);const s=stats[k];if(s&&(s.n||s.r||s.k||s.d||s.g||s.rd||s.il))return true;const o=A()[k];return !!(o&&(o.dict||o.words||o.read>=60||o.notes||o.conv))}
 streak=function(){let n=0,d=new Date();if(!activeOn(d))d=new Date(d-864e5);let g=0;while(activeOn(d)&&g++<4000){n++;d=new Date(d-864e5)}return Math.max(n,safe(()=>_streak())||0)};
-function longest(){const a=A();const days=new Set(Object.keys(a).filter(k=>{const o=a[k];return o.dict||o.read>=60||o.notes||o.conv}));
+function longest(){const a=A();const days=new Set(Object.keys(a).filter(k=>{const o=a[k];return o.dict||o.words||o.read>=60||o.notes||o.conv}));
   try{Object.keys(stats).forEach(k=>{const s=stats[k];if(s&&(s.n||s.r||s.k||s.d||s.g||s.rd||s.il))days.add(k)})}catch(e){}
   const L=[...days].sort();let best=0,cur=0,prev=null;L.forEach(k=>{const t=Date.parse(k);cur=prev!=null&&Math.round((t-prev)/864e5)===1?cur+1:1;best=Math.max(best,cur);prev=t});return best}
 /* --- shaxsiy kunlik reja --- */
 const _plan=todayPlan;
 todayPlan=function(){const o=A()[dkey()]||{},out=[];
-  if(uses('dict')||!purposes().length&&!learner())out.push({id:'u_dict',n:'Diktovka',ok:!!o.dict,t:o.dict?T('Diktovka: bajarildi'):T('Diktovka: bir marta gapiring'),go:()=>safe(()=>window.__o80.startDict())});
+  if(uses('dict')||!purposes().length&&!learner())out.push({id:'u_dict',n:'Diktovka',ok:!!(o.dict||o.words),t:(o.dict||o.words)?T('Diktovka: bajarildi'):T('Diktovka: bir marta gapiring'),go:()=>safe(()=>window.__o80.startDict())});
   if(uses('read')||uses('audio'))out.push({id:'u_read',n:'Kitob',ok:(o.read||0)>=600,t:(o.read||0)>=600?T('Kitob: bajarildi'):T('Kitob: 10 daqiqa')+' · '+Math.floor((o.read||0)/60)+' / 10',go:()=>safe(()=>navTo('kt'))});
   if(uses('notes')||uses('work'))out.push({id:'u_note',n:'Qayd',ok:!!o.notes,t:o.notes?T('Qayd: bajarildi'):T('Qayd yozish'),go:()=>safe(()=>navTo('qd'))});
   if(learner()){let L=safe(()=>_plan())||[];const p=purposes();
     if(p.length&&!p.includes('gram'))L=L.filter(x=>x.id!=='gr');if(p.length&&!p.includes('pron'))L=L.filter(x=>x.id!=='pr');
     if(p.length&&!p.includes('ielts')&&!p.includes('school'))L=L.filter(x=>x.id!=='ks'||p.includes('en'));
     L=L.filter(x=>x.id!=='min');out.push(...L.slice(0,Math.max(2,6-out.length)))}
-  if(!out.length)out.push({id:'u_dict',n:'Diktovka',ok:!!o.dict,t:o.dict?T('Diktovka: bajarildi'):T('Diktovka: bir marta gapiring'),go:()=>safe(()=>window.__o80.startDict())});
+  if(!out.length)out.push({id:'u_dict',n:'Diktovka',ok:!!(o.dict||o.words),t:(o.dict||o.words)?T('Diktovka: bajarildi'):T('Diktovka: bir marta gapiring'),go:()=>safe(()=>window.__o80.startDict())});
   return out};
 /* --- bosh ekran va Profilni tozalash --- */
 function hubTidy(){const H=document.getElementById('hub');if(!H)return;safe(tileTag);const L=learner();

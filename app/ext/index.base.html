@@ -788,7 +788,7 @@ function join(a,b,sep){return a+(a&&!/\s$/.test(a)?(sep||' '):'')+b}
 function label(){
   const l=$('srcLbl');
   if(state==='listening'){const t=Math.floor((Date.now()-t0)/1000);l.className='lbl rec';
-    l.textContent=String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')+' · '+(engine==='online'?'onlayn':'oflayn')}
+    l.textContent=String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')+' · '+t18(engine==='online'?'onlayn':'oflayn')}
   else if(state==='loading'){l.className='lbl';l.textContent='Tayyorlanmoqda…'}
   else{l.className='lbl';l.textContent=(trOn?LANG[cur].s+' · ':'')+words(text.value)+' soʻz'}
 }

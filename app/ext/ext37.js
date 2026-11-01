@@ -330,13 +330,15 @@ function aiMenu(){const txt=plain($('qeB').innerHTML);if(!txt){toast(T('Avval ma
     $('qeB').insertAdjacentHTML('beforeend','<p class="qkw">'+esc(K.join(' '))+'</p>');dirty()}})}
 function ttsNote(){const t=plain($('qeB').innerHTML);if(!t)return;const S=sents(t);const lg=typeof docLang==='function'?docLang(t):(window.__o11?window.__o11.docLang(t):'uz');
   try{N.readStart(JSON.stringify(S),lg,0);toast(T('Oʻqilmoqda…'),T('Toʻxtatish'),()=>{try{N.readStop()}catch(e){}})}catch(e){toast(T('Ovozli oʻqish mavjud emas'))}}
-function edMore(){const n=E.n;pickSheet(n.title||T('Nomsiz qayd'),[['fav',n.fav?T('Saralanganlardan olish'):T('Saralanganlarga qoʻshish')],['mv',T('Papkaga koʻchirish'),(fById(n.folder)||{}).name||T('Papkasiz')],['share',T('Matnni ulashish')],['copy',T('Matnni nusxalash')],['pdf',T('PDF sifatida saqlash'),T('Matn, rasm va qoʻlyozma bilan')],['exp',T('Fayl sifatida saqlash'),'TXT'],['lock',n.lock?T('Qulfni olish'):T('Qulflash'),n.lock?T('Qayd shifrsiz saqlanadi'):T('Barmoq izi yoki PIN bilan ochiladi, shifrlab saqlanadi')],['daftar',T('Daftarga oʻtkazish')],['del',T('Oʻchirish'),T('Korzinaga')]],null,k=>{
+function edMore(){const n=E.n;pickSheet(n.title||T('Nomsiz qayd'),[['fav',n.fav?T('Saralanganlardan olish'):T('Saralanganlarga qoʻshish')],['mv',T('Papkaga koʻchirish'),(fById(n.folder)||{}).name||T('Papkasiz')],['share',T('Matnni ulashish')],['copy',T('Matnni nusxalash')],['pdf',T('PDF sifatida saqlash'),T('Matn, rasm va qoʻlyozma bilan')],['exp',T('Fayl sifatida saqlash'),'TXT'],['mp3','🎧 '+T('Audio (MP3) qilish'),T('Ovozda oʻqib, MP3 fayl yaratiladi — Telegram va boshqa ilovalarga ulashish mumkin')],['lock',n.lock?T('Qulfni olish'):T('Qulflash'),n.lock?T('Qayd shifrsiz saqlanadi'):T('Barmoq izi yoki PIN bilan ochiladi, shifrlab saqlanadi')],['daftar',T('Daftarga oʻtkazish')],['del',T('Oʻchirish'),T('Korzinaga')]],null,k=>{
   if(k==='fav'){n.fav=!n.fav;saveDB();toast(n.fav?T('Saralanganlarga qoʻshildi'):T('Olib tashlandi'))}
   else if(k==='mv')pickFolder(f=>{n.folder=f;saveDB();toast(T('Koʻchirildi'))});
   else if(k==='share')nat('share',(n.title?n.title+'\n\n':'')+plain($('qeB').innerHTML));
   else if(k==='copy'){try{navigator.clipboard.writeText(plain($('qeB').innerHTML));toast(T('Nusxalandi'))}catch(e){}}
   else if(k==='pdf'){if(window.__scan)window.__scan.notePdf()}
   else if(k==='exp'){try{N.exportFile((n.title||'qayd').replace(/[\\/:*?"<>|]+/g,'_')+'.txt',plain($('qeB').innerHTML))}catch(e){toast('Saqlab boʻlmadi')}}
+  else if(k==='mp3'){const t=plain($('qeB').innerHTML).trim();if(t.length<2){toast(T('Qayd boʻsh'));return}const nm=(n.title||T('Qayd')).replace(/[\\/:*?"<>|]+/g,'_').slice(0,60);
+    closeEd();setTimeout(()=>{try{docLoaded(nm+'.txt',(n.title?n.title+'.\n\n':'')+t)}catch(e){toast(T('Bu funksiya ilovaning yangi versiyasida ishlaydi'))}},200)}
   else if(k==='lock'){if(window.__qdL)__qdL.toggle(n)}
   else if(k==='daftar'){const t=plain($('qeB').innerHTML);closeEd();try{navTo('main');setTimeout(()=>{const x=document.getElementById('text');if(x){x.value=t;x.dispatchEvent(new Event('input',{bubbles:true}))}},200)}catch(e){}}
   else if(k==='del'){del(n.id,false);E=null;scr('qe',false);pop(null);render();toast(T('Korzinaga oʻtkazildi'))}})}

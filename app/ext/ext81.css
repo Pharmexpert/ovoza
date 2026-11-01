@@ -1,5 +1,5 @@
 /* ext81 · Jonli suhbat tarjimoni: ikki yarim ekran, yuqorisi 180° burilgan (stol ustida yuzma-yuz) */
-#cv81.cv81{display:none;position:fixed;inset:0;z-index:60;background:var(--bg);flex-direction:column}
+#cv81.cv81{display:none;position:fixed;inset:0;z-index:55;background:var(--bg);flex-direction:column}
 #cv81.cv81.on{display:flex}
 #cv81 .cvh{flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:18px 20px calc(18px + env(safe-area-inset-bottom));min-height:0;text-align:center}
 #cv81 .cvb{transform:rotate(180deg);background:color-mix(in srgb,var(--firuza) 10%,var(--bg))}
