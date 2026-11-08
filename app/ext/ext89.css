@@ -1,0 +1,3 @@
+/* 11.1 · ext89: tegish nishonlari kamida 44 px (Android qulaylik talabi; qa/audit.py natijasi) */
+#toast button,:root[data-theme="dark"] #toast button{min-height:44px!important}
+#kvMg>button,.chips.hs77>button{min-width:44px}
