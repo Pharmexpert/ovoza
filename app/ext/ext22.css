@@ -1,0 +1,12 @@
+/* ext22: ask-sheet */
+.pksh .pkb.ask{padding:18px 18px calc(18px + env(safe-area-inset-bottom))}
+.pksh .ask h4{margin:2px 2px 8px;font-size:1.1rem}
+.pksh .askm{margin:0 2px 14px;color:var(--muted);font-size:.9rem;line-height:1.45}
+.pksh .askb{display:flex;gap:10px}.pksh .askb .tb{flex:1;min-height:48px;justify-content:center;margin:0}
+.pksh .askb .tb.dng{background:var(--rec);border-color:var(--rec);color:#fff}
+.pksh .askin{display:block;width:100%;box-sizing:border-box;margin:4px 0 14px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:1rem}
+/* Toast (xabar + «Bekor qilish») har doim ekranlar va varaqlar USTIDA boʻlishi kerak — ilgari z-index 9 sabab ichki ekranlarda bosib boʻlmasdi */
+#toast{z-index:70}
+/* Pastki panel orqali ochilgan asosiy (root) ekran har doim eng pastki qatlamda turadi — ilgari Profil (z11) va Audiolar (z12)
+   ularning ichidan ochilgan ichki ekranlarni (z10: Soʻzlar tarixi, Bilim oʻsishi, Xotira, Hujjatdan audio) yopib qoʻyar edi */
+#pf,#au{z-index:5}

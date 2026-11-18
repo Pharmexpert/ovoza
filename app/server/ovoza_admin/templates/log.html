@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% set active='log' %}{% block body %}<h1>Jurnal</h1><div class="card"><div class="tw"><table><tr><th>Vaqt</th><th>Kim</th><th>Amal</th></tr>
+{% for r in rows %}<tr><td class="mono">{{ r.at|dt }}</td><td>{{ r.who }}</td><td>{{ r.what }}</td></tr>{% else %}<tr><td colspan="3" class="muted">Boʻsh</td></tr>{% endfor %}</table></div></div>{% endblock %}

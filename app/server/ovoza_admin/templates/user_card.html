@@ -1,0 +1,35 @@
+{% extends "base.html" %}{% block title %}{{ a.email }} · Ovoza{% endblock %}{% block body %}
+<div class="row" style="align-items:center"><a class="btn sm" href="{{ url_for('users') }}">← Foydalanuvchilar</a><h1 style="margin-right:auto">{{ prof.name or a.email }}</h1>
+{% if a.blocked %}<span class="pill warn">bloklangan</span>{% endif %}<span class="pill {{ 'ok' if a.via=='google' else '' }}">{{ 'Google' if a.via=='google' else ('Email · parol' if a.pw else 'Email · parolsiz') }}</span></div>
+<div class="grid">
+<div class="card kpi"><b>{{ devs|length }}</b><span>Qurilmalar</span></div>
+<div class="card kpi t"><b>{{ devs|sum(attribute='days') }}</b><span>Faol kunlar (jami)</span></div>
+<div class="card kpi"><b>{{ devs|sum(attribute='xp') }}</b><span>XP · {{ devs|sum(attribute='min') }} daqiqa</span></div>
+<div class="card kpi s"><b>{{ tickets|length }}</b><span>Murojaatlar</span></div>
+</div>
+<div class="grid2">
+<div class="card"><h2>Hisob</h2><table>
+<tr><th>Email</th><td>{{ a.email }}</td></tr><tr><th>Roʻyxatdan oʻtgan</th><td class="mono">{{ a.created|dt }}</td></tr><tr><th>Oxirgi kirish</th><td class="mono">{{ a.last|dt }}</td></tr>
+<tr><th>Parol</th><td>{{ ('oʻrnatilgan · ' ~ (a.pw_at|dt)) if a.pw else 'yoʻq' }}</td></tr>
+{% for k, l in [('lang','Til'),('gender','Jins'),('birthYear','Tugʻilgan yil'),('mode','Rejim')] %}{% if prof[k] %}<tr><th>{{ l }}</th><td>{{ prof[k] }}</td></tr>{% endif %}{% endfor %}
+{% if prof.purposes %}<tr><th>Maqsadlar</th><td>{{ prof.purposes|join(', ') }}</td></tr>{% endif %}
+{% if prof.levels %}<tr><th>Darajalar</th><td>{% for k, v in prof.levels.items() %}{{ k }}: {{ v }} {% endfor %}</td></tr>{% endif %}
+</table>
+<form method="post" action="{{ url_for('user_action', email=a.email) }}" style="display:grid;gap:8px"><input type="hidden" name="token" value="{{ csrf }}"><input type="hidden" name="act" value="note">
+<label>Admin izohi<textarea name="note" maxlength="500">{{ a.note or '' }}</textarea></label><div><button class="sm">Izohni saqlash</button></div></form></div>
+<div class="card"><h2>Boshqaruv</h2>{% if superadmin %}
+{% for act, label, cls, conf in [('logout','Barcha qurilmalardan chiqarish','',''),('reset','Parolni tiklash kodini yuborish' if smtp else '','',''),(('unblock','Blokdan chiqarish','pri','') if a.blocked else ('block','Bloklash (kira olmaydi)','dang','Hisobni bloklaysizmi?')),('nopw','Parolni bekor qilish','',''),('delete','Hisobni butunlay oʻchirish','dang','Hisob va serverdagi maʼlumotlari butunlay oʻchiriladi. Davom etasizmi?')] if label %}
+<form method="post" action="{{ url_for('user_action', email=a.email) }}" {% if conf %}onsubmit="return confirm('{{ conf }}')"{% endif %}><input type="hidden" name="token" value="{{ csrf }}"><input type="hidden" name="act" value="{{ act }}"><button class="{{ cls }}" style="width:100%">{{ label }}</button></form>
+{% endfor %}<p class="small muted">Bloklash va chiqarish darhol kuchga kiradi: ilovadagi token serverda rad etiladi. Toʻlov yozuvlari oʻchirilmaydi.</p>
+{% else %}<p class="muted">Boshqaruv faqat bosh administrator uchun.</p>{% endif %}</div>
+</div>
+<div class="card"><h2>Qurilmalar</h2><div class="tw"><table><tr><th>Qurilma</th><th>Versiya</th><th>Kanal</th><th>Til</th><th>Birinchi</th><th>Oxirgi</th><th>Faol kun</th><th>XP / daq / soʻz</th><th>Premium</th></tr>
+{% for d in devs %}<tr><td class="mono small">{{ d.dev[:12] }}…</td><td class="mono">{{ d.p.ver or '—' }}</td><td>{{ d.p.ch or '—' }}</td><td>{{ d.p.lang or '—' }}</td><td class="mono small">{{ d.p.first|dt }}</td><td class="mono small">{{ d.p.last|dt }}</td>
+<td>{{ d.days }}</td><td class="small">{{ d.xp }} / {{ d.min }} / {{ d.words }}</td>
+<td class="small">{% for r in d.red %}<span class="pill">{{ r.code }}</span> {% endfor %}{% for p in d.pur %}<span class="pill ok">{{ p.product }} · {{ p.state }}</span> {% endfor %}{% if not d.red and not d.pur %}—{% endif %}</td></tr>
+{% else %}<tr><td colspan="9" class="muted">Qurilma yoʻq</td></tr>{% endfor %}</table></div></div>
+<div class="grid2">
+<div class="card"><h2>Murojaatlar</h2><div class="tw"><table>{% for t in tickets %}<tr><td><a href="{{ url_for('support') }}?st={{ t.status }}&t={{ t.id }}">#{{ t.id }}</a></td><td class="small">{{ t.text }}</td><td><span class="pill {{ 'warn' if t.status=='open' else 'off' }}">{{ t.status }}</span></td><td class="mono small">{{ t.at|dt }}</td></tr>
+{% else %}<tr><td class="muted">Murojaat yoʻq</td></tr>{% endfor %}</table></div></div>
+<div class="card"><h2>Jurnal</h2><div class="tw"><table>{% for l in log %}<tr><td class="mono small">{{ l.at|dt }}</td><td class="small">{{ l.who }}</td><td class="small">{{ l.what }}</td></tr>{% else %}<tr><td class="muted">Yozuv yoʻq</td></tr>{% endfor %}</table></div></div>
+</div>{% endblock %}

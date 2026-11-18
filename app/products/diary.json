@@ -1,0 +1,72 @@
+{
+  "id": "diary",
+  "package": "uz.ovoza.diary",
+  "label": "Ovoza Diary",
+  "brand": "#8A4FD8",
+  "tagline": {
+    "uz": "Kundaligingizni gapirib yozing — ovoz matnga aylanadi",
+    "ru": "Ведите дневник голосом — речь превращается в текст",
+    "en": "Keep a diary by voice — speech becomes text"
+  },
+  "tabs": [
+    [
+      "main",
+      "mic",
+      "Yozish"
+    ],
+    [
+      "qd",
+      "notes",
+      "Kundalik"
+    ],
+    [
+      "pf",
+      "user",
+      "Profil"
+    ]
+  ],
+  "start": "main",
+  "hub": [
+    "Ovozli daftar",
+    "Sozlamalar",
+    "Zaxira"
+  ],
+  "purposes": [
+    "dict",
+    "notes"
+  ],
+  "dropAssets": [
+    "deck_*.json",
+    "nllb_*.txt",
+    "uz_text.onnx",
+    "uz_dec_hq.onnx",
+    "lx_*.json",
+    "lf_*.json",
+    "lv_*.json",
+    "lr_*.json",
+    "lz.json",
+    "li_idx.json",
+    "lxe_*.json",
+    "lt_*.json"
+  ],
+  "folders": [
+    [
+      "Kundalik",
+      "#8A4FD8"
+    ],
+    [
+      "Ish",
+      "#7CC4FA"
+    ],
+    [
+      "Shaxsiy",
+      "#F28CB1"
+    ]
+  ],
+  "qdQuick": [],
+  "noBooks": true,
+  "works": [
+    "qd",
+    "au"
+  ]
+}

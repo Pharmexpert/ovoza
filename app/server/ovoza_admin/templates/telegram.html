@@ -1,0 +1,81 @@
+{% extends "base.html" %}{% block title %}Telegram bot · Ovoza{% endblock %}{% block body %}
+<h1>Testerlar uchun Telegram bot</h1>
+<p class="muted">Testerlar botga xato, taklif va savollarini (skrinshot bilan) yozadi → <a href="{{ url_for('support') }}">Murojaatlar</a>ga tushadi va sizga Telegram'da bildirishnoma keladi.
+Javobni bildirishnomaga <b>Reply</b> qilib yoki shu paneldan yozasiz — tester uni darhol Telegram'da oladi.</p>
+
+<div class="grid2">
+<div class="card"><h2>1. Botni ulash {% if bot.username %}<span class="pill ok">@{{ bot.username }}</span>{% else %}<span class="pill warn">ulanmagan</span>{% endif %}</h2>
+{% if bot.username %}<p>Bot: <a href="https://t.me/{{ bot.username }}" target="_blank" rel="noopener">https://t.me/{{ bot.username }}</a> · webhook: <span class="pill {{ 'ok' if wh=='ok' else 'warn' }}">{{ wh or '—' }}</span> · profil (nom, tavsif, buyruqlar 3 tilda): <span class="pill {{ 'ok' if prof and prof.split('/')[0]==prof.split('/')[1] else 'warn' }}">{{ prof or '—' }}</span></p>
+{% if superadmin %}<form method="post" action="{{ url_for('tg_profile') }}"><input type="hidden" name="token" value="{{ csrf }}"><button class="sm">Bot profilini qayta oʻrnatish</button></form>{% endif %}{% endif %}
+<ol class="small muted" style="margin:0;padding-left:18px"><li>Telegram'da <a href="https://t.me/BotFather" target="_blank" rel="noopener">@BotFather</a> → <code>/newbot</code> → nom: <i>Ovoza Testers</i>, username: masalan <i>ovoza_test_bot</i>.</li>
+<li>BotFather bergan tokenni quyiga <b>oʻzingiz</b> kiriting (token faqat serverda, 0600 faylda saqlanadi).</li></ol>
+{% if superadmin %}<form method="post" action="{{ url_for('tg_set_token') }}" class="row"><input type="hidden" name="token" value="{{ csrf }}">
+<label style="flex:1 1 280px">Bot tokeni<input name="tok" type="password" autocomplete="off" placeholder="{{ 'Token saqlangan — yangilash uchun kiriting' if has_token else '123456789:AA…' }}"></label><button class="pri">Ulash</button></form>
+{% else %}<p class="muted">Tokenni faqat bosh administrator kiritadi.</p>{% endif %}</div>
+
+<div class="card"><h2>2. Administrator chatini ulash</h2>
+<p class="small muted">Yangi murojaatlar haqida bildirishnoma olish va Reply orqali javob berish uchun. Kod 10 daqiqa amal qiladi.</p>
+{% if pair.code %}<p>Botga shu xabarni yuboring: <code style="font-size:16px">/admin {{ pair.code }}</code></p>{% endif %}
+<form method="post" action="{{ url_for('tg_pair') }}"><input type="hidden" name="token" value="{{ csrf }}"><button {{ 'disabled' if not bot.username }}>Ulash kodini olish</button></form>
+<p>Bosh administrator: <a href="https://t.me/{{ owner_uname }}" target="_blank" rel="noopener">@{{ owner_uname }}</a> · {% if owner %}<span class="pill ok">ID {{ owner }} bogʻlangan</span>{% else %}<span class="pill warn">botga /start yozilishini kutmoqda</span>{% endif %}</p>
+<p class="small muted">Ulangan adminlar: {% for u in users if u.admin %}<span class="pill">{{ u.name or u.chat }}</span> {% else %}hali yoʻq{% endfor %}</p></div>
+</div>
+
+<div class="grid2">
+<div class="card"><h2>Testerlar uchun Premium kodi (/code)</h2>
+<form method="post" action="{{ url_for('tg_code') }}" class="row"><input type="hidden" name="token" value="{{ csrf }}">
+<label>Kod<input name="code" value="{{ cfgcode }}" placeholder="OVZ-XXXX-XXXX" class="mono"></label><button>Saqlash</button></form>
+<p class="small muted">Bot <code>/code</code> buyrugʻida shu kodni beradi. Kodning qurilmalar limitini <a href="{{ url_for('codes') }}">Kodlar</a> boʻlimida oshiring.</p></div>
+<div class="card" id="daily"><h2>Kundalik eslatma testerlarga {% if daily.on %}<span class="pill ok">yoqilgan</span>{% else %}<span class="pill">oʻchirilgan</span>{% endif %}</h2>
+<p class="small muted">Har kuni {{ daily.hour or 10 }}:00 (Toshkent) da {{ ntest }} ta testerga muqova + matn + tugmalar. Boshlanish: {{ daily.start or '—' }} · bugun {{ daily_n if daily.start else '—' }}/{{ daily.days or 14 }}-kun · oxirgi yuborilgan: {{ daily.last or '—' }}</p>
+<form method="post" action="{{ url_for('tg_daily') }}" style="display:grid;gap:8px"><input type="hidden" name="token" value="{{ csrf }}">
+<div class="row" style="gap:12px"><label class="small"><input type="checkbox" name="on" value="1" {{ 'checked' if daily.on }}> yoqish</label>
+<label class="small">soat <input name="hour" value="{{ daily.hour or 10 }}" size="2"></label><label class="small">kun <input name="days" value="{{ daily.days or 14 }}" size="2"></label>
+<label class="small">muqova <select name="cover">{% for c in covers %}<option {{ 'selected' if c == daily.cover }}>{{ c }}</option>{% endfor %}</select></label>
+<label class="small"><input type="checkbox" name="restart" value="1"> hisobni bugundan qayta boshlash</label></div>
+<textarea name="text" rows="6" maxlength="3800">{{ daily.text or '' }}</textarea>
+<div>{% if superadmin %}<button class="pri">Saqlash</button>{% endif %}</div></form></div>
+<div class="card"><h2>Rasmli eʼlon (muqova + matn)</h2>
+<form method="post" action="{{ url_for('tg_announce') }}" enctype="multipart/form-data" style="display:grid;gap:8px"><input type="hidden" name="token" value="{{ csrf }}">
+<div class="row" style="gap:12px"><label class="small">Tayyor muqova <select name="preset"><option value="">— yoʻq —</option>{% for c in covers %}<option {{ 'selected' if loop.last }}>{{ c }}</option>{% endfor %}</select></label>
+<label class="small">yoki fayl yuklash <input type="file" name="photo" accept="image/*"></label></div>
+<textarea name="text" maxlength="4000" rows="8" placeholder="HTML: &lt;b&gt;qalin&lt;/b&gt;, &lt;i&gt;kursiv&lt;/i&gt;. 1024 belgigacha — rasm ostida, uzunroq boʻlsa alohida xabar."></textarea>
+<div class="row" style="gap:12px"><label class="small"><input type="radio" name="target" value="me" checked> faqat menga (namuna)</label>
+<label class="small"><input type="radio" name="target" value="testers"> testerlarga</label><label class="small"><input type="radio" name="target" value="all"> barcha bot foydalanuvchilariga</label>
+<label class="small"><input type="checkbox" name="buttons" value="1" checked> tugmalar (Ovoza’ni ochish · Taklif · Baho)</label></div>
+<div>{% if superadmin %}<button class="pri" {{ 'disabled' if not bot.username }}>Yuborish</button>{% endif %}</div></form></div>
+<div class="card"><h2>Barcha testerlarga eʼlon</h2>
+<form method="post" action="{{ url_for('tg_broadcast') }}" style="display:grid;gap:8px"><input type="hidden" name="token" value="{{ csrf }}">
+<textarea name="text" maxlength="3500" placeholder="Masalan: 10.1.4 chiqdi — Play'da yangilang. Nimalar yangi: …"></textarea>
+<div>{% if superadmin %}<button class="pri" {{ 'disabled' if not bot.username }}>Yuborish ({{ users|rejectattr('admin')|list|length }} kishi)</button>{% endif %}</div></form></div>
+</div>
+
+<div class="card" id="users"><h2>Bot foydalanuvchilari <span class="muted small">· jami: {{ users|rejectattr('admin')|list|length }} · roʻyxatdan oʻtgan: {{ nreg }} · oʻrtacha baho: {{ avg or '—' }} · 7 kunda murojaat: {{ week }}{% for c in cats %} · {{ catn.get(c.cat, c.cat) }}: {{ c.n }}{% endfor %}</span></h2>
+{% if msg %}<p class="pill ok">{{ msg }}</p>{% endif %}
+<div class="row" style="gap:8px;margin-bottom:8px"><a class="btn sm" href="{{ url_for('tg_users_csv') }}">⬇️ CSV (FISh, email, telefon)</a>
+{% if superadmin %}<form method="post" action="{{ url_for('tg_remind') }}"><input type="hidden" name="token" value="{{ csrf }}"><button class="sm" {{ 'disabled' if not bot.username }}>📝 Roʻyxatdan oʻtmaganlarga eslatma</button></form>{% endif %}
+<span class="small muted">Taklif havolasi: <a href="{{ bot_url }}?start=app" target="_blank" rel="noopener">{{ bot_url }}?start=app</a> (manba belgisi bilan: <code>?start=email</code>, <code>?start=site</code>)</span></div>
+<div class="tw"><table><tr><th>FISh</th><th>Email</th><th>Telefon</th><th>Telegram</th><th>Til</th><th>Baho</th><th>Xabar</th><th>Holat</th><th>Birinchi</th><th>Oxirgi</th></tr>
+{% for u in users %}<tr><td>{{ u.fio or '—' }}</td><td>{% if u.email %}{{ u.email }}{% if u.email|lower in emails %} <span class="pill ok" title="Ilovada shu email bilan hisob bor">ilova ✓</span>{% endif %}{% else %}—{% endif %}</td><td class="mono">{{ u.phone or '—' }}</td>
+<td>{{ u.name or '—' }}{% if u.uname %}<br><span class="small muted">@{{ u.uname }}</span>{% endif %}</td><td>{{ u.lang }}</td><td>{{ '⭐' * u.rate if u.rate else '—' }}</td><td>{{ u.n }}</td>
+<td>{% if u.admin %}<span class="pill">admin</span>{% elif u.appr %}<span class="pill ok">tasdiqlangan ✅</span>{% elif u.reg == 'done' %}<span class="pill warn">tasdiq kutmoqda</span>{% elif u.reg == 'del' %}<span class="pill">oʻchirgan</span>{% else %}<span class="pill warn">toʻliq emas</span>{% endif %}{% if u.src %}<br><span class="small muted">{{ u.src }}</span>{% endif %}</td>
+<td class="mono">{{ u.first|dt }}</td><td class="mono">{{ u.last|dt }}</td></tr>
+{% else %}<tr><td colspan="10" class="muted">Hali hech kim yozmagan</td></tr>{% endfor %}</table></div></div>
+
+<div class="card" id="tpl"><h2>Standart javob shablonlari</h2>
+<p class="small muted">Shablon testerning tilida (uz/ru/en) yuboriladi. Oʻzgaruvchilar: <code>{name}</code> — ism, <code>{id}</code> — murojaat raqami, <code>{ver}</code> — joriy versiya.
+Telegram'da: bildirishnomaga <b>Reply</b> qilib <code>/t kalit</code> yozing (roʻyxat — <code>/t</code>). Panelda: <a href="{{ url_for('support') }}">Murojaatlar</a> → javob oynasidagi «Shablon» tanlovi.</p>
+{% for t in tpls %}<details style="margin:6px 0"><summary><b>{{ t.title }}</b> <code>/t {{ t.k }}</code> <span class="small muted">· ishlatilgan: {{ t.used }}</span></summary>
+<form method="post" action="{{ url_for('tg_tpl_save') }}" style="display:grid;gap:6px;margin-top:6px"><input type="hidden" name="token" value="{{ csrf }}"><input type="hidden" name="k" value="{{ t.k }}">
+<label>Nomi<input name="title" value="{{ t.title }}" maxlength="80"></label>
+<label>🇺🇿 Oʻzbekcha<textarea name="uz" maxlength="3000" rows="3">{{ t.uz }}</textarea></label>
+<label>🇷🇺 Ruscha<textarea name="ru" maxlength="3000" rows="3">{{ t.ru }}</textarea></label>
+<label>🇬🇧 Inglizcha<textarea name="en" maxlength="3000" rows="3">{{ t.en }}</textarea></label>
+<div class="row"><button class="sm pri">Saqlash</button></div></form>
+<form method="post" action="{{ url_for('tg_tpl_delete') }}" style="margin-top:4px"><input type="hidden" name="token" value="{{ csrf }}"><input type="hidden" name="k" value="{{ t.k }}"><button class="sm">Oʻchirish</button></form></details>{% endfor %}
+<details style="margin-top:10px"><summary><b>➕ Yangi shablon</b></summary>
+<form method="post" action="{{ url_for('tg_tpl_save') }}" style="display:grid;gap:6px;margin-top:6px"><input type="hidden" name="token" value="{{ csrf }}">
+<label>Kalit (lotin, masalan: <i>refund</i>)<input name="k" pattern="[a-z0-9_]{1,24}" required></label><label>Nomi<input name="title" maxlength="80"></label>
+<label>🇺🇿 Oʻzbekcha<textarea name="uz" maxlength="3000" rows="3" required></textarea></label><label>🇷🇺 Ruscha<textarea name="ru" maxlength="3000" rows="3"></textarea></label><label>🇬🇧 Inglizcha<textarea name="en" maxlength="3000" rows="3"></textarea></label>
+<div><button class="sm pri">Qoʻshish</button></div></form></details></div>
+{% endblock %}

@@ -1,0 +1,28 @@
+.lxh{margin:14px 4px 6px;font:600 13px/1.3 var(--f);color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+li.lx90{border-left:3px solid var(--acc)}
+.lxi{font-weight:400;color:var(--mut);font-size:.92em}
+.lxp{margin:6px 0 2px}
+.lxp .lxt{display:inline-block;font:600 11px/1 var(--f);color:var(--acc);border:1px solid var(--line);border-radius:999px;padding:3px 8px;margin-bottom:4px}
+.lxp ol{margin:4px 0 0 18px;padding:0}
+.lxp ol li{margin:2px 0;list-style:decimal}
+.lxx{margin:4px 0;font-size:.94em;color:var(--mut);font-style:italic}
+.lxx .lxr{font-style:normal}
+.lxs{margin:4px 0}
+.lxmt small{opacity:.7}
+.lxf i{opacity:.8}
+.lxs .hyp{font-weight:700;opacity:.7}
+.lxmtx{opacity:.65;font-size:.82em;white-space:nowrap}
+.o.lxmt i{opacity:.75}
+.lxex{margin:8px 0 2px;border-top:1px dashed var(--line);padding-top:6px}
+.lxex>i{display:block;font:600 11px/1 var(--f);color:var(--mut);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.lxex .lxx{margin:6px 0}
+.lxx .lxu{font-style:normal;opacity:.95}
+.lxsrc{font-size:.85em;padding:1px 6px;opacity:.85}
+.lxcat{font:600 11px/1 var(--f);color:var(--acc);background:none;border:1px solid var(--line);border-radius:999px;padding:3px 8px;margin-left:6px;cursor:pointer}
+.lxcl{margin:6px 0 2px;border-top:1px dashed var(--line);padding-top:6px}
+.lxcl>i{display:block;font:600 11px/1 var(--f);color:var(--mut);text-transform:uppercase;margin-bottom:4px}
+.lxcl button{margin:2px 4px 2px 0}
+.lxgm{font-weight:600;opacity:.8}
+/* 11.8: lugʻat paketi yuklanishi */
+.padbar{position:fixed;left:12px;right:12px;bottom:calc(72px + env(safe-area-inset-bottom));z-index:60;background:var(--surface,#fff);color:var(--ink,#111);border:1px solid var(--line,#ccd);border-radius:12px;padding:10px 14px;box-shadow:0 4px 16px rgba(0,0,0,.12);font-size:.92rem}
+.padbar.err{border-color:#d9534f;cursor:pointer}

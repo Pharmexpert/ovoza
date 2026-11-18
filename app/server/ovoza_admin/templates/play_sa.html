@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% block title %}Play obuna tekshiruvi · Ovoza{% endblock %}{% block body %}<h1>Google Play obuna tekshiruvi</h1>
+<p class="muted">Server Premium obunani Google Play Developer API orqali tasdiqlaydi (soxta toʻlov bilan Premium olishning oldi olinadi). Buning uchun xizmat hisobining JSON kaliti kerak.
+Kalitni faqat shu yerda oʻzingiz yuklang — u serverda <code>play_sa.json</code> (faqat egasi oʻqiy oladi) sifatida saqlanadi va sahifada hech qachon koʻrsatilmaydi.</p>
+<div class="card"><h2>Holat</h2>
+{% if sa %}<div class="mini" style="display:grid;grid-template-columns:auto 1fr;gap:6px 14px">
+<span class="muted">Xizmat hisobi</span><b class="mono">{{ sa.email }}</b><span class="muted">Loyiha</span><span class="mono">{{ sa.project }}</span>
+<span class="muted">Kalit</span><span class="mono">{{ sa.key_id }}… · {{ 'panel orqali' if sa.src=='panel' else 'OVOZA_PLAY_SA' }} · {{ sa.at|dt }}</span><span class="muted">Ilova</span><span class="mono">{{ pkg }}</span></div>
+{% if res %}<p class="{{ '' if res.ok else 'err' }}" style="margin:0">{{ '✅' if res.ok else '⚠️' }} {{ res.msg }}</p>{% endif %}
+<div class="row"><a class="btn pri" href="?t=1">Ulanishni tekshirish</a>
+{% if superadmin and sa.src=='panel' %}<form method="post" action="{{ url_for('play_sa_delete') }}"><input type="hidden" name="token" value="{{ csrf }}"><button class="dang">Kalitni oʻchirish</button></form>{% endif %}</div>
+{% else %}<p class="err" style="margin:0">Xizmat hisobi yuklanmagan — obunalar «unverified» holatida qabul qilinadi.</p>{% endif %}</div>
+{% if superadmin %}<form class="card" method="post" action="{{ url_for('play_sa_upload') }}" enctype="multipart/form-data"><input type="hidden" name="token" value="{{ csrf }}">
+<h2>{{ 'Kalitni almashtirish' if sa else 'JSON kalitni yuklash' }}</h2>
+<ol class="small" style="margin:0;padding-left:18px">
+<li>Google Cloud → <a href="https://console.cloud.google.com/iam-admin/serviceaccounts?project=ovoza-511710" target="_blank" rel="noopener">Service accounts</a> → <b>ovoza-play-billing@…</b> → <b>Keys</b> → <b>Add key → Create new key → JSON</b>. Fayl kompyuterga yuklanadi.</li>
+<li>Shu faylni quyida tanlab, «Yuklash» ni bosing. Keyin kompyuterdagi nusxani oʻchirib yuboring.</li>
+<li><a href="https://play.google.com/console/u/0/developers/6949011632100771675/users-and-permissions" target="_blank" rel="noopener">Play Console → Foydalanuvchilar va ruxsatlar</a> → <b>Пригласить пользователя</b> → xizmat hisobi emaili → ilova: Ovoza → «Просмотр финансовых данных», «Управление заказами и подписками».</li>
+<li>«Ulanishni tekshirish». Ruxsat kuchga kirishi 24 soatgacha choʻzilishi mumkin.</li></ol>
+<div class="row"><label>JSON fayl<input type="file" name="f" accept="application/json,.json" required></label><button class="pri">Yuklash</button></div></form>{% endif %}
+<p class="muted small"><a href="{{ url_for('settings') }}">← Ilova sozlamalari</a></p>{% endblock %}

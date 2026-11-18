@@ -1,0 +1,67 @@
+{% extends "base.html" %}{% block title %}Kontent · Ovoza{% endblock %}{% block body %}<h1>Kontent</h1>
+<div class="tabs"><a href="#sources">Manbalar</a><a href="#packs">Paketlar</a><a href="#news">Yangiliklar</a><a href="#app">Onboarding va bayroqlar</a><a href="#legacy">Eski kontent</a></div>
+{% if err %}<p class="err">{{ err }}</p>{% endif %}
+<p class="muted small">Versiyalar (ilova /api/config orqali oʻzgarishni biladi): manbalar {{ versions.sources|dt }} · paketlar {{ versions.packs|dt }} · yangiliklar {{ versions.news|dt }}</p>
+
+<section id="sources" class="card sec"><h2>Oʻzbek va xalqaro kitob manbalari <span class="muted small">— GET /api/sources?lang=</span></h2>
+<p class="muted small">Ilova «Kutubxona → Manbalar» roʻyxatini shu yerdan oladi. <b>web</b> — ilova ichidagi brauzerda ochiladi, <b>opds</b> — OPDS katalog (Atom) sifatida koʻrsatiladi. Til: uz/ru/en yoki all.</p>
+<div class="tw"><table><tr><th>ID</th><th>Nomi</th><th>Manzil</th><th>Tur</th><th>Til</th><th>Bepul</th><th>Tartib</th><th>Holat</th><th></th></tr>
+{% for s in sources %}<tr><td class="mono">{{ s.id }}</td><td>{{ s.icon }} <b>{{ s.title }}</b><div class="muted small">{{ s.desc }}</div></td><td class="small"><a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.url }}</a></td><td>{{ s.kind }}</td><td>{{ s.lang }}</td>
+<td>{{ 'ha' if s.free else 'yoʻq' }}</td><td>{{ s.ord }}</td><td>{% if s.active %}<span class="pill ok">faol</span>{% else %}<span class="pill off">oʻchiq</span>{% endif %}</td>
+<td style="white-space:nowrap"><form method="post" style="display:inline" action="{{ url_for('source_toggle', sid=s.id) }}"><input type="hidden" name="token" value="{{ csrf }}"><button class="sm">{{ 'Oʻchirish' if s.active else 'Yoqish' }}</button></form>
+<form method="post" style="display:inline" action="{{ url_for('source_drop', sid=s.id) }}" onsubmit="return confirm('Manba butunlay oʻchirilsinmi?')"><input type="hidden" name="token" value="{{ csrf }}"><button class="sm dang">Yoʻq qilish</button></form></td></tr>
+{% else %}<tr><td colspan="9" class="muted">Hali manba yoʻq</td></tr>{% endfor %}</table></div>
+<form method="post" action="{{ url_for('source_save') }}" class="row"><input type="hidden" name="token" value="{{ csrf }}">
+<label for="s_id">ID (mavjud ID — tahrirlash)<input id="s_id" name="id" placeholder="ziyonet" maxlength="30"></label>
+<label for="s_title">Nomi<input id="s_title" name="title" required maxlength="120"></label>
+<label for="s_url" style="flex:1;min-width:240px">Manzil<input id="s_url" name="url" type="url" required placeholder="https://…"></label>
+<label for="s_kind">Tur<select id="s_kind" name="kind">{% for k in kinds %}<option value="{{ k }}">{{ k }}</option>{% endfor %}</select></label>
+<label for="s_lang">Til<select id="s_lang" name="lang"><option value="all">all</option>{% for l in langs %}<option value="{{ l }}">{{ l }}</option>{% endfor %}</select></label>
+<label for="s_icon">Belgi<input id="s_icon" name="icon" maxlength="8" style="width:70px" placeholder="📚"></label>
+<label for="s_ord">Tartib<input id="s_ord" name="ord" type="number" value="10" style="width:80px"></label>
+<label for="s_desc" style="flex:1 1 100%">Tavsif<input id="s_desc" name="desc" maxlength="500"></label>
+<label class="chk"><input type="checkbox" name="free" checked> bepul</label><label class="chk"><input type="checkbox" name="active" checked> faol</label>
+<button class="pri">Saqlash</button></form></section>
+
+<section id="packs" class="card sec"><h2>Kontent paketlari <span class="muted small">— GET /api/packs, /api/pack/{id}.json</span></h2>
+<p class="muted small">JSON paket: <code>{"kind":"dict","entries":[{"en":"apple","uz":"olma","ru":"яблоко","pos":"n","lvl":"A1","t":"food","ex":[]}]}</code> · <code>{"kind":"text","items":[{"title":…,"lang":"uz","text":…}]}</code> · <code>{"kind":"course","lessons":[…]}</code> · <code>{"kind":"news","items":[…]}</code>. Bir xil ID bilan qayta yuklansa versiya (ver) oshadi.</p>
+<div class="tw"><table><tr><th>ID</th><th>Nomi</th><th>Tur</th><th>Ver</th><th>Yozuv</th><th>Hajm</th><th>Til</th><th>SHA</th><th>Yuklangan</th><th>Holat</th><th></th></tr>
+{% for p in packs %}<tr><td class="mono">{{ p.id }}</td><td>{{ p.title }}</td><td>{{ p.kind }}</td><td>{{ p.ver }}</td><td>{{ p.n }}</td><td>{{ (p.size/1024)|round(1) }} KB</td><td>{{ p.lang }}</td><td class="mono">{{ p.sha }}</td><td class="mono">{{ p.at|dt }}</td>
+<td>{% if p.active %}<span class="pill ok">faol</span>{% else %}<span class="pill off">oʻchiq</span>{% endif %}</td>
+<td style="white-space:nowrap"><a class="btn sm" href="{{ url_for('pack_view', pid=p.id) }}">Koʻrish</a> <form method="post" style="display:inline" action="{{ url_for('pack_toggle', pid=p.id) }}"><input type="hidden" name="token" value="{{ csrf }}"><button class="sm">{{ 'Oʻchirish' if p.active else 'Yoqish' }}</button></form>
+<form method="post" style="display:inline" action="{{ url_for('pack_drop', pid=p.id) }}" onsubmit="return confirm('Paket fayli bilan oʻchirilsinmi?')"><input type="hidden" name="token" value="{{ csrf }}"><button class="sm dang">Yoʻq qilish</button></form></td></tr>
+{% else %}<tr><td colspan="11" class="muted">Hali paket yoʻq</td></tr>{% endfor %}</table></div>
+<form method="post" enctype="multipart/form-data" action="{{ url_for('pack_add') }}" class="row"><input type="hidden" name="token" value="{{ csrf }}">
+<label for="p_title">Nomi<input id="p_title" name="title" required maxlength="120"></label><label for="p_id">ID (ixtiyoriy)<input id="p_id" name="pid" maxlength="40" placeholder="dict-a1"></label>
+<label for="p_lang">Til<select id="p_lang" name="lang"><option value="all">all</option>{% for l in langs %}<option value="{{ l }}">{{ l }}</option>{% endfor %}</select></label>
+<label for="p_file">JSON fayl (20 MB gacha)<input id="p_file" name="file" type="file" accept="application/json,.json" required></label><button class="pri">Yuklash</button></form></section>
+
+<section id="news" class="card sec"><h2>Yangiliklar <span class="muted small">— /api/config.news</span></h2>
+<div class="tw"><table><tr><th>#</th><th>Sarlavha (uz / ru / en)</th><th>Havola</th><th>Vaqt</th><th>Holat</th><th></th></tr>
+{% for n in news %}<tr><td>{{ n.id }}</td><td><b>{{ n.t_uz }}</b><div class="muted small">{{ n.t_ru }} · {{ n.t_en }}</div><div class="small wrap">{{ n.b_uz[:200] }}</div></td><td class="small">{{ n.url or '' }}</td><td class="mono">{{ n.at|dt }}</td>
+<td>{% if n.active %}<span class="pill ok">faol</span>{% else %}<span class="pill off">oʻchiq</span>{% endif %}</td>
+<td style="white-space:nowrap"><form method="post" style="display:inline" action="{{ url_for('news_toggle', nid=n.id) }}"><input type="hidden" name="token" value="{{ csrf }}"><button class="sm">{{ 'Oʻchirish' if n.active else 'Yoqish' }}</button></form>
+<form method="post" style="display:inline" action="{{ url_for('news_drop', nid=n.id) }}" onsubmit="return confirm('Yangilik oʻchirilsinmi?')"><input type="hidden" name="token" value="{{ csrf }}"><button class="sm dang">Yoʻq qilish</button></form></td></tr>
+{% else %}<tr><td colspan="6" class="muted">Hali yangilik yoʻq</td></tr>{% endfor %}</table></div>
+<form method="post" action="{{ url_for('news_save') }}" style="display:grid;gap:10px"><input type="hidden" name="token" value="{{ csrf }}">
+<div class="row"><label for="n_nid">ID (mavjud — tahrirlash)<input id="n_nid" name="nid" style="width:90px"></label><label for="n_url" style="flex:1">Havola (ixtiyoriy)<input id="n_url" name="url" placeholder="https://…"></label></div>
+<div class="row"><label for="t_uz" style="flex:1">Sarlavha (uz)<input id="t_uz" name="t_uz" required maxlength="200"></label><label for="t_ru" style="flex:1">Sarlavha (ru)<input id="t_ru" name="t_ru" maxlength="200"></label><label for="t_en" style="flex:1">Sarlavha (en)<input id="t_en" name="t_en" maxlength="200"></label></div>
+<label for="b_uz">Matn (uz)<textarea id="b_uz" name="b_uz"></textarea></label><label for="b_ru">Matn (ru)<textarea id="b_ru" name="b_ru"></textarea></label><label for="b_en">Matn (en)<textarea id="b_en" name="b_en"></textarea></label>
+<div><button class="pri">Saqlash</button></div></form></section>
+
+<section id="app" class="card sec"><h2>Onboarding, funksiya bayroqlari, Google, eng kichik kod <span class="muted small">— /api/config</span></h2>
+<form method="post" action="{{ url_for('content_app_save') }}" style="display:grid;gap:12px"><input type="hidden" name="token" value="{{ csrf }}">
+<h3>Funksiya bayroqlari (features)</h3><div class="row">{% for k, v in feats.items() %}<label class="chk"><input type="checkbox" name="ft_{{ k }}" {{ 'checked' if v }}> {{ k }}</label>{% endfor %}</div>
+<div class="row"><label for="google_id" style="flex:1;min-width:280px">Google client ID (googleClientId){% if google_env %} — boʻsh boʻlsa muhitdan: <span class="mono">{{ google_env[:30] }}…</span>{% endif %}<input id="google_id" name="google_id" value="{{ google_id }}" placeholder="…apps.googleusercontent.com"></label>
+<label for="min_code">Eng kichik versionCode (minCode)<input id="min_code" name="min_code" type="number" min="0" value="{{ min_code }}" style="width:140px"></label></div>
+<label for="onb">Onboarding JSON — purposes (maqsadlar) va modes (rejimlar): har elementda id, uz, ru, en<textarea id="onb" name="onboarding" style="min-height:260px" class="mono">{{ onboarding_json }}</textarea></label>
+<div>{% if superadmin %}<button class="pri">Saqlash</button>{% else %}<p class="muted">Faqat bosh administrator oʻzgartiradi.</p>{% endif %}</div></form></section>
+
+<section id="legacy" class="card sec"><h2>Eski kontent (content jadvali, /api/content/{id})</h2>
+<form method="post" enctype="multipart/form-data" action="{{ url_for('content_add') }}" class="row"><input type="hidden" name="token" value="{{ csrf }}">
+<label for="title">Nomi<input id="title" name="title" required maxlength="120"></label><label for="kind">Turi<select id="kind" name="kind"><option value="words">Lugʻat soʻzlari</option><option value="other">Boshqa</option></select></label>
+<label for="file">JSON fayl (5 MB gacha)<input id="file" name="file" type="file" accept="application/json,.json" required></label><button>Yuklash</button></form>
+<div class="tw"><table><tr><th>Nomi</th><th>Turi</th><th>Hajm</th><th>SHA</th><th>Yuklangan</th><th>Holat</th><th></th></tr>
+{% for r in rows %}<tr><td>{{ r.title }}</td><td>{{ r.kind }}</td><td>{{ (r.size/1024)|round(1) }} KB</td><td class="mono">{{ r.sha }}</td><td class="mono">{{ r.at|dt }}</td><td>{% if r.active %}<span class="pill ok">faol</span>{% else %}<span class="pill off">oʻchiq</span>{% endif %}</td>
+<td><form method="post" action="{{ url_for('content_toggle', cid=r.id) }}"><input type="hidden" name="token" value="{{ csrf }}"><button class="sm">{{ 'Oʻchirish' if r.active else 'Yoqish' }}</button></form></td></tr>
+{% else %}<tr><td colspan="7" class="muted">Hali yoʻq</td></tr>{% endfor %}</table></div></section>{% endblock %}

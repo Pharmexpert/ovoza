@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% set active='updates' %}{% block body %}<h1>APK yangilanishlari</h1>
+<p class="muted">Bu yerdagi APK faqat sinov ilovasi (uz.ovoza.test) va Play'dan tashqari oʻrnatilgan nusxalarga taklif qilinadi. Google Play nusxasi oʻzini faqat Play orqali yangilaydi — unga «Sozlamalar va versiyalar» dagi eʼlon va Play havolasi koʻrsatiladi (Play siyosati: ilova oʻzini Play'dan tashqarida yangilashi taqiqlangan).</p>
+{% if superadmin %}<form class="card" method="post" enctype="multipart/form-data" action="{{ url_for('updates_add') }}"><input type="hidden" name="token" value="{{ csrf }}">
+<div class="row"><label for="ver">Versiya<input id="ver" name="ver" required maxlength="20" placeholder="9.0-test1"></label><label for="code">versionCode<input id="code" name="code" type="number" required min="1"></label>
+<label for="ch">Kanal<select id="ch" name="ch"><option value="test">Sinov ilovasi</option><option value="side">Play'dan tashqari</option><option value="all">Ikkalasi</option></select></label>
+<label for="file">APK fayl (400 MB gacha)<input id="file" name="file" type="file" accept=".apk,application/vnd.android.package-archive" required></label></div>
+<div class="grid"><label for="ru1">Nima yangi (oʻzbekcha)<textarea id="ru1" name="r_uz"></textarea></label><label for="ru2">Что нового (русский)<textarea id="ru2" name="r_ru"></textarea></label><label for="ru3">What's new (English)<textarea id="ru3" name="r_en"></textarea></label></div>
+<div><button class="pri">Yuklash va eʼlon qilish</button></div>{% if err %}<p class="err">{{ err }}</p>{% endif %}</form>{% endif %}
+<div class="card tw"><table><tr><th>Versiya</th><th>Kod</th><th>Kanal</th><th>Hajmi</th><th>SHA-256</th><th>Sana</th><th>Holat</th><th></th></tr>
+{% for r in rows %}<tr><td><a href="{{ r.url }}">{{ r.ver }}</a></td><td>{{ r.code }}</td><td>{{ r.ch }}</td><td>{{ (r.size/1048576)|round(1) }} MB</td><td><code>{{ r.sha[:12] }}…</code></td><td>{{ r.at|dt }}</td>
+<td><span class="pill{{ '' if r.active else ' off' }}">{{ 'faol' if r.active else 'oʻchiq' }}</span></td><td>{% if superadmin %}<form method="post" action="{{ url_for('updates_toggle', aid=r.id) }}"><input type="hidden" name="token" value="{{ csrf }}"><button>{{ 'Toʻxtatish' if r.active else 'Yoqish' }}</button></form>{% endif %}</td></tr>
+{% else %}<tr><td colspan="8" class="muted">Hali APK yuklanmagan</td></tr>{% endfor %}</table></div>{% endblock %}

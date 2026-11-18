@@ -1,0 +1,29 @@
+{
+  "package": "uz.ovoza.diary",
+  "default_language": "uz",
+  "limits": {
+    "title": 30,
+    "short": 80,
+    "full": 4000
+  },
+  "listings": {
+    "uz": {
+      "title": "Ovoza Diary — ovozli kundalik",
+      "short": "Gapiring — oʻzbekcha nutq matnga aylanadi. Kundalik, qayd va vazifalar ovozda.",
+      "full": "Ovoza Diary — yozishga vaqt yoki xohish boʻlmaganda fikringizni shunchaki aytib qoʻyadigan ovozli kundalik. Mikrofonni bosing, gapiring — oʻzbekcha nutq shu zahoti matnga aylanadi.\n\nNimalar qila oladi:\n• Ovozli diktovka — oʻzbek, rus va ingliz tillarida\n• Kundalik, uchrashuv, vazifalar va gʻoya uchun tayyor shablonlar\n• Papkalar va saralanganlar — qaydlar tartibli turadi\n• Qaydga rasm, qoʻlyozma va PDF qoʻshish\n• Qaydni qulflash — barmoq izi yoki PIN bilan\n• Eslatmalar — muhim ishni vaqtida yodga soladi\n• Qaydni ovoz chiqarib oʻqitish va MP3 ga saqlash\n• Shaxsiy atamalar — ilova siz tuzatgan soʻzlarni eslab qoladi\n• Zaxira va sinxron — qaydlaringiz yoʻqolmaydi\n\nQaydlaringiz telefoningizda saqlanadi. Kun yakunida bir daqiqa gapiring — kundaligingiz tayyor. Ovoza oilasining bir qismi.",
+      "category": "Productivity"
+    },
+    "ru": {
+      "title": "Ovoza Diary — дневник голосом",
+      "short": "Говорите — узбекская речь становится текстом. Дневник, заметки и задачи голосом.",
+      "full": "Ovoza Diary — голосовой дневник для тех случаев, когда писать некогда. Нажмите на микрофон и говорите — узбекская речь сразу превращается в текст.\n\nВозможности:\n• Голосовая диктовка на узбекском, русском и английском\n• Готовые шаблоны: дневник, встреча, задачи, идея\n• Папки и избранное — заметки в порядке\n• Фото, рукописные пометки и PDF в заметке\n• Блокировка заметки отпечатком пальца или PIN-кодом\n• Напоминания о важных делах\n• Озвучивание заметки и сохранение в MP3\n• Личные термины — приложение запоминает ваши исправления\n• Резервная копия и синхронизация\n\nЗаметки хранятся на вашем телефоне. Минута в конце дня — и дневник готов. Часть семьи приложений Ovoza.",
+      "category": "Productivity"
+    },
+    "en": {
+      "title": "Ovoza Diary — voice journal",
+      "short": "Speak — Uzbek speech becomes text. Diary, notes and to-dos by voice.",
+      "full": "Ovoza Diary is a voice journal for the moments when you have no time to type. Tap the microphone and talk — Uzbek speech turns into text right away.\n\nWhat it does:\n• Voice dictation in Uzbek, Russian and English\n• Ready templates: diary, meeting, to-dos, idea\n• Folders and favourites keep notes in order\n• Add photos, handwriting and PDFs to a note\n• Lock a note with fingerprint or PIN\n• Reminders for the things that matter\n• Have a note read aloud or saved as MP3\n• Personal terms — the app remembers your corrections\n• Backup and sync\n\nYour notes stay on your phone. One minute at the end of the day and your diary is written. Part of the Ovoza family.",
+      "category": "Productivity"
+    }
+  }
+}

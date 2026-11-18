@@ -1,0 +1,8 @@
+/* v8.5 · ext32: keng planshet (≥1000px) — soʻz oynasi ikki ustunda: chapda sinonim/antonim va soʻz turkumlari (doimo koʻrinib turadi), oʻngda maʼnolar va misollar */
+@media (min-width:1000px){
+  section#exs>#exList:has(>li.sa){display:grid;grid-template-columns:minmax(260px,34%) minmax(0,1fr);column-gap:18px;row-gap:0;align-items:start;
+    padding-left:max(14px,calc((100% - 1180px)/2))!important;padding-right:max(14px,calc((100% - 1180px)/2))!important}
+  section#exs>#exList:has(>li.sa)>li{grid-column:2;margin-bottom:10px}
+  section#exs>#exList:has(>li.sa)>li.sa{grid-column:1;grid-row:1/span 400;position:sticky;top:0;max-height:calc(100vh - 150px);overflow:auto}
+  section#exs>#exInfo{padding-left:max(14px,calc((100% - 1180px)/2))!important;padding-right:max(14px,calc((100% - 1180px)/2))!important}
+}

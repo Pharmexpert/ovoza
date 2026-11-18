@@ -1,0 +1,20 @@
+/* ext87 · V5 orb halqasi, V2 bugungi xulosa, V8 uyqu taymeri tugmasi */
+#orb80 .r87{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);overflow:visible;pointer-events:none}
+#orb80 .r87 circle{fill:none;stroke-width:5}
+#orb80 .r87t{stroke:color-mix(in srgb,var(--lapis) 14%,transparent)}
+#orb80 .r87p{stroke:var(--zafaron);stroke-linecap:round;transition:stroke-dashoffset .9s cubic-bezier(.2,.7,.2,1)}
+#orb80.full87 .r87p{stroke:var(--firuza)}
+#orb80.full87 .o80{box-shadow:0 0 0 6px color-mix(in srgb,var(--firuza) 18%,transparent),0 14px 34px -12px color-mix(in srgb,var(--lapis) 70%,transparent)}
+#orb80 .s87{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);padding:3px 10px;border-radius:999px;font-size:13px;font-weight:700;line-height:1.2;
+  background:var(--card,#fff);color:var(--text,#16213a);box-shadow:0 2px 8px -2px rgba(15,30,70,.25);white-space:nowrap;pointer-events:none}
+#orb80 .s87[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){#orb80 .r87p{transition:none}}
+#sum87 .s87g{display:grid;gap:6px;margin:4px 0 8px}
+#sum87 .s87r{display:flex;align-items:center;gap:10px;min-height:28px}
+#sum87 .s87i{width:24px;text-align:center}
+#sum87 .s87l{flex:1;min-width:0}
+#sum87 .s87r b{font-variant-numeric:tabular-nums}
+#sum87 .s87t{margin:4px 0 8px;font-size:14px;opacity:.85}
+#krBar .slp87{display:inline-flex;align-items:center;gap:4px}
+#krBar .slp87 svg{width:18px;height:18px}
+#krBar .slp87.on{color:var(--firuza);border-color:var(--firuza)}

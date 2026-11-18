@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block body %}
+<form class="card" method="post" style="max-width:380px;margin:60px auto" action="{{ url_for('login') }}"><h1>Ovoza · kirish</h1>
+<input type="hidden" name="token" value="{{ csrf }}">
+<label for="user">Email<input id="user" name="user" type="email" autocomplete="username" required placeholder="texnopharm@gmail.com"></label>
+<label for="pw">Parol<input id="pw" name="pw" type="password" autocomplete="current-password" required></label>
+{% if err %}<p class="err">{{ err }}</p>{% endif %}<button class="pri">Kirish</button><a class="btn" href="{{ url_for('login_email') }}" style="text-align:center">Email kodi bilan kirish</a>{% if google %}<a class="btn" href="{{ url_for('auth_google') }}" style="text-align:center">Google bilan kirish</a>{% endif %}</form>{% endblock %}

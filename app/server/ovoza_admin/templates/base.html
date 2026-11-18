@@ -1,0 +1,77 @@
+<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}Ovoza panel{% endblock %}</title><meta name="robots" content="noindex,nofollow">
+<style>
+/* Ovoza panel 2.0 — Material 3 ruhida, yorqin palitra (AGENT_BRIEF tokenlari) */
+:root{--md-primary:#2F6BFF;--md-on-primary:#fff;--md-primary-container:#DCE6FF;--md-on-primary-container:#0A2A7A;--md-secondary:#FF6B35;--md-secondary-container:#FFE3D6;
+--md-tertiary:#00B894;--md-tertiary-container:#CFF7EA;--md-surface:#FBFBFE;--md-surface-1:#F3F5FC;--md-surface-2:#ECEFF9;--md-surface-3:#E4E8F5;--md-on-surface:#171B2A;--md-on-surface-var:#565B6E;
+--md-outline:#C4C8D8;--md-error:#E5484D;--md-radius:20px;--md-radius-s:12px;--md-elev:0 2px 8px rgba(23,27,42,.08);
+--bg:var(--md-surface);--card:#fff;--ink:var(--md-on-surface);--mute:var(--md-on-surface-var);--line:#E1E4EF;--acc:var(--md-primary);--accs:var(--md-primary-container);--warn:var(--md-error);color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--md-primary:#9DB7FF;--md-on-primary:#0A2A7A;--md-primary-container:#1D3A8A;--md-on-primary-container:#DCE6FF;--md-secondary:#FFA07A;--md-secondary-container:#6B2E14;
+--md-tertiary:#5EE6BF;--md-tertiary-container:#005B47;--md-surface:#101321;--md-surface-1:#171B2A;--md-surface-2:#1E2334;--md-surface-3:#262C3F;--md-on-surface:#E6E8F2;--md-on-surface-var:#AEB3C6;--md-outline:#4A5068;
+--bg:var(--md-surface);--card:var(--md-surface-1);--ink:var(--md-on-surface);--mute:var(--md-on-surface-var);--line:#2B3146;--acc:var(--md-primary);--accs:var(--md-primary-container);--warn:#FF8A8E;--md-elev:0 2px 10px rgba(0,0,0,.35)}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Golos Text",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--acc)}
+header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;box-shadow:var(--md-elev)}
+.bar{max-width:1180px;margin:0 auto;padding:8px 16px;display:flex;gap:4px 6px;align-items:center;flex-wrap:wrap}
+.bar .logo{font-weight:700;font-size:17px;margin-right:10px;display:flex;align-items:center;gap:8px;color:var(--ink);text-decoration:none}
+.bar .logo i{width:28px;height:28px;border-radius:9px;background:linear-gradient(135deg,var(--md-primary),var(--md-tertiary));display:inline-block}
+.bar nav{display:flex;gap:2px;flex-wrap:wrap;flex:1}
+.bar nav a{color:var(--mute);text-decoration:none;padding:8px 12px;border-radius:99px;font-weight:500;min-height:38px;display:inline-flex;align-items:center;gap:6px}
+.bar nav a:hover{background:var(--md-surface-2);color:var(--ink)}.bar nav a.on{color:var(--md-on-primary-container);background:var(--accs)}
+.bar form{margin-left:auto}.bar form button{border-radius:99px}
+main{max-width:1180px;margin:0 auto;padding:22px 16px 70px;display:grid;gap:18px}
+h1{font-size:26px;font-weight:600;margin:0;letter-spacing:-.01em}h2{font-size:17px;font-weight:600;margin:0}h3{font-size:15px;margin:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--md-radius);padding:18px;display:grid;gap:12px;min-width:0;box-shadow:var(--md-elev)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.kpi{gap:4px;padding:16px 18px}.kpi b{font-size:30px;line-height:1.1;font-variant-numeric:tabular-nums;font-weight:700;color:var(--md-on-primary-container)}.kpi span{color:var(--mute);font-size:13px}
+.kpi.t b{color:var(--md-tertiary)}.kpi.s b{color:var(--md-secondary)}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}tr:last-child td{border-bottom:0}
+code,.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:13px}
+input,select,textarea{font:inherit;padding:9px 12px;border:1px solid var(--md-outline);border-radius:var(--md-radius-s);background:var(--card);color:var(--ink);min-height:42px;max-width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--acc);outline-offset:1px;border-color:var(--acc)}textarea{width:100%;min-height:72px}
+label{display:grid;gap:4px;font-size:13px;color:var(--mute)}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.chk{display:flex;gap:8px;align-items:center;color:var(--ink);font-size:15px;min-height:44px}.chk input{min-height:0;width:18px;height:18px}
+button,.btn{font:inherit;border:1px solid var(--md-outline);background:var(--card);color:var(--ink);border-radius:99px;padding:9px 18px;cursor:pointer;min-height:42px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:500}
+button:hover,.btn:hover{background:var(--md-surface-2)}button.pri,.btn.pri{background:var(--acc);border-color:var(--acc);color:var(--md-on-primary)}button.pri:hover{filter:brightness(1.08)}
+button.dang{color:var(--warn)}button.sm,.btn.sm{padding:5px 12px;min-height:34px;font-size:13px}.muted{color:var(--mute)}
+.pill{font-size:12px;border-radius:99px;padding:2px 9px;background:var(--accs);color:var(--md-on-primary-container);white-space:nowrap}.pill.off{background:transparent;border:1px solid var(--line);color:var(--mute)}
+.pill.ok{background:var(--md-tertiary-container);color:#005B47}.pill.warn{background:var(--md-secondary-container);color:#6B2E14}
+.bars{display:flex;align-items:end;gap:3px;height:140px}.bars div{flex:1;background:var(--acc);border-radius:4px 4px 0 0;min-height:2px;position:relative}.bars div span{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-size:10px;color:var(--mute)}
+.msg{border-left:3px solid var(--line);padding:6px 10px;white-space:pre-wrap}.msg.me{border-color:var(--acc)}
+.made{background:var(--accs);border-radius:var(--md-radius-s);padding:12px;font-family:ui-monospace,monospace;white-space:pre-wrap;color:var(--md-on-primary-container)}.err{color:var(--warn);margin:0}
+.chart{width:100%;height:auto;display:block}.chart .g{stroke:var(--line);stroke-width:1}.chart .t{fill:var(--mute);font-size:11px;font-family:inherit}.chart .l{fill:none;stroke:var(--acc);stroke-width:2.5;stroke-linejoin:round}
+.chart .a{fill:var(--acc);opacity:.12}.chart .d{fill:var(--card);stroke:var(--acc);stroke-width:2}.chart .b{fill:var(--acc);opacity:.85}.chart.bars{max-width:420px}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:8px}.tabs a{text-decoration:none;color:var(--mute);padding:8px 14px;border-radius:99px;font-weight:500}.tabs a.on,.tabs a:target{background:var(--accs);color:var(--md-on-primary-container)}
+.sec:target{scroll-margin-top:70px}.qr svg{width:200px;height:200px;background:#fff;border-radius:12px;padding:6px}
+.codes{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:6px}.codes code{background:var(--md-surface-2);padding:8px;border-radius:8px;text-align:center;font-size:15px;letter-spacing:.06em}
+.small{font-size:13px}.wrap{white-space:pre-wrap;word-break:break-word}
+@media (max-width:640px){.bar nav{order:3;flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;mask-image:linear-gradient(90deg,#000 88%,transparent)}.bar nav a{white-space:nowrap}.bar form{margin-left:auto}main{padding:14px 12px 60px;gap:12px}.card{padding:14px;border-radius:16px}h1{font-size:22px}.kpi b{font-size:26px}.bar{padding:6px 10px}.bar nav a{padding:7px 10px}}
+.more{position:relative}.more summary{list-style:none;cursor:pointer;color:var(--mute);padding:8px 12px;border-radius:99px;font-weight:500;min-height:38px;display:inline-flex;align-items:center;white-space:nowrap}
+.more summary::-webkit-details-marker{display:none}.more summary:hover{background:var(--md-surface-2);color:var(--ink)}.more summary.on{color:var(--md-on-primary-container);background:var(--accs)}
+.more .menu{position:absolute;top:calc(100% + 6px);right:0;min-width:210px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 28px rgba(23,27,42,.16);padding:6px;display:grid;z-index:20}
+.more .menu a{border-radius:10px}
+@media (max-width:640px){.more{position:static}.more .menu{position:fixed;left:10px;right:10px;top:104px;max-height:70vh;overflow:auto}.bar nav:has(details[open]){mask-image:none;-webkit-mask-image:none}}
+</style></head><body>
+{% if user %}<header><div class="bar"><a class="logo" href="{{ url_for('dashboard') }}"><i></i>Ovoza</a>
+<nav>
+<a href="{{ url_for('dashboard') }}" class="{{ 'on' if active=='dashboard' }}">Dashboard</a>
+<a href="{{ url_for('ops') }}" class="{{ 'on' if active=='ops' }}">Boshqaruv</a>
+<a href="{{ url_for('users') }}" class="{{ 'on' if active=='users' }}">Foydalanuvchilar</a>
+<a href="{{ url_for('testers_page') }}" class="{{ 'on' if active=='testers' }}">Testerlar</a>
+<a href="{{ url_for('support') }}" class="{{ 'on' if active=='support' }}">Murojaatlar{% if open_tickets %} <span class="pill">{{ open_tickets }}</span>{% endif %}</a>
+<a href="{{ url_for('notices_page') }}" class="{{ 'on' if active=='notices' }}">Bildirishnomalar</a>
+{% set ML={'devices':'Qurilmalar','codes':'Kodlar','content':'Kontent','telegram':'Telegram','updates':'Yangilanishlar','settings':'Sozlamalar','activity':'Faollik','security':'Xavfsizlik','log':'Jurnal','admins':'Administratorlar'} %}<details class="more"><summary class="{{ 'on' if active in ML }}">{{ ML.get(active, 'Yana') }} ▾</summary><div class="menu">
+<a href="{{ url_for('devices') }}" class="{{ 'on' if active=='devices' }}">Qurilmalar</a>
+<a href="{{ url_for('codes') }}" class="{{ 'on' if active=='codes' }}">Kodlar</a>
+<a href="{{ url_for('content') }}" class="{{ 'on' if active=='content' }}">Kontent</a>
+<a href="{{ url_for('tg_page') }}" class="{{ 'on' if active=='telegram' }}">Telegram</a>
+<a href="{{ url_for('updates') }}" class="{{ 'on' if active=='updates' }}">Yangilanishlar</a>
+<a href="{{ url_for('settings') }}" class="{{ 'on' if active=='settings' }}">Sozlamalar</a>
+<a href="{{ url_for('activity') }}" class="{{ 'on' if active=='activity' }}">Faollik</a>
+<a href="{{ url_for('security') }}" class="{{ 'on' if active=='security' }}">Xavfsizlik</a>
+<a href="{{ url_for('log') }}" class="{{ 'on' if active=='log' }}">Jurnal</a>
+{% if superadmin %}<a href="{{ url_for('admins') }}" class="{{ 'on' if active=='admins' }}">Administratorlar</a>{% endif %}
+</div></details>
+</nav>
+<form method="post" action="{{ url_for('logout') }}"><input type="hidden" name="token" value="{{ csrf }}"><button class="sm" title="{{ user }}">Chiqish{{ " · bosh admin" if superadmin }}</button></form></div></header>{% endif %}
+<main>{% block body %}{% endblock %}</main></body></html>

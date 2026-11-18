@@ -1,0 +1,29 @@
+{
+  "package": "uz.ovoza.english",
+  "default_language": "uz",
+  "limits": {
+    "title": 30,
+    "short": 80,
+    "full": 4000
+  },
+  "listings": {
+    "uz": {
+      "title": "Ovoza English — ingliz tili",
+      "short": "Ingliz tilini oʻzbekcha tushuntirish bilan kuniga 10 daqiqada oʻrganing.",
+      "full": "Ovoza English — ingliz tilini oʻzbek tilida tushuntirib oʻrgatadigan dastur. Kuniga 10 daqiqa: yangi soʻzlar, takrorlash, talaffuz va kurs darslari — bugungi reja oʻzi tuziladi.\n\nNimalar bor:\n• Kurs (darslik) — A1 dan boshlab bosqichma-bosqich darslar\n• Lugʻat — 15 000 dan ortiq soʻz, A1–C2 darajalari va mavzular boʻyicha\n• Aqlli takrorlash — soʻzni unutish arafasida qayta soʻraydi\n• Diktant va mashqlar — eshitib yozish, 5 turdagi mashq\n• Talaffuz mashqi — ayting, dastur tekshiradi\n• Grammatika — mavzular oʻzbekcha izoh bilan\n• Oʻqish matnlari va IELTS tayyorgarligi\n• Daraja testi — qayerdan boshlashni 10 daqiqada aniqlaydi\n• Natijalar — bilim indeksi, seriya va haftalik faollik\n\nReklamasiz, oʻz tezligingizda. Ovoza oilasining bir qismi.\n\nIELTS is a registered trademark of the British Council, IDP and Cambridge University Press & Assessment. Ovoza is not affiliated with or endorsed by them.",
+      "category": "Education"
+    },
+    "ru": {
+      "title": "Ovoza English — английский",
+      "short": "Английский за 10 минут в день с объяснениями на узбекском языке.",
+      "full": "Ovoza English учит английскому с объяснениями на узбекском языке. 10 минут в день: новые слова, повторение, произношение и уроки курса — план на сегодня составляется сам.\n\nЧто внутри:\n• Курс — пошаговые уроки начиная с A1\n• Словарь — более 15 000 слов по уровням A1–C2 и темам\n• Умное повторение — слово возвращается перед тем, как забудется\n• Диктанты и упражнения пяти типов\n• Тренировка произношения с проверкой\n• Грамматика с пояснениями на узбекском\n• Тексты для чтения и подготовка к IELTS\n• Тест уровня за 10 минут\n• Результаты: индекс знаний, серия, активность за неделю\n\nБез рекламы, в своём темпе. Часть семьи приложений Ovoza.\n\nIELTS is a registered trademark of the British Council, IDP and Cambridge University Press & Assessment. Ovoza is not affiliated with or endorsed by them.",
+      "category": "Education"
+    },
+    "en": {
+      "title": "Ovoza English — learn English",
+      "short": "Learn English in 10 minutes a day, explained in Uzbek.",
+      "full": "Ovoza English teaches English with explanations in Uzbek. Ten minutes a day: new words, review, pronunciation and course lessons — today’s plan builds itself.\n\nWhat’s inside:\n• Course — step-by-step lessons starting at A1\n• Dictionary — over 15,000 words by CEFR level (A1–C2) and topic\n• Smart review — a word comes back just before you forget it\n• Dictation and five kinds of exercises\n• Pronunciation practice with checking\n• Grammar explained in Uzbek\n• Reading texts and IELTS preparation\n• A 10-minute placement test\n• Results: knowledge index, streak, weekly activity\n\nNo ads, at your own pace. Part of the Ovoza family.\n\nIELTS is a registered trademark of the British Council, IDP and Cambridge University Press & Assessment. Ovoza is not affiliated with or endorsed by them.",
+      "category": "Education"
+    }
+  }
+}

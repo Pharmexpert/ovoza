@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block body %}
+<div class="card" style="max-width:380px;margin:60px auto"><h1>Email kodi bilan kirish</h1>
+{% if not sent %}<form method="post" action="{{ url_for('login_email_send') }}" style="display:grid;gap:12px"><input type="hidden" name="token" value="{{ csrf }}">
+<label for="em">Administrator emaili<input id="em" name="email" type="email" required autocomplete="email" placeholder="texnopharm@gmail.com"></label>
+{% if not smtp %}<p class="muted">Diqqat: pochta serveri (SMTP) hali sozlanmagan — kod yuborilmaydi. Parol yoki Google bilan kiring.</p>{% endif %}
+<button class="pri">Kod yuborish</button></form>
+{% else %}<p class="muted">Agar <b>{{ email }}</b> administratorlar roʻyxatida boʻlsa, unga 6 xonali kod yuborildi. Kod 10 daqiqa amal qiladi.</p>
+<form method="post" action="{{ url_for('login_email_verify') }}" style="display:grid;gap:12px"><input type="hidden" name="token" value="{{ csrf }}"><input type="hidden" name="email" value="{{ email }}">
+<label for="cd">Kod<input id="cd" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9 ]{6,8}" required></label><button class="pri">Kirish</button></form>{% endif %}
+{% if err %}<p class="err">{{ err }}</p>{% endif %}<a href="{{ url_for('login_page') }}">← Parol bilan kirish</a></div>{% endblock %}

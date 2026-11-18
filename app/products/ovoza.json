@@ -1,0 +1,37 @@
+{
+  "id": "ovoza",
+  "package": "uz.ovoza",
+  "label": "Ovoza",
+  "brand": "#0B7A5F",
+  "tagline": {
+    "uz": "Yozish, o'qish va o'rganish — hammasi bitta joyda",
+    "ru": "Писать, читать и учиться — всё в одном",
+    "en": "Write, read and learn — all in one place"
+  },
+  "tabs": null,
+  "start": null,
+  "hub": null,
+  "dropAssets": [],
+  "pad": {
+    "lexpack": {
+      "delivery": "on-demand",
+      "assets": [
+        "lx_*.json",
+        "lxe_*.json",
+        "lf_*.json",
+        "lv_*.json",
+        "lr_*.json",
+        "lz.json",
+        "li_idx.json",
+        "lt_*.json"
+      ]
+    },
+    "voicepack": {
+      "delivery": "fast-follow",
+      "assets": [
+        "uz_text.onnx",
+        "uz_dec_hq.onnx"
+      ]
+    }
+  }
+}

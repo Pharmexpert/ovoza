@@ -1,0 +1,6 @@
+/* ext84: bosh ekran va Profilni unifikatsiya */
+.hid84,.hid84l{display:none!important}
+#hub.tidy84 #hubTop .hbig{display:none!important}     /* katta plitkalar orb va pastki menyu bilan takrorlanardi; «Davom ettirish» kartasi qoladi */
+#hub.nolearn84 #hubKnow,#hub.nolearn84 .plc84{display:none!important}
+#pf .sec84{margin:22px 20px 8px;font-size:13px;font-weight:650;color:var(--muted);letter-spacing:.02em}
+#hubTiles .tile.hid84t{display:none!important}

@@ -1,0 +1,18 @@
+/* ext85 · yagona dizayn tili */
+.dup85{display:none!important}
+/* Daftar: matn oynasi asboblari va sarlavha — bir rang */
+body.ds85 #srcPane .ph .tools .ib svg,body.ds85 #dstPane .ph .tools .ib svg,body.ds85>header .ib svg{color:var(--ink);stroke:currentColor;opacity:.78}
+body.ds85 #srcPane .ph .tools #clear:active svg{color:var(--rec);opacity:1}
+body.ds85>header #mainNtc{display:none!important}
+body.ds85 #srcPane .fix85 svg{width:20px;height:20px}
+/* Daftar pastki qatori: Saqlash · mikrofon · Avto tinish — teng va simmetrik */
+body.ds85>footer{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;justify-items:center;gap:8px}
+body.ds85>footer #save{grid-column:1}body.ds85>footer #mic{grid-column:2}body.ds85>footer #punct{grid-column:3}
+body.ds85>footer .fb svg{color:var(--lapis,var(--accent))}
+/* Kutubxona sarlavhasi: bir rangli ikonkalar */
+#kt .top .ib svg{color:var(--ink);stroke:currentColor;opacity:.8}
+#ktWnb svg{width:22px;height:22px}
+body.ds85>header .ib svg,body.ds85>header .ib svg *{stroke:var(--ink)!important;color:var(--ink)!important}
+body.ds85>footer .fb svg,body.ds85>footer .fb svg *{stroke:var(--lapis,var(--accent))!important;color:var(--lapis,var(--accent))!important}
+body.ds85>footer .fb span{color:var(--ink)}
+body.ds85>footer #punct.on span{color:var(--lapis,var(--accent));font-weight:600}

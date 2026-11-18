@@ -1,0 +1,7 @@
+/* Qaydlar qulfi */
+.qlpin{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}
+.qlbox{background:var(--card,#fff);color:inherit;width:100%;max-width:480px;border-radius:20px 20px 0 0;padding:22px 18px calc(18px + env(safe-area-inset-bottom,0px));display:grid;gap:10px;text-align:center}
+.qlbox h3{margin:0;font-size:18px}.qlbox p{margin:0}.qlic{font-size:34px}
+.qlbox input{font-size:22px;letter-spacing:.4em;text-align:center;padding:12px;border-radius:12px;border:1px solid var(--line,#ccc);background:transparent;color:inherit;min-height:48px}
+.qlerr{color:#d14343;min-height:1.2em;font-size:14px}.qlbox .rowb{justify-content:center;gap:10px}.qlbox .tb{min-height:48px;min-width:120px}
+.qth.lk{display:flex;flex-direction:column;align-items:center;justify-content:center}.qth.lk .qlk{font-size:30px;margin:6px 0 0}

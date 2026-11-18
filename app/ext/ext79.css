@@ -1,0 +1,16 @@
+/* ext79: maʼlumotlar oqimi jadvali */
+.flow79{max-height:55vh;overflow:auto;margin:8px 0 4px;-webkit-overflow-scrolling:touch}
+.flow79 table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.35}
+.flow79 th,.flow79 td{text-align:left;vertical-align:top;padding:7px 6px;border-bottom:1px solid var(--line,rgba(127,127,127,.25))}
+.flow79 thead th{font-size:12px;color:var(--muted,#888);font-weight:600;position:sticky;top:0;background:var(--surface,#fff)}
+.flow79 tbody th{font-weight:600}
+#srcLbl.lbl.rec{font-variant-numeric:tabular-nums}
+/* L1: amalsiz toast tugmasi ekran oʻquvchida «tugma» deb oʻqilmasin */
+#toast>button:empty{display:none}
+/* D4: «Tinglayapman» faqat ekran oʻquvchi uchun (tor sarlavhada taymer kesilmasin) */
+.sr79{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#srcLbl{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* N5: kirill ↔ lotin tugmasi Daftar matn oynasining pastki oʻng burchagida */
+#srcPane{position:relative}
+.conv79{position:absolute;right:10px;bottom:10px;z-index:3;min-height:36px;padding:6px 12px;border-radius:999px;font-size:13px;color:var(--text,inherit);background:var(--surface,#fff);border:1px solid var(--line,rgba(127,127,127,.3));box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.conv79[hidden]{display:none}

@@ -1,0 +1,10 @@
+/* v9.0 Librera uslubidagi pastki panel */
+.rdtools{display:flex;align-items:center;justify-content:space-around;gap:0;padding:2px 0 0}
+.rdtools .ib{width:42px;height:42px;color:var(--ink);opacity:.82;border-radius:12px}
+.rdtools .ib.on,.rdtools .ib[aria-pressed="true"]{opacity:1;background:var(--accent-soft,color-mix(in srgb,var(--accent) 16%,transparent));color:var(--accent)}
+.rdtools .tb.sm{min-width:48px;height:34px;padding:0 8px;font-size:.78rem}
+#kr:not(.aud) .rdctl{display:none}
+#kr.aud .rdctl{border-top:1px solid var(--line);margin-top:4px;padding-top:4px}
+#kr .rdtop .h48{display:none}
+@media (max-width:380px){.rdtools .ib{width:36px;height:38px}.rdtools .tb.sm{min-width:40px;padding:0 4px}}
+#kr[data-th="night"] #krPdf .pg canvas,#kr[data-th="black"] #krPdf .pg canvas,#kr[data-th="night"] #krPdf .pg img,#kr[data-th="black"] #krPdf .pg img{filter:invert(.88) hue-rotate(180deg)}

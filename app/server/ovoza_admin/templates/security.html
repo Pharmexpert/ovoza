@@ -1,0 +1,36 @@
+{% extends "base.html" %}{% block title %}Xavfsizlik · Ovoza{% endblock %}{% block body %}<h1>Xavfsizlik</h1>
+{% if err %}<p class="err">{{ err }}</p>{% endif %}
+{% if codes %}<div class="card" style="border-color:var(--md-tertiary)"><h2>Zaxira kodlari — faqat hozir koʻrsatiladi</h2>
+<p class="muted">Har biri bir marta ishlaydi. Autentifikator ilovasi qoʻldan ketsa, kirishda shu kodlardan birini kiriting. Xavfsiz joyda (parol menejeri) saqlang.</p>
+<div class="codes">{% for c in codes %}<code>{{ c }}</code>{% endfor %}</div></div>{% endif %}
+
+<div class="grid2">
+<div class="card"><h2>Ikki bosqichli tasdiqlash (TOTP)</h2>
+{% if totp_on %}<p><span class="pill ok">yoqilgan</span> · {{ user }} · zaxira kodlari qolgan: <b>{{ nbk }}</b></p>
+<p class="muted small">Har kirishda (parol, email kodi yoki Google dan soʻng) autentifikator ilovasidan 6 xonali kod soʻraladi.</p>
+<form method="post" action="{{ url_for('totp_codes') }}" class="row"><input type="hidden" name="token" value="{{ csrf }}"><label for="c1">Joriy TOTP kodi<input id="c1" name="code" inputmode="numeric" required maxlength="6" style="width:120px"></label><button>Zaxira kodlarini yangilash</button></form>
+<form method="post" action="{{ url_for('totp_disable') }}" class="row"><input type="hidden" name="token" value="{{ csrf }}">
+{% if has_pw %}<label for="pw0">Parol<input id="pw0" name="pw" type="password" autocomplete="current-password" required></label>{% endif %}
+<label for="c2">TOTP yoki zaxira kodi<input id="c2" name="code" required maxlength="12" style="width:140px"></label><button class="dang">2FA ni oʻchirish</button></form>
+{% elif setup %}<p><span class="pill warn">sozlanmoqda</span></p>
+<p class="muted small">1) Autentifikator ilovasida (Google Authenticator, Aegis, Microsoft Authenticator, 1Password) QR ni skanerlang yoki sirni qoʻlda kiriting. 2) Ilova koʻrsatgan 6 xonali kodni pastga yozing.</p>
+{% if qr %}<div class="qr">{{ qr|safe }}</div>{% endif %}
+<p>Sir (base32): <code style="font-size:16px;letter-spacing:.08em">{{ setup }}</code></p>
+<p class="small wrap muted">otpauth URL: <code>{{ otpauth }}</code></p>
+<form method="post" action="{{ url_for('totp_enable') }}" class="row"><input type="hidden" name="token" value="{{ csrf }}"><label for="c3">Ilovadagi kod<input id="c3" name="code" inputmode="numeric" autocomplete="one-time-code" required maxlength="6" style="width:120px" autofocus></label><button class="pri">Yoqish</button></form>
+<form method="post" action="{{ url_for('totp_cancel') }}"><input type="hidden" name="token" value="{{ csrf }}"><button class="sm">Bekor qilish</button></form>
+{% else %}<p><span class="pill off">oʻchiq</span></p>
+<p class="muted small">Yoqilganda kirish uchun parol/email kodi/Google dan tashqari telefoningizdagi autentifikator ilovasining 6 xonali kodi kerak boʻladi (RFC 6238, 30 soniya). 8 ta bir martalik zaxira kodi beriladi.</p>
+<form method="post" action="{{ url_for('totp_start') }}"><input type="hidden" name="token" value="{{ csrf }}"><button class="pri">TOTP ni sozlash</button></form>{% endif %}
+</div>
+
+<div class="card"><h2>Faol sessiyalar</h2><p class="muted small">Sessiya 8 soat amal qiladi. Begona sessiyani shu yerdan yakunlang.</p>
+<div class="tw"><table><tr><th>IP</th><th>Brauzer</th><th>Kirgan</th><th>Oxirgi</th><th></th></tr>
+{% for s in sess %}<tr><td class="mono">{{ s.ip }}{% if s.sid==cur_sid %} <span class="pill">bu</span>{% endif %}</td><td class="small">{{ s.ua[:60] }}</td><td class="mono">{{ s.at|dt }}</td><td class="mono">{{ s.last|dt }}</td>
+<td><form method="post" action="{{ url_for('session_drop', sid=s.sid) }}"><input type="hidden" name="token" value="{{ csrf }}"><button class="sm dang">Yakunlash</button></form></td></tr>
+{% else %}<tr><td colspan="5" class="muted">Sessiya yoʻq</td></tr>{% endfor %}</table></div></div>
+</div>
+
+<div class="card"><h2>Audit — soʻnggi 50 ta ({{ user }})</h2><div class="tw"><table><tr><th>Vaqt</th><th>Kim</th><th>Amal</th></tr>
+{% for r in log %}<tr><td class="mono">{{ r.at|dt }}</td><td>{{ r.who }}</td><td>{{ r.what }}</td></tr>{% else %}<tr><td colspan="3" class="muted">Hali yoʻq</td></tr>{% endfor %}</table></div></div>
+<p class="muted small">Serverda: HSTS, X-Frame-Options DENY, nosniff, Referrer-Policy, Permissions-Policy, CSP (panel sahifalari) sarlavhalari; shifrlangan zaxira (AES-256-GCM) haftalik emailga — <code>manage.py backup-mail</code>.</p>{% endblock %}

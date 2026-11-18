@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% set active='devices' %}{% block body %}<h1>Qurilmalar va obunalar</h1>
+<p class="muted">Ilova ism, telefon yoki email yubormaydi. Qurilma — ilova oʻrnatilganda yaratilgan tasodifiy ID.</p>
+<div class="card"><h2>Kod bilan ulanganlar</h2><div class="tw"><table><tr><th>Qurilma</th><th>Kod</th><th>Kim uchun</th><th>Ulangan</th><th>Amal qiladi</th><th>Oxirgi tekshiruv</th><th></th></tr>
+{% for r in red %}<tr><td class="mono">{{ r.dev[:8] }}</td><td class="mono">{{ r.code }}</td><td>{{ r.label }}</td><td class="mono">{{ r.at|dt }}</td><td class="mono">{{ r.until|dt if r.until else 'muddatsiz' }}</td><td class="mono">{{ r.last_check|dt }}</td>
+<td><form method="post" action="{{ url_for('users_drop', dev=r.dev) }}"><input type="hidden" name="token" value="{{ csrf }}"><input type="hidden" name="code" value="{{ r.code }}"><button class="dang">Uzish</button></form></td></tr>
+{% else %}<tr><td colspan="7" class="muted">Hali yoʻq</td></tr>{% endfor %}</table></div></div>
+<div class="card"><h2>Google Play obunalari</h2>{% if not sa %}<p class="muted">Server tomonda tekshirish oʻchiq (holat «unverified»). Yoqish uchun Play Console xizmat hisobi JSON faylini OVOZA_PLAY_SA ga koʻrsating — yoʻriqnoma README da.</p>{% endif %}
+<div class="tw"><table><tr><th>Qurilma</th><th>Buyurtma</th><th>Holat</th><th>Tugaydi</th><th>Birinchi</th><th>Oxirgi</th></tr>
+{% for r in pur %}<tr><td class="mono">{{ r.dev[:8] }}</td><td class="mono">{{ r.order_id }}</td><td><span class="pill">{{ r.state }}</span></td><td class="mono">{{ r.expiry|dt }}</td><td class="mono">{{ r.first|dt }}</td><td class="mono">{{ r.last|dt }}</td></tr>
+{% else %}<tr><td colspan="6" class="muted">Hali yoʻq</td></tr>{% endfor %}</table></div></div>{% endblock %}

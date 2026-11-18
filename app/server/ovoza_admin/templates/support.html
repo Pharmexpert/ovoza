@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% set active='support' %}{% block body %}<h1>Murojaatlar</h1>
+<div class="row">{% for k,l in [('open','Yangi'),('answered','Javob berilgan'),('closed','Yopilgan')] %}<a class="btn{{ ' pri' if st==k }}" href="?st={{ k }}">{{ l }} · {{ cnt[k] }}</a>{% endfor %}</div>
+{% if cur %}<div class="card"><h2>#{{ cur.id }} · {{ cats.get(cur.cat, cur.cat) }} <span class="pill{{ ' off' if cur.status=='closed' }}">{{ cur.status }}</span></h2>
+<p class="muted">{{ cur.at|dt }} · {{ cur.email or 'email koʻrsatilmagan' }} · v{{ cur.ver }} · {{ cur.lang }} · {{ cur.ch }} · qurilma <code>{{ cur.dev[:8] }}…</code>{% if cur.others %} · bu qurilmadan yana {{ cur.others }} ta murojaat{% endif %}</p>
+<div class="msg">{{ cur.text|tglinks }}</div>
+{% for r in cur.replies %}<div class="msg{{ "" if r.who=="tester" else " me" }}"><small class="muted">{{ "Tester" if r.who=="tester" else r.who }} · {{ r.at|dt }}</small><br>{{ r.text|tglinks }}</div>{% endfor %}
+{% if cur.diag %}<details><summary>Diagnostika</summary><pre class="made">{{ cur.diag }}</pre></details>{% endif %}
+<form method="post" action="{{ url_for('support_reply', tid=cur.id) }}" style="display:grid;gap:10px"><input type="hidden" name="token" value="{{ csrf }}">
+{% if tpls %}<label>Shablon <select id="tplsel" name="tpl"><option value="">— tayyor javobni tanlang —</option>{% for t in tpls %}<option value="{{ t.k }}" data-text="{{ t.text }}">{{ t.title }}</option>{% endfor %}</select></label>
+<script>document.getElementById('tplsel').addEventListener('change',function(){var o=this.options[this.selectedIndex];if(o.value){document.getElementById('rt').value=o.getAttribute('data-text');document.getElementById('rt').focus();}});</script>{% endif %}
+<label for="rt">{% if cur.ch=="tg" %}Javob (testerga darhol Telegram'da yuboriladi){% else %}Javob (ilovada «Mening murojaatlarim» boʻlimida koʻrinadi){% endif %}<textarea id="rt" name="text" maxlength="5000"></textarea></label>
+<div class="row">{% if cur.email and smtp %}<label style="display:flex;gap:6px;align-items:center"><input type="checkbox" name="mail" value="1"> Javobni {{ cur.email }} ga ham yuborish</label>{% endif %}
+<label style="display:flex;gap:6px;align-items:center"><input type="checkbox" name="close" value="1"> Murojaatni yopish</label><button class="pri">Saqlash</button></div></form></div>{% endif %}
+<div class="card tw"><table><tr><th>#</th><th>Vaqt</th><th>Turi</th><th>Matn</th><th>Email</th><th>Versiya</th></tr>
+{% for r in rows %}<tr><td><a href="?st={{ st }}&t={{ r.id }}">#{{ r.id }}</a></td><td>{{ r.at|dt }}</td><td>{{ cats.get(r.cat, r.cat) }}</td><td>{{ r.text }}</td><td>{{ r.email or '—' }}</td><td>{{ r.ver }} {{ r.ch }}</td></tr>
+{% else %}<tr><td colspan="6" class="muted">Murojaat yoʻq</td></tr>{% endfor %}</table></div>{% endblock %}

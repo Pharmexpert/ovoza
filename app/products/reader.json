@@ -1,0 +1,84 @@
+{
+  "id": "reader",
+  "package": "uz.ovoza.reader",
+  "label": "Ovoza Reader",
+  "brand": "#2F6BD8",
+  "tagline": {
+    "uz": "Har qanday kitob va hujjatni o'zbekcha ovoz bilan tinglang",
+    "ru": "Слушайте любые книги и документы на узбекском",
+    "en": "Listen to any book or document in Uzbek"
+  },
+  "tabs": [
+    [
+      "kt",
+      "library",
+      "Kutubxona"
+    ],
+    [
+      "lib",
+      "book",
+      "Lugʻat"
+    ],
+    [
+      "qd",
+      "notes",
+      "Qaydlar"
+    ],
+    [
+      "pf",
+      "user",
+      "Profil"
+    ]
+  ],
+  "start": "kt",
+  "hub": [
+    "Matnni ovoz bilan oʻqish",
+    "Kutubxona",
+    "Lugʻat",
+    "Sozlamalar",
+    "Zaxira"
+  ],
+  "purposes": [
+    "read",
+    "audio"
+  ],
+  "dropAssets": [
+    "deck_*.json"
+  ],
+  "folders": [
+    [
+      "Kitoblar",
+      "#2F6BD8"
+    ],
+    [
+      "Ish",
+      "#7CC4FA"
+    ],
+    [
+      "Shaxsiy",
+      "#F28CB1"
+    ]
+  ],
+  "pad": {
+    "lexpack": {
+      "delivery": "on-demand",
+      "assets": [
+        "lx_*.json",
+        "lxe_*.json",
+        "lf_*.json",
+        "lv_*.json",
+        "lr_*.json",
+        "lz.json",
+        "li_idx.json",
+        "lt_*.json"
+      ]
+    },
+    "voicepack": {
+      "delivery": "fast-follow",
+      "assets": [
+        "uz_text.onnx",
+        "uz_dec_hq.onnx"
+      ]
+    }
+  }
+}

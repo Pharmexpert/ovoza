@@ -1,0 +1,25 @@
+{
+  "package": "uz.ovoza.reader",
+  "default_language": "uz",
+  "limits": { "title": 30, "short": 80, "full": 4000 },
+  "listings": {
+    "uz": {
+      "title": "Ovoza Reader — tinglash",
+      "short": "Matn, PDF va kitoblarni oʻzbekcha jonli ovozda oʻqib beradi. Oflayn ishlaydi.",
+      "full": "Ovoza Reader — oʻqishga vaqtingiz boʻlmaganda kitob, hujjat va maqolalarni siz uchun ovoz chiqarib oʻqib beradigan dastur. Tabiiy oʻzbekcha ovoz bilan — internetsiz ham.\n\nNimalar qila oladi:\n• PDF, EPUB, TXT va veb-sahifalarni jonli ovozda oʻqib berish\n• Oflayn oʻzbekcha ovoz — internet talab qilmaydi\n• Oʻqish tezligi va ovozni sozlash\n• Kutubxona — kitoblaringiz bir joyda, qayerda toʻxtaganingizni eslab qoladi\n• Uyqu taymeri — belgilangan vaqtda oʻzi toʻxtaydi\n• Lugʻat — notanish soʻzni bir tegishda izlash\n• Qaydlar — tinglash asnosida muhim joyni saqlab qoʻyish\n• Subtitr va tarjima — oʻqilayotgan matnni boshqa tilda koʻrish\n• MP3 ga saqlash — hujjatdan audio fayl olish\n\nKoʻz charchamasin, yoʻlda, sport yoki uy ishlari asnosida — quloq bilan oʻqing. Ovoza oilasining bir qismi.",
+      "category": "Books & Reference"
+    },
+    "ru": {
+      "title": "Ovoza Reader — слушай",
+      "short": "Озвучивает тексты, PDF и книги живым узбекским голосом. Работает офлайн.",
+      "full": "Ovoza Reader читает вам книги, документы и статьи вслух живым узбекским голосом — даже без интернета.\n\nВозможности:\n• Озвучивание PDF, EPUB, TXT и веб-страниц\n• Офлайн-голос — интернет не нужен\n• Настройка скорости и голоса\n• Библиотека — книги в одном месте, запоминает, где вы остановились\n• Таймер сна — выключится сам в заданное время\n• Словарь — перевод незнакомого слова одним касанием\n• Заметки — сохраняйте важные места во время прослушивания\n• Субтитры и перевод — читаемый текст на другом языке\n• Сохранение в MP3 — аудиофайл из документа\n\nБерегите глаза: слушайте в дороге, на тренировке или по дому. Часть семьи приложений Ovoza.",
+      "category": "Books & Reference"
+    },
+    "en": {
+      "title": "Ovoza Reader — listen",
+      "short": "Reads texts, PDFs and books aloud in a natural Uzbek voice. Works offline.",
+      "full": "Ovoza Reader reads your books, documents and articles aloud in a natural Uzbek voice — even without internet.\n\nWhat it does:\n• Reads PDF, EPUB, TXT and web pages aloud\n• Offline Uzbek voice — no internet required\n• Adjustable reading speed and voice\n• Library — your books in one place, remembers where you stopped\n• Sleep timer — stops on its own at a set time\n• Dictionary — look up a word with one tap\n• Notes — save key passages while listening\n• Subtitles and translation — see the text in another language\n• Save to MP3 — get an audio file from a document\n\nRest your eyes — listen on the go, at the gym, or around the house. Part of the Ovoza family.",
+      "category": "Books & Reference"
+    }
+  }
+}

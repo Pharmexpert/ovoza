@@ -1,0 +1,1082 @@
+[
+ {
+  "L": "a2",
+  "i": 1405,
+  "j": 0,
+  "x": "Hello, I'm Jasur. *Pleased to meet you*, Dilnoza.",
+  "xu": "Salom, men Jasurman. Tanishganimdan xursandman, Dilnoza.",
+  "xr": "Здравствуйте, я Жасур. Приятно познакомиться, Дилноза."
+ },
+ {
+  "L": "a2",
+  "i": 1436,
+  "j": 0,
+  "x": "My name is Aziz, and I am *pleased to meet you*.",
+  "xu": "Mening ismim Aziz, siz bilan tanishganimdan xursandman.",
+  "xr": "Меня зовут Азиз, мне приятно с вами познакомиться."
+ },
+ {
+  "L": "b1",
+  "i": 2565,
+  "j": 2,
+  "x": "If you *change your mind*, you can call me tomorrow.",
+  "xu": "Agar fikringizni oʻzgartirsangiz, ertaga menga qoʻngʻiroq qilishingiz mumkin.",
+  "xr": "Если вы передумаете, можете позвонить мне завтра."
+ },
+ {
+  "L": "b1",
+  "i": 2718,
+  "j": 0,
+  "x": "Thanks to our kind neighbours, we *felt at home* from the first day.",
+  "xu": "Mehribon qoʻshnilarimiz tufayli birinchi kundanoq oʻzimizni uyimizdagidek his qildik.",
+  "xr": "Благодаря добрым соседям мы с первого дня почувствовали себя как дома."
+ },
+ {
+  "L": "b2",
+  "i": 1123,
+  "j": 2,
+  "x": "This hotel was *formerly* the home of a wealthy merchant family.",
+  "xu": "Bu mehmonxona ilgari boy savdogar oilasining uyi boʻlgan.",
+  "xr": "Раньше эта гостиница была домом богатой купеческой семьи."
+ },
+ {
+  "L": "b2",
+  "i": 1325,
+  "j": 0,
+  "x": "*Anyhow*, as I was saying, the meeting has moved to Friday.",
+  "xu": "Xullas, aytganimdek, yigʻilish juma kuniga koʻchirildi.",
+  "xr": "Как бы то ни было, как я уже говорил, собрание перенесли на пятницу."
+ },
+ {
+  "L": "b2",
+  "i": 1421,
+  "j": 1,
+  "x": "He invested all his money in the *belief* that prices would rise.",
+  "xu": "U narxlar oshishiga ishonib, butun pulini sarmoya qildi.",
+  "xr": "Он вложил все свои деньги, веря в то, что цены вырастут."
+ },
+ {
+  "L": "b2",
+  "i": 1730,
+  "j": 1,
+  "x": "*Researchers* found that children who read daily do better at school.",
+  "xu": "Tadqiqotchilar har kuni kitob oʻqiydigan bolalar maktabda yaxshiroq oʻqishini aniqlashdi.",
+  "xr": "Исследователи выяснили, что дети, которые читают каждый день, лучше учатся в школе."
+ },
+ {
+  "L": "b2",
+  "i": 1863,
+  "j": 1,
+  "x": "The *survey* shows that most students prefer studying in the morning.",
+  "xu": "Soʻrovnoma koʻpchilik talabalar ertalab oʻqishni afzal koʻrishini koʻrsatadi.",
+  "xr": "Опрос показывает, что большинство студентов предпочитают заниматься утром."
+ },
+ {
+  "L": "b2",
+  "i": 1904,
+  "j": 2,
+  "x": "The rules *specify* that each team must have at least five players.",
+  "xu": "Qoidalarda har bir jamoada kamida beshta oʻyinchi boʻlishi kerakligi aniq koʻrsatilgan.",
+  "xr": "В правилах указано, что в каждой команде должно быть не менее пяти игроков."
+ },
+ {
+  "L": "b2",
+  "i": 2250,
+  "j": 2,
+  "x": "*Psychologists* say that regular sleep is important for a good mood.",
+  "xu": "Psixologlarning aytishicha, muntazam uyqu yaxshi kayfiyat uchun muhim.",
+  "xr": "Психологи говорят, что регулярный сон важен для хорошего настроения."
+ },
+ {
+  "L": "b2",
+  "i": 2347,
+  "j": 2,
+  "x": "Our flight to Samarkand leaves from the domestic *terminal* at six.",
+  "xu": "Samarqandga reysimiz soat oltida ichki reyslar terminalidan uchadi.",
+  "xr": "Наш рейс в Самарканд вылетает в шесть часов из терминала внутренних рейсов."
+ },
+ {
+  "L": "b2",
+  "i": 2490,
+  "j": 2,
+  "x": "Research *shows* that walking every day can improve your heart health.",
+  "xu": "Tadqiqotlar har kuni piyoda yurish yurak salomatligini yaxshilashi mumkinligini koʻrsatadi.",
+  "xr": "Исследования показывают, что ежедневная ходьба может улучшить здоровье сердца."
+ },
+ {
+  "L": "b2",
+  "i": 2495,
+  "j": 2,
+  "x": "It *strikes* me that we haven't heard from Jasur for weeks.",
+  "xu": "Xayolimga keldi: Jasurdan bir necha haftadan beri hech qanday xabar yoʻq.",
+  "xr": "Мне пришло в голову, что от Жасура уже несколько недель нет вестей."
+ },
+ {
+  "L": "b2",
+  "i": 2955,
+  "j": 1,
+  "x": "The *simple* fact is that we don't have enough money for a new car.",
+  "xu": "Oddiy haqiqat shuki, yangi mashina uchun pulimiz yetarli emas.",
+  "xr": "Простой факт в том, что у нас не хватает денег на новую машину."
+ },
+ {
+  "L": "b2",
+  "i": 2955,
+  "j": 2,
+  "x": "I stayed at home for the *simple* reason that I felt very tired.",
+  "xu": "Men juda charchaganim uchungina uyda qoldim.",
+  "xr": "Я остался дома по той простой причине, что очень устал."
+ },
+ {
+  "L": "b2",
+  "i": 2989,
+  "j": 0,
+  "x": "It's *often* said that breakfast is the most important meal of the day.",
+  "xu": "Koʻpincha nonushta kunning eng muhim ovqati deb aytiladi.",
+  "xr": "Часто говорят, что завтрак — самый важный приём пищи за день."
+ },
+ {
+  "L": "b2",
+  "i": 2989,
+  "j": 1,
+  "x": "People *often* think that learning a language takes too much time.",
+  "xu": "Odamlar koʻpincha til oʻrganish juda koʻp vaqt oladi deb oʻylashadi.",
+  "xr": "Люди часто думают, что изучение языка отнимает слишком много времени."
+ },
+ {
+  "L": "b2",
+  "i": 3001,
+  "j": 2,
+  "x": "The hotel is close to the centre, and *then* there's the free breakfast.",
+  "xu": "Mehmonxona markazga yaqin, buning ustiga bepul nonushta ham bor.",
+  "xr": "Гостиница недалеко от центра, к тому же там бесплатный завтрак."
+ },
+ {
+  "L": "b2",
+  "i": 3050,
+  "j": 1,
+  "x": "The new rules will remain in force *beyond* 2030.",
+  "xu": "Yangi qoidalar 2030-yildan keyin ham amalda qoladi.",
+  "xr": "Новые правила будут действовать и после 2030 года."
+ },
+ {
+  "L": "b2",
+  "i": 3130,
+  "j": 2,
+  "x": "My sister *gave birth* to a healthy baby girl in Tashkent.",
+  "xu": "Singlim Toshkentda sogʻlom qizaloq tugʻdi.",
+  "xr": "Моя сестра родила здоровую девочку в Ташкенте."
+ },
+ {
+  "L": "b2",
+  "i": 3131,
+  "j": 1,
+  "x": "*On the one hand* I agree with you; *on the other hand*, it's too risky.",
+  "xu": "Bir tomondan, men sizga qoʻshilaman; ikkinchi tomondan, bu juda xavfli.",
+  "xr": "С одной стороны, я с вами согласен; с другой стороны, это слишком рискованно."
+ },
+ {
+  "L": "b2",
+  "i": 3131,
+  "j": 2,
+  "x": "*On the one hand* city life is exciting; *on the other hand*, it is noisy.",
+  "xu": "Bir tomondan, shahar hayoti qiziqarli; ikkinchi tomondan, u shovqinli.",
+  "xr": "С одной стороны, городская жизнь интересна; с другой стороны, она шумная."
+ },
+ {
+  "L": "b2",
+  "i": 3147,
+  "j": 0,
+  "x": "Parents should *set an example* by reading books at home.",
+  "xu": "Ota-onalar uyda kitob oʻqib, oʻrnak koʻrsatishlari kerak.",
+  "xr": "Родители должны подавать пример, читая книги дома."
+ },
+ {
+  "L": "b2",
+  "i": 3159,
+  "j": 2,
+  "x": "When they said I had won, I *couldn't believe my ears*.",
+  "xu": "Gʻolib boʻlganimni aytishganida, qulogʻimga ishonmadim.",
+  "xr": "Когда мне сказали, что я победил, я не поверил своим ушам."
+ },
+ {
+  "L": "b2",
+  "i": 3162,
+  "j": 1,
+  "x": "Dilnoza asked everyone about their hobbies to *break the ice*.",
+  "xu": "Dilnoza vaziyatni yumshatish uchun hammadan qiziqishlari haqida soʻradi.",
+  "xr": "Дилноза спросила всех об их увлечениях, чтобы разрядить обстановку."
+ },
+ {
+  "L": "b2",
+  "i": 3175,
+  "j": 1,
+  "x": "The two children crossed the street *hand in hand* with their mother.",
+  "xu": "Ikki bola onasi bilan qoʻlni qoʻlga berib koʻchani kesib oʻtishdi.",
+  "xr": "Двое детей переходили улицу рука об руку с мамой."
+ },
+ {
+  "L": "b2",
+  "i": 3176,
+  "j": 2,
+  "x": "After failing the test, Jasur *learned his lesson* and studied every day.",
+  "xu": "Imtihondan oʻta olmagach, Jasur saboq oldi va har kuni oʻqidi.",
+  "xr": "Провалив экзамен, Жасур усвоил урок и стал заниматься каждый день."
+ },
+ {
+  "L": "b2",
+  "i": 3181,
+  "j": 2,
+  "x": "The concert was cancelled at *the last minute* because of the storm.",
+  "xu": "Konsert boʻron tufayli soʻnggi lahzada bekor qilindi.",
+  "xr": "Концерт отменили в последний момент из-за бури."
+ },
+ {
+  "L": "b2",
+  "i": 3185,
+  "j": 0,
+  "x": "Before you answer the question, *take a deep breath* and think.",
+  "xu": "Savolga javob berishdan oldin chuqur nafas oling va oʻylab koʻring.",
+  "xr": "Прежде чем ответить на вопрос, сделайте глубокий вдох и подумайте."
+ },
+ {
+  "L": "b2",
+  "i": 3186,
+  "j": 0,
+  "x": "Many traders travelled along the Silk Road between *the East* and the West.",
+  "xu": "Koʻplab savdogarlar Buyuk Ipak yoʻli boʻylab Sharq va Gʻarb oʻrtasida qatnab turgan.",
+  "xr": "Многие торговцы путешествовали по Великому шёлковому пути между Востоком и Западом."
+ },
+ {
+  "L": "b2",
+  "i": 3238,
+  "j": 2,
+  "x": "I *was under the impression* that the lesson started at nine, not ten.",
+  "xu": "Men dars soat oʻnda emas, toʻqqizda boshlanadi deb oʻylagan edim.",
+  "xr": "Я думал, что урок начинается в девять, а не в десять."
+ },
+ {
+  "L": "b2",
+  "i": 3263,
+  "j": 1,
+  "x": "After a short pause, she *went on* to talk about her trip to Bukhara.",
+  "xu": "Qisqa tanaffusdan soʻng u gapini davom ettirib, Buxoroga qilgan safari haqida soʻzladi.",
+  "xr": "После короткой паузы она продолжила и рассказала о своей поездке в Бухару."
+ },
+ {
+  "L": "b2",
+  "i": 3291,
+  "j": 2,
+  "x": "*As far as I know*, the museum is closed on Mondays.",
+  "xu": "Menga maʼlum boʻlishicha, muzey dushanba kunlari yopiq.",
+  "xr": "Насколько мне известно, музей по понедельникам закрыт."
+ },
+ {
+  "L": "b2",
+  "i": 3299,
+  "j": 1,
+  "x": "*It goes without saying* that you should wear a seat belt.",
+  "xu": "Xavfsizlik kamarini taqish kerakligi oʻz-oʻzidan maʼlum.",
+  "xr": "Само собой разумеется, что нужно пристёгивать ремень безопасности."
+ },
+ {
+  "L": "b2",
+  "i": 3300,
+  "j": 2,
+  "x": "*It's a good thing* we left early, because the traffic was terrible.",
+  "xu": "Yaxshiyamki, erta yoʻlga chiqdik, chunki tirbandlik dahshatli edi.",
+  "xr": "Хорошо, что мы выехали рано, потому что пробки были ужасные."
+ },
+ {
+  "L": "b2",
+  "i": 3308,
+  "j": 0,
+  "x": "*In conclusion*, we recommend that the school should build a new library.",
+  "xu": "Yakunida maktabga yangi kutubxona qurishni tavsiya qilamiz.",
+  "xr": "В завершение мы рекомендуем школе построить новую библиотеку."
+ },
+ {
+  "L": "b2",
+  "i": 3318,
+  "j": 1,
+  "x": "And *last but not least*, I want to thank my parents for their support.",
+  "xu": "Va nihoyat, oxirgi, lekin muhimligi kam boʻlmagan soʻzim: qoʻllab-quvvatlaganlari uchun ota-onamga rahmat aytmoqchiman.",
+  "xr": "И последнее по порядку, но не по значению: я хочу поблагодарить родителей за поддержку."
+ },
+ {
+  "L": "b2",
+  "i": 3318,
+  "j": 2,
+  "x": "*Last but not least*, don't forget to bring your passport.",
+  "xu": "Oxirgi, lekin muhimligi kam boʻlmagan eslatma: pasportingizni olishni unutmang.",
+  "xr": "И последнее по порядку, но не по значению: не забудьте взять паспорт."
+ },
+ {
+  "L": "b2",
+  "i": 3322,
+  "j": 2,
+  "x": "I'm not tired at all; *as a matter of fact*, I feel great.",
+  "xu": "Men umuman charchamadim; aslini olganda, oʻzimni ajoyib his qilyapman.",
+  "xr": "Я совсем не устал; на самом деле я чувствую себя отлично."
+ },
+ {
+  "L": "b2",
+  "i": 3338,
+  "j": 1,
+  "x": "The repair will cost *more or less* one hundred dollars.",
+  "xu": "Taʼmirlash taxminan yuz dollar turadi.",
+  "xr": "Ремонт обойдётся приблизительно в сто долларов."
+ },
+ {
+  "L": "b2",
+  "i": 3453,
+  "j": 1,
+  "x": "The city held a dinner *in honour of* the famous poet's birthday.",
+  "xu": "Shahar mashhur shoirning tugʻilgan kuni sharafiga kechki ziyofat uyushtirdi.",
+  "xr": "Город устроил ужин в честь дня рождения знаменитого поэта."
+ },
+ {
+  "L": "b2",
+  "i": 3559,
+  "j": 2,
+  "x": "We were watching TV when, *all of a sudden*, the lights went out.",
+  "xu": "Televizor koʻrib oʻtirganimizda toʻsatdan chiroq oʻchib qoldi.",
+  "xr": "Мы смотрели телевизор, когда внезапно погас свет."
+ },
+ {
+  "L": "b2",
+  "i": 3562,
+  "j": 2,
+  "x": "After the party, there were empty cups *all over the place*.",
+  "xu": "Ziyofatdan keyin hamma yoqda boʻsh piyolalar sochilib yotardi.",
+  "xr": "После вечеринки повсюду валялись пустые стаканы."
+ },
+ {
+  "L": "b2",
+  "i": 3597,
+  "j": 2,
+  "x": "It's *common knowledge* that Samarkand is one of the oldest cities in Central Asia.",
+  "xu": "Samarqand Markaziy Osiyodagi eng qadimiy shaharlardan biri ekanligi hammaga maʼlum.",
+  "xr": "Общеизвестно, что Самарканд — один из древнейших городов Центральной Азии."
+ },
+ {
+  "L": "b2",
+  "i": 3609,
+  "j": 0,
+  "x": "When you feel nervous, *take a deep breath* and count to ten.",
+  "xu": "Asabiylashganingizda chuqur nafas oling va oʻngacha sanang.",
+  "xr": "Когда вы нервничаете, глубоко вдохните и сосчитайте до десяти."
+ },
+ {
+  "L": "b2",
+  "i": 3614,
+  "j": 2,
+  "x": "*Despite the fact that* she was tired, she finished her homework.",
+  "xu": "Charchaganiga qaramasdan, u uy vazifasini tugatdi.",
+  "xr": "Несмотря на то что она устала, она закончила домашнее задание."
+ },
+ {
+  "L": "b2",
+  "i": 3618,
+  "j": 1,
+  "x": "After reading the report, she *drew the conclusion* that the plan was too expensive.",
+  "xu": "Hisobotni oʻqib chiqqach, u reja juda qimmat degan xulosaga keldi.",
+  "xr": "Прочитав отчёт, она сделала вывод, что план слишком дорогой."
+ },
+ {
+  "L": "b2",
+  "i": 3630,
+  "j": 1,
+  "x": "*Despite the fact that* it was raining, we went for a walk.",
+  "xu": "Yomgʻir yogʻayotganiga qaramay, biz sayrga chiqdik.",
+  "xr": "Невзирая на то что шёл дождь, мы пошли гулять."
+ },
+ {
+  "L": "b2",
+  "i": 3635,
+  "j": 1,
+  "x": "I can't come: *in the first place*, I have no car, and I'm also busy.",
+  "xu": "Kela olmayman: avvalo, mashinam yoʻq, qolaversa, bandman.",
+  "xr": "Я не могу прийти: прежде всего, у меня нет машины, а кроме того, я занят."
+ },
+ {
+  "L": "b2",
+  "i": 3636,
+  "j": 2,
+  "x": "The boy tripped over a stone and *fell flat on his face*.",
+  "xu": "Bola toshga qoqilib, yuztuban yiqildi.",
+  "xr": "Мальчик споткнулся о камень и упал лицом вниз."
+ },
+ {
+  "L": "b2",
+  "i": 3643,
+  "j": 0,
+  "x": "The small boat rocked *from side to side* in the strong wind.",
+  "xu": "Kuchli shamolda kichik qayiq u yoqdan bu yoqqa chayqaldi.",
+  "xr": "Маленькая лодка раскачивалась из стороны в сторону на сильном ветру."
+ },
+ {
+  "L": "b2",
+  "i": 3644,
+  "j": 0,
+  "x": "We go to the mountains *from time to time* to relax.",
+  "xu": "Biz dam olish uchun vaqti-vaqti bilan toqqa boramiz.",
+  "xr": "Время от времени мы ездим в горы отдохнуть."
+ },
+ {
+  "L": "b2",
+  "i": 3644,
+  "j": 2,
+  "x": "*From time to time*, my grandmother sends us homemade jam.",
+  "xu": "Buvim vaqti-vaqti bilan bizga uyda tayyorlangan murabbo yuboradi.",
+  "xr": "Время от времени бабушка присылает нам домашнее варенье."
+ },
+ {
+  "L": "b2",
+  "i": 3646,
+  "j": 0,
+  "x": "The government plans to open a new metro line *in the near future*.",
+  "xu": "Hukumat yaqin kelajakda yangi metro liniyasini ochishni rejalashtirmoqda.",
+  "xr": "Правительство планирует открыть новую линию метро в ближайшем будущем."
+ },
+ {
+  "L": "b2",
+  "i": 3646,
+  "j": 2,
+  "x": "I hope to visit my friends in Samarkand *in the near future*.",
+  "xu": "Yaqin kelajakda Samarqanddagi doʻstlarimni yoʻqlab borishga umid qilaman.",
+  "xr": "Надеюсь в ближайшем будущем навестить друзей в Самарканде."
+ },
+ {
+  "L": "b2",
+  "i": 3649,
+  "j": 1,
+  "x": "Many people *take it for granted* that clean water will always be available.",
+  "xu": "Koʻpchilik toza suv doim boʻlishini tabiiy hol deb biladi.",
+  "xr": "Многие считают само собой разумеющимся, что чистая вода будет всегда."
+ },
+ {
+  "L": "b2",
+  "i": 3651,
+  "j": 2,
+  "x": "She thanked her teacher *with all her heart* for his help.",
+  "xu": "U ustoziga yordami uchun chin yurakdan minnatdorchilik bildirdi.",
+  "xr": "Она от всего сердца поблагодарила учителя за помощь."
+ },
+ {
+  "L": "b2",
+  "i": 3664,
+  "j": 0,
+  "x": "If you didn't want the dog, why did you buy it *in the first place*?",
+  "xu": "Agar sizga it kerak boʻlmasa, uni boshidanoq nega sotib oldingiz?",
+  "xr": "Если вам не нужна была собака, зачем вы её изначально купили?"
+ },
+ {
+  "L": "b2",
+  "i": 3664,
+  "j": 2,
+  "x": "The plan failed because it was badly designed *in the first place*.",
+  "xu": "Reja muvaffaqiyatsiz boʻldi, chunki u boshidanoq yomon ishlab chiqilgan edi.",
+  "xr": "План провалился, потому что изначально был плохо продуман."
+ },
+ {
+  "L": "b2",
+  "i": 3688,
+  "j": 1,
+  "x": "*Last but not least*, remember to switch off the lights when you leave.",
+  "xu": "Soʻnggi, ammo muhim eslatma: ketayotganingizda chiroqni oʻchirishni unutmang.",
+  "xr": "И последнее по счёту, но не по важности: уходя, не забудьте выключить свет."
+ },
+ {
+  "L": "b2",
+  "i": 3688,
+  "j": 2,
+  "x": "And *last but not least*, our team won the prize for the best design.",
+  "xu": "Va nihoyat, soʻnggi, ammo muhim yangilik: jamoamiz eng yaxshi dizayn uchun mukofot oldi.",
+  "xr": "И последняя по счёту, но не по важности новость: наша команда получила приз за лучший дизайн."
+ },
+ {
+  "L": "b2",
+  "i": 3694,
+  "j": 1,
+  "x": "Learning a second language will help your career *in the long term*.",
+  "xu": "Ikkinchi tilni oʻrganish uzoq muddatda martabangizga yordam beradi.",
+  "xr": "Изучение второго языка поможет вашей карьере в долгосрочной перспективе."
+ },
+ {
+  "L": "b2",
+  "i": 3702,
+  "j": 1,
+  "x": "We missed the bus and, *to make matters worse*, it started to rain.",
+  "xu": "Biz avtobusga ulgurmadik, battarrogʻi, yomgʻir yogʻa boshladi.",
+  "xr": "Мы опоздали на автобус, и, что ещё хуже, пошёл дождь."
+ },
+ {
+  "L": "b2",
+  "i": 3702,
+  "j": 2,
+  "x": "My car broke down, and *to make matters worse*, my phone was dead.",
+  "xu": "Mashinam buzilib qoldi, battarrogʻi, telefonimning quvvati tugagan edi.",
+  "xr": "Моя машина сломалась, и, что ещё хуже, телефон разрядился."
+ },
+ {
+  "L": "b2",
+  "i": 3707,
+  "j": 0,
+  "x": "The old farmhouse stands *in the middle of nowhere*, far from any village.",
+  "xu": "Eski fermer uyi qishloqlardan uzoqda, ovloq joyda joylashgan.",
+  "xr": "Старый фермерский дом стоит в глуши, вдали от всех деревень."
+ },
+ {
+  "L": "b2",
+  "i": 3707,
+  "j": 2,
+  "x": "We got lost and found ourselves *in the middle of nowhere* at night.",
+  "xu": "Biz adashib qoldik va kechasi ovloq joyga borib qoldik.",
+  "xr": "Мы заблудились и ночью оказались в глуши."
+ },
+ {
+  "L": "b2",
+  "i": 3712,
+  "j": 0,
+  "x": "Prices for fruit will probably go down *in the near future*.",
+  "xu": "Tez kunlarda meva narxlari pasayishi mumkin.",
+  "xr": "В скором будущем цены на фрукты, вероятно, снизятся."
+ },
+ {
+  "L": "b2",
+  "i": 3712,
+  "j": 2,
+  "x": "Dilnoza is going to start her own business *in the near future*.",
+  "xu": "Dilnoza tez kunlarda oʻz biznesini boshlamoqchi.",
+  "xr": "Дилноза собирается в скором будущем открыть собственное дело."
+ },
+ {
+  "L": "b2",
+  "i": 3728,
+  "j": 2,
+  "x": "The hotel was dirty and noisy, and *worst of all*, there was no hot water.",
+  "xu": "Mehmonxona iflos va shovqinli edi, eng yomoni, issiq suv yoʻq edi.",
+  "xr": "Гостиница была грязной и шумной, а хуже всего — не было горячей воды."
+ },
+ {
+  "L": "b2",
+  "i": 3731,
+  "j": 0,
+  "x": "*It goes without saying* that you can stay with us as long as you like.",
+  "xu": "Shubhasiz, xohlaganingizcha biznikida qolishingiz mumkin.",
+  "xr": "Разумеется, вы можете жить у нас сколько захотите."
+ },
+ {
+  "L": "b2",
+  "i": 3731,
+  "j": 1,
+  "x": "*It goes without saying* that health is more important than money.",
+  "xu": "Sogʻliq puldan muhimroq ekani aytmasa ham maʼlum.",
+  "xr": "Разумеется, здоровье важнее денег."
+ },
+ {
+  "L": "b2",
+  "i": 3731,
+  "j": 2,
+  "x": "*It goes without saying* that we will pay for any damage.",
+  "xu": "Har qanday zarar uchun pul toʻlashimiz shubhasiz.",
+  "xr": "Разумеется, мы заплатим за любой ущерб."
+ },
+ {
+  "L": "b2",
+  "i": 3746,
+  "j": 1,
+  "x": "The beauty of the Registan at night will *take your breath away*.",
+  "xu": "Tungi Registonning goʻzalligi sizni lol qoldiradi.",
+  "xr": "Ночной Регистан поразит вас своей красотой."
+ },
+ {
+  "L": "b2",
+  "i": 3754,
+  "j": 0,
+  "x": "Before buying a car, think carefully about *the pros and cons*.",
+  "xu": "Mashina sotib olishdan oldin uning ijobiy va salbiy tomonlarini yaxshilab oʻylab koʻring.",
+  "xr": "Перед покупкой машины хорошо обдумайте все за и против."
+ },
+ {
+  "L": "b2",
+  "i": 3757,
+  "j": 1,
+  "x": "Healthy eating may seem expensive, but it saves money *in the long run*.",
+  "xu": "Sogʻlom ovqatlanish qimmat tuyulishi mumkin, ammo oxir-oqibatda pulni tejaydi.",
+  "xr": "Здоровое питание может казаться дорогим, но в конечном счёте оно экономит деньги."
+ },
+ {
+  "L": "b2",
+  "i": 3767,
+  "j": 2,
+  "x": "This old tree *is said to be* more than five hundred years old.",
+  "xu": "Bu qadimiy daraxt besh yuz yildan ortiq yoshda deb aytiladi.",
+  "xr": "Говорят, что этому старому дереву более пятисот лет."
+ },
+ {
+  "L": "b2",
+  "i": 3773,
+  "j": 0,
+  "x": "The doctor asked me to *take a deep breath* and hold it.",
+  "xu": "Shifokor mendan chuqur nafas olib, uni ushlab turishimni soʻradi.",
+  "xr": "Врач попросил меня сделать глубокий вдох и задержать дыхание."
+ },
+ {
+  "L": "b2",
+  "i": 3773,
+  "j": 2,
+  "x": "Jasur *took a deep breath* and dived into the cold water.",
+  "xu": "Jasur chuqur nafas olib, sovuq suvga shoʻngʻidi.",
+  "xr": "Жасур сделал глубокий вдох и нырнул в холодную воду."
+ },
+ {
+  "L": "b2",
+  "i": 3775,
+  "j": 1,
+  "x": "I *took it for granted* that the shop would be open on Sunday.",
+  "xu": "Doʻkon yakshanba kuni ochiq boʻlishini aniq deb hisoblagan edim.",
+  "xr": "Я считал очевидным, что магазин будет открыт в воскресенье."
+ },
+ {
+  "L": "b2",
+  "i": 3783,
+  "j": 0,
+  "x": "If you can't say anything kind, just *keep your mouth shut*.",
+  "xu": "Agar yaxshi gap ayta olmasangiz, tilingizni tiying.",
+  "xr": "Если не можете сказать ничего доброго, лучше держите язык за зубами."
+ },
+ {
+  "L": "b2",
+  "i": 3809,
+  "j": 2,
+  "x": "After climbing the stairs to the fifth floor, my grandfather *was out of breath*.",
+  "xu": "Zinadan beshinchi qavatga chiqqach, bobom hansirab qoldi.",
+  "xr": "Поднявшись по лестнице на пятый этаж, дедушка задыхался."
+ },
+ {
+  "L": "b2",
+  "i": 3815,
+  "j": 2,
+  "x": "He *pointed out* that the meeting room was too small for everyone.",
+  "xu": "U yigʻilish xonasi hamma uchun juda kichikligini koʻrsatib oʻtdi.",
+  "xr": "Он указал на то, что комната для совещаний слишком мала для всех."
+ },
+ {
+  "L": "b2",
+  "i": 3837,
+  "j": 0,
+  "x": "*On the one hand* the job pays well; *on the other hand*, the hours are long.",
+  "xu": "Bir jihatdan, bu ish yaxshi haq toʻlaydi; boshqa jihatdan, ish vaqti uzun.",
+  "xr": "С одной стороны, эта работа хорошо оплачивается; с другой — рабочий день длинный."
+ },
+ {
+  "L": "b2",
+  "i": 3837,
+  "j": 2,
+  "x": "*On the one hand* I'd love to travel; *on the other hand*, it's expensive.",
+  "xu": "Bir jihatdan, sayohat qilishni juda xohlayman; boshqa jihatdan, bu qimmat.",
+  "xr": "С одной стороны, я бы с удовольствием попутешествовал; с другой — это дорого."
+ },
+ {
+  "L": "b2",
+  "i": 3850,
+  "j": 1,
+  "x": "*It's a good thing* you reminded me about Mum's birthday.",
+  "xu": "Yaxshiyam, menga onamning tugʻilgan kunini eslatding.",
+  "xr": "Хорошо, что ты напомнил мне о мамином дне рождения."
+ },
+ {
+  "L": "b2",
+  "i": 3863,
+  "j": 0,
+  "x": "There was *not a single thing* to eat in the fridge.",
+  "xu": "Muzlatgichda yeyishga hech vaqo yoʻq edi.",
+  "xr": "В холодильнике не было ровным счётом ничего съестного."
+ },
+ {
+  "L": "b2",
+  "i": 3863,
+  "j": 2,
+  "x": "The mechanic checked the car and found *not a single thing* wrong with it.",
+  "xu": "Usta mashinani tekshirdi, ammo unda hech qanday nosozlik topmadi.",
+  "xr": "Механик проверил машину и не нашёл в ней ровным счётом никаких неисправностей."
+ },
+ {
+  "L": "b2",
+  "i": 3936,
+  "j": 1,
+  "x": "To do well in an interview, you need to *be sure of yourself*.",
+  "xu": "Suhbatdan yaxshi oʻtish uchun oʻzingizga ishonishingiz kerak.",
+  "xr": "Чтобы хорошо пройти собеседование, нужно быть уверенным в себе."
+ },
+ {
+  "L": "b2",
+  "i": 3939,
+  "j": 0,
+  "x": "We *were under the impression* that the train left at noon.",
+  "xu": "Biz poyezd tushda joʻnaydi degan fikrda edik.",
+  "xr": "Мы полагали, что поезд отправляется в полдень."
+ },
+ {
+  "L": "b2",
+  "i": 3939,
+  "j": 1,
+  "x": "Many people *are under the impression* that learning English is easy.",
+  "xu": "Koʻpchilik ingliz tilini oʻrganish oson degan fikrda.",
+  "xr": "Многие полагают, что выучить английский легко."
+ },
+ {
+  "L": "b2",
+  "i": 4031,
+  "j": 0,
+  "x": "My uncle lives in a tiny village *in the middle of nowhere*.",
+  "xu": "Amakim olis ovloqdagi kichkina qishloqda yashaydi.",
+  "xr": "Мой дядя живёт в крошечной деревне у чёрта на куличках."
+ },
+ {
+  "L": "b2",
+  "i": 4031,
+  "j": 1,
+  "x": "The bus broke down *in the middle of nowhere*, miles from the nearest town.",
+  "xu": "Avtobus eng yaqin shahardan ancha uzoqda, olis ovloqda buzilib qoldi.",
+  "xr": "Автобус сломался у чёрта на куличках, за много километров от ближайшего города."
+ },
+ {
+  "L": "b2",
+  "i": 4031,
+  "j": 2,
+  "x": "Why would anyone build a hotel *in the middle of nowhere*?",
+  "xu": "Nega kimdir olis ovloqda mehmonxona qurar ekan?",
+  "xr": "Зачем кому-то строить гостиницу у чёрта на куличках?"
+ },
+ {
+  "L": "b2",
+  "i": 4039,
+  "j": 0,
+  "x": "We go to a restaurant *once in a while*, usually on birthdays.",
+  "xu": "Biz ora-sira, odatda tugʻilgan kunlarda restoranga boramiz.",
+  "xr": "Изредка, обычно в дни рождения, мы ходим в ресторан."
+ },
+ {
+  "L": "b2",
+  "i": 4039,
+  "j": 2,
+  "x": "*Every once in a while*, I call my old school friends.",
+  "xu": "Ora-sira eski maktabdosh doʻstlarimga qoʻngʻiroq qilaman.",
+  "xr": "Изредка я звоню своим старым школьным друзьям."
+ },
+ {
+  "L": "b2",
+  "i": 4041,
+  "j": 0,
+  "x": "Please wash the glasses carefully, *one at a time*.",
+  "xu": "Iltimos, stakanlarni bittadan, ehtiyotlik bilan yuving.",
+  "xr": "Пожалуйста, мойте стаканы аккуратно, по одному."
+ },
+ {
+  "L": "b2",
+  "i": 4041,
+  "j": 2,
+  "x": "The doctor will see the patients *one at a time*.",
+  "xu": "Shifokor bemorlarni bittadan qabul qiladi.",
+  "xr": "Врач будет принимать пациентов по одному."
+ },
+ {
+  "L": "b2",
+  "i": 4043,
+  "j": 0,
+  "x": "*One way or another*, I will finish this project by Friday.",
+  "xu": "U yoki bu yoʻl bilan bu loyihani jumagacha tugataman.",
+  "xr": "Так или иначе, я закончу этот проект к пятнице."
+ },
+ {
+  "L": "b2",
+  "i": 4043,
+  "j": 2,
+  "x": "We need to find the money for the trip *one way or another*.",
+  "xu": "Sayohat uchun pulni u yoki bu yoʻl bilan topishimiz kerak.",
+  "xr": "Так или иначе, нам нужно найти деньги на поездку."
+ },
+ {
+  "L": "b2",
+  "i": 4044,
+  "j": 0,
+  "x": "The final decision will be made *one way or the other* tomorrow.",
+  "xu": "Yakuniy qaror ertaga u tomonga yoki bu tomonga hal boʻladi.",
+  "xr": "Завтра окончательное решение будет принято в ту или другую сторону."
+ },
+ {
+  "L": "b2",
+  "i": 4044,
+  "j": 2,
+  "x": "The vote could go *one way or the other*; nobody knows yet.",
+  "xu": "Ovoz berish u tomonga ham, bu tomonga ham hal boʻlishi mumkin; buni hali hech kim bilmaydi.",
+  "xr": "Голосование может решиться в ту или другую сторону; пока никто не знает."
+ },
+ {
+  "L": "b2",
+  "i": 4051,
+  "j": 1,
+  "x": "Jasur hasn't driven for years, so he *is out of practice*.",
+  "xu": "Jasur koʻp yillardan beri mashina haydamagan, shuning uchun mashqdan chiqib qolgan.",
+  "xr": "Жасур много лет не водил машину, поэтому давно не практиковался."
+ },
+ {
+  "L": "b2",
+  "i": 4058,
+  "j": 0,
+  "x": "*In the first place*, we need to check the budget carefully.",
+  "xu": "Birinchi navbatda, byudjetni sinchiklab tekshirishimiz kerak.",
+  "xr": "В первую очередь нам нужно внимательно проверить бюджет."
+ },
+ {
+  "L": "b2",
+  "i": 4058,
+  "j": 2,
+  "x": "*In the first place*, students should learn the basic rules of grammar.",
+  "xu": "Birinchi navbatda, talabalar grammatikaning asosiy qoidalarini oʻrganishlari kerak.",
+  "xr": "В первую очередь студенты должны выучить основные правила грамматики."
+ },
+ {
+  "L": "b2",
+  "i": 4059,
+  "j": 0,
+  "x": "My brother leaves his clothes *all over the place*.",
+  "xu": "Akam kiyimlarini duch kelgan joyda qoldiradi.",
+  "xr": "Мой брат разбрасывает одежду где попало."
+ },
+ {
+  "L": "b2",
+  "i": 4059,
+  "j": 2,
+  "x": "Don't leave your shoes *all over the place*; put them by the door.",
+  "xu": "Oyoq kiyimlaringizni duch kelgan joyga tashlab qoʻymang, eshik yoniga qoʻying.",
+  "xr": "Не оставляйте обувь где попало, поставьте её у двери."
+ },
+ {
+  "L": "b2",
+  "i": 4062,
+  "j": 0,
+  "x": "The plan is good *up to a point*, but it needs more work.",
+  "xu": "Reja maʼlum darajagacha yaxshi, lekin uni yana ishlab chiqish kerak.",
+  "xr": "План до известной степени хорош, но его нужно доработать."
+ },
+ {
+  "L": "b2",
+  "i": 4062,
+  "j": 2,
+  "x": "Money can make people happy *up to a point*, but not completely.",
+  "xu": "Pul insonni maʼlum darajagacha baxtli qilishi mumkin, lekin toʻliq emas.",
+  "xr": "Деньги могут сделать человека счастливым до известной степени, но не полностью."
+ },
+ {
+  "L": "b2",
+  "i": 4065,
+  "j": 2,
+  "x": "After a year without playing chess, Aziz *was out of practice*.",
+  "xu": "Bir yil shaxmat oʻynamagach, Azizning qoʻli kelishmay qolgan edi.",
+  "xr": "Не играя в шахматы целый год, Азиз потерял навык."
+ },
+ {
+  "L": "b2",
+  "i": 4099,
+  "j": 0,
+  "x": "*In the short term*, the new road will cause traffic problems.",
+  "xu": "Qisqa muddatda yangi yoʻl tirbandlik muammolarini keltirib chiqaradi.",
+  "xr": "В краткосрочной перспективе новая дорога создаст проблемы с движением."
+ },
+ {
+  "L": "b2",
+  "i": 4099,
+  "j": 1,
+  "x": "This medicine helps *in the short term*, but it is not a cure.",
+  "xu": "Bu dori qisqa muddatda yordam beradi, lekin kasallikni davolamaydi.",
+  "xr": "Это лекарство помогает в краткосрочной перспективе, но не излечивает болезнь."
+ },
+ {
+  "L": "b2",
+  "i": 4102,
+  "j": 0,
+  "x": "The dog wagged its tail *from side to side* when it saw us.",
+  "xu": "Bizni koʻrganida it dumini bir yondan ikkinchi yonga likillatdi.",
+  "xr": "Увидев нас, собака завиляла хвостом из стороны в сторону."
+ },
+ {
+  "L": "b2",
+  "i": 4102,
+  "j": 2,
+  "x": "The children danced and swayed *from side to side* to the music.",
+  "xu": "Bolalar musiqa ostida raqsga tushib, bir yondan ikkinchi yonga chayqalishdi.",
+  "xr": "Дети танцевали, покачиваясь из стороны в сторону под музыку."
+ },
+ {
+  "L": "b2",
+  "i": 4106,
+  "j": 2,
+  "x": "Is the museum open today? *If so*, let's go after lunch.",
+  "xu": "Bugun muzey ochiqmi? Agar shunday boʻlsa, tushlikdan keyin boraylik.",
+  "xr": "Музей сегодня открыт? Если да, пойдём после обеда."
+ },
+ {
+  "L": "b2",
+  "i": 4113,
+  "j": 0,
+  "x": "*All of a sudden*, the phone rang and woke everyone up.",
+  "xu": "Birdaniga telefon jiringlab, hammani uygʻotib yubordi.",
+  "xr": "Вдруг зазвонил телефон и разбудил всех."
+ },
+ {
+  "L": "b2",
+  "i": 4113,
+  "j": 2,
+  "x": "She was laughing, and then *all of a sudden* she started to cry.",
+  "xu": "U kulayotgan edi, keyin birdaniga yigʻlay boshladi.",
+  "xr": "Она смеялась, а потом вдруг заплакала."
+ },
+ {
+  "L": "b2",
+  "i": 4131,
+  "j": 0,
+  "x": "I like to cook Uzbek plov for my friends *from time to time*.",
+  "xu": "Baʼzi-baʼzida doʻstlarimga oʻzbek oshi pishirib berishni yoqtiraman.",
+  "xr": "Иногда я люблю готовить узбекский плов для друзей."
+ },
+ {
+  "L": "b2",
+  "i": 4131,
+  "j": 1,
+  "x": "*From time to time*, we hear strange noises from the attic.",
+  "xu": "Baʼzi-baʼzida chordoqdan gʻalati tovushlar eshitiladi.",
+  "xr": "Иногда мы слышим странные звуки с чердака."
+ },
+ {
+  "L": "b2",
+  "i": 4131,
+  "j": 2,
+  "x": "My father still plays football with his old friends *from time to time*.",
+  "xu": "Otam hali ham baʼzi-baʼzida eski doʻstlari bilan futbol oʻynaydi.",
+  "xr": "Отец до сих пор иногда играет в футбол со старыми друзьями."
+ },
+ {
+  "L": "b2",
+  "i": 4134,
+  "j": 0,
+  "x": "*The trouble with* this phone is that the battery dies quickly.",
+  "xu": "Bu telefonning yomon tomoni shundaki, batareyasi tez tugaydi.",
+  "xr": "Беда с этим телефоном в том, что он быстро разряжается."
+ },
+ {
+  "L": "b2",
+  "i": 4144,
+  "j": 0,
+  "x": "*One way or another*, we will get you to the airport on time.",
+  "xu": "Biror yoʻl bilan sizni aeroportga oʻz vaqtida yetkazib qoʻyamiz.",
+  "xr": "Тем или иным способом мы доставим вас в аэропорт вовремя."
+ },
+ {
+  "L": "b2",
+  "i": 4144,
+  "j": 1,
+  "x": "She was determined to get into university *one way or another*.",
+  "xu": "U biror yoʻl bilan universitetga kirishga qatʼiy ahd qilgan edi.",
+  "xr": "Она твёрдо решила тем или иным способом поступить в университет."
+ },
+ {
+  "L": "b2",
+  "i": 4144,
+  "j": 2,
+  "x": "The problem must be solved *one way or another* before the holidays.",
+  "xu": "Muammo bayramdan oldin biror yoʻl bilan hal qilinishi kerak.",
+  "xr": "Проблему нужно решить тем или иным способом до праздников."
+ },
+ {
+  "L": "b2",
+  "i": 4145,
+  "j": 0,
+  "x": "Let me know *one way or the other* whether you can come.",
+  "xu": "Kela olasizmi yoki yoʻqmi, qanday boʻlmasin menga xabar bering.",
+  "xr": "В любом случае дайте мне знать, сможете ли вы прийти."
+ },
+ {
+  "L": "b2",
+  "i": 4145,
+  "j": 1,
+  "x": "We need an answer by Monday, *one way or the other*.",
+  "xu": "Qanday boʻlmasin, dushanbagacha javob kerak.",
+  "xr": "В любом случае нам нужен ответ к понедельнику."
+ },
+ {
+  "L": "b2",
+  "i": 4145,
+  "j": 2,
+  "x": "Yes or no, please give me your decision *one way or the other* today.",
+  "xu": "Ha yoki yoʻq, qanday boʻlmasin bugun qaroringizni ayting.",
+  "xr": "Да или нет — в любом случае сообщите мне своё решение сегодня."
+ },
+ {
+  "L": "b2",
+  "i": 4152,
+  "j": 0,
+  "x": "*It's just as well* you brought a coat, because it's getting cold.",
+  "xu": "Shunisi ham yaxshiki, palto olib kelibsiz, chunki havo sovib qolyapti.",
+  "xr": "И хорошо, что вы взяли пальто, ведь становится холодно."
+ },
+ {
+  "L": "b2",
+  "i": 4156,
+  "j": 0,
+  "x": "*Once in a while*, we take the train to Bukhara for the weekend.",
+  "xu": "Onda-sonda dam olish kunlari poyezdda Buxoroga boramiz.",
+  "xr": "Время от времени мы ездим на выходные в Бухару на поезде."
+ },
+ {
+  "L": "b2",
+  "i": 4156,
+  "j": 2,
+  "x": "It's good to switch off your phone *every once in a while*.",
+  "xu": "Onda-sonda telefonni oʻchirib qoʻyish foydali.",
+  "xr": "Время от времени полезно выключать телефон."
+ },
+ {
+  "L": "b2",
+  "i": 4159,
+  "j": 0,
+  "x": "The flight was delayed and, *to make matters worse*, our luggage was lost.",
+  "xu": "Reys kechiktirildi, hammasiga qoʻshimcha, yuklarimiz yoʻqolib qoldi.",
+  "xr": "Рейс задержали, и, вдобавок ко всему, потерялся наш багаж."
+ },
+ {
+  "L": "b2",
+  "i": 4159,
+  "j": 1,
+  "x": "*To make matters worse*, the heating stopped working in the middle of winter.",
+  "xu": "Hammasiga qoʻshimcha, qishning oʻrtasida isitish tizimi ishlamay qoldi.",
+  "xr": "Вдобавок ко всему, посреди зимы перестало работать отопление."
+ },
+ {
+  "L": "b2",
+  "i": 4159,
+  "j": 2,
+  "x": "He was late for the exam and, *to make matters worse*, he forgot his pen.",
+  "xu": "U imtihonga kechikdi, hammasiga qoʻshimcha, ruchkasini ham unutib qoldirdi.",
+  "xr": "Он опоздал на экзамен и, вдобавок ко всему, забыл ручку."
+ },
+ {
+  "L": "c1",
+  "i": 676,
+  "j": 0,
+  "x": "A *spokesman* for the ministry said the new rules would start in January.",
+  "xu": "Vazirlik matbuot kotibi yangi qoidalar yanvardan kuchga kirishini aytdi.",
+  "xr": "Представитель министерства заявил, что новые правила вступят в силу в январе."
+ },
+ {
+  "L": "c1",
+  "i": 2322,
+  "j": 2,
+  "x": "With so much talent, *it's only a matter of time* before she becomes famous.",
+  "xu": "Bunchalik iqtidori bilan uning mashhur boʻlishi faqat vaqt masalasi, xolos.",
+  "xr": "С таким талантом она рано или поздно станет знаменитой."
+ }
+]
