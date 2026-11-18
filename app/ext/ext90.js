@@ -101,7 +101,7 @@ function lookup(q, limit) {
   out.sort((a, b) => a[0] - b[0] || weight(b[2]) - weight(a[2]) || a[1] - b[1]);
   return out.slice(0, limit || 12).map(x => x[2]);
 }
-window.__o90 = { lookup, idx, has: w => !!lookup(w, 1).length };
+window.__o90 = { lookup, idx, addSet, has: w => !!lookup(w, 1).length };
 
 /* ——— soʻz shakllari indeksi: «running» → «run» (grammatik belgi bilan) ——— */
 let FIDX;
@@ -362,16 +362,42 @@ function card(r) {
       const rows = tlist(c.dataset.t).slice(0, 60);
       if (!rows.length) return;
       const d = document.createElement('div'); d.className = 'lxcl';
-      d.innerHTML = '<i>' + esc(T(tname(c.dataset.t))) + '</i>' + rows.map(x =>
+      d.innerHTML = '<i>' + esc(T(tname(c.dataset.t))) + '</i>' +
+        '<button class="tb sm lxset" data-set="' + esc(c.dataset.t) + '">+ ' + esc(T('20 tasini oʻrganishga qoʻshish')) + '</button>' +
+        rows.map(x =>
         '<button class="xrl noi18n" data-w="' + esc(x[0]) + '" title="' + esc(x[1] || '') + '">' +
         esc(x[0]) + '</button>').join('');
       li.appendChild(d); S(() => i18Tree(d));
       return;
     }
+    const st = ev.target.closest('.lxset');
+    if (st) { ev.stopPropagation(); addSet(st.dataset.set, 20); return }
     const b = ev.target.closest('.xrl'); if (!b) return;
     $('q').value = b.dataset.w; S(() => { synView = null }); libRender(); $('libList').scrollTop = 0;
   });
   return li;
+}
+
+/* 11.9: mavzudan tayyor toʻplam — N ta soʻz/ibora foydalanuvchi lugʻatiga va takrorlash (FSRS) navbatiga qoʻshiladi.
+   «Iboralar va frazeologiya» mavzusi IELTS uchun ham shu yoʻl bilan toʻplanadi. */
+function addSet(code, n) {
+  const have = new Set((typeof lib !== 'undefined' ? lib : []).map(e => String(e.en || '').toLowerCase()));
+  const out = [];
+  for (const x of tlist(code)) {
+    const w = x[0]; if (!w || have.has(String(w).toLowerCase())) continue;
+    const r = lookup(w, 1)[0]; if (!r) continue;
+    const uz = (r.uz && r.uz[0]) || r.gm || r.um || r.ut || '';
+    const ru = (r.ru && r.ru[0]) || r.rm || '';
+    if (!uz && !ru) continue;
+    const ex = exFor(r).slice(0, 2).map(e => e.t);
+    const note = [(r.p && r.p[0] && r.p[0].d && r.p[0].d[0]) || '', ...ex].filter(Boolean).join('\n');
+    out.push({ en: w, uz, ru, note, ts: Date.now(), box: 0, due: 0 });
+    if (out.length >= n) break;
+  }
+  if (!out.length) { S(() => toast(T('Bu mavzudan yangi soʻz topilmadi'))); return 0 }
+  S(() => { out.forEach(e => lib.push(e)); libSave(); if ($('lib') && $('lib').classList.contains('on')) libRender(); });
+  S(() => toast(out.length + ' ' + T('ta soʻz oʻrganishga qoʻshildi'), T('Takrorlash'), () => { practice = false; cardsStart(); scr('cards') }));
+  return out.length;
 }
 
 /* oʻquv bazasi qatorlariga transkripsiya qoʻshish (qidiruv natijalarida, 30 tagacha) */
@@ -469,6 +495,10 @@ const TR = { 'Katta lugʻat': ['Большой словарь', 'Full dictionary
   'Lugʻat Wi-Fi ulanishini kutmoqda': ['Словарь ждёт подключения к Wi-Fi', 'The dictionary is waiting for Wi-Fi'],
   'Lugʻatni yuklab boʻlmadi — internetni tekshiring, keyin qayta urinib koʻring': ['Не удалось загрузить словарь — проверьте интернет и попробуйте снова', 'Could not download the dictionary — check your internet and try again'],
   'Lugʻatimga qoʻshish': ['Добавить в мой словарь', 'Add to my dictionary'],
+  '20 tasini oʻrganishga qoʻshish': ['Добавить 20 слов в обучение', 'Add 20 words to learning'],
+  'ta soʻz oʻrganishga qoʻshildi': ['слов(а) добавлено в обучение', 'words added to learning'],
+  'Bu mavzudan yangi soʻz topilmadi': ['В этой теме новых слов не найдено', 'No new words found in this theme'],
+  'Takrorlash': ['Повторение', 'Review'],
   'mashina tarjimasi': ['машинный перевод', 'machine translation'],
   'Mashina tarjimasi': ['Машинный перевод', 'Machine translation'],
   'Katta lugʻat manbalari': ['Источники большого словаря', 'Full dictionary sources'],

@@ -150,6 +150,17 @@ try:
             ok(bool(r) and any(key in x for x in r['x'][:3]), f'«{w}»: iboraning oʻzi misolda uchradi')
             ok(bool(r) and r['uz'], f'«{w}»: oʻzbekcha maʼnosi koʻrsatildi')
 
+        # 11.9: mavzudan tayyor toʻplam (IELTS uchun iboralar ham shu yoʻl bilan)
+        pg.evaluate("()=>document.getElementById('openLib').click()"); pg.wait_for_timeout(400)
+        LIB = "JSON.parse(Native.load('lib.json')||'[]')"
+        n0 = pg.evaluate(LIB + ".length")
+        n = pg.evaluate("__o90.addSet('ibor',20)"); pg.wait_for_timeout(400)
+        lib = pg.evaluate(LIB)
+        ok(n == 20 and len(lib) - n0 == 20, f'«Iboralar» mavzusidan 20 ta ibora qoʻshildi ({n})')
+        ok(all(e.get('en') and (e.get('uz') or e.get('ru')) for e in lib[-20:]), 'har bir yozuvda ibora va tarjimasi bor')
+        ok(sum(1 for e in lib[-20:] if e.get('note')) >= 18, 'yozuvlarda taʼrif va misollar izohda')
+        ok(pg.evaluate("__o90.addSet('ibor',20)") == 20 and pg.evaluate(LIB + ".length") == n0 + 40, 'ikkinchi toʻplam — takrorlanmaydigan yangi iboralar')
+
         # 11.9: misolda soʻzning oʻzi ajratib koʻrsatiladi
         for w, frag in (('water', 'water'), ('penguin', 'penguin'), ("hold one's horses", 'horses')):
             pg.fill('#q', w); pg.wait_for_timeout(900)

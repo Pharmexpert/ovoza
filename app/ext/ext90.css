@@ -28,3 +28,5 @@ li.lx90{border-left:3px solid var(--acc)}
 .padbar.err{border-color:#d9534f;cursor:pointer}
 /* 11.9: misolda soʻzning oʻzi */
 .lxx .lxw{font-weight:600;color:var(--accent)}
+/* 11.9: mavzudan tayyor toʻplam */
+.lxcl .lxset{display:block;width:100%;margin:6px 0 8px;justify-content:center}
