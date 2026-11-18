@@ -168,6 +168,21 @@ public final class AudioLib {
         }
     }
 
+    /** 11.9: transkripsiya gapini tuzatish (pleyerda eshitib) — segments[i].text va umumiy matn yangilanadi */
+    public static boolean editSeg(Context context, String id, int i, String text) {
+        try {
+            JSONObject o = new JSONObject(metaJson(context, id));
+            org.json.JSONArray sg = o.optJSONArray("segments");
+            if (sg == null || i < 0 || i >= sg.length()) return false;
+            sg.getJSONObject(i).put("text", text == null ? "" : text.trim());
+            StringBuilder all = new StringBuilder();
+            for (int k = 0; k < sg.length(); k++) { String t = sg.getJSONObject(k).optString("text", "").trim(); if (t.isEmpty()) continue; if (all.length() > 0) all.append(' '); all.append(t); }
+            o.put("text", all.toString()).put("edited", System.currentTimeMillis());
+            writeText(meta(context, id), o.toString());
+            return true;
+        } catch (Exception e) { return false; }
+    }
+
     public static synchronized boolean open(Context context, String str) {
         synchronized (AudioLib.class) {
             stop();

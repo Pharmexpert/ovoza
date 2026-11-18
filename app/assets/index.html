@@ -2156,6 +2156,8 @@ li.lx90{border-left:3px solid var(--acc)}
 /* katta shriftda tugma matni kesilmasin: balandlik matnga qarab oʻsadi, uzun yozuv ikki qatorga oʻtadi */
 .rowb>.tb{min-width:min-content;max-width:100%;height:auto;min-height:44px;padding-top:6px;padding-bottom:6px;white-space:normal;line-height:1.2;text-align:center}
 section .rowb,.sec .rowb{flex-wrap:wrap}
+/* 11.9: audio pleyerida gapni tuzatish tugmasi */
+#apTx .seg2{position:relative;padding-right:40px}#apTx .seg2 .segEd{position:absolute;right:0;top:50%;transform:translateY(-50%);width:36px;height:36px}
 
 </style>
 </head>
@@ -11620,9 +11622,17 @@ setTimeout(()=>safe(()=>{const d=LS.get('dictLive',null);if(!d||!d.t)return;clea
   const t=(typeof fmt==='function'?(()=>{const keep=recLang;recLang=l;try{return fmt(d.t)}finally{recLang=keep}})():d.t)||d.t;
   texts[l]=old?old+(/\n$/.test(old)?'':' ')+t:t;store();if(l===cur){text.value=texts[l];try{label()}catch(e){}}
   toast(T('Tugallanmagan diktovka tiklandi'))}),1200);
-const TR={'Tugallanmagan diktovka tiklandi':['Восстановлен незавершённый текст диктовки','Unfinished dictation was restored']};
+/* 11.9: «Audiolar» pleyeri — gapga bosilsa oʻsha joy ijro etiladi (avvaldan); endi ✎ bilan eshitib turib tuzatish mumkin */
+try{const _ap=apOpen;apOpen=function(id){const r=_ap.apply(this,arguments);safe(()=>{if(!N.auEditSeg)return;const segs=(AU.meta&&AU.meta.segments)||[];
+  $('apTx').querySelectorAll('.seg2').forEach(d=>{if(d.querySelector('.segEd'))return;const i=+d.dataset.i;const b=document.createElement('button');b.className='ib segEd';b.type='button';
+    b.setAttribute('aria-label',T('Gapni tuzatish'));b.innerHTML=svg('pen');b.onclick=e=>{e.stopPropagation();const s=segs[i];if(!s)return;try{N.auSeek(s.t0);N.auPlay()}catch(x){}
+      const pr=askInput(T('Gapni tuzatish'),s.text||'');const ai=$('askIn');if(ai)ai.maxLength=4000; /* uzun gap 120 belgidan oshishi mumkin */
+      pr.then(t=>{if(t==null)return;t=String(t).trim();if(!t||t===s.text)return;
+        if(N.auEditSeg(AU.cur,i,t)){s.text=t;AU.meta.text=segs.map(x=>x.text).join(' ');const sm=d.querySelector('small');d.textContent='';if(sm)d.appendChild(sm);d.appendChild(document.createTextNode(t));d.appendChild(b);toast(T('Tuzatish saqlandi'))}
+        else toast(T('Saqlab boʻlmadi'))})};d.appendChild(b)})});return r}}catch(e){}
+const TR={'Tugallanmagan diktovka tiklandi':['Восстановлен незавершённый текст диктовки','Unfinished dictation was restored'],'Gapni tuzatish':['Исправить предложение','Correct the sentence'],'Tuzatish saqlandi':['Исправление сохранено','Correction saved'],'Saqlab boʻlmadi':['Не удалось сохранить','Could not save']};
 try{for(const k in TR)I18.map.set(k,TR[k])}catch(e){}
-window.__o93={snap,clear};
+window.__o93={snap,clear,ap:id=>apOpen(id)};
 })();
 
 

@@ -46,6 +46,13 @@ try:
         pg.evaluate("App.onState('listening','');App.onPartial(JSON.stringify({partial:'salom dunyo'}));__o93.snap()")
         pg.evaluate("App.onResult(JSON.stringify({text:'salom dunyo'}))"); pg.wait_for_timeout(200)
         ok(pg.evaluate("localStorage.getItem('dictLive')") is None, 'yakuniy natijadan soʻng dictLive tozalandi')
+        # 11.9: audio pleyerida gapni eshitib tuzatish
+        pg.evaluate("window.__ed=[];Native.auEditSeg=(id,i,t)=>{__ed.push([id,i,t]);return true};__o93.ap('a1')"); pg.wait_for_timeout(400)
+        ok(pg.locator('#apTx .segEd').count() == 2, 'har bir gap yonida ✎ (tuzatish) tugmasi')
+        pg.evaluate("document.querySelectorAll('#apTx .segEd')[1].click()"); pg.wait_for_timeout(300)
+        ok(pg.evaluate("document.getElementById('askIn').maxLength") >= 4000 and pg.input_value('#askIn') == 'Bu test audio', 'tuzatish oynasi gap matni bilan ochildi (uzun gapga joy bor)')
+        pg.fill('#askIn', 'Bu sinov audiosi'); pg.click('#askOk'); pg.wait_for_timeout(400)
+        ok(pg.evaluate("__ed") == [['a1', 1, 'Bu sinov audiosi']] and 'Bu sinov audiosi' in pg.inner_text('#apTx'), 'N.auEditSeg(a1, 1, matn) — saqlandi va ekranda yangilandi')
         ok(not errs, f'JS xatosi yoʻq ({errs[:2]})')
         b.close()
 except Exception as e:

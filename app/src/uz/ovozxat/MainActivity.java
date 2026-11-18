@@ -3211,6 +3211,10 @@ public class MainActivity extends Activity implements RecognitionListener {
         @JavascriptInterface
         public String appModeGet() { return MainActivity.this.getSharedPreferences("app", 0).getString("mode", ""); }
 
+        /** 11.9: audio transkripsiyasidagi gapni tuzatish */
+        @JavascriptInterface
+        public boolean auEditSeg(String id, int i, String text) { return AudioLib.editSeg(MainActivity.this, id, i, text); }
+
         /** 11.9: diktovkada shovqinni bostirish (DictRec) — yoqish/oʻchirish */
         @JavascriptInterface
         public boolean noiseSup() { return DictRec.denoise(MainActivity.this); }

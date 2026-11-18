@@ -13,3 +13,5 @@
 /* katta shriftda tugma matni kesilmasin: balandlik matnga qarab oʻsadi, uzun yozuv ikki qatorga oʻtadi */
 .rowb>.tb{min-width:min-content;max-width:100%;height:auto;min-height:44px;padding-top:6px;padding-bottom:6px;white-space:normal;line-height:1.2;text-align:center}
 section .rowb,.sec .rowb{flex-wrap:wrap}
+/* 11.9: audio pleyerida gapni tuzatish tugmasi */
+#apTx .seg2{position:relative;padding-right:40px}#apTx .seg2 .segEd{position:absolute;right:0;top:50%;transform:translateY(-50%);width:36px;height:36px}
