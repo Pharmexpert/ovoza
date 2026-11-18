@@ -1,0 +1,17 @@
+/* 11.9 · ext96: Diary qulfi, kalendar, «Shu kuni» */
+.dlveil{position:fixed;inset:0;z-index:95;background:var(--bg);display:grid;place-items:center;padding:24px}
+.dlbox{text-align:center;max-width:320px}.dlbox .dlic{font-size:44px;margin-bottom:10px}.dlbox h3{margin:0 0 6px}
+.dlbox .tb{margin-top:16px;width:100%;justify-content:center}
+:root.dlock #qd,:root.dlock #qe,:root.dlock main{filter:blur(14px)}
+#dCalWrap{margin:4px 0 10px}
+.dcal{border:1px solid var(--line);border-radius:16px;padding:10px 12px;background:var(--surface)}
+.dchd{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}.dchd b{font-size:.98rem}
+.dcw,.dcg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.dcw span{text-align:center;font-size:.72rem;color:var(--muted)}
+.dcg i{display:block}
+.dcd{position:relative;aspect-ratio:1;border:0;border-radius:10px;background:transparent;color:var(--ink);font:inherit;font-size:.86rem;min-height:34px}
+.dcd.has{background:color-mix(in srgb,var(--accent) 16%,transparent);font-weight:600}
+.dcd.now{outline:2px solid var(--accent)}
+.dcd i{position:absolute;left:50%;bottom:3px;transform:translateX(-50%);font-size:.6rem;color:var(--accent);font-style:normal}
+.dago{display:flex;flex-direction:column;gap:3px;width:100%;text-align:left;border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--bg);color:var(--ink);font:inherit;margin-bottom:10px}
+.dago span{color:var(--muted);font-size:.86rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
