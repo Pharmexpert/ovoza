@@ -178,6 +178,19 @@ final class UzNorm {
         return out.append(" ").toString();
     }
     private static String extra(String t) {
+        /* 11.9: nuqtali qisqartmalar va farmakopeyalar (Akmal sohasi): «va h.k.», «va b.», «sh.k.», «Ph. Eur.», «USP–NF», «Ph. Int.» */
+        t = t.replaceAll("(?iu)\\b(?:h\\.\\s?k|ҳ\\.\\s?к)\\.", "ҳоказо");
+        t = t.replaceAll("(?iu)\\b(?:sh\\.\\s?k|ш\\.\\s?к)\\.", "шу кабилар");
+        t = t.replaceAll("(?iu)\\b(va|ва)\\s+(?:b|б)\\.(?=\\s|$|[,;)])", "$1 бошқалар");
+        t = t.replaceAll("(?u)\\bPh\\.?\\s?Eur\\.?", "Европа фармакопеяси");
+        t = t.replaceAll("(?u)\\bPh\\.?\\s?Int\\.?", "Халқаро фармакопея");
+        t = t.replaceAll("(?u)\\bUSP[-–\\s]?NF\\b", "ю эс пи эн эф");
+        t = t.replaceAll("(?u)\\bEAEU\\b|\\bEAEC\\b", "Евроосиё иқтисодий иттифоқи");
+        /* «COVID-19» → «COVID 19» (chiziqcha oʻqilmasin); «2026 y.» → «2026 йил» */
+        t = t.replaceAll("(?u)([\\p{L}])-(\\d)", "$1 $2");
+        t = t.replaceAll("(?u)(\\d)\\s?(?:y|й)\\.(?=\\s|$|[,;)])", "$1 йил");
+        /* vaqt + qoʻshimcha: «14:30 da» → «14:30да» (bitta soʻz boʻlib oʻqilsin) */
+        t = t.replaceAll("(?u)(\\b\\d{1,2}:\\d{2})\\s+(da|dan|gacha|ga|да|дан|гача|га)\\b", "$1$2");
         t = sub(t, "([$€₽£])\\s?(\\d{1,3}(?: \\d{3})+|\\d+(?:[.,]\\d+)?)", m -> " " + m.group(2) + " " + CUR.get(m.group(1)) + " ");
         t = t.replaceAll("(\\d)\\s*(mlrd|млрд)\\.?(?![\\p{L}])", "$1 миллиард");
         t = t.replaceAll("(\\d)\\s*(mln|млн)\\.?(?![\\p{L}])", "$1 миллион");
