@@ -68,6 +68,15 @@ try:
         ok(pg.evaluate("__auth") >= 1, 'keyingi qaytishda barmoq izi soʻraldi (N.secAuth)')
         pg.wait_for_timeout(600)
         ok(pg.locator('#dlVeil').count() == 0, 'barmoq izi bilan ochildi')
+        # 11.9: kunlik eslatma matni va PDF kitobcha
+        pg.evaluate("window.__rt=[];Native.setReminderText=(a,b)=>{__rt.push([a,b])};0")
+        pg.evaluate("__o96.remindText()"); pg.wait_for_timeout(300)
+        rt = pg.evaluate("__rt")
+        ok(rt and 'Kundalik' in rt[-1][0] and ('kundalik' in rt[-1][1].lower() or 'yozuv' in rt[-1][1].lower()), f'eslatma matni kundalik uchun: {rt and rt[-1]}')
+        pg.evaluate("window.__pdf=[];Native.saveB64=(n,m,d)=>{__pdf.push([n,m,d.length])};0")
+        pg.evaluate("__o96.book()"); pg.wait_for_timeout(2500)
+        P = pg.evaluate("__pdf")
+        ok(len(P) == 1 and P[0][0].endswith('.pdf') and P[0][2] > 4000, f'PDF kitobcha saqlandi: {P and P[0][:2]}')
         ok(not errs, f'JS xatosi yoʻq ({errs[:2]})')
         b.close()
 except Exception as e:
