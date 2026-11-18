@@ -141,6 +141,15 @@ mavzu nomlari va soʻz sanogʻi — `assets/lt_idx.json` da, har bir mavzuning s
 - `com.google.android.play:asset-delivery` 2.2.2 va `core-common` 2.0.4 (`app/libs/pad/`) — [Play Core Software Development Kit Terms of Service](https://developer.android.com/guide/playcore/license); Google Play'da tarqatiladigan ilovalar uchun bepul, tijorat cheklovi yoʻq.
 - Paketlarga faqat ilovaning oʻz maʼlumotlari ajratiladi (lugʻat — §1, ovoz modellari — §3); litsenziya shartlari oʻzgarmaydi.
 
+### 1f. 11.9 da qoʻshilganlar
+
+- **DOCX eksporti** (`ext/ext94.js`) — OOXML fayl JS da yasaladi (ZIP «stored» + CRC-32), tashqi kutubxona yoʻq.
+- **PDF eksporti** — mavjud `ext41` (`__scan.savePdf`) orqali, matn A4 sahifalarga chiziladi.
+- **OCR** — Tesseract (Apache-2.0, `libs/ocr`), til fayllari foydalanuvchi tanloviga koʻra yuklanadi; internetga ulanmaydi.
+- **Shovqinni bostirish** — Android `NoiseSuppressor` va `AutomaticGainControl` (tizim API si), qoʻshimcha 100 Hz filtr ilovaning oʻz kodi.
+- **Veb-sahifa matni** — faqat foydalanuvchi bergan havoladan, `N.libHttp` orqali; sahifa mazmuni saqlanmaydi, kitob sifatida foydalanuvchining oʻz qurilmasida qoladi.
+- **Diary qulfi** — AES-GCM (WebCrypto) + PBKDF2 150 000 iteratsiya; kalit faqat xotirada, PIN qurilmaning Keystore'ida (`Sec.java`).
+
 ## 2. Qaysi funksiya qaysi modelni ishlatadi
 
 | Funksiya (JS ekran) | Java | Oʻzbek ovozi (ustuvorlik) | Litsenziya darvozasi |

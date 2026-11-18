@@ -663,3 +663,35 @@ Qolgan (keyingi bosqich, tasdiqlangan rejadan): diktovka sifati (raqamlar ITN, t
 uzun yozuv avtosaqlash va soʻzni qayta tinglash, eksport DOCX/PDF/TXT + kirill↔lotin, Reader importi (EPUB/PDF/DOCX/havola/OCR),
 tinglash qulayligi (gap belgisi, 0,5–2×, uyqu taymeri, Bluetooth), English daraja testi + FSRS + mashqlar, Diary qulfi, kalendar,
 eslatma, «Shu kuni», vidjet va tezkor sozlama tugmasi.
+
+## 18.11.2026 (oltinchi bosqich) — diktovka, Reader, English, Diary (11.9.0, code 125)
+
+Akmal: «Takliflarni maqullayman, barchasini oʻzing bajar». 3–6-hafta bandlari bajarildi.
+
+| Ish | Natija | Sinov |
+|---|---|---|
+| Diktovka: ITN kengaytirildi | soat («14:30 da»), telefon raqami («91 234 56 78»), oraliq («3–4 kun»), «yarim» («2,5 kg»), qoʻshimchali son, gap oʻrtasidagi kirish soʻzi, «yangi qator» saqlanishi | t68 + t68_itn 29/29 |
+| Ovozli buyruq | «oxirgi soʻzni/gapni oʻchir» — Daftar va qayd muharririda | t68 |
+| Shovqin | NoiseSuppressor + AutomaticGainControl + 100 Hz filtr; Sozlamalar → «Shovqinni bostirish» | t97 |
+| Avtosaqlash | tugallanmagan nutq har 10 s LS ga, qayta ochilganda tiklanadi | t97 |
+| Fonda yozish | DictService (foregroundServiceType=microphone), bildirishnomada «Toʻxtatish»; Sozlamalar → «Fonda yozish» | t97 |
+| Vidjet va tezkor tugma | RecWidget + RecTile → screen=rec: ekran ochiladi va mikrofon yoqiladi | t97 |
+| Eksport | TXT, Word (DOCX, OOXML+ZIP, tashqi kutubxonasiz), PDF (A4) va Kirill ↔ Lotin — Daftar va qaydda | t98 (DOCX python-docx bilan ochildi) |
+| Audiolar | gapni eshitib turib tuzatish (✎ → AudioLib.editSeg) | t97 |
+| Reader: havola | «Veb-sahifa (havola)» — menyu/reklama/skript tozalanadi, sarlavha + matn + manba; brauzerdan «Ulashish» ham | t99 |
+| Reader: rasm | «Rasm yoki skaner (OCR)» — Tesseract, internetsiz, bir nechta rasm, til soʻralmaydi | t99 |
+| Reader: tezlik | 0,5–2× (avval 0,8–1,8×) | trd, t56 |
+| TTS normallashtirish | «va h.k.», «va b.», «Ph. Eur.», «Ph. Int.», «USP–NF», «COVID-19», «2026 y.» | tnorm |
+| English: misollar | misolda soʻzning oʻzi (shakllari bilan) ajratib koʻrsatiladi | t90 |
+| English: toʻplam | mavzudan «20 tasini oʻrganishga qoʻshish» — iboralar/IELTS uchun ham, FSRS navbatiga | t90 |
+| Diary: qulf | PIN + barmoq izi (AES-GCM), fonga oʻtganda berkitiladi va kalit oʻchadi | t100 |
+| Diary: kalendar | oy boʻyicha yozuvli kunlar, kunga bosilsa yozuv ochiladi | t100 |
+| Diary: «Shu kuni» | oʻtgan yillardagi shu sanadagi yozuv | t100 |
+| Diary: eslatma va PDF | kundalik uchun eslatma matni (seriya bilan), «PDF kitobcha» eksporti | t100 |
+
+Allaqachon bor ekani aniqlandi (qayta yozilmadi): FSRS takrorlash algoritmi (v6.3, 4 ta baho va interval koʻrsatkichi bilan),
+daraja testi birinchi kunda (onboarding), mashq turlari (boʻsh joy, maʼno, teskari, yozma, tinglab yozish), uyqu taymeri,
+gapni belgilash, oxirgi joydan davom etish, bloklangan ekran va Bluetooth tugmalari (PlaybackService + ext57), MP3 eksport (ext73).
+
+Qolgan: talaffuzni baholash (hozir faqat yozib tinglash), iboralardan tayyor IELTS banki (hozir mavzudan toʻplam),
+kayfiyat va teglar (Diary), shifrlangan zaxira nusxa, haqiqiy telefonda sinov (PAD, shovqin, fonda yozish).
