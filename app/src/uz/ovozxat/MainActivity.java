@@ -836,6 +836,7 @@ public class MainActivity extends Activity implements RecognitionListener {
                             });
                             dictRec.start();
                             MainActivity.this.drec = dictRec;
+                            DictService.start(MainActivity.this); // 11.9: fonda davom etish
                             MainActivity.this.getWindow().addFlags(128);
                             MainActivity.this.js("onState", "listening", "offline");
                         } catch (Throwable th) {
@@ -854,6 +855,7 @@ public class MainActivity extends Activity implements RecognitionListener {
 
     public void stopService() {
         String str;
+        DictService.stop(this);
         DictRec dictRec = this.drec;
         if (dictRec != null) {
             Recognizer recognizer = this.recognizer;
@@ -1224,7 +1226,8 @@ public class MainActivity extends Activity implements RecognitionListener {
         if (textToSpeech != null && !bgPlay) {
             textToSpeech.stop();
         }
-        stopAll();
+        /* 11.9: oflayn diktovka fonda davom etadi (DictService bildirishnomasi bilan); onlayn tanuvchi esa toʻxtatiladi */
+        if (!(this.drec != null && DictService.on && !this.srActive)) stopAll();
         try { if (webScreen != null) webScreen.pause(true); } catch (Throwable ignored) {}
     }
 
@@ -1256,6 +1259,7 @@ public class MainActivity extends Activity implements RecognitionListener {
         super.onNewIntent(intent);
         setIntent(intent);
         String stringExtra = intent != null ? intent.getStringExtra("screen") : null;
+        if ("recstop".equals(stringExtra)) { stopAll(); stringExtra = null; } // bildirishnomadagi «Toʻxtatish»
         if (stringExtra != null) {
             js("onOpen", stringExtra, "");
         }
@@ -3214,6 +3218,12 @@ public class MainActivity extends Activity implements RecognitionListener {
         /** 11.9: audio transkripsiyasidagi gapni tuzatish */
         @JavascriptInterface
         public boolean auEditSeg(String id, int i, String text) { return AudioLib.editSeg(MainActivity.this, id, i, text); }
+
+        /** 11.9: fonda (ekran oʻchiq) diktovka */
+        @JavascriptInterface
+        public boolean dictBg() { return DictService.enabled(MainActivity.this); }
+        @JavascriptInterface
+        public void setDictBg(boolean on) { DictService.setEnabled(MainActivity.this, on); }
 
         /** 11.9: diktovkada shovqinni bostirish (DictRec) — yoqish/oʻchirish */
         @JavascriptInterface

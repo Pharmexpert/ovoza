@@ -169,8 +169,12 @@ try{const _sr68=setRender;setRender=function(){_sr68();const p=$('sdPun');if(!p|
   const row=d.firstElementChild;p.after(row);row.onclick=()=>{itnOn=!itnOn;LS.set('itn',itnOn);try{setRender()}catch(e){}};try{i18Tree(row)}catch(e){}
   /* 11.9: «Shovqinni bostirish» — qurilma shovqin bostirgichi, avtomatik sath va past chastota filtri */
   if(N.noiseSup&&!$('sdNs')){const on=!!N.noiseSup();const d2=document.createElement('div');d2.innerHTML=tglRow('sdNs','mic','Shovqinni bostirish',on,'Koʻcha, transport va ventilyator shovqinida aniqroq yozadi');
-    const r2=d2.firstElementChild;row.after(r2);r2.onclick=()=>{try{N.setNoiseSup(!N.noiseSup())}catch(e){}try{setRender()}catch(e){}};try{i18Tree(r2)}catch(e){}}}}catch(e){}
+    const r2=d2.firstElementChild;row.after(r2);r2.onclick=()=>{try{N.setNoiseSup(!N.noiseSup())}catch(e){}try{setRender()}catch(e){}};try{i18Tree(r2)}catch(e){}
+    /* 11.9: «Fonda yozish» — ekran oʻchsa ham oflayn diktovka davom etadi */
+    if(N.dictBg&&!$('sdBg')){const d3=document.createElement('div');d3.innerHTML=tglRow('sdBg','mic','Fonda yozish',!!N.dictBg(),'Ekran oʻchsa yoki boshqa ilovaga oʻtilsa ham oflayn diktovka davom etadi; bildirishnomada «Toʻxtatish»');
+      const r3=d3.firstElementChild;r2.after(r3);r3.onclick=()=>{try{N.setDictBg(!N.dictBg())}catch(e){}try{setRender()}catch(e){}};try{i18Tree(r3)}catch(e){}}}}}catch(e){}
 try{const T68={'Raqamlarni raqam bilan yozish':['Писать числа цифрами','Write numbers as digits'],'«ikki ming yigirma oltinchi yil» → «2026-yil», «besh foiz» → «5 %» (oʻzbekcha)':['«ikki ming yigirma oltinchi yil» → «2026-yil», «besh foiz» → «5 %» (узбекский)','“ikki ming yigirma oltinchi yil” → “2026-yil”, “besh foiz” → “5 %” (Uzbek)'],
+  'Fonda yozish':['Запись в фоне','Background recording'],'Ekran oʻchsa yoki boshqa ilovaga oʻtilsa ham oflayn diktovka davom etadi; bildirishnomada «Toʻxtatish»':['Офлайн-диктовка продолжается при выключенном экране и в других приложениях; «Остановить» — в уведомлении','Offline dictation keeps going with the screen off or in other apps; “Stop” is in the notification'],
   'Shovqinni bostirish':['Шумоподавление','Noise suppression'],'Koʻcha, transport va ventilyator shovqinida aniqroq yozadi':['Точнее распознаёт речь на улице, в транспорте и рядом с вентилятором','More accurate in street, transport and fan noise'],
   'Oxirgi soʻz oʻchirildi':['Последнее слово удалено','Last word deleted'],'Oxirgi gap oʻchirildi':['Последнее предложение удалено','Last sentence deleted'],
   'Bosh harf va nuqta avtomatik qoʻyiladi':['Заглавные буквы и знаки препинания по правилам','Capitals and punctuation by grammar rules']};for(const k in T68)I18.map.set(k,T68[k])}catch(e){}

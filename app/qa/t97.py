@@ -53,6 +53,18 @@ try:
         ok(pg.evaluate("document.getElementById('askIn').maxLength") >= 4000 and pg.input_value('#askIn') == 'Bu test audio', 'tuzatish oynasi gap matni bilan ochildi (uzun gapga joy bor)')
         pg.fill('#askIn', 'Bu sinov audiosi'); pg.click('#askOk'); pg.wait_for_timeout(400)
         ok(pg.evaluate("__ed") == [['a1', 1, 'Bu sinov audiosi']] and 'Bu sinov audiosi' in pg.inner_text('#apTx'), 'N.auEditSeg(a1, 1, matn) — saqlandi va ekranda yangilandi')
+        # 11.9: vidjet / tezkor tugma — screen=rec: yozish ekrani va mikrofon
+        pg.evaluate("window.__calls&&(__calls.length=0);App.onState('idle','');__o20.navTo('hub')"); pg.wait_for_timeout(200)
+        pg.evaluate("App.onOpen('rec')"); pg.wait_for_timeout(1200)
+        on = pg.evaluate("[...document.querySelectorAll('section.on')].map(s=>s.id)")
+        ok(not on and any(c[0] == 'start' for c in pg.evaluate('__calls')), f'«rec» — yozish ekrani ochildi va mikrofon yoqildi ({on})')
+        # 11.9: Sozlamalar — «Shovqinni bostirish» va «Fonda yozish»
+        pg.evaluate("window.__ns=true;window.__bg=true;Native.noiseSup=()=>__ns;Native.setNoiseSup=v=>{__ns=v};Native.dictBg=()=>__bg;Native.setDictBg=v=>{__bg=v};0")  # «;0» — aks holda Playwright oxirgi funksiyani chaqirib yuboradi
+        pg.evaluate("__o20.navTo('hub');document.getElementById('hubSet').click()"); pg.wait_for_timeout(600)
+        ok(pg.locator('#sdNs').count() == 1 and pg.locator('#sdBg').count() == 1, 'Sozlamalar: «Shovqinni bostirish» va «Fonda yozish» qatorlari')
+        if pg.locator('#sdBg').count():
+            pg.evaluate("document.getElementById('sdBg').click()"); pg.wait_for_timeout(200)
+            ok(pg.evaluate('__bg') is False, '«Fonda yozish» oʻchirildi (N.setDictBg(false))')
         ok(not errs, f'JS xatosi yoʻq ({errs[:2]})')
         b.close()
 except Exception as e:

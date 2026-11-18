@@ -31,5 +31,9 @@ try{const _ap=apOpen;apOpen=function(id){const r=_ap.apply(this,arguments);safe(
         else toast(T('Saqlab boʻlmadi'))})};d.appendChild(b)})});return r}}catch(e){}
 const TR={'Tugallanmagan diktovka tiklandi':['Восстановлен незавершённый текст диктовки','Unfinished dictation was restored'],'Gapni tuzatish':['Исправить предложение','Correct the sentence'],'Tuzatish saqlandi':['Исправление сохранено','Correction saved'],'Saqlab boʻlmadi':['Не удалось сохранить','Could not save']};
 try{for(const k in TR)I18.map.set(k,TR[k])}catch(e){}
-window.__o93={snap,clear,ap:id=>apOpen(id)};
+/* 11.9: vidjet va tezkor sozlamalar tugmasi (screen=rec) — yozish ekrani ochiladi va mikrofon yoqiladi */
+function rec(){safe(()=>{document.querySelectorAll('section.on').forEach(x=>scr(x.id,false));navTo('main')});
+  setTimeout(()=>safe(()=>{if(state==='idle'||state==='error')$('mic').click()}),700)}
+setTimeout(()=>{if(window.__st0==='rec')rec();const A=window.App;if(!A)return;const o=A.onOpen;A.onOpen=function(sc){if(sc==='rec'){rec();return}return o&&o.apply(this,arguments)}},600);
+window.__o93={snap,clear,ap:id=>apOpen(id),rec};
 })();

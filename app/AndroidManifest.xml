@@ -12,6 +12,8 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"/>
     <!-- 11.8: Play Asset Delivery (com.google.android.play:asset-delivery) — lugʻat paketini ochish xizmati -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC"/>
+    <!-- 11.9: fonda diktovka (DictService, foregroundServiceType=microphone) -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE"/>
     <uses-permission android:name="android.permission.WAKE_LOCK"/>
     <uses-permission android:name="android.permission.USE_BIOMETRIC"/>
     <uses-permission android:name="android.permission.RECORD_AUDIO"/>
@@ -113,6 +115,28 @@
                 android:name="android.appwidget.provider"
                 android:resource="@xml/widget_info"/>
         </receiver>
+        <!-- 11.9: «Gapirib yozish» vidjeti va tezkor sozlamalar tugmasi -->
+        <receiver
+            android:label="Gapirib yozish"
+            android:name="uz.ovozxat.RecWidget"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_rec_info"/>
+        </receiver>
+        <service
+            android:name="uz.ovozxat.RecTile"
+            android:label="Gapirib yozish"
+            android:icon="@drawable/ic_mic"
+            android:exported="true"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE"/>
+            </intent-filter>
+        </service>
         <provider
             android:name="uz.ovozxat.AudioProvider"
             android:exported="false"
@@ -126,6 +150,7 @@
         <meta-data android:name="com.google.android.gms.version" android:value="@integer/google_play_services_version"/>
         <!-- 10.0: fonda/bloklangan ekranda ovozli ijro -->
         <service android:name="uz.ovozxat.PlaybackService" android:exported="false" android:foregroundServiceType="mediaPlayback"/>
+        <service android:name="uz.ovozxat.DictService" android:exported="false" android:foregroundServiceType="microphone"/>
         <service android:name="com.google.android.play.core.assetpacks.AssetPackExtractionService" android:enabled="false" android:exported="true">
             <meta-data android:name="com.google.android.play.core.assetpacks.versionCode" android:value="20202"/>
         </service>
