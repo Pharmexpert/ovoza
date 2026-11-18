@@ -3211,6 +3211,12 @@ public class MainActivity extends Activity implements RecognitionListener {
         @JavascriptInterface
         public String appModeGet() { return MainActivity.this.getSharedPreferences("app", 0).getString("mode", ""); }
 
+        /** 11.9: diktovkada shovqinni bostirish (DictRec) — yoqish/oʻchirish */
+        @JavascriptInterface
+        public boolean noiseSup() { return DictRec.denoise(MainActivity.this); }
+        @JavascriptInterface
+        public void setNoiseSup(boolean on) { DictRec.setDenoise(MainActivity.this, on); }
+
         /** 11.8: Ovoza oilasidagi aniq ilovaga matn yuborish (Diary → Reader, Reader → English).
          *  Ilova oʻrnatilmagan boʻlsa — Play sahifasi ochiladi. Faqat uz.ovoza* paketlari. */
         @JavascriptInterface

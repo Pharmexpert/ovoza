@@ -4,6 +4,8 @@ import android.content.Context;
 import android.media.AudioFormat;
 import android.media.AudioRecord;
 import android.media.MediaRecorder;
+import android.media.audiofx.AutomaticGainControl;
+import android.media.audiofx.NoiseSuppressor;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import java.io.*;
@@ -46,6 +48,14 @@ final class DictRec {
         int min = AudioRecord.getMinBufferSize(SR, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT);
         ar = new AudioRecord(MediaRecorder.AudioSource.VOICE_RECOGNITION, SR, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT, Math.max(min * 4, 16000));
         if (ar.getState() != AudioRecord.STATE_INITIALIZED) { ar.release(); ar = null; throw new IllegalStateException("AudioRecord init"); }
+        /* 11.9: shovqinda aniqlik — qurilmaning shovqin bostirgichi va avtomatik sath (mavjud boʻlsa) + 100 Hz past chastota filtri.
+           Sozlama: Sozlamalar → «Shovqinni bostirish» (prefs dict/ns, odatiy yoqiq). */
+        hpf = denoise(ctx);
+        if (hpf) {
+            int sid = ar.getAudioSessionId();
+            try { if (NoiseSuppressor.isAvailable()) { ns = NoiseSuppressor.create(sid); if (ns != null) ns.setEnabled(true); } } catch (Throwable ignored) { ns = null; }
+            try { if (AutomaticGainControl.isAvailable()) { agc = AutomaticGainControl.create(sid); if (agc != null) agc.setEnabled(true); } } catch (Throwable ignored) { agc = null; }
+        }
         ar.startRecording();
         run = true;
         th = new Thread(new Runnable() { public void run() { loop(); } }, "dictrec");
@@ -53,12 +63,26 @@ final class DictRec {
     }
     /** 10.4: mikrofon sathi 0..1 (Daftardagi toʻlqin uchun, Bridge.micLevel orqali) */
     static volatile float LEVEL = 0f;
+    private NoiseSuppressor ns; private AutomaticGainControl agc; private boolean hpf; private float hx, hy;
+    static boolean denoise(Context c) { return c.getSharedPreferences("dict", 0).getBoolean("ns", true); }
+    static void setDenoise(Context c, boolean on) { c.getSharedPreferences("dict", 0).edit().putBoolean("ns", on).apply(); }
+    /** birinchi tartibli yuqori chastota filtri (fc ≈ 100 Hz, 16 kHz): ventilyator, mashina, shamol gʻuvillashi */
+    private void highPass(byte[] b, int n) {
+        final float a = 0.962f;
+        for (int i = 0; i + 1 < n; i += 2) {
+            float x = (short) ((b[i] & 0xff) | (b[i + 1] << 8));
+            float y = a * (hy + x - hx); hx = x; hy = y;
+            int v = Math.max(-32768, Math.min(32767, Math.round(y)));
+            b[i] = (byte) v; b[i + 1] = (byte) (v >> 8);
+        }
+    }
     private void loop() {
         byte[] b = new byte[3200]; // 100 ms
         while (run) {
             int n = ar.read(b, 0, b.length);
             if (n <= 0) { if (n < 0) break; continue; }
             if (paused) continue;
+            if (hpf) highPass(b, n);
             bytes += n;
             { long acc = 0; int cnt = n / 2; for (int i = 0; i + 1 < n; i += 2) { int v = (short) ((b[i] & 0xff) | (b[i + 1] << 8)); acc += (long) v * v; }
               double rms = cnt > 0 ? Math.sqrt(acc / (double) cnt) : 0; LEVEL = (float) Math.min(1.0, rms / 6000.0); }
@@ -80,7 +104,9 @@ final class DictRec {
         run = false; LEVEL = 0f;
         try { if (th != null && th != Thread.currentThread()) th.join(1500); } catch (InterruptedException ignored) {}
         try { if (ar != null) { ar.stop(); ar.release(); } } catch (Throwable ignored) {}
-        ar = null; sink = null;
+        try { if (ns != null) ns.release(); } catch (Throwable ignored) {}
+        try { if (agc != null) agc.release(); } catch (Throwable ignored) {}
+        ar = null; sink = null; ns = null; agc = null;
     }
     /** Closes the MP3; returns the saved library id, or null if nothing worth keeping was recorded. */
     synchronized String finish() {
