@@ -85,6 +85,7 @@ function addMenu(){menu('Kutubxonaga qoʻshish',[
   ['clip','Buferdan matn','Nusxalangan matnni kitob sifatida saqlab, ovozli oʻqish'],
   ['type','Matn kiritish','Matnni yozing yoki joylang'],
   ['link','Veb-sahifa (havola)','Maqola yoki sahifa matnini havola orqali qoʻshish va tinglash'],
+  ['img','Rasm yoki skaner (OCR)','Rasmdagi matn tanib olinadi (internetsiz) va ovoz bilan oʻqiladi'],
   ['scan','Papkalarni qayta skanerlash','Yangi qoʻshilgan fayllarni topish'],
   ['net','Onlayn kataloglar (OPDS)','Project Gutenberg va boshqalar']],k=>{
   if(!has()&&k!=='type'){toast('Bu funksiya faqat telefonda ishlaydi');return}
@@ -92,7 +93,29 @@ function addMenu(){menu('Kutubxonaga qoʻshish',[
   else if(k==='net'){SET.tab='net';saveSet();ktRender()}
   else if(k==='clip'){const t=nat('paste')||'';if(!t.trim()){toast('Buferda matn yoʻq');return}textBook(t)}
   else if(k==='type')textBook('');
-  else if(k==='link')urlBook()})}
+  else if(k==='link')urlBook();
+  else if(k==='img')imgBook()})}
+/* 11.9: rasm/skaner → matn (Tesseract, internetsiz) → kitob */
+async function imgBook(){const O=window.__o51,Q=window.__o37;
+  if(!O||!O.ocrRunB64||!Q||!Q.want){toast(T('Bu funksiya ilovaning yangi versiyasida ishlaydi'));return}
+  if(N.ocrAvail&&!N.ocrAvail()){toast(T('Matn tanish moduli mavjud emas'));return}
+  const src=await new Promise(r=>pickSheet(T('Rasm yoki skaner (OCR)'),[['image','🖼️ '+T('Galereyadan'),''],['camera','📷 '+T('Kamera bilan'),'']],null,r));
+  if(!src)return;
+  /* til: saqlangani yoki oʻrnatilganlaridan (uzb+eng ustun) — ortiqcha savol berilmaydi */
+  let lang='';try{lang=LS.get('ocrLang','')}catch(e){}
+  if(!lang){let ins=[];try{ins=(JSON.parse(N.ocrLangs()||'{}').installed)||[]}catch(e){}
+    lang=ins.includes('uzb')&&ins.includes('eng')?'uzb+eng':(ins[0]||'eng');
+    if(!ins.length&&O.ocrLangPick){lang=await O.ocrLangPick();if(!lang)return}}
+  const parts=[];let more=true;
+  while(more){const d=await Q.want(src);if(!d)break;
+    toast(T('Matn aniqlanmoqda…'));
+    let j={};try{j=await O.ocrRunB64(String(d).replace(/^data:[^,]+,/,''),lang)}catch(e){toast(T('Matnni tanib boʻlmadi'));return}
+    const t=String(j.text||'').replace(/[ \t]+/g,' ').replace(/\n{3,}/g,'\n\n').trim();
+    if(t)parts.push(t);else toast(T('Bu rasmda matn topilmadi'));
+    more=await new Promise(r=>pickSheet(T('Yana rasm qoʻshasizmi?'),[['y',T('Ha, yana rasm'),''],['n',T('Yoʻq, tayyor'),'']],null,k=>r(k==='y')))}
+  if(!parts.length){toast(T('Matn topilmadi'));return}
+  const all=parts.join('\n\n');textBook(all)}
+window.__imgBook=imgBook;
 /* 11.9: veb-sahifa → kitob: sahifa yuklanadi, reklama/menyu olib tashlanadi, sarlavha va matn tekshirish uchun koʻrsatiladi */
 function webText(html,url){const d=new DOMParser().parseFromString(html,'text/html');
   d.querySelectorAll('script,style,noscript,nav,header,footer,aside,form,iframe,svg,button,figure figcaption,.ad,.ads,.advert,.share,.social,.comments,#comments,.menu,.sidebar,.cookie').forEach(e=>e.remove());
@@ -657,7 +680,10 @@ new MutationObserver(()=>applyRd()).observe(document.documentElement,{attributes
 try{HUB.unshift(['speaker','Matnni ovoz bilan oʻqish',()=>{navTo('kt');setTimeout(addMenu,250)},()=>'Bufer · fayl · Drive'],['library','Kutubxona',()=>navTo('kt'),()=>{const n=Object.keys(BOOKS).length;return n?n+' ta kitob':'PDF, EPUB, FB2, DOCX…'}])}catch(e){}
 
 /* --- i18n --- */
-const TR0={'Veb-sahifa (havola)':['Веб-страница (ссылка)','Web page (link)'],'Maqola yoki sahifa matnini havola orqali qoʻshish va tinglash':['Добавить статью или страницу по ссылке и слушать','Add an article or page by link and listen'],
+const TR0={'Rasm yoki skaner (OCR)':['Фото или скан (OCR)','Photo or scan (OCR)'],'Rasmdagi matn tanib olinadi (internetsiz) va ovoz bilan oʻqiladi':['Текст с изображения распознаётся офлайн и читается вслух','Text is recognised from the image offline and read aloud'],
+ 'Galereyadan':['Из галереи','From the gallery'],'Kamera bilan':['Камерой','With the camera'],'Yana rasm qoʻshasizmi?':['Добавить ещё изображение?','Add another image?'],'Ha, yana rasm':['Да, ещё изображение','Yes, another image'],'Yoʻq, tayyor':['Нет, готово','No, done'],
+ 'Matn tanish moduli mavjud emas':['Модуль распознавания текста недоступен','The text recognition module is not available'],'Matnni tanib boʻlmadi':['Не удалось распознать текст','Could not recognise the text'],'Bu rasmda matn topilmadi':['На этом изображении текст не найден','No text found in this image'],'Matn topilmadi':['Текст не найден','No text found'],
+ 'Veb-sahifa (havola)':['Веб-страница (ссылка)','Web page (link)'],'Maqola yoki sahifa matnini havola orqali qoʻshish va tinglash':['Добавить статью или страницу по ссылке и слушать','Add an article or page by link and listen'],
  'Veb-sahifa havolasi':['Ссылка на веб-страницу','Web page link'],'Sahifa yuklanmoqda…':['Загрузка страницы…','Loading the page…'],'Sahifani ochib boʻlmadi':['Не удалось открыть страницу','Could not open the page'],
  'Sahifada oʻqiladigan matn topilmadi':['На странице не найден текст для чтения','No readable text found on the page'],'Manba':['Источник','Source']};
 try{for(const k in TR0)I18.map.set(k,TR0[k])}catch(e){}

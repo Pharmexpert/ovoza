@@ -51,6 +51,20 @@ try:
         sheet = pg.evaluate("[...document.querySelectorAll('textarea')].map(t=>t.value).find(v=>v.includes('Manba:'))||''")
         ok(sheet.strip().startswith('Farmakopeya yangiliklari\n\nDavlat farmakopeyasining') and 'Manba: https://example.uz/yangilik' in sheet, 'tahrirlash oynasida sarlavha, matn va manba')
         pg.screenshot(path='/tmp/t99_sheet.png')
+        # 11.9: rasm/skaner → OCR → kitob (til oʻrnatilgan boʻlsa soʻralmaydi)
+        pg.evaluate("(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.offsetParent&&/Bekor/i.test(x.textContent));if(b)b.click()})()"); pg.wait_for_timeout(400)
+        pg.evaluate("""window.__pick=[];Native.qPick=(k,r)=>{__pick.push(k);setTimeout(()=>App.onQPick(r,'ok','data:image/jpeg;base64,AAAA'),20)};
+          Native.ocrAvail=()=>true;Native.ocrLangs=()=>JSON.stringify({installed:['uzb','eng'],all:['uzb','uzb_cyrl','rus','eng']});
+          Native.ocrRun=(id,b,l)=>{window.__ocr=[b,l];setTimeout(()=>App.onOcr('done',id,JSON.stringify({text:'Farmakopeya monografiyasi.\\nSinov matni.'})),20)};0""")
+        pg.evaluate("void __imgBook();0"); pg.wait_for_timeout(500)
+        ok(pg.evaluate("[...document.querySelectorAll('#pkSheet.on [data-k]')].map(x=>x.dataset.k)") == ['image', 'camera'], 'manba tanlash: galereya yoki kamera')
+        pg.evaluate("document.querySelector('#pkSheet.on [data-k=image]').click()"); pg.wait_for_timeout(700)
+        ok(pg.evaluate("__pick") == ['image'], 'rasm galereyadan tanlandi (til qayta soʻralmadi)')
+        ok(pg.evaluate("(window.__ocr||[])[0]") == 'AAAA' and pg.evaluate("(window.__ocr||[])[1]") == 'uzb+eng', 'rasm Tesseractga yuborildi: uzb+eng')
+        ok(pg.evaluate("[...document.querySelectorAll('#pkSheet.on [data-k]')].map(x=>x.dataset.k)") == ['y', 'n'], '«Yana rasm qoʻshasizmi?» soʻraldi')
+        pg.evaluate("document.querySelector('#pkSheet.on [data-k=n]').click()"); pg.wait_for_timeout(700)
+        v = pg.evaluate("[...document.querySelectorAll('textarea')].map(t=>t.value).find(v=>v.includes('Farmakopeya monografiyasi'))||''")
+        ok('Sinov matni' in v, f'tanilgan matn kitob sifatida ochildi: {v[:40]!r}')
         ok(not errs, f'JS xatosi yoʻq ({errs[:2]})')
         b.close()
 except Exception as e:
