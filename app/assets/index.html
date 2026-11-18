@@ -5255,7 +5255,7 @@ function rdControls(el){el.innerHTML='<div class="kv"><span>'+T('Shrift oʻlcham
 function ttsControls(el){el.innerHTML='<div class="kv"><span>'+T('Til')+'</span><div class="chips" id="kvRl"></div></div><div class="kv"><span>'+T('Tezlik')+'</span><div class="chips" id="kvRt"></div></div>'+
   '<div class="kv"><span>'+T('Ajratish rangi')+'</span><div class="chips" id="kvHl"></div></div>'+
   '<label class="ksw"><input type="checkbox" id="kvAu"'+(SET.auto?' checked':'')+'> '+T('Oʻqilayotgan gapga avtomatik aylantirish')+'</label><label class="ksw"><input type="checkbox" id="kvAn"'+(SET.autoNext?' checked':'')+'> '+T('Keyingi bob/sahifaga oʻtib davom etish')+'</label><div id="kv72"></div>';
-  const RL=[['auto',T('Avto')],['uz','UZ'],['ru','RU'],['en','EN']],RT=[['0.8','0.8×'],['1','1×'],['1.2','1.2×'],['1.5','1.5×']],HL=[['y','🟨'],['g','🟩'],['b','🟦'],['p','🟪']];
+  const RL=[['auto',T('Avto')],['uz','UZ'],['ru','RU'],['en','EN']],RT=[['0.5','0.5×'],['0.75','0.75×'],['1','1×'],['1.25','1.25×'],['1.5','1.5×'],['1.75','1.75×'],['2','2×']],HL=[['y','🟨'],['g','🟩'],['b','🟦'],['p','🟪']];
   const draw=()=>{chips($('kvRl'),RL,SET.rlang,'v');chips($('kvRt'),RT,String(SET.rate),'v');chips($('kvHl'),HL,SET.hl,'v');applyRd()};draw();
   $('kvRl').onclick=e=>{const b=e.target.closest('button');if(b){SET.rlang=b.dataset.v;saveSet();draw();if(R.b){R.lang=bookLang();rdBar()}}};
   $('kvRt').onclick=e=>{const b=e.target.closest('button');if(b){SET.rate=+b.dataset.v;saveSet();draw();nat('setRate',SET.rate);if(R.playing)play(R.cur)}};
@@ -5279,7 +5279,7 @@ function ensureRd(){if($('kr'))return;const s=document.createElement('section');
   $('krPlay').onclick=()=>R.playing?pause():play();$('krSPrev').onclick=()=>{if(R.cur>0)play(R.cur-1);else if(R.cur<=0)prevUnit(true)};$('krSNext').onclick=()=>{if(R.cur<R.sents.length-1)play(Math.max(0,R.cur+1));else nextUnit(true)};
   $('krPrev').onclick=()=>prevUnit();$('krNext').onclick=()=>nextUnit();
   $('krLang').onclick=()=>langPick(R.b.rl||'auto',v=>{R.b.rl=v;saveBooks();R.lang=bookLang();rdBar();if(R.playing)play(R.cur)});
-  $('krRate').onclick=()=>{const L=[0.8,1,1.2,1.5,1.8],i=(L.indexOf(SET.rate)+1)%L.length;SET.rate=L[i];saveSet();nat('setRate',SET.rate);rdBar();if(R.playing)play(R.cur)};
+  $('krRate').onclick=()=>{const L=[0.5,0.75,1,1.25,1.5,1.75,2],i=(L.indexOf(SET.rate)+1)%L.length;  /* 11.9: 0,5–2× */SET.rate=L[i];saveSet();nat('setRate',SET.rate);rdBar();if(R.playing)play(R.cur)};
   $('krMode').onclick=()=>{if(R.kind!=='pdf')return;stopTts();R.txt=!R.txt;showPdfMode()};
   $('krZi').onclick=()=>zoom(1.2);$('krZo').onclick=()=>zoom(1/1.2);
   let slT;$('krSl').oninput=()=>{clearTimeout(slT);slT=setTimeout(()=>{const v=+$('krSl').value/1000;if(R.kind==='pdf'){gotoPage(Math.max(1,Math.min(R.pages,Math.round(v*(R.pages-1))+1)))}else{const n=R.data.chapters.length,x=v*n,c=Math.min(n-1,Math.floor(x));if(c!==R.ch)showCh(c,{frac:x-c});else{const w=$('krWrap');w.scrollTop=(x-c)*(w.scrollHeight-w.clientHeight)}}},120)};
