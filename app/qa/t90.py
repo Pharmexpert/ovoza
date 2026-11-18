@@ -150,6 +150,17 @@ try:
             ok(bool(r) and any(key in x for x in r['x'][:3]), f'«{w}»: iboraning oʻzi misolda uchradi')
             ok(bool(r) and r['uz'], f'«{w}»: oʻzbekcha maʼnosi koʻrsatildi')
 
+        # 11.9: misolda soʻzning oʻzi ajratib koʻrsatiladi
+        for w, frag in (('water', 'water'), ('penguin', 'penguin'), ("hold one's horses", 'horses')):
+            pg.fill('#q', w); pg.wait_for_timeout(900)
+            n = pg.evaluate("""w=>{const li=[...document.querySelectorAll('li.lx90')]
+                .find(x=>((x.querySelector('.en')||{}).textContent||'').trim().toLowerCase().startsWith(w));
+                if(!li)return null;const ex=[...li.querySelectorAll('.lxex .lxx')];
+                return [ex.length, ex.filter(p=>p.querySelector('b.lxw')).length,
+                        ex.map(p=>[...p.querySelectorAll('b.lxw')].map(b=>b.textContent.toLowerCase()))]}""", w)
+            ok(bool(n) and n[1] >= max(1, n[0] - 1) and any(frag in x for row in n[2] for x in row),
+               f'«{w}»: {n and n[1]}/{n and n[0]} misolda soʻz ajratildi')
+
         # 11.7: feʼlli ibora mavzusi oxirgi soʻzdan olinmaydi («take it out on» ≠ geografiya)
         for w, good in (("take it out on", ('hiss', 'ibor')), ("come by", ('ibor',)), ("man up", ('ibor', 'hiss', 'psix'))):
             pg.fill('#q', w); pg.wait_for_timeout(800)

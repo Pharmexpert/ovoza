@@ -261,11 +261,24 @@ function exFor(r) {
   }
   return out;
 }
+/* 11.9: misolda soʻzning oʻzi ajratib koʻrsatiladi (shakllari ham: -s, -es, -ed, -ing; iborada har bir asosiy soʻz) */
+const RX = s => String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+function mark(text, w) {
+  const t = esc(text);
+  const parts = String(w).toLowerCase().split(/[\s\u2011-]+/).filter(p => p.length > 2 && !STOP.has(p));
+  const whole = String(w).trim();
+  const pats = [];
+  if (/\s/.test(whole)) pats.push(RX(whole).replace(/\s+/g, '\\s+'));
+  (parts.length ? parts : [whole]).forEach(p => pats.push(RX(p) + '(?:s|es|ed|ing|d|ies)?'));
+  try {
+    return t.replace(new RegExp('(^|[^\\p{L}\u02bb\'])(' + pats.join('|') + ')(?![\\p{L}\u02bb\'])', 'giu'), (m, a0, b0) => a0 + '<b class="lxw">' + b0 + '</b>');
+  } catch (e) { return t }
+}
 function exHtml(r) {
   const rows = exFor(r);
   if (!rows.length) return '';
   return '<div class="lxex"><i>' + esc(T('Misollar')) + '</i>' + rows.map(x =>
-    '<p class="lxx noi18n">' + esc(x.t) +
+    '<p class="lxx noi18n">' + mark(x.t, r.w) +
     (x.uz ? '<br><span class="lxu">' + esc(x.uz) + '</span>' : '') +
     (x.ru ? '<br><span class="lxr">' + esc(x.ru) + '</span>' : '') +
     (x.src ? ' <button class="xrl lxsrc noi18n" data-w="' + esc(x.src) + '">↗ ' + esc(x.src) + '</button>' : '') +
