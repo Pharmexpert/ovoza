@@ -20,6 +20,8 @@ function hook(){if(!window.App||App.onLibSharedText&&App.onLibSharedText.__e92)r
   const _in=App.onLibSharedText;
   const f=function(t){t=String(t||'');
     if(ME==='diary')return diaryNote(t);
+    /* 11.9: boshqa ilovadan ulashilgan havola (brauzer → «Ulashish → Ovoza Reader») — sahifa kitob sifatida ochiladi */
+    if(/^\s*https?:\/\/\S+\s*$/.test(t)&&(ME==='reader'||ME==='ovoza')&&window.__urlBook){navTo('kt');return window.__urlBook(t.trim())}
     if(short(t))return lookup(t.trim().replace(/^[«"'“]+|[»"'”.,!?;:]+$/g,''));
     if(ME==='english')return lookup(t.trim().split(/\s+/)[0]);
     return _in?_in.apply(this,arguments):null};

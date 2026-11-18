@@ -84,13 +84,31 @@ function addMenu(){menu('Kutubxonaga qoʻshish',[
   ['dir','Papka qoʻshish','Papka va ichki papkalardagi barcha kitoblar avtomatik qoʻshiladi va yangilanadi'],
   ['clip','Buferdan matn','Nusxalangan matnni kitob sifatida saqlab, ovozli oʻqish'],
   ['type','Matn kiritish','Matnni yozing yoki joylang'],
+  ['link','Veb-sahifa (havola)','Maqola yoki sahifa matnini havola orqali qoʻshish va tinglash'],
   ['scan','Papkalarni qayta skanerlash','Yangi qoʻshilgan fayllarni topish'],
   ['net','Onlayn kataloglar (OPDS)','Project Gutenberg va boshqalar']],k=>{
   if(!has()&&k!=='type'){toast('Bu funksiya faqat telefonda ishlaydi');return}
   if(k==='file')N.libPick();else if(k==='dir')N.libPickFolder();else if(k==='scan'){N.libRescan();toast('Skanerlanmoqda…')}
   else if(k==='net'){SET.tab='net';saveSet();ktRender()}
   else if(k==='clip'){const t=nat('paste')||'';if(!t.trim()){toast('Buferda matn yoʻq');return}textBook(t)}
-  else if(k==='type')textBook('')})}
+  else if(k==='type')textBook('');
+  else if(k==='link')urlBook()})}
+/* 11.9: veb-sahifa → kitob: sahifa yuklanadi, reklama/menyu olib tashlanadi, sarlavha va matn tekshirish uchun koʻrsatiladi */
+function webText(html,url){const d=new DOMParser().parseFromString(html,'text/html');
+  d.querySelectorAll('script,style,noscript,nav,header,footer,aside,form,iframe,svg,button,figure figcaption,.ad,.ads,.advert,.share,.social,.comments,#comments,.menu,.sidebar,.cookie').forEach(e=>e.remove());
+  const og=d.querySelector('meta[property="og:title"]');const title=((og&&og.getAttribute('content'))||(d.querySelector('h1')||{}).textContent||d.title||url).trim().replace(/\s+/g,' ').slice(0,120);
+  const root=d.querySelector('article')||d.querySelector('main')||d.querySelector('[role=main]')||d.body;if(!root)return {title,text:''};
+  const out=[];root.querySelectorAll('h1,h2,h3,h4,p,li,blockquote,pre,td').forEach(e=>{if(e.closest('li')&&e.tagName!=='LI'&&e.closest('li')!==e)return;const t=e.textContent.replace(/\s+/g,' ').trim();if(t.length>1&&!(e.tagName==='LI'&&t.length<3))out.push(t)});
+  if(out.length&&out[0].toLowerCase()===title.toLowerCase())out.shift();   /* sarlavha takrorlanmasin */
+  let text=out.join('\n');if(text.length<200)text=(root.textContent||'').replace(/[ \t]+/g,' ').replace(/\n\s*\n+/g,'\n').trim();
+  return {title,text}}
+async function urlBook(u){if(!u){const clip=(nat('paste')||'').trim();u=await askInput(T('Veb-sahifa havolasi'),/^https?:\/\/\S+$/.test(clip)?clip:'',{placeholder:'https://…'})}
+  if(!u)return;u=String(u).trim();if(!/^https?:\/\//i.test(u))u='https://'+u;
+  toast(T('Sahifa yuklanmoqda…'));const r=await httpGet(u);
+  if(!r||!(r.code>=200&&r.code<300)){toast(T('Sahifani ochib boʻlmadi')+(r&&r.code?' ('+r.code+')':''));return}
+  const p=webText(r.body||'',r.url||u);if(!p.text||p.text.length<80){toast(T('Sahifada oʻqiladigan matn topilmadi'));return}
+  textBook(p.title+'\n\n'+p.text+'\n\n'+T('Manba')+': '+(r.url||u))}
+window.__urlBook=urlBook;window.__webText=webText;
 async function textBook(t){const v=await inSheet('Matn',t,'Matnni shu yerga yozing yoki joylang',true,'Saqlash va oʻqish');if(v==null||!v.trim())return;
   const ttl=v.trim().split(/\n/)[0].slice(0,50);const m=nat('libSaveText',ttl,v);
   if(!m){toast('Saqlab boʻlmadi');return}const b=JSON.parse(m);b.title=ttl;addBooks([b]);ktRender();openBook(b.id);
@@ -639,6 +657,10 @@ new MutationObserver(()=>applyRd()).observe(document.documentElement,{attributes
 try{HUB.unshift(['speaker','Matnni ovoz bilan oʻqish',()=>{navTo('kt');setTimeout(addMenu,250)},()=>'Bufer · fayl · Drive'],['library','Kutubxona',()=>navTo('kt'),()=>{const n=Object.keys(BOOKS).length;return n?n+' ta kitob':'PDF, EPUB, FB2, DOCX…'}])}catch(e){}
 
 /* --- i18n --- */
+const TR0={'Veb-sahifa (havola)':['Веб-страница (ссылка)','Web page (link)'],'Maqola yoki sahifa matnini havola orqali qoʻshish va tinglash':['Добавить статью или страницу по ссылке и слушать','Add an article or page by link and listen'],
+ 'Veb-sahifa havolasi':['Ссылка на веб-страницу','Web page link'],'Sahifa yuklanmoqda…':['Загрузка страницы…','Loading the page…'],'Sahifani ochib boʻlmadi':['Не удалось открыть страницу','Could not open the page'],
+ 'Sahifada oʻqiladigan matn topilmadi':['На странице не найден текст для чтения','No readable text found on the page'],'Manba':['Источник','Source']};
+try{for(const k in TR0)I18.map.set(k,TR0[k])}catch(e){}
 const TR={'Sahifa tasvirini chizib boʻlmadi — matn rejimida ochildi':['Не удалось отрисовать страницу — открыто в текстовом режиме','Could not render the page — opened in text mode'],'fayl juda sekin oʻqilmoqda yoki shikastlangan':['файл читается слишком медленно или повреждён','the file is reading too slowly or is damaged'],'Qayta urinish':['Повторить','Retry'],'Faylni yuborish':['Отправить файл','Send file'],'Telegram, pochta, Bluetooth…':['Telegram, почта, Bluetooth…','Telegram, email, Bluetooth…'],'Kutubxona':['Библиотека','Library'],'Bosh menyu':['Главное меню','Main menu'],'Papkalar':['Папки','Folders'],'Yaqinda':['Недавнее','Recent'],'Saralangan':['Избранное','Favorites'],'Xatchoʻplar':['Закладки','Bookmarks'],'Tarmoq':['Сеть','Network'],
  'Qidiruv':['Поиск','Search'],'Kutubxonaga qoʻshish':['Добавить в библиотеку','Add to library'],'Fayl(lar)ni tanlash':['Выбрать файл(ы)','Choose file(s)'],'Telefon, SD-karta, Google Drive, Yuklanmalar… (PDF, EPUB, FB2, DOCX, DOC, MD, TXT, RTF, ODT, MOBI, CBZ)':['Телефон, SD-карта, Google Диск, Загрузки… (PDF, EPUB, FB2, DOCX, DOC, MD, TXT, RTF, ODT, MOBI, CBZ)','Phone, SD card, Google Drive, Downloads… (PDF, EPUB, FB2, DOCX, DOC, MD, TXT, RTF, ODT, MOBI, CBZ)'],
  'Papka qoʻshish':['Добавить папку','Add folder'],'Papka va ichki papkalardagi barcha kitoblar avtomatik qoʻshiladi va yangilanadi':['Все книги из папки и вложенных папок добавляются и обновляются автоматически','All books in the folder and subfolders are added and kept up to date'],
