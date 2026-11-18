@@ -299,7 +299,7 @@ function startDict(lang){if(DI)return;const langs=[['uz','Oʻzbekcha'],['ru','Р
     setMode('text');insHtml('<p class="qdict"><span class="qlive"></span></p>');const el=$('qeB').querySelector('.qdict:last-of-type .qlive')||$('qeB').querySelector('.qlive');
     DI={el,buf:'',lg};$('qeRec').hidden=false;const A=window.App;DI.o=[A.onPartial,A.onResult,A.onState];
     A.onPartial=j=>{if(!DI)return DI&&DI.o[0](j);let p='';try{p=JSON.parse(j).partial||''}catch(e){}DI.el.textContent=(DI.buf+' '+p).trim()};
-    A.onResult=j=>{if(!DI)return;let t='';try{t=JSON.parse(j).text||''}catch(e){}if(t&&DI.lg==='uz'&&window.__uzPost){try{t=window.__uzPost.post(t,{itn:LS.get('itn',true),punct:LS.get('punct',true)})}catch(e){}}if(t){DI.buf=(DI.buf+' '+t).trim();DI.el.textContent=DI.buf;dirty()}};
+    A.onResult=j=>{if(!DI)return;let t='';try{t=JSON.parse(j).text||''}catch(e){}if(t&&DI.lg==='uz'&&window.__uzPost){try{t=window.__uzPost.post(t,{itn:LS.get('itn',true),punct:LS.get('punct',true),undo:k=>{DI.buf=k==='word'?DI.buf.replace(/\s*\S+\s*$/,''):DI.buf.replace(/\s*[^.!?\n]+[.!?…]*\s*$/,'');DI.el.textContent=DI.buf;dirty()}})}catch(e){}}if(t){DI.buf=(DI.buf+' '+t).trim();DI.el.textContent=DI.buf;dirty()}};
     A.onState=(s,m)=>{if(!DI)return;if(s==='error'){toast(m||T('Nutqni tanishda xato'));stopDict()}else if(s==='denied'){toast(T('Mikrofonga ruxsat berilmadi'));stopDict()}};
     try{N.start(lg,!onl)}catch(e){toast(T('Mikrofonni ishga tushirib boʻlmadi'));stopDict()}};
   if(lang)go(lang);else pickSheet(T('Qaysi tilda gapirasiz?'),langs,null,go)}

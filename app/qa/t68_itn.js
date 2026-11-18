@@ -1,4 +1,4 @@
-const fs=require('fs');const src=fs.readFileSync('/home/claude/app/ext/ext68.js','utf8');
+const fs=require('fs');const src=fs.readFileSync(require('path').join(__dirname,'..','ext','ext68.js'),'utf8');
 const code=src.slice(0,src.indexOf('window.__uzPost'));
 const UZP=new Function(code+';return UZP')();
 const cases=[
@@ -23,5 +23,13 @@ const cases=[
  ["aholisi bir million ikki yuz ming kishi","Aholisi 1 200 000 kishi."],
  ["ikki ming yigirma olti yil","2026-yil."],
 ];
+/* 11.8: soat, telefon, oraliq, yarim, qoʻshimchali son, kirish soʻzi, yangi qator, oʻchirish buyrugʻi */
+cases.push(["soat o'n to'rt o'ttizda uchrashamiz","Soat 14:30 da uchrashamiz."],
+ ["telefon raqamim to'qson bir ikki yuz o'ttiz to'rt ellik olti yetmish sakkiz","Telefon raqamim 91 234 56 78."],
+ ["uch to'rt kun dam oldim","3–4 kun dam oldim."],["ikki yarim kilogramm olma","2,5 kg olma."],
+ ["birinchidan bu muhim ikkinchidan bu oson","Birinchidan, bu muhim, ikkinchidan, bu oson."],
+ ["men toshkentda yashayman yangi qator ertaga samarqandga boraman","Men Toshkentda yashayman.\nErtaga Samarqandga boraman."],
+ ["matnda xato bor oxirgi so'zni o'chir","Matnda xato."],["oltmish besh foizi bajarildi","65 foizi bajarildi."],
+ ["o'zbekiston respublikasi vazirlar mahkamasining qarori","O'zbekiston Respublikasi Vazirlar Mahkamasining qarori."]);
 let ok=0;for(const [a,b] of cases){const r=UZP.post(a);const g=r===b;ok+=g;console.log((g?'✓ ':'✗ ')+r+(g?'':'   ← kutilgan: '+b))}
-console.log(ok+'/'+cases.length);
+console.log(ok+'/'+cases.length);if(ok!==cases.length)process.exitCode=1;

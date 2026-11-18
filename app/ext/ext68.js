@@ -18,7 +18,9 @@ const UZP=(()=>{
     for(const w of ws){const v=val(w);if(v===null)return null;
       if(v===100){cur=(cur||1)*100}
       else if(v>=1000){total+=(cur||1)*v;cur=0}
-      else{if(last!==null&&last<10&&v<10&&last!==0)return null;cur+=v}
+      else{if(last!==null&&last<10&&v<10&&last!==0)return null;
+        if(last!==null&&last>0&&v>=10&&v<100&&(last<100&&last!==null))return null; /* «toʻrt oʻttiz», «yigirma oʻttiz» — bitta son emas */
+        cur+=v}
       last=v}
     return total+cur}
   const MONTH=['yanvar','fevral','mart','aprel','may','iyun','iyul','avgust','sentabr','sentyabr','oktabr','oktyabr','noyabr','dekabr'];
@@ -43,22 +45,51 @@ const UZP=(()=>{
       .replace(/\s+([,.;:!?)])/g,'$1').replace(/\(\s+/g,'(').replace(/[ \t]*\n[ \t]*/g,'\n')}
 
   /* 2) raqamlar */
+  /* 11.8: uzun ketma-ketlikni sonlarga boʻlish — «toʻqson bir ikki yuz oʻttiz toʻrt ellik olti» → [91, 234, 56] (telefon, hisob raqami).
+     Har bir blokda oʻrin tartibi: yuzlik → oʻnlik → birlik (har biri bir marta); ming/million blokni yopadi. */
+  function groups(ws){const G=[];let cur=[],pos=0,mul=Infinity;
+    const flush=()=>{if(cur.length)G.push(cur);cur=[];pos=0;mul=Infinity};
+    for(let i=0;i<ws.length;i++){const w=ws[i],v=val(w),nx=ws[i+1];
+      if(v>=1000){if(!cur.length||v>=mul){flush();G.push([w]);continue}cur.push(w);mul=v;pos=0;continue}
+      if(v===100){if(pos>=3){flush()}cur.push(w);pos=3;continue}
+      if(v<10&&nx==='yuz'){if(pos>=1&&pos<=3||pos===3){flush()}cur.push(w);continue}
+      const p=v>=10?2:1;
+      if(pos!==0&&p>=(pos===3?3:pos)&&!(pos===3&&p<3)){flush()}
+      if(pos!==0&&pos<=p&&pos!==3){flush()}
+      cur.push(w);pos=p}
+    flush();return G.map(g=>evalNum(g))}
+  /* soat: «soat oʻn toʻrt oʻttiz(da)» → «soat 14:30(da)» */
+  function clock(ws){for(let a=1;a<ws.length;a++){const hv=evalNum(ws.slice(0,a)),mv=evalNum(ws.slice(a));
+      if(hv!==null&&mv!==null&&hv<=24&&mv<=59&&!(ws[a]==='nol'))return hv+':'+String(mv).padStart(2,'0')}
+    return null}
+  const CASE=/^(.+?)(da|dan|ga|ka|ni|ning|gacha|dagi|lik|lab)$/;
   function numbers(s){
+    if(/\n/.test(s))return s.split('\n').map(numbers).join('\n');
     const tok=s.split(/(\s+)/);const W=[];for(let i=0;i<tok.length;i+=2)W.push(tok[i]);
     const out=[];let i=0;
     const low=w=>(w||'').toLowerCase();
     while(i<W.length){
       const w0=low(W[i]);
       // son soʻzlari ketma-ketligi (oxirgisi tartib son yoki -ta qoʻshimchali boʻlishi mumkin)
-      let j=i,ws=[],ord=false,ta=false;
+      let j=i,ws=[],ord=false,ta=false,suf='';
       while(j<W.length){const w=low(W[j]);
         if(isNumW(w)){ws.push(w);j++;continue}
         if(ORD[w]){ws.push(ORD[w]);ord=true;j++;break}
         const mt=w.match(/^(.+?)(ta|tasi|tadan|taga|tani)$/);if(mt&&isNumW(mt[1])&&ws.length+1>0){ws.push(mt[1]);ta=mt[2];j++;break}
+        const mc=w.match(CASE);if(mc&&isNumW(mc[1])){ws.push(mc[1]);suf=mc[2];j++;break}
         break}
       if(!ws.length){out.push(W[i]);i++;continue}
+      const prev=low(out[out.length-1]||'');
+      if(prev==='soat'&&ws.length>=2&&!ord&&!ta){const c=clock(ws);if(c){out.push(c+(suf?' '+suf:''));i=j;continue}}
       let v=evalNum(ws);
-      if(v===null){out.push(W[i]);i++;continue}
+      if(v===null){
+        /* raqamlar ketma-ketligi (telefon, hisob): kamida 4 soʻz yoki «raqam/telefon» soʻzidan keyin */
+        const ctx=/raqam|telefon|tel\b|nomer/.test(out.slice(-3).join(' ').toLowerCase());
+        if(!ord&&!ta&&(ws.length>=4||ctx)){const g=groups(ws);if(g.every(x=>x!==null)&&g.length>1){out.push(g.join(' ')+(suf?' '+suf:''));i=j;continue}}
+        /* «uch toʻrt kun» → «3–4 kun» (taxminiy oraliq) */
+        if(ws.length===2&&!ord){const x=val(ws[0]),y=val(ws[1]);if(x!==null&&y!==null&&y-x===(x<10?1:10)&&x>0){out.push(x+'–'+y+(suf?' '+suf:''));i=j;continue}}
+        out.push(W[i]);i++;continue}
+      if(suf&&!ord&&!ta){out.push((v>=10000?String(v).replace(/\B(?=(\d{3})+(?!\d))/g,' '):String(v))+' '+suf);i=j;continue}
       // oʻnli kasr: «X butun Y» (yoki «nol butun …»)
       if(!ord&&!ta&&low(W[j])==='butun'){let k=j+1,ws2=[];while(k<W.length&&isNumW(low(W[k]))){ws2.push(low(W[k]));k++}
         const v2=ws2.length?evalNum(ws2):null;
@@ -74,7 +105,8 @@ const UZP=(()=>{
         out.push(v+'-');i=j;continue}
       if(ta){out.push(v+' '+ta);i=j;continue}
       // «bir» yolgʻiz — odatda «bitta / qandaydir» maʼnosida: oʻzgarmaydi (birlik/foiz/yil bilan kelsa — raqam)
-      const unitNext=next==='foiz'||next==='foizga'||next==='foizi'||UNIT[next]!==undefined||next==='gradus'||next==='yil'||next==='yili'||MONTH.includes(next)||next==='soat'||next==='daqiqa'||next==='so'+A+'m'||next==='dollar';
+      if(next==='yarim'&&!ord&&!ta){const u=low(W[j+1]);out.push(v+',5');i=j+1;continue}
+      const unitNext=next==='yarim'||next==='foiz'||next==='foizga'||next==='foizi'||UNIT[next]!==undefined||next==='gradus'||next==='yil'||next==='yili'||MONTH.includes(next)||next==='soat'||next==='daqiqa'||next==='so'+A+'m'||next==='dollar';
       if(single&&w0==='bir'&&!unitNext){out.push(W[i]);i++;continue}
       // sana: «oʻn toʻqqiz dekabr» → «19-dekabr»; yil: «2026 yil» → «2026-yil»
       if(MONTH.includes(next)){out.push(v+'-'+W[j]);i=j+1;continue}
@@ -82,7 +114,8 @@ const UZP=(()=>{
       out.push(v>=10000?String(v).replace(/\B(?=(\d{3})+(?!\d))/g,' '):String(v));i=j}
     let r=out.join(' ');
     // foiz, gradus, birliklar (faqat raqamdan keyin)
-    r=r.replace(/(\d)\s+foiz(\b|ga|i|dan)/g,(m,d,suf)=>d+' %'+(suf&&suf!==''?'':'')).replace(/(\d)\s+gradus\s+(selsiy|tselsiy)/g,'$1 °C').replace(/(\d)\s+gradus\b/g,'$1°');
+    /* 11.8: «besh foiz» → «5 %»; qoʻshimchali shakl («65 foizi», «10 foizga») soʻz bilan qoladi */
+    r=r.replace(/(\d)\s+foiz(?![\p{L}'])/gu,'$1 %').replace(/(\d)\s+gradus\s+(selsiy|tselsiy)/g,'$1 °C').replace(/(\d)\s+gradus\b/g,'$1°');
     const UN=Object.keys(UNIT).filter(k=>UNIT[k]);
     const ure=new RegExp('(\\d)\\s+('+UN.join('|')+')(?:\\s+(?:taqsim|bo'+A+'lu?\\s*)\\s*('+UN.join('|')+'))?\\b','g');
     r=r.replace(ure,(m,d,u1,u2)=>d+' '+UNIT[u1]+(u2?'/'+UNIT[u2]:''));
@@ -92,11 +125,13 @@ const UZP=(()=>{
   function punct(s,final){
     let t=s;
     for(const c of CONJ){t=t.replace(new RegExp('([^,.;:!?\\s(])\\s+('+esc(c)+')\\b','g'),'$1, $2')}
-    for(const c of INTRO){t=t.replace(new RegExp('^('+esc(c)+')\\s+(?!,)','i'),'$1, ')}
+    for(const c of INTRO){t=t.replace(new RegExp('^('+esc(c)+')\\s+(?!,)','i'),'$1, ');
+      /* 11.8: gap oʻrtasidagi kirish soʻzi ikki tomondan vergul bilan ajratiladi */
+      t=t.replace(new RegExp('([^,.;:!?\\s(])\\s+('+esc(c)+')\\s+(?![,.])','gi'),'$1, $2, ')}
     return t}
   function caps(s){
     let t=s;
-    for(const [a,b] of PROPER)t=t.replace(new RegExp('\\b'+esc(a)+'\\b','gi'),b);
+    for(const [a,b] of PROPER)t=t.replace(new RegExp('\\b'+esc(a)+'(?=[\\p{L}'+A+']*)','giu'),b);
     for(const w of CAP)t=t.replace(new RegExp('(^|[^\\p{L}'+A+'])('+esc(w)+')(?=[\\p{L}'+A+']*)','giu'),(m,p,x)=>p+x[0].toUpperCase()+x.slice(1));
     return t}
   function endMark(t){
@@ -105,21 +140,33 @@ const UZP=(()=>{
     const q=/(mi|mikan|misiz|misan|mizmi|chi|-chi)$/.test(last)&&last.length>3||QW.has(ws[0])||QW.has(ws[1]||'')||(ws.length<=3&&QW.has(last));
     return s+(q?'?':'.')}
   function cap1(t){return t.replace(/^(\s*)([\p{L}])/u,(m,a,b)=>a+b.toUpperCase()).replace(/([.!?]\s+|\n)([\p{L}])/gu,(m,a,b)=>a+b.toUpperCase())}
+  /* 11.8: «oxirgi soʻzni oʻchir», «oxirgi gapni oʻchir» — shu natija ichida oldingi soʻz/gap oʻchiriladi;
+     buyruq natija boshida boʻlsa — o.undo('word'|'sent') avvalgi matndan oʻchiradi */
+  const UNDO=new RegExp('\\b(oxirgi|so'+A+'nggi)\\s+(so'+A+'zni|gapni)\\s+(o'+A+'chir|o'+A+'chiring|o'+A+'chirib tashla)\\b','i');
+  function undo(t,o){let m;while((m=t.match(UNDO))){const before=t.slice(0,m.index).replace(/\s+$/,''),after=t.slice(m.index+m[0].length).trim(),kind=/gapni/i.test(m[2])?'sent':'word';
+      let b2=before;if(!before){if(o.undo)try{o.undo(kind)}catch(e){}}
+      else b2=kind==='word'?before.replace(/\s*\S+$/,''):before.replace(/[^.!?\n]*$/,'').trim();
+      t=(b2+' '+after).trim()}return t}
   function post(s,o){o=o||{};let t=nrm(String(s||'')).trim();if(!t)return'';
+    t=undo(t,o);if(!t)return'';
     t=commands(t);
     if(o.itn!==false)t=numbers(t);
-    if(o.punct!==false){t=punct(t);t=caps(t);t=cap1(t);t=endMark(t)}
-    return t.replace(/ +/g,' ').replace(/ ([,.;:!?%])/g,(m,c)=>c==='%'?' %':c)}
+    if(o.punct!==false){t=t.split('\n').map(l=>{l=l.trim();if(!l)return l;l=punct(l);l=caps(l);l=cap1(l);return endMark(l)}).join('\n')}
+    return t.replace(/ +/g,' ').replace(/ ([,.;:!?%])/g,(m,c)=>c==='%'?' %':c).replace(/ ?\n ?/g,'\n')}
   return {post,numbers,commands,punct,caps,endMark}
 })();
 window.__uzPost=UZP;
 let itnOn=LS.get('itn',true);
 try{const _fmt=fmt;fmt=function(s){
-  if(typeof recLang!=='undefined'&&recLang==='uz'){const r=UZP.post(s,{itn:itnOn,punct:punct});return r}
+  if(typeof recLang!=='undefined'&&recLang==='uz'){const r=UZP.post(s,{itn:itnOn,punct:punct,undo:kind=>{
+      /* 11.8: «oxirgi soʻzni/gapni oʻchir» — yozilgan matndan */
+      const k=recLang;let x=texts[k]||'';x=kind==='word'?x.replace(/\s*\S+\s*$/,''):x.replace(/\s*[^.!?\n]+[.!?…]*\s*$/,'');
+      texts[k]=x;try{store()}catch(e){}if(k===cur){text.value=x;try{label()}catch(e){}}try{toast(t18(kind==='word'?'Oxirgi soʻz oʻchirildi':'Oxirgi gap oʻchirildi'))}catch(e){}}});return r}
   return _fmt(s)}}catch(e){}
 /* sozlamalar: «Raqamlarni raqam bilan yozish» */
 try{const _sr68=setRender;setRender=function(){_sr68();const p=$('sdPun');if(!p||$('sdItn'))return;
   const d=document.createElement('div');d.innerHTML=tglRow('sdItn','pen','Raqamlarni raqam bilan yozish',itnOn,'«ikki ming yigirma oltinchi yil» → «2026-yil», «besh foiz» → «5 %» (oʻzbekcha)');
   const row=d.firstElementChild;p.after(row);row.onclick=()=>{itnOn=!itnOn;LS.set('itn',itnOn);try{setRender()}catch(e){}};try{i18Tree(row)}catch(e){}}}catch(e){}
 try{const T68={'Raqamlarni raqam bilan yozish':['Писать числа цифрами','Write numbers as digits'],'«ikki ming yigirma oltinchi yil» → «2026-yil», «besh foiz» → «5 %» (oʻzbekcha)':['«ikki ming yigirma oltinchi yil» → «2026-yil», «besh foiz» → «5 %» (узбекский)','“ikki ming yigirma oltinchi yil” → “2026-yil”, “besh foiz” → “5 %” (Uzbek)'],
+  'Oxirgi soʻz oʻchirildi':['Последнее слово удалено','Last word deleted'],'Oxirgi gap oʻchirildi':['Последнее предложение удалено','Last sentence deleted'],
   'Bosh harf va nuqta avtomatik qoʻyiladi':['Заглавные буквы и знаки препинания по правилам','Capitals and punctuation by grammar rules']};for(const k in T68)I18.map.set(k,T68[k])}catch(e){}

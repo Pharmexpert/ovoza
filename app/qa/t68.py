@@ -11,6 +11,10 @@ errs = []; fails = []
 def ok(c, m):
     print(('  ✓ ' if c else '  ✗ ') + m)
     if not c: fails.append(m)
+# 11.8: ITN birlik sinovlari (qa/t68_itn.js — soat, telefon, oraliq, oʻchirish buyrugʻi …)
+import subprocess as _sp
+_r = _sp.run(['node', os.path.join(os.path.dirname(os.path.abspath(__file__)), 't68_itn.js')], capture_output=True, text=True)
+ok(_r.returncode == 0, 'ITN birlik sinovlari: ' + (_r.stdout.strip().splitlines() or ['?'])[-1])
 with sync_playwright() as p:
     b = p.chromium.launch(); pg = b.new_context(viewport={'width': 412, 'height': 900}).new_page(); pg.on('pageerror', lambda e: errs.append(str(e)))
     pg.add_init_script(path=os.path.join(HERE, 'mock_native.js')); pg.add_init_script(path=os.path.join(HERE, 'mock_lib.js'))
