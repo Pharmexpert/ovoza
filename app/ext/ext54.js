@@ -44,6 +44,6 @@ const st=document.createElement('style');st.textContent=
  '.accd[aria-checked="true"] i::after{content:"✓";color:#fff;display:grid;place-items:center;width:100%;height:100%;font-size:16px;font-weight:700}';
 document.head.appendChild(st);
 window.__o54={ACC,getAccent,setAccent,setTheme,getTheme,ripple,toast:(m,a,f)=>{try{toast(m,a,f)}catch(e){}}};
-const TR={'Asosiy rang':['Основной цвет','Accent colour'],'Rang':['Цвет','Colour'],'Koʻk':['Синий','Blue'],'Yashil-koʻk':['Бирюзовый','Teal'],'Marjon':['Коралловый','Coral'],'Binafsha':['Фиолетовый','Violet']};
+const TR={'Asosiy rang':['Основной цвет','Accent colour'],'Rang':['Цвет','Colour'],'Koʻk':['Синий','Blue'],'Toʻq koʻk':['Тёмно-синий','Deep blue'],'Yashil-koʻk':['Бирюзовый','Teal'],'Marjon':['Коралловый','Coral'],'Binafsha':['Фиолетовый','Violet']};
 try{for(const k in TR)if(!I18.map.has(k))I18.map.set(k,TR[k])}catch(e){}
 })();

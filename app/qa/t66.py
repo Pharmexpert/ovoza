@@ -28,7 +28,7 @@ Object.assign(window.Native,{apiDevice:()=>'dev-qa',
 def page(ctx, acct=None, pre='', force=True):
     pg = ctx.new_page(); pg.on('pageerror', lambda e: errs.append(str(e)))
     pg.add_init_script(path=os.path.join(HERE, 'mock_native.js')); pg.add_init_script(path=os.path.join(HERE, 'mock_lib.js')); pg.add_init_script(MOCK)
-    init = "localStorage.clear();localStorage.setItem('onb','1');localStorage.setItem('onboard',JSON.stringify({done:1}));localStorage.setItem('ntcPop','[1,2,3,4,5,6,7,8,9]');"
+    init = "localStorage.clear();localStorage.setItem('set97flat','1');localStorage.setItem('onb','1');localStorage.setItem('onboard',JSON.stringify({done:1}));localStorage.setItem('ntcPop','[1,2,3,4,5,6,7,8,9]');"
     if force: init += "localStorage.setItem('gateForce','1');"
     if acct: init += "localStorage.setItem('acct',%s);" % json.dumps(json.dumps(acct))
     pg.add_init_script("if(!sessionStorage.getItem('i66')){sessionStorage.setItem('i66','1');" + init + "}" + pre)
@@ -177,7 +177,9 @@ with sync_playwright() as p:
     pg.wait_for_timeout(600)
     ok(pg.evaluate("__o50.state()&&__o50.state().step") == 'intro' and not pg.is_visible('#gate'), "onboarding tanishtiruvida ekran chiqmaydi")
     pg.click('#onbSkip'); pg.wait_for_timeout(500)
-    ok(pg.evaluate("__o50.state().step") == 'acct' and pg.is_visible('#gate'), "«Keyinroq» → hisob qadami (kirish ekrani)")
+    ok(pg.evaluate("__o50.state().step") == 'acct' and not pg.is_visible('#gate') and pg.is_visible('#onbLater'), "«Keyinroq» → hisob qadami (11.10: kirish ekrani oʻzi ochilmaydi)")
+    pg.click('#onbNext'); pg.wait_for_timeout(400)
+    ok(pg.is_visible('#gate'), "«Kirish» → kirish ekrani")
     ok(pg.evaluate("localStorage.getItem('onb')") is None, "onboarding tugallanmadi")
     pg.fill('#gtEm', 'o@example.com'); pg.fill('#gtPw', 'Parol123'); pg.click('#gtGo'); pg.wait_for_timeout(700)
     ok(acct(pg) and not pg.is_visible('#gate') and pg.is_visible('#onbName') and pg.is_visible('#onbYear'), "kirgach: ism va tugʻilgan yil (13 yosh qoidasi uchun)")
@@ -186,7 +188,7 @@ with sync_playwright() as p:
     pg.close()
     pg = page(ctx, pre="localStorage.removeItem('onb');localStorage.setItem('onbForce','1');")
     pg.wait_for_timeout(600); pg.click('#onbSkip'); pg.wait_for_timeout(500)
-    pg.click('#gtLater'); pg.wait_for_timeout(400)
+    pg.click('#onbNext'); pg.wait_for_timeout(400); pg.click('#gtLater'); pg.wait_for_timeout(400)
     ok(pg.evaluate("__o50.state().step") == 'purpose' and not pg.is_visible('#gate'), "onboarding: «Keyinroq» → hisobsiz keyingi qadam")
     pg.close()
     # ---------- 11. RU ----------

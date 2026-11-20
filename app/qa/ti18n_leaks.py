@@ -112,7 +112,7 @@ SCREENS = [
 ]
 # Onboarding: qadamma-qadam oʻtiladi (toza sahifa, onbForce); har qadamdan keyin matnlar yigʻiladi
 ONB = [
-    ('intro', "__o50.start()"), ('acct', "__o50.start({from:'acct'})"), ('email', "document.getElementById('gtTabReg').click()"), ('reset', "document.getElementById('gtTabIn').click();document.getElementById('gtForgot').click()"),
+    ('intro', "__o50.start()"), ('acct', "__o50.start({from:'acct'})"), ('email', "document.getElementById('onbNext').click();document.getElementById('gtTabReg').click()"), ('reset', "document.getElementById('gtTabIn').click();document.getElementById('gtForgot').click()"),
     ('lang', "__o66.hide(true);__o50.start({from:'lang'})"), ('purpose', "__o50.start({from:'purpose'})"),
     ('level', "['ru'].forEach(k=>{const b=document.querySelector('#onbPu [data-p=\"'+k+'\"]');if(b&&!b.classList.contains('on'))b.click()});document.getElementById('onbNext').click()"),
     ('lt', "document.getElementById('onbLt').click()"),
