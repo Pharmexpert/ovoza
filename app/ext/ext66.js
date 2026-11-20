@@ -75,7 +75,9 @@ function body(){const off=!online()&&!acct();
 function render(){const g=ensure();const change=V.ctx&&V.ctx.change;
   g.innerHTML='<div class="gtw">'+(change?'<button type="button" class="ib gtx" id="gtClose" aria-label="'+E(T('Yopish'))+'">✕</button>':(V.ctx&&V.ctx.onb?'<button type="button" class="ib gtx gtbk" id="gtOnbBack" aria-label="'+E(T('Orqaga'))+'">←</button>':''))+
     '<div class="gthd"><div class="gtlogo" aria-hidden="true">O</div><h2 id="gtH">Ovoza</h2><p class="gtv">'+E(T('Ovozli daftar va til oʻrganish — natijalaringiz hisobingizda saqlanadi va istalgan telefonda tiklanadi.'))+'</p></div>'+
-    body()+(change?'':'<button type="button" class="tb big gtlater" id="gtLater">'+E(T('Keyinroq'))+'</button><p class="gtlh muted">'+E(T('Ilova hisobsiz ham toʻliq ishlaydi. Hisobni Profil → Sozlamalar orqali istalgan vaqtda ulash mumkin.'))+'</p>')+'</div>';
+    /* 11.10: «Keyinroq» ekranning yuqori oʻng burchagida — pastga varaqlamasdan koʻrinadi (Akmal skrinshoti, 21.11.2026) */
+    (change?'':'<button type="button" class="lnk gtskip" id="gtLater">'+E(T('Keyinroq'))+'</button>')+
+    body()+(change?'':'<p class="gtlh muted">'+E(T('Ilova hisobsiz ham toʻliq ishlaydi. Hisobni Profil → Sozlamalar orqali istalgan vaqtda ulash mumkin.'))+'</p>')+'</div>';
   bind();paintErr();try{i18Tree(g)}catch(e){}}
 function bind(){const q=id=>$(id);
   if(q('onbG')){q('onbG').onclick=google;try{if(window.feat&&!window.feat('google'))q('onbG').style.display='none'}catch(e){}}

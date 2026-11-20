@@ -511,6 +511,7 @@ public class MainActivity extends Activity implements RecognitionListener {
         Reminder.schedule(this);
         Notices.schedule(this);
         this.web = new WebView(this);
+        this.web.setSoundEffectsEnabled(false); /* 11.10: tugma bosilganda tizim «chiq» tovushi chiqmaydi */
         FrameLayout frameLayout = new FrameLayout(this);
         this.root = frameLayout;
         frameLayout.addView(this.web, new FrameLayout.LayoutParams(-1, -1));

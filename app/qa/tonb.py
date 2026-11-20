@@ -47,7 +47,7 @@ with sync_playwright() as p:
     b = p.chromium.launch()
     pg = newpage(b)
     # 1) birinchi ochilish → onboarding
-    ok(pg.is_visible('#onb') and pg.evaluate("document.querySelectorAll('#onb .onbS').length") == 6, 'birinchi ochilishda onboarding, 6 yoʻriqnoma slaydi')
+    ok(pg.is_visible('#onb') and pg.evaluate("document.querySelectorAll('#onb .onbS').length") == 0 and pg.evaluate("document.querySelectorAll('#onb .w97f li').length") == 3, '11.10: birinchi ochilishda bitta tanishuv ekrani (slaydlarsiz, 3 imkoniyat)')
     ok(not pg.is_visible('#tabbar'), 'onboarding paytida tabbar yashirin')
     ok(pg.evaluate('document.documentElement.scrollWidth') <= 360, '360px: gorizontal toʻlib chiqish yoʻq')
     pg.screenshot(path=f'{OUT}/01_intro.png')
@@ -55,10 +55,11 @@ with sync_playwright() as p:
     pg.click('.onbLang [data-l="ru"]'); pg.wait_for_timeout(300)
     ok(pg.evaluate("document.documentElement.lang") == 'ru' and 'Начать' in pg.inner_text('#onbFoot'), 'til tanishtiruvda tanlanadi — ekran darhol ruscha')
     pg.click('.onbLang [data-l="uz"]'); pg.wait_for_timeout(300)
-    for i in range(5): pg.click('#onbMore'); pg.wait_for_timeout(350)
-    ok(pg.inner_text('#onbNext').strip() == 'Boshlash' and pg.evaluate("__o50.state().slide") == 5 and not pg.is_visible('#onbMore'), 'oxirgi slaydda faqat «Boshlash»')
-    pg.click('#onbNext'); pg.wait_for_timeout(250)
-    ok(pg.evaluate("__o50.state().step") == 'acct' and pg.is_visible('#gate') and pg.is_visible('#onbG') and pg.is_visible('#gtEm'), 'hisob qadami: kirish ekrani (Google, email + parol)')
+    ok(pg.inner_text('#onbNext').strip() == 'Boshlash' and pg.locator('#onbMore').count() == 0, '11.10: faqat «Boshlash» tugmasi')
+    pg.click('#onbNext'); pg.wait_for_timeout(350)
+    ok(pg.evaluate("__o50.state().step") == 'acct' and not pg.is_visible('#gate') and 'Hisobsiz' in pg.inner_text('#onbLater'), '11.10: hisob qadami — kirish oynasi oʻzi ochilmaydi, «Hisobsiz davom etish» bor')
+    pg.click('#onbNext'); pg.wait_for_timeout(350)
+    ok(pg.is_visible('#gate') and pg.is_visible('#onbG') and pg.is_visible('#gtEm') and pg.is_visible('#gtLater'), '«Kirish» → kirish ekrani (Google, email + parol, yuqorida «Keyinroq»)')
     pg.screenshot(path=f'{OUT}/02_acct.png')
     # 2) email + parol bilan roʻyxatdan oʻtish (10.1.6: hisob majburiy, kod faqat tasdiqlash uchun)
     pg.click('#gtTabReg'); pg.wait_for_timeout(100); pg.fill('#gtEm', 'akmal@example.com'); pg.fill('#gtPw', 'Parol1234')
@@ -89,8 +90,7 @@ with sync_playwright() as p:
     ok(pg.evaluate("JSON.parse(localStorage.placement_ru).level") == res['levels']['ru'], 'placement_ru saqlandi')
     pg.screenshot(path=f'{OUT}/06_ltres.png'); pg.click('#onbNext'); pg.wait_for_timeout(250)
     # 6) maqsad
-    ok(pg.evaluate("__o50.state().step") == 'goal' and pg.is_visible('#gLv') and pg.is_visible('#gMo') and pg.is_visible('#gMin'), 'maqsad qadami: daraja, muddat, kunlik vaqt')
-    pg.click('#gMo [data-m="3"]'); pg.click('#gMin [data-n="20"]'); pg.screenshot(path=f'{OUT}/07_goal.png'); pg.click('#onbNext'); pg.wait_for_timeout(250)
+    ok(pg.evaluate("__o50.state().step") == 'done' and pg.locator('#gLv').count() == 0, '11.10: «Maqsad» soʻrovnomasi soʻralmaydi (keyingi daraja, 3 oy, kuniga 20 daqiqa)')
     # 7) rejim — 11.8: birinchi ishga tushishda oʻtkaziladi (Sozlamalarda tanlanadi); sinov uchun «Oddiy» belgilanadi
     pg.evaluate("Object.assign(__o50.state(),{mode:'simple',modeTouched:true})")
     # 8) yakun — individual dastur
@@ -146,7 +146,7 @@ with sync_playwright() as p:
     pg.close()
     # Google + ingliz daraja testi (plStart) + «Keyinroq»
     pg = newpage(b, "window.__srvProfile={name:'Server Name',purposes:['en','ielts'],levels:{},mode:'pro'}")
-    pg.click('#onbNext'); pg.wait_for_timeout(300); pg.click('#onbG'); pg.wait_for_timeout(700)
+    pg.click('#onbNext'); pg.wait_for_timeout(300); pg.click('#onbNext'); pg.wait_for_timeout(300); pg.click('#onbG'); pg.wait_for_timeout(700)
     ok(any(c[0] == 'googleSignIn' for c in pg.evaluate('__calls')) and pg.evaluate("JSON.parse(localStorage.acct)") == {'email': 'g@example.com', 'token': 'tok-g'}, 'Google: N.googleSignIn → /auth/google → acct')
     pg.click('#onbNext'); pg.wait_for_timeout(250)
     st = pg.evaluate("__o50.state()"); ok(st['step'] == 'purpose' and st['name'] == 'Google User' and st['purposes'] == ['en', 'ielts'], 'serverdagi profil oldindan toʻldirildi (/profile op:get)')
@@ -157,9 +157,16 @@ with sync_playwright() as p:
         if pg.is_visible('#plApply'): break
         pg.click('#plSkip'); pg.wait_for_timeout(60)
     ok(pg.is_visible('#plApply'), 'ingliz testi yakunlandi'); pg.click('#plApply'); pg.wait_for_timeout(400)
-    ok(pg.is_visible('#onb') and pg.evaluate("__o50.state().levels.en") == pg.evaluate("JSON.parse(localStorage.placement).level") and pg.evaluate("__o50.state().step") == 'goal', 'pl yopilgach onboardingga qaytildi, levels.en = placement.level')
-    pg.click('#onbSkip'); pg.wait_for_timeout(300); pg.click('#askOk'); pg.wait_for_timeout(600)
-    ok(not pg.is_visible('#onb') and pg.evaluate("JSON.parse(localStorage.onb).skipped") is True and pg.evaluate("JSON.parse(localStorage.profile).purposes") == ['en', 'ielts'], '«Keyinroq»: onb.skipped, tanlangan maqsadlar saqlandi')
+    ok(pg.is_visible('#onb') and pg.evaluate("__o50.state().levels.en") == pg.evaluate("JSON.parse(localStorage.placement).level") and pg.evaluate("__o50.state().step") == 'done' and pg.is_visible('.onbCard.plan'), 'pl yopilgach onboardingga qaytildi, levels.en = placement.level; 11.10: darhol tayyor reja')
+    pg.click('#onbFin'); pg.wait_for_timeout(700)
+    ok(not pg.is_visible('#onb') and not pg.evaluate("JSON.parse(localStorage.onb).skipped") and pg.evaluate("JSON.parse(localStorage.profile).purposes") == ['en', 'ielts'], 'yakun: tanlangan maqsadlar saqlandi')
+    pg.close()
+    # «Keyinroq» (yuqoridagi havola): maqsad qadamida oʻtkazib yuborish
+    pg = newpage(b)
+    pg.click('#onbNext'); pg.wait_for_timeout(300); pg.click('#onbLater'); pg.wait_for_timeout(400)
+    ok(pg.evaluate("__o50.state().step") == 'purpose', '«Hisobsiz davom etish» → maqsad qadami')
+    pg.click('#onbPu [data-p="en"]'); pg.click('#onbSkip'); pg.wait_for_timeout(300); pg.click('#askOk'); pg.wait_for_timeout(600)
+    ok(not pg.is_visible('#onb') and pg.evaluate("JSON.parse(localStorage.onb).skipped") is True and pg.evaluate("JSON.parse(localStorage.profile).purposes") == ['en'], '«Keyinroq»: onb.skipped, tanlangan maqsadlar saqlandi')
     pg.close()
     # ru darajada xato javoblar → past daraja; uz test ham yuklanadi
     pg = newpage(b, "localStorage.setItem('onb',JSON.stringify({done:1,v:1}));localStorage.setItem('acct',JSON.stringify({email:'t@example.com',token:'TOK'}))")
@@ -172,8 +179,8 @@ with sync_playwright() as p:
     for Lg in ['ru', 'en']:
         pg = newpage(b, "localStorage.setItem('uiLang',JSON.stringify('%s'))" % Lg)
         bad = set(); bad.update(pg.evaluate(CHK, '#onb'))
-        for i in range(5): pg.click('#onbMore'); pg.wait_for_timeout(200)
-        pg.click('#onbNext'); pg.wait_for_timeout(150); bad.update(pg.evaluate(CHK, '#onb'))
+        pg.click('#onbNext'); pg.wait_for_timeout(250); bad.update(pg.evaluate(CHK, '#onb'))
+        pg.click('#onbNext'); pg.wait_for_timeout(250)
         pg.wait_for_timeout(150); bad.update(pg.evaluate(CHK, '#gate')); pg.click('#gtTabReg'); pg.fill('#gtEm', 'x@y.zz'); pg.fill('#gtPw', 'Parol1234'); bad.update(pg.evaluate(CHK, '#gate'))
         pg.click('#gtGo'); pg.wait_for_timeout(400); bad.update(pg.evaluate(CHK, '#gate'))
         pg.fill('#gtCode', '123456'); pg.wait_for_timeout(600); bad.update(pg.evaluate(CHK, '#onb'))
@@ -181,7 +188,6 @@ with sync_playwright() as p:
         for k in ['ru', 'notes', 'ielts']: pg.click(f'#onbPu [data-p="{k}"]')
         pg.click('#onbNext'); pg.wait_for_timeout(150); bad.update(pg.evaluate(CHK, '#onb'))
         pg.click('#onbLt'); pg.wait_for_timeout(200); bad.update(pg.evaluate(CHK, '#onb')); run_lt(pg, True); bad.update(pg.evaluate(CHK, '#onb'))
-        pg.click('#onbNext'); pg.wait_for_timeout(150); bad.update(pg.evaluate(CHK, '#onb'))
         pg.click('#onbNext'); pg.wait_for_timeout(200); bad.update(pg.evaluate(CHK, '#onb')); pg.screenshot(path=f'{OUT}/14_{Lg}_done.png')
         pg.click('#onbFin'); pg.wait_for_timeout(600); bad.update(pg.evaluate(CHK, '#hubTop,#hubSum')); bad.update(pg.evaluate(CHK, '#tipC'))
         pg.evaluate("__o50.planOpen()"); pg.wait_for_timeout(300); bad.update(pg.evaluate(CHK, '#iplan')); pg.evaluate("document.getElementById('iplBack').click()")

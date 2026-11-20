@@ -39,10 +39,15 @@ function quick(n,pure){if(S.rerun)return false;
   if(n==='lang')return true;
   if(n==='purpose')return !!(window.OVZ_PRODUCT&&OVZ_PRODUCT.id!=='ovoza'&&S.purposes.length);
   if(n==='mode'){if(!pure&&!S.modeTouched){const sug=suggestMode();if(sug)S.mode=sug}return true}
+  /* 11.10: «Maqsad» soʻralmaydi — keyingi daraja, 3 oy, kuniga 20 daqiqa; Profil → «Mening dasturim»da oʻzgartiriladi */
+  if(n==='goal'){if(!pure)goalDef();return true}
   return false}
+function goalDef(){const q=langQueue();if(!q.length)return;if(!S.goal.lang||!q.includes(S.goal.lang))S.goal.lang=q[0];const ci=LV.indexOf(S.levels[S.goal.lang]||'A1');if(!S.goal.level||LV.indexOf(S.goal.level)<=ci)S.goal.level=LV[Math.min(5,ci+1)]}
 function nextStep(){let i=STEPS.indexOf(S.step),n;
   for(;;){n=STEPS[++i];if(!n)break;if((n==='level'||n==='goal')&&!langQueue().length)continue;if(quick(n))continue;break}
-  go(n||'done')}
+  /* 11.10: til oʻrganilmasa yakuniy xulosa oynasi ham koʻrsatilmaydi — toʻgʻridan-toʻgʻri ilovaga */
+  if(!n||n==='done'){if(!S.rerun&&!langQueue().length){finish(false);return}n='done'}
+  go(n)}
 function prevStep(){let i=STEPS.indexOf(S.step),p;
   for(;;){p=STEPS[--i];if(!p)break;if((p==='goal'||p==='level')&&!langQueue().length)continue;if(quick(p))continue;break}
   if(p)go(p);else close(false)}
@@ -53,21 +58,29 @@ function start(o){o=o||{};ensure();
   document.querySelectorAll('.modal.on,#pkSheet.on').forEach(m=>m.classList.remove('on'));
   scr('onb');try{tabSync()}catch(e){}render();
   if(!CFG.loadedAt)api('/config').then(r=>{if(r&&typeof r==='object'){CFG=Object.assign({},r,{loadedAt:Date.now()});LS.set('cfg10',CFG)}})}
-function close(done){S=null;LT=null;scr('onb',false);try{tabSync()}catch(e){}if(done)setTimeout(()=>{try{navTo('hub')}catch(e){}},30)}
+function close(done){S=null;LT=null;scr('onb',false);try{tabSync()}catch(e){}if(done){okAnim();setTimeout(()=>{try{navTo('hub')}catch(e){}},30)}}
+/* 11.10: «tayyor» belgisi — 0,9 soniyalik chizilgan ✓ (bosishlarni toʻsmaydi) */
+function okAnim(){try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const d=document.createElement('div');d.id='onbOk';d.setAttribute('aria-hidden','true');d.innerHTML='<svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="34"/><path d="M25 41l10 10 20-22"/></svg>';document.body.appendChild(d);setTimeout(()=>d.remove(),1000)}catch(e){}}
 async function skipAll(){if(!acct()&&gateNeed()&&!LS.get('acctLater',0)&&S.step!=='done'&&S.step!=='acct'){go('acct');return}
   if(S.step==='done'||S.step==='intro'&&!S.rerun){finish(true);return}
   const y=await askSheet(T('Sozlashni keyinroq davom ettirasizmi?'),T('Ilova hozir ham toʻliq ishlaydi. Hisob, maqsad va dasturni Profil → Sozlamalar orqali istalgan vaqtda sozlash mumkin.'),{ok:'Keyinroq',cancel:'Davom etish'});if(y)finish(true)}
 function back(){if(S.step==='intro'){if(S.slide>0){slideTo(S.slide-1);return}if(S.rerun)close(false);return}
   if(S.view){S.view='';render();return}prevStep()}
 /* ---------- 1. Yoʻriqnoma slaydlari ---------- */
-function rIntro(){const B=body('<div class="onbSl" id="onbSl">'+SLIDES.map((s,i)=>'<div class="onbS" data-i="'+i+'">'+ill(s[0],s[1],s[2])+'<h3>'+T(s[3])+'</h3><p>'+T(s[4])+'</p></div>').join('')+'</div><div class="onbDots" id="onbDots"></div>'+
+/* 11.10 (Akmal, 21.11.2026: «ortiqcha soʻrovnomani qisqartirish, keragini qoldirish, animatsiyani koʻpaytirish»):
+   olti slayd oʻrniga bitta jonli ekran — ilova nomi, bir jumla va uchta imkoniyat; tugma bitta: «Boshlash».
+   Toʻliq tanishtiruv (SLIDES) Sozlamalar → Yordam → «Qoʻllanma»da qoladi. */
+const WEL={ovoza:[['mic','Gapirib yozing','Nutq matnga aylanadi — internetsiz ham'],['speaker','Tinglang','Kitob va hujjatni oʻzbekcha ovoz oʻqib beradi'],['book','Oʻrganing','Katta lugʻat va kunlik 10 daqiqalik reja']],
+ reader:[['library','Kitobni oching','PDF, EPUB, DOCX, havola yoki surat'],['speaker','Tinglang','Oʻzbekcha ovoz, tezlik va uyqu taymeri'],['book','Soʻzni bosing','Maʼnosi va tarjimasi shu zahoti chiqadi']],
+ english:[['grad','Kuniga 10 daqiqa','Yangi soʻz, takrorlash va bitta mashq'],['book','Katta lugʻat','Izoh, misol va talaffuz — oʻzbekcha tushuntirish bilan'],['target','Oʻz darajangizdan','Qisqa test qayerdan boshlashni koʻrsatadi']],
+ diary:[['mic','Gapirib yozing','Ovozingiz matnga aylanadi'],['notes','Har kuni bir yozuv','Taqvim, eslatma va «shu kuni» xotiralari'],['user','Faqat sizniki','Yozuvlar telefonda, qulf ostida']]};
+function rIntro(){const P=window.OVZ_PRODUCT||{},id=P.id||'ovoza',L=uiLangNow(),tg=P.tagline||{},F=WEL[id]||WEL.ovoza;
+  const B=body('<div class="onbW"><div class="w97logo" aria-hidden="true"><i></i><i></i><i></i><span>'+svg(F[0][0])+'</span></div>'+
+   '<h3 class="noi18n">'+ea(P.label||'Ovoza')+'</h3><p class="w97tag'+(tg[L]||tg.uz?' noi18n':'')+'">'+ea(tg[L==='uzc'?'uz':L]||tg.uz||T('Yozish, oʻqish va oʻrganish — hammasi bitta joyda'))+'</p>'+
+   '<ul class="w97f">'+F.map(f=>'<li><span class="ri" aria-hidden="true">'+svg(f[0])+'</span><div><b>'+T(f[1])+'</b><small>'+T(f[2])+'</small></div></li>').join('')+'</ul></div>'+
    '<div class="onbLang"><span class="muted">'+T('Til')+':</span>'+Object.keys(UIL).map(k=>'<button data-l="'+k+'" class="noi18n'+(uiLangNow()===k?' on':'')+'" aria-pressed="'+(uiLangNow()===k)+'">'+UIL[k]+'</button>').join('')+'</div>');
-  const sl=$('onbSl');sl.onscroll=()=>{if(S.anim>Date.now())return;const i=Math.round(sl.scrollLeft/sl.clientWidth);if(i!==S.slide){S.slide=i;dots()}};dots();
   B.querySelectorAll('.onbLang button').forEach(b=>b.onclick=()=>{setUiLang(b.dataset.l);render()});
-  /* 11.8: «Boshlash» har bir slaydda — tanishtiruvni varaqlash ixtiyoriy */
-  foot((S.slide<SLIDES.length-1?'<button class="tb grow" id="onbMore">'+T('Keyingi')+'</button>':'')+'<button class="tb pri grow" id="onbNext">'+T('Boshlash')+'</button>');
-  $('onbNext').onclick=nextStep;if($('onbMore'))$('onbMore').onclick=()=>slideTo(S.slide+1);
-  requestAnimationFrame(()=>{sl.scrollLeft=S.slide*sl.clientWidth})}
+  foot('<button class="tb pri grow" id="onbNext">'+T('Boshlash')+'</button>');$('onbNext').onclick=nextStep}
 function slideTo(i){S.slide=i;S.anim=Date.now()+500;const sl=$('onbSl');if(sl)sl.scrollTo({left:i*sl.clientWidth,behavior:'smooth'});dots()}
 function dots(){const d=$('onbDots');if(!d)return;d.innerHTML=SLIDES.map((s,i)=>'<i class="'+(i===S.slide?'on':'')+'"></i>').join('');const m=$('onbMore');if(m)m.style.display=S.slide>=SLIDES.length-1?'none':''}
 /* ---------- 2. Hisob ---------- */
@@ -75,9 +88,9 @@ function gateNeed(){const g=window.__o66;return !!(g&&g.enabled&&g.enabled())}
 function gateOpen(){const g=window.__o66;if(!g)return;g.show({onb:true,onDone:async tok=>{if(S&&!S.name)S.name=(prof&&prof.name)||'';await pullProfile(tok);if(S){S.view='';S.email=(acct()||{}).email||S.email;render()}},onBack:()=>{if(S)prevStep()},onLater:()=>{if(S&&S.step==='acct')nextStep()}})}
 function rAcct(){const a=acct();
   /* 11.8: hisob ixtiyoriy — kirish ekrani (ext66) bir marta taklif qilinadi, «Keyinroq» bilan oʻtkaziladi */
-  if(!a&&gateNeed()){body('<div class="onbH">'+ill('user','#2F6BFF','#00B894')+'<h3>'+T('Hisob')+'</h3><p>'+T('Hisob natijalar va dasturni saqlab, yangi telefonda tiklash imkonini beradi. Ilova hisobsiz ham, internetsiz ham toʻliq ishlaydi.')+'</p></div>');
-    foot('<button class="tb grow" id="onbLater">'+T('Keyinroq')+'</button><button class="tb pri grow" id="onbNext">'+T('Kirish')+'</button>');$('onbNext').onclick=gateOpen;$('onbLater').onclick=()=>{LS.set('acctLater',Date.now());nextStep()};
-    if(!LS.get('acctLater',0))setTimeout(()=>{if(S&&S.step==='acct'&&!acct())gateOpen()},60);return}
+  if(!a&&gateNeed()){body('<div class="onbH">'+ill('user','#2F6BFF','#00B894')+'<h3>'+T('Hisob — ixtiyoriy')+'</h3><p>'+T('Hisob natijalar va dasturni saqlab, yangi telefonda tiklash imkonini beradi. Ilova hisobsiz ham, internetsiz ham toʻliq ishlaydi.')+'</p></div>');
+    /* 11.10: kirish oynasi oʻzi ochilmaydi — foydalanuvchi tanlaydi; «Hisobsiz davom etish» har doim koʻrinadi */
+    foot('<button class="tb grow" id="onbLater">'+T('Hisobsiz davom etish')+'</button><button class="tb pri grow" id="onbNext">'+T('Kirish')+'</button>');$('onbNext').onclick=gateOpen;$('onbLater').onclick=()=>{LS.set('acctLater',Date.now());nextStep()};return}
   if(S.view==='email')return rEmail();if(S.view==='code')return rCode();
   body('<div class="onbH">'+ill('user','#2F6BFF','#00B894')+'<h3>'+T('Hisob')+'</h3><p>'+T('Hisob natijalar va dasturni saqlab, yangi telefonda tiklash imkonini beradi. Ilova hisobsiz ham, internetsiz ham toʻliq ishlaydi.')+'</p></div>'+
    (a?'<div class="onbCard ok"><b>✓ '+T('Hisob ulangan')+'</b><p class="noi18n">'+ea(a.email)+'</p><button class="lnk" id="onbOut">'+T('Chiqish')+'</button></div>':
@@ -269,7 +282,7 @@ function planRender(){const pl=LS.get('iplan',null);if(!pl)return;const B=$('ipl
   $('iplRe2').onclick=recalc;$('iplEd').onclick=()=>{scr('iplan',false);start({from:'goal'})};i18Tree(B)}
 function recalc(){const pl=LS.get('iplan',null);if(!pl)return;const n=computePlan({lang:pl.lang,from:(LS.get('levels',{})[pl.lang])||pl.from,to:pl.to,months:pl.months,date:pl.date,min:pl.min,purposes:pl.purposes});n.start=pl.start;LS.set('iplan',n);applyGoals(n);planRender();toast(T('Dastur qayta hisoblandi'))}
 /* ---------- «?» koʻrsatmalar (coach-mark) ---------- */
-const TIPS={hub:'Bosh menyu: yuqorida «Davom ettirish» va asosiy tugmalar, pastda barcha boʻlimlar. «Yana» ostida qolganlari.',kt:'Kutubxona: «+» orqali kitob yoki papka qoʻshing. Kitob ichida matnni bosing — lugʻat kartasi, belgilang — qayd.',lib:'Lugʻat: soʻzni yozing yoki ayting. «Daftarga» tugmasi soʻzni takrorlash tizimiga qoʻshadi.',main:'Ovozli daftar: mikrofonni bosib gapiring — matn paydo boʻladi. Pastdagi tugmalar: tarjima, ovozli oʻqish, saqlash.',qd:'Qaydlar: matn, rasm, qoʻlyozma va skaner. Papkalarga ajrating, muhimlarini qulflang.',pf:'Profil: natijalar, seriya va dasturingiz. Tishli tugma — Sozlamalar (rejim, til, eslatma).'};
+const TIPS={hub:'Bosh menyu: katta karta — asosiy amal. Ostida tezkor tugmalar va bugungi reja, qolgan boʻlimlar «Barchasi» ostida.',kt:'Kutubxona: «+» orqali kitob yoki papka qoʻshing. Kitob ichida matnni bosing — lugʻat kartasi, belgilang — qayd.',lib:'Lugʻat: soʻzni yozing yoki ayting. «Katta lugʻat»da 387 ming soʻz bor — mavzular va A–Z boʻyicha varaqlang.',main:'Ovozli daftar: mikrofonni bosib gapiring — matn paydo boʻladi. Pastdagi tugmalar: tarjima, ovozli oʻqish, saqlash.',qd:'Qaydlar: matn, rasm, qoʻlyozma va skaner. Papkalarga ajrating, muhimlarini qulflang.',pf:'Profil: natijalar, seriya va dasturingiz. Tishli tugma — Sozlamalar (rejim, til, eslatma).'};
 function tip(k){if(!TIPS[k]||!LS.get('onb',null))return;const t=LS.get('tips',{});if(t[k])return;t[k]=Date.now();LS.set('tips',t);
   let c=$('tipC');if(!c){c=document.createElement('div');c.id='tipC';c.setAttribute('role','note');document.body.appendChild(c)}
   c.innerHTML='<span class="tq" aria-hidden="true">?</span><p>'+T(TIPS[k])+'</p><button class="tb sm pri" id="tipOk">'+T('Tushunarli')+'</button>';c.classList.add('on');i18Tree(c);
@@ -334,9 +347,9 @@ const TR={'Google hisobini tanlab boʻlmadi — Email bilan davom eting (kod ema
  '📅 Mening dasturim':['📅 Моя программа','📅 My programme'],'Mening dasturim':['Моя программа','My programme'],'Dasturni qayta hisoblash':['Пересчитать программу','Recalculate programme'],'Progress':['Прогресс','Progress'],'Vaqt':['Время','Time'],'Soʻzlar':['Слова','Words'],'Bu hafta':['Эта неделя','This week'],'Kamchilik':['Слабое место','Weak spot'],'bu boʻlimga koʻproq vaqt ajrating.':['уделите этому разделу больше времени.','spend more time on this section.'],
  'Bugungi vazifalar':['Задачи на сегодня','Today’s tasks'],'Yoʻl xaritasi':['Дорожная карта','Roadmap'],'soʻz':['слов','words'],'Maqsadni oʻzgartirish':['Изменить цель','Change goal'],'Dastur qayta hisoblandi':['Программа пересчитана','Programme recalculated'],'Kutubxonada oʻqish':['Чтение в библиотеке','Reading in the Library'],'Diktovka yoki diktant':['Диктовка или диктант','Dictation'],'yangi soʻz':['новых слов','new words'],'ovoz chiqarib oʻqish':['чтение вслух','reading aloud'],'Qaydlar: bugungi xulosa':['Заметки: итог дня','Notes: today’s summary'],
  'Sozlashni keyinroq davom ettirasizmi?':['Продолжить настройку позже?','Continue setup later?'],'Ilova hozir ham toʻliq ishlaydi. Hisob, maqsad va dasturni Profil → Sozlamalar orqali istalgan vaqtda sozlash mumkin.':['Приложение уже полностью работает. Аккаунт, цель и программу можно настроить в любое время: Профиль → Настройки.','The app already works fully. You can set up the account, goal and programme any time: Profile → Settings.'],
- 'Bosh menyu: yuqorida «Davom ettirish» va asosiy tugmalar, pastda barcha boʻlimlar. «Yana» ostida qolganlari.':['Главное меню: сверху «Продолжить» и основные кнопки, ниже все разделы. Остальное — под «Ещё».','Main menu: “Continue” and the main buttons at the top, all sections below. The rest is under “More”.'],
+ 'Bosh menyu: katta karta — asosiy amal. Ostida tezkor tugmalar va bugungi reja, qolgan boʻlimlar «Barchasi» ostida.':['Главное меню: большая карточка — основное действие. Ниже быстрые кнопки и план на сегодня, остальные разделы — под «Все».','Main menu: the big card is the main action. Quick buttons and today’s plan are below; other sections are under “All”.'],
  'Kutubxona: «+» orqali kitob yoki papka qoʻshing. Kitob ichida matnni bosing — lugʻat kartasi, belgilang — qayd.':['Библиотека: «+» добавляет книгу или папку. В книге нажмите слово — карточка словаря, выделите — пометка.','Library: “+” adds a book or folder. In a book, tap a word for the dictionary card, highlight for a note.'],
- 'Lugʻat: soʻzni yozing yoki ayting. «Daftarga» tugmasi soʻzni takrorlash tizimiga qoʻshadi.':['Словарь: введите или произнесите слово. Кнопка «В тетрадь» добавляет его в систему повторения.','Dictionary: type or say a word. “To notebook” adds it to spaced repetition.'],
+ 'Lugʻat: soʻzni yozing yoki ayting. «Katta lugʻat»da 387 ming soʻz bor — mavzular va A–Z boʻyicha varaqlang.':['Словарь: введите или произнесите слово. В «Большом словаре» 387 тысяч слов — листайте по темам и A–Z.','Dictionary: type or say a word. The full dictionary has 387,000 words — browse by topic or A–Z.'],
  'Ovozli daftar: mikrofonni bosib gapiring — matn paydo boʻladi. Pastdagi tugmalar: tarjima, ovozli oʻqish, saqlash.':['Голосовой блокнот: нажмите микрофон и говорите — появится текст. Кнопки внизу: перевод, озвучивание, сохранение.','Voice notebook: tap the mic and speak — text appears. Buttons below: translate, read aloud, save.'],
  'Qaydlar: matn, rasm, qoʻlyozma va skaner. Papkalarga ajrating, muhimlarini qulflang.':['Заметки: текст, изображения, рукописный ввод и сканер. Разложите по папкам, важные заблокируйте.','Notes: text, images, handwriting and scanner. Sort into folders, lock the important ones.'],
  'Profil: natijalar, seriya va dasturingiz. Tishli tugma — Sozlamalar (rejim, til, eslatma).':['Профиль: результаты, серия и программа. Шестерёнка — настройки (режим, язык, напоминание).','Profile: results, streak and programme. The gear opens Settings (mode, language, reminder).'],'Tushunarli':['Понятно','Got it'],
@@ -348,5 +361,6 @@ const TR={'Google hisobini tanlab boʻlmadi — Email bilan davom eting (kod ema
  '«+» — yangi qayd: matn, rasm, qoʻlyozma, skaner.':['«+» — новая заметка: текст, изображение, рукопись, скан.','“+” — new note: text, image, handwriting, scan.'],'Papkalar va teglar bilan tartiblang.':['Упорядочьте папками и тегами.','Organise with folders and tags.'],'Qulf, PDF, sinxron — qayd menyusida.':['Блокировка, PDF, синхронизация — в меню заметки.','Lock, PDF, sync — in the note menu.'],
  'Daraja testi → boshlangʻich daraja.':['Тест уровня → стартовый уровень.','Level test → starting level.'],'Kunlik reja: yangi soʻz, takrorlash, grammatika…':['Дневной план: новые слова, повторение, грамматика…','Daily plan: new words, review, grammar…'],'«Mening dasturim» — haftalik yoʻl xaritasi.':['«Моя программа» — недельная дорожная карта.','“My programme” — the weekly roadmap.'],
  'Natijalar, nishonlar, seriya.':['Результаты, значки, серия.','Results, badges, streak.'],'Sozlamalar: rejim, til, eslatma, zaxira.':['Настройки: режим, язык, напоминание, резервная копия.','Settings: mode, language, reminder, backup.'],'Yordam: murojaat yuborish va Qoʻllanma.':['Помощь: отправить обращение и Руководство.','Help: send a request and the Guide.']};
+Object.assign(TR,{'Hisob — ixtiyoriy':["Аккаунт — по желанию", "Account — optional"],'Hisobsiz davom etish':["Продолжить без аккаунта", "Continue without an account"],'Gapirib yozing':["Диктуйте", "Speak to write"],'Nutq matnga aylanadi — internetsiz ham':["Речь превращается в текст — даже без интернета", "Speech becomes text — even offline"],'Tinglang':["Слушайте", "Listen"],'Kitob va hujjatni oʻzbekcha ovoz oʻqib beradi':["Книги и документы читает узбекский голос", "An Uzbek voice reads books and documents aloud"],'Oʻrganing':["Учитесь", "Learn"],'Katta lugʻat va kunlik 10 daqiqalik reja':["Большой словарь и план на 10 минут в день", "A full dictionary and a 10-minute daily plan"],'Kitobni oching':["Откройте книгу", "Open a book"],'PDF, EPUB, DOCX, havola yoki surat':["PDF, EPUB, DOCX, ссылка или фото", "PDF, EPUB, DOCX, a link or a photo"],'Oʻzbekcha ovoz, tezlik va uyqu taymeri':["Узбекский голос, скорость и таймер сна", "Uzbek voice, speed and a sleep timer"],'Soʻzni bosing':["Нажмите на слово", "Tap a word"],'Maʼnosi va tarjimasi shu zahoti chiqadi':["Значение и перевод появятся сразу", "Its meaning and translation appear instantly"],'Kuniga 10 daqiqa':["10 минут в день", "10 minutes a day"],'Yangi soʻz, takrorlash va bitta mashq':["Новые слова, повторение и одно упражнение", "New words, review and one exercise"],'Izoh, misol va talaffuz — oʻzbekcha tushuntirish bilan':["Толкование, примеры и произношение — с объяснением на узбекском", "Definitions, examples and pronunciation — explained in Uzbek"],'Oʻz darajangizdan':["С вашего уровня", "From your level"],'Qisqa test qayerdan boshlashni koʻrsatadi':["Короткий тест покажет, с чего начать", "A short test shows where to start"],'Ovozingiz matnga aylanadi':["Ваш голос превращается в текст", "Your voice becomes text"],'Har kuni bir yozuv':["Одна запись в день", "One entry a day"],'Taqvim, eslatma va «shu kuni» xotiralari':["Календарь, напоминание и воспоминания «в этот день»", "Calendar, reminder and “on this day” memories"],'Faqat sizniki':["Только ваше", "Only yours"],'Yozuvlar telefonda, qulf ostida':["Записи на телефоне, под замком", "Entries stay on your phone, locked"],'Yozish, oʻqish va oʻrganish — hammasi bitta joyda':["Писать, читать и учиться — всё в одном", "Write, read and learn — all in one place"]});
 try{for(const k in TR)if(!I18.map.has(k))I18.map.set(k,TR[k])}catch(e){}
 })();

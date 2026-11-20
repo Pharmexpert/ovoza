@@ -127,7 +127,7 @@ with sync_playwright() as p:
     ok(inside('#sgLang', 'stg_look') and inside('#modeSec', 'stg_look') and inside('#sgTh', 'stg_look') and inside('#sgFs', 'stg_look') and inside('#sgAcc', 'stg_look'), "Til va koʻrinish: til, rejim, mavzu, rang, matn oʻlchami")
     ok(inside('#sgTts', 'stg_voice') and inside('#setRate', 'stg_voice'), "Ovoz va oʻqish: ovoz, tezlik")
     ok(inside('#remOn', 'stg_ntf') and inside('#ntcSw', 'stg_ntf') and inside('#ntcPerm', 'stg_ntf'), "Bildirishnomalar: eslatma, eʼlonlar, ruxsat")
-    ok(inside('#sndSec', 'stg_snd') and inside('#sndUi', 'stg_snd'), "Tovushlar: #sndSec")
+    ok(pg.locator('#sndSec').count() == 0 and inside('#sgVib', 'stg_snd'), "11.10: tugma tovushi sozlamasi yoʻq, tebranish qoldi")
     ok(inside('#pingSw', 'stg_priv') and inside('#bkNow', 'stg_priv') and inside('#stDel', 'stg_priv'), "Maxfiylik: statistika, zaxira, hisobni oʻchirish")
     ok(inside('#sgHelp', 'stg_help') and inside('#sgDiag', 'stg_help') and inside('#stGuide', 'stg_help'), "Yordam: murojaat, qoʻllanma, diagnostika")
     ok(inside('#sgAb', 'stg_about') and inside('#stUpd', 'stg_about'), "Ilova haqida")

@@ -1,5 +1,7 @@
 // Mock of the Android "Native" bridge for headless UI tests (served over http://127.0.0.1:PORT/)
 (function(){
+  /* 11.10: eski sinovlar uchun Sozlamalar va bosh ekran rejasining yigʻilmagan koʻrinishi (ext97 FLAT); yangi koʻrinish — t101 */
+  try{localStorage.setItem('set97flat','1')}catch(e){}
   const store={};
   const sync=(url)=>{const x=new XMLHttpRequest();x.open('GET',url,false);try{x.send();return x.status===200?x.responseText:''}catch(e){return ''}};
   const calls=[]; window.__calls=calls;

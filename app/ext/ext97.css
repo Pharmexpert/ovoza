@@ -1,0 +1,126 @@
+/* 11.10 · ext97: modern minimal qobiq — bosh ekran rejasi, Sozlamalar roʻyxati, «Katta lugʻat» ekrani */
+
+/* ---------- 1. Bosh ekran ---------- */
+.sum97{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 10px;padding:12px 14px;min-height:60px;border:0;border-radius:18px;background:var(--surface);
+  box-shadow:inset 0 0 0 1px var(--line);font:inherit;color:var(--ink);text-align:left;transition:transform .14s ease}
+.sum97[hidden]{display:none}
+.sum97:active{transform:scale(.985)}
+.sum97 .s97r{width:36px;height:36px;flex:none}
+.sum97 .s97r svg{width:36px;height:36px;transform:rotate(-90deg)}
+.sum97 .s97r circle{fill:none;stroke:var(--line);stroke-width:4}
+.sum97 .s97r circle.p{stroke:var(--accent);stroke-linecap:round;transition:stroke-dashoffset .8s cubic-bezier(.2,.7,.2,1)}
+.sum97 .s97t{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 auto}
+.sum97 .s97t b{font-size:15px;font-weight:650}.sum97 .s97t small{font-size:13px;color:var(--muted)}
+.sum97>i{font-style:normal;color:var(--muted);flex:none}
+#hubSum.fold97{display:none}
+#hubSum:not(.fold97){animation:f97in .28s cubic-bezier(.2,.8,.2,1) both}
+@keyframes f97in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+/* asosiy amal kartasi bor: English'dagi takroriy «Bugungi dars» tugmasi koʻrsatilmaydi (bosqichlari qoladi) */
+html[data-product="english"]:not([data-flat97]) #hubTop #hubLesson{display:none}
+html[data-product="english"]:not([data-flat97]) #hubTop .hlsteps{margin:0 2px 4px}
+#hub .hmore{border:0;background:none;box-shadow:none;color:var(--muted);font-weight:600}
+
+/* ---------- 2. Sozlamalar ---------- */
+#setBody.m97>.stg{display:none}
+#setBody.m97>.stg.open97{display:block;animation:s97in .26s cubic-bezier(.2,.8,.2,1) both}
+#setBody.m97.sub97>.nav97{display:none}
+#setBody.m97>.stg.open97>h4{display:none}
+@keyframes s97in{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+.nav97{margin:8px 12px 20px;border-radius:20px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden;animation:n97in .24s ease both}
+@keyframes n97in{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:none}}
+.nav97 .n97{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;padding:10px 14px;border:0;border-top:1px solid var(--line);background:none;font:inherit;color:var(--ink);text-align:left}
+.nav97 .n97:first-child{border-top:0}
+.nav97 .n97:active{background:var(--accent-soft)}
+.nav97 .n97 .ri{width:40px;height:40px;flex:none;border-radius:12px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}
+.nav97 .n97 .ri svg{width:20px;height:20px;stroke:currentColor}
+.nav97 .n97 b{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 auto;font-size:16px;font-weight:600}
+.nav97 .n97 b small{font-size:13px;font-weight:400;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav97 .n97 .chev{color:var(--muted);font-size:20px;flex:none}
+/* boʻlim ichidagi yopiq kichik boʻlimlar */
+#setBody .stg>.sec.c97>h4{display:flex;align-items:center;justify-content:flex-start;gap:10px;min-height:32px;margin:0;cursor:pointer}
+#setBody .stg>.sec.c97>h4::after{content:'▾';margin-left:auto;color:var(--muted);font-size:.9rem;transition:transform .2s ease}
+#setBody .stg>.sec.c97:not(.closed97)>h4{margin-bottom:10px}
+#setBody .stg>.sec.c97:not(.closed97)>h4::after{transform:rotate(180deg)}
+#setBody .stg>.sec.c97.closed97>*:not(h4){display:none!important}
+.adv97{border-top:1px solid var(--line)}
+.adv97>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;min-height:52px;padding:0 16px;font-weight:600;color:var(--muted);cursor:pointer}
+.adv97>summary::-webkit-details-marker{display:none}
+.adv97>summary::after{content:'▾';transition:transform .2s ease}.adv97[open]>summary::after{transform:rotate(180deg)}
+
+/* ---------- 3. Katta lugʻat ---------- */
+.big97go{display:flex;align-items:center;gap:12px;width:calc(100% - 28px);margin:8px 14px 2px;padding:10px 12px;min-height:60px;border:0;border-radius:18px;background:var(--accent-soft);
+  font:inherit;color:var(--ink);text-align:left;transition:transform .14s ease}
+.big97go:active{transform:scale(.985)}
+.big97go .ri{width:40px;height:40px;flex:none;border-radius:12px;display:grid;place-items:center;background:var(--accent);color:#fff}
+.big97go .ri svg{width:20px;height:20px;stroke:currentColor}
+:root[data-theme="dark"] .big97go .ri{color:#0D0E0E}
+.big97go b{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 auto;font-size:16px;font-weight:650}
+.big97go b small{font-size:13px;font-weight:400;color:var(--muted);line-height:1.3}
+.big97go .chev{color:var(--muted);font-size:20px;flex:none}
+#big97{display:none;flex-direction:column}#big97.on{display:flex}
+#big97 #bgQ{flex:none;margin:4px 14px 10px;width:auto}
+#big97 #bgBody{flex:1 1 auto;min-height:0;overflow-y:auto;padding:0 14px 24px}
+#big97 .b97s{margin:6px 2px 12px;color:var(--muted);font-size:14px}#big97 .b97s b{font-size:22px;font-weight:700;color:var(--ink);letter-spacing:-.01em}
+#big97 .b97h{margin:14px 2px 8px;font-size:13px;font-weight:650;letter-spacing:.02em;text-transform:uppercase;color:var(--muted)}
+#big97 .b97e,#big97 .b97n{margin:18px 4px;line-height:1.45}
+.seg97{display:flex;padding:4px;border-radius:14px;background:var(--accent-soft);margin:0 0 12px}
+.seg97 button{flex:1 1 0;min-height:40px;border:0;border-radius:10px;background:none;font:inherit;font-weight:600;color:var(--muted)}
+.seg97 button[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.l97{border-radius:18px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden;animation:f97in .24s ease both}
+.l97 .w97{display:flex;align-items:baseline;gap:10px;width:100%;min-height:48px;padding:10px 14px;border:0;border-top:1px solid var(--line);background:none;font:inherit;color:var(--ink);text-align:left}
+.l97 .w97:first-child{border-top:0}.l97 .w97:active{background:var(--accent-soft)}
+.l97 .w97 b{font-weight:600;flex:none;max-width:55%;overflow-wrap:anywhere}
+.l97 .w97 small{color:var(--muted);font-size:14px;min-width:0;flex:1 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.l97 .t97{justify-content:space-between}.l97 .t97 b{max-width:none}.l97 .t97 small{flex:none;font-variant-numeric:tabular-nums}
+.az97{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;margin:0 0 10px}
+.az97 button{min-height:40px;border:0;border-radius:10px;background:none;font:inherit;font-weight:600;color:var(--ink)}
+.az97 button[aria-pressed="true"]{background:var(--accent);color:#fff}
+:root[data-theme="dark"] .az97 button[aria-pressed="true"]{color:#0D0E0E}
+#big97 .sh97{flex-wrap:nowrap;overflow-x:auto;padding:0 0 4px;margin:0 0 4px}
+#big97 .b97more,#big97 .b97set{margin:12px 0 0}
+#big97 .b97set{margin:0 0 10px}
+#big97 .b97card{margin:4px 0 0;padding:0;list-style:none}
+#big97 .xrl{font:inherit;font-size:.9em;min-height:36px;padding:0 12px;margin:3px 4px 3px 0;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--accent)}
+#big97 .lxs>i,#big97 .lxf>i{margin-right:6px}
+@media (prefers-reduced-motion:reduce){.nav97,.l97,#setBody.m97>.stg.open97,#hubSum:not(.fold97){animation:none!important}}
+
+/* ---------- 4. Birinchi kirish: bitta jonli ekran ---------- */
+.onbW{display:flex;flex-direction:column;align-items:center;text-align:center;padding:18px 6px 8px}
+.onbW h3{margin:22px 0 6px;font-size:1.75rem;font-weight:750;letter-spacing:-.02em;line-height:1.15}
+.onbW .w97tag{margin:0 0 22px;color:var(--muted);font-size:1.02rem;line-height:1.45;max-width:20em}
+.w97logo{position:relative;width:132px;height:132px;display:grid;place-items:center}
+.w97logo span{position:relative;width:88px;height:88px;border-radius:28px;display:grid;place-items:center;background:var(--accent);color:#fff;box-shadow:0 14px 30px -14px var(--accent)}
+.w97logo span svg{width:40px;height:40px;stroke:currentColor}
+:root[data-theme="dark"] .w97logo span{color:#0D0E0E}
+.w97logo i{position:absolute;inset:22px;border-radius:34px;border:2px solid var(--accent);opacity:0}
+.w97f{list-style:none;margin:0;padding:0;width:100%;max-width:400px;display:flex;flex-direction:column;gap:10px;text-align:left}
+.w97f li{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:18px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
+.w97f .ri{width:44px;height:44px;flex:none;border-radius:14px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}
+.w97f .ri svg{width:22px;height:22px;stroke:currentColor}
+.w97f b{display:block;font-size:1rem;font-weight:650}.w97f small{display:block;margin-top:2px;color:var(--muted);font-size:.9rem;line-height:1.35}
+#onb .onbProg i{transition:background-color .35s ease,width .35s ease,opacity .35s ease}#onb .onbProg i.c{width:26px}
+#onb .onbOpt,#onb .onbChips button{transition:transform .16s cubic-bezier(.2,1.4,.4,1),background-color .2s ease,box-shadow .2s ease}
+#onb .onbOpt.on,#onb .onbChips button[aria-pressed="true"]{animation:w97pick .28s cubic-bezier(.2,1.4,.4,1)}
+#onbOk{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;pointer-events:none;animation:w97okbg 1s ease both}
+#onbOk svg{width:112px;height:112px;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#onbOk circle{fill:var(--accent);stroke:none;transform-origin:center;animation:w97okc .45s cubic-bezier(.2,1.4,.4,1) both}
+#onbOk path{stroke:#fff;stroke-width:6;stroke-dasharray:50;stroke-dashoffset:50;animation:w97okp .4s .25s ease-out forwards}
+@keyframes w97ring{0%{transform:scale(.8);opacity:.5}100%{transform:scale(1.75);opacity:0}}
+@keyframes w97bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes w97rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes w97pop{from{opacity:0;transform:scale(.6) rotate(-8deg)}to{opacity:1;transform:none}}
+@keyframes w97pick{0%{transform:scale(.94)}60%{transform:scale(1.04)}100%{transform:scale(1)}}
+@keyframes w97okbg{0%{opacity:0}15%,75%{opacity:1}100%{opacity:0}}
+@keyframes w97okc{from{transform:scale(0)}to{transform:scale(1)}}
+@keyframes w97okp{to{stroke-dashoffset:0}}
+@keyframes w97slide{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:no-preference){
+  .w97logo span{animation:w97pop .6s cubic-bezier(.2,1.4,.4,1) both,w97bob 4.5s 1s ease-in-out infinite}
+  .w97logo i{animation:w97ring 2.8s ease-out infinite}.w97logo i:nth-child(2){animation-delay:.9s}.w97logo i:nth-child(3){animation-delay:1.8s}
+  .onbW h3{animation:w97rise .5s .15s cubic-bezier(.2,.8,.2,1) both}.onbW .w97tag{animation:w97rise .5s .25s cubic-bezier(.2,.8,.2,1) both}
+  .w97f li{animation:w97rise .5s cubic-bezier(.2,.8,.2,1) both}.w97f li:nth-child(1){animation-delay:.38s}.w97f li:nth-child(2){animation-delay:.5s}.w97f li:nth-child(3){animation-delay:.62s}
+  #onb .onbLang{animation:w97rise .5s .75s cubic-bezier(.2,.8,.2,1) both}
+  #onb .onbFoot .tb{animation:w97rise .45s .2s cubic-bezier(.2,.8,.2,1) both}
+  #onbBody.onbAnim>.onbH,#onbBody.onbAnim>.onbGrid,#onbBody.onbAnim>.onbBtns,#onbBody.onbAnim>.onbCard{animation:w97slide .38s cubic-bezier(.2,.8,.2,1) both}
+  #onbBody.onbAnim>*:nth-child(2){animation-delay:.06s}#onbBody.onbAnim>*:nth-child(3){animation-delay:.12s}
+}

@@ -1,12 +1,12 @@
 /* ext87 · V5 orb halqasi, V2 bugungi xulosa, V8 uyqu taymeri tugmasi */
-#orb80 .r87{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);overflow:visible;pointer-events:none}
-#orb80 .r87 circle{fill:none;stroke-width:5}
-#orb80 .r87t{stroke:color-mix(in srgb,var(--lapis) 14%,transparent)}
-#orb80 .r87p{stroke:var(--zafaron);stroke-linecap:round;transition:stroke-dashoffset .9s cubic-bezier(.2,.7,.2,1)}
-#orb80.full87 .r87p{stroke:var(--firuza)}
-#orb80.full87 .o80{box-shadow:0 0 0 6px color-mix(in srgb,var(--firuza) 18%,transparent),0 14px 34px -12px color-mix(in srgb,var(--lapis) 70%,transparent)}
-#orb80 .s87{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);padding:3px 10px;border-radius:999px;font-size:13px;font-weight:700;line-height:1.2;
-  background:var(--card,#fff);color:var(--text,#16213a);box-shadow:0 2px 8px -2px rgba(15,30,70,.25);white-space:nowrap;pointer-events:none}
+/* 11.10: halqa — asosiy amal kartasidagi ikon doirasi atrofida (reja bajarilishi), seriya — kartaning yuqori oʻng burchagida */
+#orb80 .r87{position:absolute;left:12px;top:50%;width:76px;height:76px;transform:translateY(-50%) rotate(-90deg);overflow:visible;pointer-events:none}
+#orb80 .r87 circle{fill:none;stroke-width:8}
+#orb80 .r87t{stroke:rgba(255,255,255,.22)}
+#orb80 .r87p{stroke:#fff;stroke-linecap:round;transition:stroke-dashoffset .9s cubic-bezier(.2,.7,.2,1)}
+:root[data-theme="dark"] #orb80 .r87t{stroke:rgba(0,0,0,.14)}:root[data-theme="dark"] #orb80 .r87p{stroke:#0D0E0E}
+#orb80 .s87{position:absolute;right:14px;top:12px;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:700;line-height:1.2;
+  background:rgba(255,255,255,.2);color:inherit;white-space:nowrap;pointer-events:none}
 #orb80 .s87[hidden]{display:none}
 @media (prefers-reduced-motion:reduce){#orb80 .r87p{transition:none}}
 #sum87 .s87g{display:grid;gap:6px;margin:4px 0 8px}

@@ -53,3 +53,9 @@ html[data-mode="elder"] .gate .tb.big,html[data-mode="elder"] .gtf input{min-hei
 #gate .gtlater{width:100%;margin-top:6px;background:transparent;border:1px solid var(--line,#c9d3e0)}
 #gate .gtlh{font-size:.85em;text-align:center;margin:6px 4px 0;line-height:1.4}
 .accStale{background:rgba(245,158,11,.12);border-radius:10px;padding:8px 10px;margin:6px 0;line-height:1.4}
+
+/* 11.10: «Keyinroq» — yuqori oʻng burchakda, har doim koʻrinadi */
+#gate .gtskip{position:absolute;top:max(12px,env(safe-area-inset-top));right:14px;min-height:48px;padding:0 10px;font-weight:650;font-size:1rem;color:var(--accent);background:none;border:0;z-index:2}
+#gate .gthd{animation:gt97in .5s cubic-bezier(.2,.8,.2,1) both}#gate .gtlogo{animation:gt97pop .6s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes gt97in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}@keyframes gt97pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#gate .gthd,#gate .gtlogo{animation:none}}

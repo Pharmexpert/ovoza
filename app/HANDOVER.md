@@ -695,3 +695,19 @@ gapni belgilash, oxirgi joydan davom etish, bloklangan ekran va Bluetooth tugmal
 
 Qolgan: talaffuzni baholash (hozir faqat yozib tinglash), iboralardan tayyor IELTS banki (hozir mavzudan toʻplam),
 kayfiyat va teglar (Diary), shifrlangan zaxira nusxa, haqiqiy telefonda sinov (PAD, shovqin, fonda yozish).
+
+## 21.11.2026 (yettinchi bosqich) — modern minimal qobiq (11.10.0, code 126)
+
+Akmal (11.9.0 skrinshotlari bilan): «Bosh menyu va sozlamalar juda murakkab — soddalashtirish, ergonomika, minimalistik; dizayn sharqona emas, modern.
+500 mingdan ortiq lugʻat APK ichida chiqmadi. Dastlabki kirishda soʻrovnomani qisqartirish, animatsiyani koʻpaytirish. Tugma va ishga tushish ovozi kerak emas.»
+
+| Ish | Natija | Sinov |
+|---|---|---|
+| Tovushlar | `ext60`: tugma tovushi, tanishuv musiqasi, musiqa tugmasi va «Tovushlar» sozlamasi butunlay olib tashlandi (AudioContext yaratilmaydi); `MainActivity`: `web.setSoundEffectsEnabled(false)` — tizim «chiq» tovushi ham yoʻq | t60, t101 |
+| Bosh ekran | `ext80`: girih yulduzi, aylanuvchi bezak va gradiyentlar olib tashlandi. Sana + salomlashuv (chapda), bitta asosiy amal kartasi (`#orb80`: Ovoza/Diary — «Gapirib yozish», Reader — «Oʻqib berish», English — «Bugungi dars») va 3 tezkor tugma. Reja — bitta ixcham qator (`#sum97`), bosilganda ochiladi. Bosh menyu 901 → 640 px (bir ekran) | t80, t101 |
+| Sozlamalar | `ext97`: 5 950 px sahifa oʻrniga 7 qatorli roʻyxat (`#nav97`) → boʻlim alohida sahifa. «Tovushlar» → Bildirishnomalar; «Yordam» + «Ilova haqida» birlashtirildi; Diagnostika va «Maslahatlarni qayta koʻrsatish» — «Qoʻshimcha» ostida; uzun boʻlimda kichik boʻlimlar yopiq; mahsulotga tegishli boʻlmagan sozlamalar yashirilgan (Reader: oʻquv maqsadi, diktovka; English: diktovka). «Orqaga» (ekran va telefon tugmasi) avval roʻyxatga qaytaradi | t65, t101 |
+| Katta lugʻat | Sabab: 387 121 soʻzli baza faqat oʻquv toʻplamida yoʻq soʻz qidirilganda chiqardi. Endi Lugʻat ekranida «Katta lugʻat · 387 121 soʻz va ibora» qatori (`#big97go`) va alohida ekran (`#big97`): qidiruv (EN/UZ/RU), 46 mavzu (soni bilan), A–Z (684 boʻlak), toʻliq soʻz kartasi, «20 tasini oʻrganishga qoʻshish». PAD paketi yuklanmagan boʻlsa — «bir marta yuklab olinadi» | t101 |
+| Birinchi kirish | `ext50`: 6 slayd → bitta jonli ekran (mahsulotga xos 3 imkoniyat); kirish oynasi oʻzi ochilmaydi («Hisobsiz davom etish»); «Maqsad» soʻrovnomasi soʻralmaydi (keyingi daraja, 3 oy, 20 daqiqa); til oʻrganilmasa yakuniy xulosa ham yoʻq. Bosishlar: Reader/Diary — 2, Ovoza — 4, English — 5. `ext66`: «Keyinroq» yuqori oʻng burchakda | tonb, t66, t101 |
+| Animatsiya | kirish ekranida toʻlqinli belgi va navbat bilan chiqadigan qatorlar, qadamlar orasida surilish, tanlovda «pop», yakunda chizilgan ✓ (`#onbOk`), Sozlamalar/lugʻat sahifalari surilib ochiladi; `prefers-reduced-motion` da oʻchadi | t101 |
+
+Eslatma: `--lapis/--firuza/--zafaron` oʻzgaruvchilari boshqa modullar uchun saqlangan (ext87, ext54 rang nomi «Lojuvard»), lekin bosh ekranda faqat `--accent` ishlatiladi.

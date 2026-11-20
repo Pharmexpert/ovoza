@@ -101,7 +101,9 @@ function lookup(q, limit) {
   out.sort((a, b) => a[0] - b[0] || weight(b[2]) - weight(a[2]) || a[1] - b[1]);
   return out.slice(0, limit || 12).map(x => x[2]);
 }
-window.__o90 = { lookup, idx, addSet, has: w => !!lookup(w, 1).length };
+window.__o90 = { lookup, idx, addSet, has: w => !!lookup(w, 1).length,
+  /* 11.10 · ext97 «Katta lugʻat» koʻrish ekrani uchun */
+  card: r => card(r), tidx: () => tidx(), tname: c => tname(c), tlist: c => tlist(c), shard: k => shard(k), shardKey: w => shardKey(w) };
 
 /* ——— soʻz shakllari indeksi: «running» → «run» (grammatik belgi bilan) ——— */
 let FIDX;

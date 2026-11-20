@@ -2,7 +2,7 @@
 (function(){
 const T=s=>{try{return t18(s)}catch(e){return s}};
 const R=document.documentElement;
-const ACC=[['lapis','#1F3FA8','Lojuvard'],['blue','#2458E6','Koʻk'],['teal','#00796B','Yashil-koʻk'],['coral','#C2410C','Marjon'],['violet','#6A3DE8','Binafsha']];
+const ACC=[['lapis','#1F3FA8','Toʻq koʻk'],['blue','#2458E6','Koʻk'],['teal','#00796B','Yashil-koʻk'],['coral','#C2410C','Marjon'],['violet','#6A3DE8','Binafsha']];
 const reduced=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}};
 /* --- rang preset --- */
 function getAccent(){const a=LS.get('accent','lapis');return ACC.some(x=>x[0]===a)?a:'lapis'}

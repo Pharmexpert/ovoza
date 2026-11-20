@@ -1,48 +1,40 @@
-/* ext80 · «Samarqand koshinlari» — bosh ekran orbi va koʻtarilgan Daftar tugmasi.
-   Ranglar: lojuvard #1F3FA8, firuza #0FA3A3, zaʼfaron #E9A23B (faqat girih chiziqlarida), tungi lojuvard #0B1530. */
+/* ext80 · bosh ekran — 11.10: modern minimal (tekis ranglar, bezaksiz). Eski nomlar (--lapis, --firuza) boshqa modullar uchun saqlanadi. */
 :root{--lapis:#1F3FA8;--firuza:#0FA3A3;--zafaron:#E9A23B;--lapis-deep:#13286F}
 :root[data-theme="dark"]{--lapis:#5B7BE8;--firuza:#3CC9C4;--zafaron:#F2B95C;--lapis-deep:#0B1530}
 
-#hero80{display:flex;flex-direction:column;align-items:center;text-align:center;padding:10px 16px 18px;margin:0 0 6px}
-#hero80 .h80g{margin:4px 0 0;font-size:28px;line-height:1.15;font-weight:650;letter-spacing:-.01em;color:var(--ink)}
-#hero80 .h80d{margin:4px 0 0;font-size:15px;color:var(--muted)}
-#orb80{position:relative;width:188px;height:188px;margin:18px 0 6px;padding:0;border-radius:50%;background:none;display:grid;place-items:center;
-  -webkit-tap-highlight-color:transparent;touch-action:manipulation}
-#orb80 .g80{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-#orb80 .g80s rect{fill:none;stroke:var(--zafaron);stroke-width:1.6;opacity:.85}
-#orb80 .g80r line{stroke:var(--firuza);stroke-width:1.6;stroke-linecap:round;opacity:.45}
-#orb80 .g80c{fill:none;stroke:var(--lapis);stroke-width:1;opacity:.25}
-#orb80 .o80{position:relative;width:112px;height:112px;border-radius:50%;display:grid;place-items:center;
-  background:radial-gradient(120% 120% at 30% 25%,var(--firuza) 0%,var(--lapis) 58%,var(--lapis-deep) 100%);
-  box-shadow:0 14px 34px -12px color-mix(in srgb,var(--lapis) 70%,transparent),inset 0 1px 0 rgba(255,255,255,.25)}
-#orb80 .m80{width:44px;height:44px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#hero80{display:flex;flex-direction:column;align-items:stretch;text-align:left;padding:6px 0 12px;margin:0 0 2px}
+#hero80 .h80d,#hero80 .h80g{padding:0 4px}
+#hero80 .h80d{margin:0;font-size:13.5px;font-weight:500;letter-spacing:.01em;color:var(--muted)}
+#hero80 .h80g{margin:2px 0 0;font-size:26px;line-height:1.2;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+#orb80{position:relative;display:flex;align-items:center;gap:14px;width:100%;min-height:164px;margin:18px 0 0;padding:20px 18px;border:0;border-radius:24px;
+  background:var(--accent);color:#fff;font:inherit;text-align:left;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:transform .14s ease}
+#orb80 .o80{position:relative;width:64px;height:64px;flex:none;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.18)}
+#orb80 .m80{width:30px;height:30px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 #orb80 .m80 rect{fill:rgba(255,255,255,.18)}
-#orb80:active .o80{transform:scale(.95)}
-#orb80:focus-visible{outline:3px solid var(--firuza);outline-offset:6px}
-@media (prefers-reduced-motion:no-preference){
-  #orb80 .g80{animation:g80spin 60s linear infinite}
-  #orb80 .o80{animation:o80breathe 4.2s ease-in-out infinite;transition:transform .15s ease}
-}
-@keyframes g80spin{to{transform:rotate(360deg)}}
-@keyframes o80breathe{0%,100%{box-shadow:0 14px 34px -12px color-mix(in srgb,var(--lapis) 70%,transparent),0 0 0 0 color-mix(in srgb,var(--firuza) 0%,transparent)}
-  50%{box-shadow:0 14px 34px -12px color-mix(in srgb,var(--lapis) 70%,transparent),0 0 0 14px color-mix(in srgb,var(--firuza) 14%,transparent)}}
-#hero80 .h80c{margin:6px 0 0;font-size:17px;font-weight:600;color:var(--ink)}
-#hero80 .h80q{display:flex;gap:10px;margin-top:16px;width:100%;max-width:420px}
-#hero80 .q80{flex:1 1 0;min-width:0;min-height:72px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px 6px;border-radius:16px;
-  background:var(--surface);border:1px solid var(--line);font-size:13.5px;line-height:1.2;font-weight:550;color:var(--ink);text-align:center}
-#hero80 .q80 svg{width:22px;height:22px;flex:none;stroke:var(--lapis)}
-#hero80 .q80:active{background:var(--accent-soft)}
+#orb80 .a97t{display:flex;flex-direction:column;gap:6px;min-width:0;flex:1 1 auto}
+#orb80 .h80c{margin:0;font-size:21px;line-height:1.2;font-weight:700;letter-spacing:-.01em;color:#fff}
+#orb80 small{font-size:14px;line-height:1.35;color:rgba(255,255,255,.88)}
+#orb80 .a97go{font-style:normal;font-size:26px;line-height:1;opacity:.8;flex:none}
+#orb80:active{transform:scale(.98)}
+#orb80:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 45%,transparent);outline-offset:3px}
+:root[data-theme="dark"] #orb80{color:#0D0E0E}:root[data-theme="dark"] #orb80 .h80c{color:#0D0E0E}:root[data-theme="dark"] #orb80 small{color:rgba(13,14,14,.78)}
+:root[data-theme="dark"] #orb80 .o80{background:rgba(0,0,0,.14)}:root[data-theme="dark"] #orb80 .m80{stroke:#0D0E0E}
+#hero80 .h80q{display:flex;gap:8px;margin-top:10px;width:100%}
+#hero80 .q80{flex:1 1 0;min-width:0;min-height:76px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:8px;padding:12px;border-radius:18px;
+  background:var(--surface);border:0;box-shadow:inset 0 0 0 1px var(--line);font-size:13.5px;line-height:1.2;font-weight:600;color:var(--ink);text-align:left;transition:transform .14s ease,background-color .2s ease}
+#hero80 .q80 svg{width:22px;height:22px;flex:none;stroke:var(--accent)}
+#hero80 .q80:active{background:var(--accent-soft);transform:scale(.97)}
 
 /* Pastki menyu: Daftar — gradiyentli mikrofon doirasi menyu ICHIDA (10.6: telefonda yuqoriga chiqqan doira kesilardi) */
 #tabbar button.fab80 .tbi{width:44px!important;height:44px!important;min-width:44px;margin:0 auto!important;border-radius:50%!important;
-  background:radial-gradient(120% 120% at 30% 25%,var(--firuza) 0%,var(--lapis) 60%,var(--lapis-deep) 100%)!important;
-  box-shadow:0 4px 10px -4px color-mix(in srgb,var(--lapis) 70%,transparent);display:grid;place-items:center;transform:none!important}
+  background:var(--accent)!important;
+  box-shadow:none;display:grid;place-items:center;transform:none!important}
 #tabbar button.fab80 .tbi svg{stroke:#fff!important;color:#fff;width:22px;height:22px}
-#tabbar button.fab80[aria-current="true"] .tbi{box-shadow:0 0 0 3px color-mix(in srgb,var(--firuza) 45%,transparent)}
+#tabbar button.fab80[aria-current="true"] .tbi{box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 28%,transparent)}
 #tabbar button.fab80::before,#tabbar button.fab80::after{display:none!important}
 #tabbar button.fab80 .tbl{margin-top:2px}
 
 /* Daftar mikrofoni: orb gradiyenti; yozishda ovoz sathiga qarab qizil toʻlqin halqasi (--lv 0..1) */
-body>footer #mic:not(.listening):not(.loading):not(.stopping76){background:radial-gradient(120% 120% at 30% 25%,var(--firuza) 0%,var(--lapis) 60%,var(--lapis-deep) 100%)}
+body>footer #mic:not(.listening):not(.loading):not(.stopping76){background:var(--accent)}
 body>footer #mic.listening{box-shadow:0 0 0 calc(6px + var(--lv,0) * 22px) color-mix(in srgb,var(--rec) 22%,transparent),0 0 0 calc(2px + var(--lv,0) * 8px) color-mix(in srgb,var(--rec) 35%,transparent);transition:box-shadow 90ms linear}
 @media (prefers-reduced-motion:reduce){body>footer #mic.listening{transition:none}}
