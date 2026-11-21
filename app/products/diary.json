@@ -1,6 +1,7 @@
 {
   "id": "diary",
   "package": "uz.ovoza.diary",
+  "googleSignIn": true,
   "label": "Ovoza Diary",
   "brand": "#8A4FD8",
   "tagline": {

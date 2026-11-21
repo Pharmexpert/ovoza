@@ -1,6 +1,7 @@
 {
   "id": "reader",
   "package": "uz.ovoza.reader",
+  "googleSignIn": true,
   "label": "Ovoza Reader",
   "brand": "#2F6BD8",
   "tagline": {

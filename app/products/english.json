@@ -1,6 +1,7 @@
 {
   "id": "english",
   "package": "uz.ovoza.english",
+  "googleSignIn": true,
   "label": "Ovoza English",
   "brand": "#D9572B",
   "tagline": {
