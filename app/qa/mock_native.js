@@ -2,6 +2,8 @@
 (function(){
   /* 11.10: eski sinovlar uchun Sozlamalar va bosh ekran rejasining yigʻilmagan koʻrinishi (ext97 FLAT); yangi koʻrinish — t101 */
   try{localStorage.setItem('set97flat','1')}catch(e){}
+  /* 11.12: kirish majburiy — eski sinovlar ixtiyoriy oqimni tekshiradi (authRequired:false bilan bir xil); majburiy oqim — t103 */
+  try{localStorage.setItem('authOpt','1')}catch(e){}
   const store={};
   const sync=(url)=>{const x=new XMLHttpRequest();x.open('GET',url,false);try{x.send();return x.status===200?x.responseText:''}catch(e){return ''}};
   const calls=[]; window.__calls=calls;

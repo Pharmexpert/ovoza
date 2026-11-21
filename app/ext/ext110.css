@@ -1,0 +1,52 @@
+/* 11.12 · ext110: Diary kalendari */
+html[data-product="diary"] #dCalWrap{display:none!important}
+#cal110{margin:4px 12px 10px}
+#cal110.sl-l .c110g{animation:c110l .28s cubic-bezier(.2,.8,.2,1)}#cal110.sl-r .c110g{animation:c110r .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes c110l{from{opacity:.2;transform:translateX(24px)}to{opacity:1;transform:none}}@keyframes c110r{from{opacity:.2;transform:translateX(-24px)}to{opacity:1;transform:none}}
+.c110h{display:flex;align-items:center;gap:2px;padding:2px 0 8px}
+.c110h h3{white-space:nowrap;margin:0 4px;font-size:1.25rem;font-weight:750;letter-spacing:-.01em}.c110h h3 span{font-weight:500;color:var(--muted)}
+.c110h .ib{width:40px;height:40px;font-size:22px}.c110h .sp{flex:1}.c110h .tb.sm{min-height:34px;padding:0 12px;border-radius:999px}
+.c110w{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:12px;font-weight:650;color:var(--muted);padding:0 0 4px}.c110w .sun{color:#E5484D}
+.c110g{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;touch-action:pan-y}
+.c110d{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;min-height:62px;padding:6px 2px 4px;border:0;border-radius:14px;background:var(--surface);color:var(--ink);font:inherit;box-shadow:inset 0 0 0 1px var(--line);transition:transform .12s ease,background-color .2s ease}
+.c110d:active{transform:scale(.95)}
+.c110d b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;font-size:14px;font-weight:650}
+.c110d.out{opacity:.38}.c110d.sun b{color:#E5484D}
+.c110d.now b{background:var(--ink);color:var(--surface)}
+.c110d.sel{box-shadow:inset 0 0 0 2px var(--accent);background:var(--accent-soft)}
+.c110d em{position:absolute;right:3px;top:2px;font-size:11px;font-style:normal}
+.c110d .bars{display:flex;flex-direction:column;gap:3px;width:100%;padding:0 4px}
+.c110d .bars i{display:block;height:4px;border-radius:2px;background:var(--c,#3B82F6)}.c110d .bars i.nt{background:var(--accent);opacity:.55}
+.c110d .bars small{font-size:9px;line-height:1;color:var(--muted)}
+.c110p{margin:0 0 10px;padding:14px;border-radius:18px;background:var(--accent-soft)}.c110p b{display:block;font-size:15px}.c110p p{margin:4px 0 10px;font-size:13.5px;color:var(--muted);line-height:1.4}
+.c110a{margin:14px 0 0}
+.c110ah{display:flex;align-items:center;gap:12px;margin:0 4px 8px}.c110ah b{font-size:2.1rem;font-weight:750;line-height:1}.c110ah span{display:flex;flex-direction:column;font-weight:650}.c110ah small{font-weight:400;color:var(--muted);font-size:13px}
+.c110e{margin:8px 4px 12px}
+.c110i{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:8px 10px;margin:0 0 6px;border:0;border-radius:16px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);font:inherit;color:var(--ink);text-align:left}
+.c110i .t{display:flex;flex-direction:column;width:52px;flex:none;font-weight:650;font-size:14px;font-variant-numeric:tabular-nums}.c110i .t small{font-weight:400;color:var(--muted);font-size:12px}
+.c110i>i{width:4px;align-self:stretch;border-radius:2px;background:var(--c,#3B82F6);flex:none}.c110i.nt>i{background:var(--accent)}
+.c110i .x{display:flex;flex-direction:column;min-width:0}.c110i .x b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.c110i .x small{color:var(--muted);font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.c110q{display:flex;align-items:center;gap:6px;margin:8px 0 4px;padding:4px 4px 4px 16px;border-radius:999px;background:var(--surface);box-shadow:0 6px 18px -10px rgba(0,0,0,.25),inset 0 0 0 1px var(--line)}
+.c110q input{flex:1;min-width:0;border:0;background:none;font:inherit;color:var(--ink);min-height:44px;outline:0}
+.c110q .ib{width:44px;height:44px;border-radius:50%;background:var(--accent);color:#fff}:root[data-theme="dark"] .c110q .ib{color:#0D0E0E}
+/* muharrir va kalendarlar varagʻi */
+.ev110{position:fixed;inset:0;z-index:58;display:flex;align-items:flex-end;background:rgba(0,0,0,0);transition:background-color .2s ease}
+.ev110.on{background:rgba(0,0,0,.35)}
+.ev110b{width:100%;max-height:92vh;overflow-y:auto;background:var(--bg,#fff);border-radius:24px 24px 0 0;padding:8px 16px calc(18px + env(safe-area-inset-bottom));transform:translateY(100%);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.ev110.on .ev110b{transform:none}
+.ev110h{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0 12px;position:sticky;top:0;background:inherit}.ev110h b{font-size:17px}
+.evT{width:100%;min-height:52px;font-size:20px;font-weight:650;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);padding:0 2px;margin:0 0 6px;outline:0}
+.evR,.evR2{display:flex;align-items:center;gap:10px;min-height:52px;border-bottom:1px solid var(--line)}
+.evR>span,.evR2>span{flex:none;width:104px;color:var(--muted);font-size:14px}
+.evR input[type=text],.evR select{flex:1;min-width:0;min-height:40px;border:0;background:none;color:var(--ink);font:inherit;text-align:right}
+.evR input[type=checkbox]{margin-left:auto;width:22px;height:22px;accent-color:var(--accent)}
+.evR2 input{flex:1;min-width:0;min-height:40px;border:0;background:var(--surface);border-radius:10px;padding:0 8px;color:var(--ink);font:inherit}
+.evR2 input[hidden]{display:none}
+#ev110 textarea{width:100%;margin:10px 0 0;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--surface);color:var(--ink);font:inherit;resize:vertical}
+.evN{font-size:13px;margin:8px 2px}
+.evF{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}.evF .tb{flex:1 1 auto}.evF .dng{color:#fff;background:#E5484D;border-color:#E5484D}
+#cl110 h5{margin:14px 2px 4px;font-size:12px;font-weight:650;color:var(--muted)}
+.clR{display:flex;align-items:center;gap:12px;min-height:48px;border-bottom:1px solid var(--line)}
+.clR i{width:14px;height:14px;border-radius:4px;background:var(--c);flex:none}.clR span{flex:1;min-width:0}.clR small{color:var(--muted);font-size:12px}
+.clR input{width:22px;height:22px;accent-color:var(--accent)}.clH{font-size:13px;line-height:1.4;margin:10px 2px 0}
+@media (prefers-reduced-motion:reduce){#cal110 .c110g{animation:none!important}.ev110b{transition:none}}

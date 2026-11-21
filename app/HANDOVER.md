@@ -730,3 +730,22 @@ Akmal: «Barchasini tasdiqlayman, oʻzing rejali ketma-ket davom et. Alifboni ho
 Google bilan kirish (Reader/English/Diary): har paket uchun Android OAuth mijozi Google Cloud konsolida yaratilishi kerak — paket nomi + imzo SHA-1.
 Yuklash kaliti SHA-1: `38:2A:55:DD:89:87:43:D5:00:73:A4:1E:79:B3:0D:DD:9F:BC:58:0F`; Play'dan oʻrnatilganda — Play Console → «App integrity» dagi ilova imzo kaliti SHA-1.
 Soʻng `products/<id>.json` da `googleSignIn:true`.
+
+## 21.11.2026 (toʻqqizinchi bosqich) — 11.12.0 (code 128)
+
+Akmal (telefon skrinshotlari bilan): nutqni tanishda xato koʻp (ayniqsa inglizcha); Katta lugʻatda 3 tilli kross-havolalar va kichik lugʻat kabi dizayn;
+Reader'da kichik lugʻat 0; Diary'da jozibali kalendar va Google, Microsoft va boshqa kalendarlar bilan sinxron; barcha qaydlarda diktovka;
+Profil — sozlamalar kabi roʻyxat; Google avtorizatsiya majburiy.
+
+| Ish | Modul | Natija | Sinov |
+|---|---|---|---|
+| Reader: kichik lugʻat 0 | `products/reader.json` | `deck_*.json` endi tashlab yuborilmaydi (+9 MB) — 15 406 soʻz | t103 |
+| Katta lugʻat «yuklab olinadi» | ext97 `bigState` | avval APK ichidagi baza tekshiriladi; Play'dan tashqari oʻrnatishda PAD holati `none` edi | t103 |
+| Kross-havolalar | ext106 (+css) | taʼrif va misollardagi har EN soʻz → kartasi; UZ/RU tarjima va misol tarjimalari soʻzlari → teskari qidiruv; «Orqaga» — oldingi soʻz. Karta dizayni kichik lugʻat kartasi uslubida (taʼriflar ichki karta emas) | t103 |
+| Qaydlarda diktovka | ext107 | muharrir tepasida 🎙 (bosib turilsa — til), roʻyxatda «Ovozli qayd»; til eslab qolinadi, English'da — inglizcha | t103 |
+| Profil roʻyxati | ext108 | ixcham sarlavha + guruhlar (Bugun, Mening ishlarim, Oʻqish va natijalar, Maʼlumotlar, Sozlamalar va yordam); qatorlar asl elementni bosadi | t103 |
+| Majburiy kirish | ext66, ext50 | `authRequired` (odatda yoqiq): «Keyinroq» va «Hisobsiz davom etish» yoʻq, «Orqaga» yopmaydi; **bir marta** — token eskirsa ham qayta soʻralmaydi; internetsiz birinchi ochilishda vaqtincha ishlash (`acctGrace`). QA: `authOpt` — eski sinovlar uchun | t103, t66 |
+| Diary kalendari | `CalBridge.java`, MainActivity, ext110 (+css), build_all.sh | CalendarContract: Google, Samsung, Exchange/Outlook, CalDAV — oʻqish/yozish; oylik koʻrinish (rangli chiziqlar, kayfiyat, surish), kun jadvali, tez qoʻshish, voqea (kun boʻyi, vaqt, joy, kalendar, eslatma, takrorlash, izoh), tahrirlash, oʻchirish, «Kalendar ilovasida ochish», kalendarlarni yashirish, «Hozir sinxronlash», «Hisob qoʻshish». Ruxsatlar `READ/WRITE_CALENDAR` faqat `"calendar": true` (Diary) | t103 (mock_cal.js) |
+| Nutqni tanish | MainActivity (`srComponent`, `makeSr`, `choose`, `asrInfo/asrSet/asrDeviceDownload`), ext111, Manifest `<queries>` | Google tanish xizmati aniq tanlanadi (Samsung standart xizmati oʻzbekchani bilmay, jimgina Vosk small ga oʻtardi); internetsiz — telefon ichidagi Google (Android 12+), soʻng Vosk; inglizcha kengaytirilgan Vosk modeli (0.22-lgraph, 128 MB); Sozlamalar → Diktovka: dvigatel, xizmat, til paketlari | t103 |
+
+Haqiqiy telefonda tekshirilmagan: tanish aniqligi (oʻlchov kerak), kalendar sinxroni, majburiy kirishda Google tugmasi (Reader/English/Diary — OAuth mijozlari yaratilmaguncha faqat email).

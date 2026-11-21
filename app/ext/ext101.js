@@ -63,11 +63,12 @@ function tagsOf(n){TC=TC||S(()=>LS.get('tg101',{}))||{};const c=TC[n.id];if(c&&c
   const t=[...new Set((txt.match(/#[\p{L}\p{N}_ʻʼ'’-]{2,30}/gu)||[]).map(x=>x.toLowerCase().replace(/[’']/g,'ʼ')))].slice(0,12);
   TC[n.id]={u:n.updated,t};return t}
 function tagIndex(){const m=new Map();notes().forEach(n=>tagsOf(n).forEach(t=>(m.get(t)||m.set(t,[]).get(t)).push(n)));S(()=>LS.set('tg101',TC||{}));return m}
-function decorate(){if(ME!=='diary')return;const wrap=document.getElementById('dCalWrap');if(!wrap)return;
+function decorate(){if(ME!=='diary')return;const wrap=document.getElementById('dCalWrap');if(!wrap)return;const c110=document.getElementById('cal110');
   const byD=new Map();notes().forEach(n=>{if(!n.mood)return;const k=dk(new Date(n.created||n.updated||Date.now()));const p=byD.get(k);if(!p||(n.updated||0)>(p.updated||0))byD.set(k,n)});
   wrap.querySelectorAll('.dcd').forEach(b=>{const n=byD.get(b.dataset.d);let s=b.querySelector('.md');if(n){if(!s){s=document.createElement('span');s.className='md';s.setAttribute('aria-hidden','true');b.appendChild(s)}s.textContent=MOOD[n.mood-1]}else if(s)s.remove()});
   /* oylik kayfiyat va teglar */
-  let row=document.getElementById('tg101');if(!row){row=document.createElement('div');row.id='tg101';row.className='tg101';wrap.appendChild(row)}
+  let row=document.getElementById('tg101');if(!row){row=document.createElement('div');row.id='tg101';row.className='tg101'}
+  const home=c110||wrap;if(row.parentNode!==home){const a=c110&&c110.querySelector('.c110a');if(a)home.insertBefore(row,a);else home.appendChild(row)}
   const now=new Date(),mo=notes().filter(n=>n.mood&&new Date(n.created||0).getMonth()===now.getMonth()&&new Date(n.created||0).getFullYear()===now.getFullYear());
   const avg=mo.length?mo.reduce((a,n)=>a+n.mood,0)/mo.length:0;const TI=tagIndex();const tags=[...TI.entries()].sort((a,b)=>b[1].length-a[1].length).slice(0,12);
   const key=mo.length+'|'+avg.toFixed(2)+'|'+tags.map(t=>t[0]+t[1].length).join(',');if(row.dataset.k===key)return;row.dataset.k=key;

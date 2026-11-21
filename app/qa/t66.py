@@ -28,7 +28,7 @@ Object.assign(window.Native,{apiDevice:()=>'dev-qa',
 def page(ctx, acct=None, pre='', force=True):
     pg = ctx.new_page(); pg.on('pageerror', lambda e: errs.append(str(e)))
     pg.add_init_script(path=os.path.join(HERE, 'mock_native.js')); pg.add_init_script(path=os.path.join(HERE, 'mock_lib.js')); pg.add_init_script(MOCK)
-    init = "localStorage.clear();localStorage.setItem('set97flat','1');localStorage.setItem('onb','1');localStorage.setItem('onboard',JSON.stringify({done:1}));localStorage.setItem('ntcPop','[1,2,3,4,5,6,7,8,9]');"
+    init = "localStorage.clear();localStorage.setItem('set97flat','1');localStorage.setItem('authOpt','1');localStorage.setItem('onb','1');localStorage.setItem('onboard',JSON.stringify({done:1}));localStorage.setItem('ntcPop','[1,2,3,4,5,6,7,8,9]');"
     if force: init += "localStorage.setItem('gateForce','1');"
     if acct: init += "localStorage.setItem('acct',%s);" % json.dumps(json.dumps(acct))
     pg.add_init_script("if(!sessionStorage.getItem('i66')){sessionStorage.setItem('i66','1');" + init + "}" + pre)

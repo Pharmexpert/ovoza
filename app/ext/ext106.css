@@ -1,0 +1,28 @@
+/* 11.12 · ext106: Katta lugʻat kartasi — kichik lugʻat kartasi uslubida, kross-havolalar */
+.items li.lx90{border-left:0;padding:16px 12px 6px 18px;position:relative}
+.items li.lx90::before{content:'';position:absolute;left:0;top:16px;bottom:16px;width:4px;border-radius:0 4px 4px 0;background:var(--accent)}
+li.lx90 .en{font-size:1.3rem;font-weight:700;line-height:1.3;color:var(--ink);display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px}
+li.lx90 .en .lxi{font-size:.95rem;font-weight:400;color:var(--muted)}
+li.lx90 .en .no{font-size:.78rem;font-weight:700;color:#fff;background:var(--accent);border-radius:6px;padding:2px 6px;align-self:center}
+:root[data-theme="dark"] li.lx90 .en .no{color:#0D0E0E}
+li.lx90 .lxcat{font-weight:600;font-size:12px;line-height:1;color:var(--accent);background:var(--accent-soft);border:0;border-radius:999px;padding:5px 10px;margin:0;align-self:center}
+li.lx90>.o{margin:4px 0;line-height:1.45}
+li.lx90>.o.clip106{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}
+li.lx90 .lxp{margin:12px 0 4px}
+li.lx90 .lxp .lxt{font-weight:700;font-size:11px;line-height:1;letter-spacing:.03em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);border:0;border-radius:6px;padding:4px 8px;margin-bottom:6px}
+.items li.lx90 .lxp ol{margin:4px 0 0 20px;padding:0}
+.items li.lx90 .lxp ol>li{background:none;border:0;border-radius:0;box-shadow:none;padding:0 0 0 2px;margin:4px 0;min-height:0;font-size:.97rem;line-height:1.5;color:var(--ink);list-style:decimal;display:list-item}
+li.lx90 .lxp ol>li::marker{color:var(--muted);font-weight:600}
+li.lx90 .lxs{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:6px 0}
+li.lx90 .lxs>i{font-weight:700;font-size:11px;line-height:1;font-style:normal;color:var(--muted);min-width:30px}
+li.lx90 .lxs .xrl{min-height:32px;height:32px;padding:0 12px;font-size:.9rem}
+li.lx90 .lxex{margin:12px 0 4px;border-top:0;padding-top:0}
+li.lx90 .lxex>i{font-weight:700;font-size:11px;line-height:1;font-style:normal;letter-spacing:.03em;color:var(--muted);margin-bottom:6px}
+li.lx90 .lxx{margin:8px 0;padding:2px 0 2px 12px;border-left:3px solid var(--accent-soft);font-style:normal;color:var(--ink);font-size:.97rem;line-height:1.5}
+li.lx90 .lxx .lxu,li.lx90 .lxx .lxr{display:inline-block;margin-top:2px;color:var(--muted);font-size:.92rem}
+li.lx90 .lxf{margin:8px 0}
+/* kross-havola soʻzlar */
+.xw{cursor:pointer;border-radius:4px;transition:background-color .15s ease}
+.xw:active,.xw:hover{background:var(--accent-soft);text-decoration-color:var(--accent)}
+.xw-uz,.xw-ru{text-decoration:underline dotted color-mix(in srgb,var(--muted) 55%,transparent);text-underline-offset:3px}
+li.lx90 .xl106h{margin:10px 0 2px;font-size:12px;color:var(--muted)}

@@ -40,6 +40,8 @@ if [ "$PRODUCT" != "ovoza" ]; then
   PKG=$(pj package); LBL=$(pj label); BRAND=$(pj brand)
   # avval "uz.ovoza.<amal>" satrlari (authority, intent amallari), soʻng paketning oʻzi — ikki ilova yonma-yon oʻrnatilganda toʻqnashmasin
   sed -i -e "s/\"uz\.ovoza\./\"$PKG./g" -e "s/package=\"uz\.ovoza\"/package=\"$PKG\"/" -e "s/android:label=\"Ovoza\"/android:label=\"$LBL\"/g" $B/AndroidManifest.xml
+  # 11.12: kalendar ruxsatlari faqat "calendar": true boʻlgan ilovada (Ovoza Diary)
+  if grep -q '"calendar": *true' $PJ; then sed -i 's#<uses-permission android:name="android.permission.VIBRATE"/>#&\n    <uses-permission android:name="android.permission.READ_CALENDAR"/>\n    <uses-permission android:name="android.permission.WRITE_CALENDAR"/>#' $B/AndroidManifest.xml; fi
   if [ "$SRC" = "src" ]; then rm -rf $B/src && cp -r src $B/src && SRC=$B/src; fi
   grep -rl '"uz\.ovoza\.' $SRC | xargs -r sed -i "s/\"uz\.ovoza\./\"$PKG./g"
   rm -rf $B/resp && cp -r res $B/resp && RES=$B/resp

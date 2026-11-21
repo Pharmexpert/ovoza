@@ -26,6 +26,10 @@ const api=(p,b)=>{const o=O();return o.api?Promise.resolve(o.api(p,b)):Promise.r
 const online=()=>{try{if(N.isOnline)return !!N.isOnline()}catch(e){}return navigator.onLine!==false};
 const QA=(()=>{try{return N.appVersion&&N.appVersion()==='test'}catch(e){return false}})();
 const enabled=()=>!QA||!!(localStorage.getItem('gateForce')||localStorage.getItem('onbForce'));
+/* 11.12 (Akmal, 21.11.2026: «Google authorize majburiy boʻlishi kerak»): kirish majburiy, lekin BIR MARTA — keyin qayta soʻralmaydi.
+   products/<id>.json "authRequired":false — ixtiyoriy rejim. QA: localStorage 'authOpt' — eski (ixtiyoriy) oqim sinovlari uchun.
+   Birinchi ochilishda internet boʻlmasa — vaqtinchalik ishlashga ruxsat (acctGrace), internet paydo boʻlishi bilan kirish ekrani chiqadi. */
+const REQ=(()=>{const P=window.OVZ_PRODUCT||{};if(P.authRequired===false)return false;try{if(QA&&localStorage.getItem('authOpt'))return false}catch(e){}return true})();
 const EMRE=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const strong=p=>p.length>=8&&/[A-Za-zА-Яа-яЁёʻʼ]/.test(p)&&/\d/.test(p);
 const PRIV='https://ovoza.cloud/privacy',TERMS='https://ovoza.cloud/terms';
@@ -76,8 +80,8 @@ function render(){const g=ensure();const change=V.ctx&&V.ctx.change;
   g.innerHTML='<div class="gtw">'+(change?'<button type="button" class="ib gtx" id="gtClose" aria-label="'+E(T('Yopish'))+'">✕</button>':(V.ctx&&V.ctx.onb?'<button type="button" class="ib gtx gtbk" id="gtOnbBack" aria-label="'+E(T('Orqaga'))+'">←</button>':''))+
     '<div class="gthd"><div class="gtlogo" aria-hidden="true">O</div><h2 id="gtH">Ovoza</h2><p class="gtv">'+E(T('Ovozli daftar va til oʻrganish — natijalaringiz hisobingizda saqlanadi va istalgan telefonda tiklanadi.'))+'</p></div>'+
     /* 11.10: «Keyinroq» ekranning yuqori oʻng burchagida — pastga varaqlamasdan koʻrinadi (Akmal skrinshoti, 21.11.2026) */
-    (change?'':'<button type="button" class="lnk gtskip" id="gtLater">'+E(T('Keyinroq'))+'</button>')+
-    body()+(change?'':'<p class="gtlh muted">'+E(T('Ilova hisobsiz ham toʻliq ishlaydi. Hisobni Profil → Sozlamalar orqali istalgan vaqtda ulash mumkin.'))+'</p>')+'</div>';
+    (change||REQ?'':'<button type="button" class="lnk gtskip" id="gtLater">'+E(T('Keyinroq'))+'</button>')+
+    body()+(change?'':REQ?'<p class="gtlh muted">'+E(T('Kirish bir marta talab qilinadi — natijalar hisobingizda saqlanadi, keyin ilova internetsiz ham ishlaydi va qayta soʻramaydi.'))+'</p>'+(!online()?'<button type="button" class="tb big gtlater" id="gtGrace">'+E(T('Hozircha internetsiz davom etish'))+'</button>':''):'<p class="gtlh muted">'+E(T('Ilova hisobsiz ham toʻliq ishlaydi. Hisobni Profil → Sozlamalar orqali istalgan vaqtda ulash mumkin.'))+'</p>')+'</div>';
   bind();paintErr();try{i18Tree(g)}catch(e){}}
 function bind(){const q=id=>$(id);
   if(q('onbG')){q('onbG').onclick=google;try{if(window.feat&&!window.feat('google'))q('onbG').style.display='none'}catch(e){}}
@@ -95,7 +99,8 @@ function bind(){const q=id=>$(id);
   if(q('gtTerms'))q('gtTerms').onclick=()=>openUrl(TERMS);if(q('gtPriv'))q('gtPriv').onclick=()=>openUrl(PRIV);
   if(q('gtClose'))q('gtClose').onclick=()=>hide();
   if(q('gtOnbBack'))q('gtOnbBack').onclick=()=>onbBack();
-  if(q('gtLater'))q('gtLater').onclick=()=>later()}
+  if(q('gtLater'))q('gtLater').onclick=()=>later();
+  if(q('gtGrace'))q('gtGrace').onclick=()=>{Ls('acctGrace',Date.now());const c=V.ctx;hide(true);V.ctx=null;if(c&&c.onLater)c.onLater();try{toast(T('Internet paydo boʻlganda bir marta kirish soʻraladi'))}catch(e){}}}
 /* «Keyinroq»: ilova hisobsiz davom etadi, kirish ekrani oʻzi boshqa chiqmaydi */
 function later(){Ls('acctLater',Date.now());const c=V.ctx;hide(true);V.ctx=null;clearInterval(timer);
   if(c&&c.onLater){try{c.onLater()}catch(e){}}else{try{toast(T('Hisobni Profil → Sozlamalar orqali istalgan vaqtda ulash mumkin'))}catch(e){}}}
@@ -159,15 +164,15 @@ function show(ctx){if(!enabled()&&!(ctx&&ctx.force))return false;const g=ensure(
 function hide(ok){const g=$('gate');if(g)g.classList.remove('on');document.documentElement.classList.remove('gated');if(!ok&&V.ctx&&V.ctx.change)V.ctx=null}
 function onbBack(){const c=V.ctx;hide(true);V.ctx=null;if(c&&c.onBack)c.onBack()}
 /* hisob kerakmi: hisob yoʻq, onboarding tanishtiruv ekranida emas */
-function need(){if(!enabled()||acct()||Lg('acctLater',0))return false;const o=$('onb');if(o&&o.classList.contains('on'))return false;return true}
+function need(){if(!enabled()||acct())return false;if(!REQ&&Lg('acctLater',0))return false;if(REQ&&!online()&&Lg('acctGrace',0))return false;const o=$('onb');if(o&&o.classList.contains('on'))return false;return true}
 function check(){if(need()&&!isOn())show(null);else if(isOn()&&acct()&&!(V.ctx&&V.ctx.change))hide(true)}
 setTimeout(check,900);setInterval(()=>{if(!document.hidden)check()},4000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){check();if(isOn()&&$('gtOff')&&online())render()}});
 window.addEventListener('online',()=>{if(isOn())render()});
 try{const _b=App2.back;App2.back=function(){if(isOn()){if(V.ctx&&V.ctx.change){hide();return true}if(V.ctx&&V.ctx.onb){onbBack();return true}
-  if(V.m!=='in'&&V.m!=='reg'){mode(V.m==='reset'?'in':'reg');return true}later();return true}return _b.apply(this,arguments)}}catch(e){}
+  if(V.m!=='in'&&V.m!=='reg'){mode(V.m==='reset'?'in':'reg');return true}if(REQ){try{toast(T('Davom etish uchun hisobingizga kiring'))}catch(e){}return true}later();return true}return _b.apply(this,arguments)}}catch(e){}
 /* chiqish / hisob olib tashlansa — darhol kirish ekrani */
-function hookAcct(){const o=window.__o49;if(!o||o.__h66)return;o.__h66=1;const sa=o.setAcct;o.setAcct=function(a){const r=sa.apply(this,arguments);if(!a){try{localStorage.removeItem('acctM');localStorage.removeItem('acctStale')}catch(e){}Ls('acctLater',Date.now())}else{try{localStorage.removeItem('acctStale')}catch(e){}}return r};
+function hookAcct(){const o=window.__o49;if(!o||o.__h66)return;o.__h66=1;const sa=o.setAcct;o.setAcct=function(a){const r=sa.apply(this,arguments);if(!a){try{localStorage.removeItem('acctM');localStorage.removeItem('acctStale')}catch(e){}Ls('acctLater',Date.now())}else{try{localStorage.removeItem('acctStale');localStorage.removeItem('acctGrace')}catch(e){}}return r};
   const ap=o.api;o.api=function(path,body){const p=Promise.resolve(ap.apply(this,arguments));if(body&&body.token&&String(path).indexOf('/auth/')!==0)p.then(r=>{if(r&&(r.err==='auth'||r.err==='blocked'||r.status===401||/^(not authenticated|unauthorized|invalid token|token)/i.test(String(r.detail||''))))revoke(r.err==='blocked')});return p}}
 hookAcct();setTimeout(hookAcct,0);setTimeout(hookAcct,300);
 function revoke(blocked){const a=acct();if(!a)return;
@@ -188,7 +193,7 @@ function accFix(){const s=$('accSec');if(!s||s.querySelector('#accPw'))return;co
 try{const _sr=setRender;setRender=function(){const r=_sr.apply(this,arguments);try{accFix()}catch(e){}return r}}catch(e){}
 new MutationObserver(()=>{if($('accSec')&&!$('accPw')&&acct())accFix()}).observe(document.body,{childList:true,subtree:true});
 
-const TR={'Keyinroq':['Позже','Later'],'Ilova hisobsiz ham toʻliq ishlaydi. Hisobni Profil → Sozlamalar orqali istalgan vaqtda ulash mumkin.':['Приложение полностью работает и без аккаунта. Подключить его можно в любой момент: Профиль → Настройки.','The app works fully without an account. You can connect one any time in Profile → Settings.'],
+const TR={'Kirish bir marta talab qilinadi — natijalar hisobingizda saqlanadi, keyin ilova internetsiz ham ishlaydi va qayta soʻramaydi.':['Вход нужен один раз — результаты сохраняются в аккаунте, потом приложение работает и без интернета и больше не спрашивает.','Sign-in is needed once — your results are saved to your account; afterwards the app works offline and never asks again.'],'Hozircha internetsiz davom etish':['Пока продолжить без интернета','Continue offline for now'],'Internet paydo boʻlganda bir marta kirish soʻraladi':['Когда появится интернет, нужно будет один раз войти','You will be asked to sign in once when you are online'],'Davom etish uchun hisobingizga kiring':['Войдите в аккаунт, чтобы продолжить','Sign in to continue'],'Keyinroq':['Позже','Later'],'Ilova hisobsiz ham toʻliq ishlaydi. Hisobni Profil → Sozlamalar orqali istalgan vaqtda ulash mumkin.':['Приложение полностью работает и без аккаунта. Подключить его можно в любой момент: Профиль → Настройки.','The app works fully without an account. You can connect one any time in Profile → Settings.'],
  'Hisobni Profil → Sozlamalar orqali istalgan vaqtda ulash mumkin':['Аккаунт можно подключить в любой момент: Профиль → Настройки','You can connect an account any time in Profile → Settings'],
  'Hisobni qayta ulash kerak — Sozlamalar → Hisob':['Нужно переподключить аккаунт — Настройки → Аккаунт','Please reconnect your account — Settings → Account'],
  'Hisobni qayta ulash kerak — maʼlumotlar telefonda saqlanmoqda':['Нужно переподключить аккаунт — данные сохраняются на телефоне','Please reconnect your account — your data is kept on the phone'],'Qayta ulash':['Переподключить','Reconnect'],
@@ -219,5 +224,5 @@ const TR={'Keyinroq':['Позже','Later'],'Ilova hisobsiz ham toʻliq ishlaydi
  'Sessiya tugadi — qaytadan kiring':['Сеанс завершён — войдите снова','Your session has ended — please sign in again'],'Email va parol':['Email и пароль','Email and password'],
  'Davom etish uchun hisobingizga kiring yoki roʻyxatdan oʻting.':['Чтобы продолжить, войдите или зарегистрируйтесь.','To continue, sign in or create an account.'],'Yordam':['Помощь','Help'],'Yopish':['Закрыть','Close'],'Orqaga':['Назад','Back']};
 try{for(const k in TR)if(!I18.map.has(k))I18.map.set(k,TR[k])}catch(e){}
-window.__o66={show,hide,need,check,isOn,state:()=>Object.assign({},V,{pw:V.pw?'***':''}),revoke,enabled};
+window.__o66={required:()=>REQ,show,hide,need,check,isOn,state:()=>Object.assign({},V,{pw:V.pw?'***':''}),revoke,enabled};
 })();

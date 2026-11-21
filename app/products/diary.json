@@ -68,5 +68,6 @@
   "works": [
     "qd",
     "au"
-  ]
+  ],
+  "calendar": true
 }

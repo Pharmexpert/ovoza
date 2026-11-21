@@ -1,0 +1,9 @@
+/* 11.12 · ext107: qaydlarda diktovka tugmalari */
+#qe .mic107{position:relative;color:var(--accent)}
+#qe .mic107 .lg{position:absolute;right:2px;bottom:2px;font-size:9px;font-weight:800;line-height:1;color:var(--muted)}
+#qe .mic107.on{background:var(--rec,#E5484D);color:#fff;border-radius:50%;animation:m107 1.2s ease-in-out infinite}
+#qe .mic107.on .lg{color:#fff}
+@keyframes m107{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--rec,#E5484D) 45%,transparent)}50%{box-shadow:0 0 0 8px color-mix(in srgb,var(--rec,#E5484D) 0%,transparent)}}
+.qdfab.mic107f{right:84px;background:var(--accent);color:#fff}
+:root[data-theme="dark"] .qdfab.mic107f{color:#0D0E0E}
+@media (prefers-reduced-motion:reduce){#qe .mic107.on{animation:none}}

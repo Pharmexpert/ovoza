@@ -137,7 +137,7 @@ def run_lang(lang, port, only):
         pg = ctx.new_page(); pg.on('pageerror', lambda e: errs.append(str(e)[:200]))
         pg.add_init_script(path=os.path.join(HERE, 'mock_native.js')); pg.add_init_script(path=os.path.join(HERE, 'mock_lib.js'))
         pg.add_init_script("""(()=>{window.confirm=()=>true;window.alert=()=>{};window.prompt=()=>null;const q=new URLSearchParams(location.search);
-          try{localStorage.clear();localStorage.setItem('uiLang',JSON.stringify(q.get('l')));
+          try{localStorage.clear();localStorage.setItem('authOpt','1');localStorage.setItem('uiLang',JSON.stringify(q.get('l')));
           if(q.get('onb')){localStorage.setItem('onbForce','1')}else{localStorage.setItem('onb','1');localStorage.setItem('onboard',JSON.stringify({done:1}))}}catch(e){}})()""")
         def load(name):
             pg.goto(f'http://127.0.0.1:{port}/index.html?l={lang}&s={name}' + ('&onb=1' if name == 'onb' else ''))

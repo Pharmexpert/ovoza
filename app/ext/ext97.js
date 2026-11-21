@@ -95,10 +95,10 @@ S(()=>new MutationObserver(ms=>{const B=$('setBody');if(!B)return;
 
 /* ================= 3. Katta lugʻat: koʻrinadigan kirish va varaqlash ekrani ================= */
 const O=()=>window.__o90||{};
-function bigState(){const o=O();if(!o.idx)return 'none';
+/* 11.12: avval APK ichidagi baza tekshiriladi (Play'dan tashqari oʻrnatishda paket holati «none» boʻladi — bu «yuklanmoqda» degani emas) */
+function bigState(){const o=O();if(!o.idx)return 'none';if(S(()=>o.idx()))return 'ok';
   const pad=S(()=>N.padState?JSON.parse(N.padState('lexpack')||'{}'):null);
-  if(pad&&pad.s&&pad.s!=='ready'&&pad.s!=='na')return 'pad';
-  return S(()=>o.idx())?'ok':'none'}
+  return pad&&pad.s&&pad.s!=='ready'&&pad.s!=='na'?'pad':'none'}
 function libRow(){const lib=$('lib'),q=$('q');if(!lib||!q)return;let b=$('big97go');const st=bigState();
   if(st==='none'){if(b)b.remove();return}
   if(!b){b=document.createElement('button');b.type='button';b.id='big97go';b.className='big97go';q.insertAdjacentElement('afterend',b);b.onclick=()=>{S(()=>vib(8));bigOpen(($('q').value||'').trim())}}

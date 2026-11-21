@@ -70,6 +70,38 @@ import uz.ovozxat.UzTts;
 public class MainActivity extends Activity implements RecognitionListener {
     private static final String HF = "https://huggingface.co/Xenova/nllb-200-distilled-600M/resolve/main/onnx/";
     private static final Map<String, String> MODELS;
+    /* 11.12: kengaytirilgan inglizcha Vosk modeli (128 MB, WER ≈ 5–10% · kichik modelda ≈ 10–15%) */
+    static final String EN_BIG = "https://alphacephei.com/vosk/models/vosk-model-en-us-0.22-lgraph.zip";
+    private boolean srDevice = false;  // joriy SpeechRecognizer telefon ichidagi (on-device) mi
+    android.content.SharedPreferences asrPrefs() { return getSharedPreferences("asr", 0); }
+
+    /** 11.12 · Nutqni tanish xizmati: avval Google xizmati (Samsung va boshqa telefonlarda standart xizmat oʻzbek tilini bilmaydi
+     *  va jimgina kichik oflayn modelga oʻtib ketardi — aniqlik pasayishining asosiy sababi). Sozlamada boshqa xizmat tanlash mumkin. */
+    android.content.ComponentName srComponent() {
+        String pref = asrPrefs().getString("svc", "");
+        if (!pref.isEmpty()) { android.content.ComponentName c = android.content.ComponentName.unflattenFromString(pref); if (c != null) return c; }
+        try {
+            java.util.List<android.content.pm.ResolveInfo> l = getPackageManager().queryIntentServices(new Intent("android.speech.RecognitionService"), 0);
+            String[] want = {"com.google.android.googlequicksearchbox", "com.google.android.tts", "com.google.android.as"};
+            for (String w : want) for (android.content.pm.ResolveInfo r : l) if (r.serviceInfo != null && w.equals(r.serviceInfo.packageName))
+                return new android.content.ComponentName(r.serviceInfo.packageName, r.serviceInfo.name);
+        } catch (Throwable ignored) { }
+        return null;
+    }
+    SpeechRecognizer makeSr(boolean device) {
+        this.srDevice = device;
+        if (device && Build.VERSION.SDK_INT >= 31) {
+            try { return SpeechRecognizer.createOnDeviceSpeechRecognizer(this); } catch (Throwable ignored) { this.srDevice = false; }
+        }
+        android.content.ComponentName c = srComponent();
+        if (c != null) { try { return SpeechRecognizer.createSpeechRecognizer(this, c); } catch (Throwable ignored) { } }
+        return SpeechRecognizer.createSpeechRecognizer(this);
+    }
+    boolean deviceAsrAvailable() {
+        if (Build.VERSION.SDK_INT < 31) return false;
+        try { return SpeechRecognizer.isOnDeviceRecognitionAvailable(this); } catch (Throwable e) { return false; }
+    }
+    private boolean wantDevice = false;
     private static final String[] MT_FILE;
     private static final long[] MT_SIZE;
     private static final int RC_DOC = 7311;
@@ -928,6 +960,7 @@ public class MainActivity extends Activity implements RecognitionListener {
         intent.putExtra("android.speech.extra.MAX_RESULTS", 1);
         intent.putExtra("calling_package", getPackageName());
         intent.putExtra("android.speech.extra.ENABLE_FORMATTING", "quality");
+        if (this.srDevice) intent.putExtra("android.speech.extra.PREFER_OFFLINE", true);
         // uzun pauzalarda ham gap kesilmasin
         intent.putExtra("android.speech.extras.SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS", 3500L);
         intent.putExtra("android.speech.extras.SPEECH_INPUT_POSSIBLY_COMPLETE_SILENCE_LENGTH_MILLIS", 3000L);
@@ -1028,8 +1061,12 @@ public class MainActivity extends Activity implements RecognitionListener {
                 this.pipeMode = false;
             }
         }
+        if (this.sr != null && this.srDevice != this.wantDevice) {
+            try { this.sr.destroy(); } catch (Throwable ignored) { }
+            this.sr = null;
+        }
         if (this.sr == null) {
-            SpeechRecognizer createSpeechRecognizer = SpeechRecognizer.createSpeechRecognizer(this);
+            SpeechRecognizer createSpeechRecognizer = makeSr(this.wantDevice);
             this.sr = createSpeechRecognizer;
             createSpeechRecognizer.setRecognitionListener(new android.speech.RecognitionListener() { // from class: uz.ovozxat.MainActivity.11
                 @Override // android.speech.RecognitionListener
@@ -1146,7 +1183,7 @@ public class MainActivity extends Activity implements RecognitionListener {
                         MainActivity.this.srFast = 0;
                         try { MainActivity.this.sr.cancel(); } catch (Throwable ignored) {}
                         try { MainActivity.this.sr.destroy(); } catch (Throwable ignored) {}
-                        try { MainActivity.this.sr = SpeechRecognizer.createSpeechRecognizer(MainActivity.this); MainActivity.this.sr.setRecognitionListener(self); }
+                        try { MainActivity.this.sr = MainActivity.this.makeSr(MainActivity.this.wantDevice); MainActivity.this.sr.setRecognitionListener(self); }
                         catch (Throwable e) { MainActivity.this.srFail(i); return; }
                     }
                     long wait = rebuild ? 400L : quiet ? Math.min(1200L, 80L + 160L * MainActivity.this.srFast) : net ? 800L * Math.min(4, MainActivity.this.srNet) : 300L;
@@ -1159,14 +1196,23 @@ public class MainActivity extends Activity implements RecognitionListener {
         srListen();
     }
 
+    /** 11.12: dvigatel tanlash — asr.engine: auto (onlayn Google → telefon ichidagi Google → Vosk), google, device, vosk */
     public void choose(String str, boolean z) {
-        if (!z) {
+        String eng = asrPrefs().getString("engine", "auto");
+        this.wantDevice = false;
+        if (!"vosk".equals(eng)) {
             try {
-                if (online()) {
-                    if (SpeechRecognizer.isRecognitionAvailable(this)) {
-                        beginGoogle(str);
-                        return;
-                    }
+                boolean net = online() && !z;
+                if (("auto".equals(eng) || "google".equals(eng)) && net && SpeechRecognizer.isRecognitionAvailable(this)) {
+                    beginGoogle(str);
+                    return;
+                }
+                /* internet yoʻq yoki «telefon ichida» tanlangan: Google on-device (Android 12+) — Vosk kichik modelidan ancha aniq.
+                   Til paketi oʻrnatilmagan boʻlsa xato keladi va srFail() oʻzi Vosk modeliga oʻtadi. */
+                if (("auto".equals(eng) || "device".equals(eng)) && deviceAsrAvailable() && !("auto".equals(eng) && hasModel(str) && asrPrefs().getBoolean("voskFirst", false))) {
+                    this.wantDevice = true;
+                    beginGoogle(str);
+                    return;
                 }
             } catch (Throwable unused) {
             }
@@ -1343,6 +1389,10 @@ public class MainActivity extends Activity implements RecognitionListener {
                 z = true;
             }
             js("onNotifPerm", z ? "ok" : "no", "");
+            return;
+        }
+        if (i == 21) {
+            js("onCalPerm", CalBridge.perm(this) ? "ok" : "no", "");
             return;
         }
         if (i != 7) {
@@ -1673,7 +1723,7 @@ public class MainActivity extends Activity implements RecognitionListener {
     }
 
     public void download(final String str) {
-        final String str2 = MODELS.get(str);
+        final String str2 = ("en".equals(str) && asrPrefs().getBoolean("enBig", false)) ? EN_BIG : MODELS.get(str);
         if (str2 == null || !this.downloading.add(str)) {
             return;
         }
@@ -2580,6 +2630,80 @@ public class MainActivity extends Activity implements RecognitionListener {
                     MainActivity.this.startActivityForResult(in, RC_QPICK);
                 } catch (Throwable e) { MainActivity.this.qReq = null; MainActivity.this.js("onQPick", req, "err", "Ilova topilmadi: " + e.getMessage()); }
             } });
+        }
+
+        /* ---- 11.12 · Nutqni tanish sozlamalari ---- */
+        @JavascriptInterface
+        public String asrInfo() {
+            try {
+                JSONObject o = new JSONObject();
+                o.put("engine", asrPrefs().getString("engine", "auto")); o.put("svc", asrPrefs().getString("svc", ""));
+                o.put("enBig", asrPrefs().getBoolean("enBig", false)); o.put("device", deviceAsrAvailable()); o.put("sdk", Build.VERSION.SDK_INT);
+                android.content.ComponentName cur = srComponent(); o.put("active", cur == null ? "" : cur.flattenToString());
+                JSONArray a = new JSONArray();
+                for (android.content.pm.ResolveInfo r : getPackageManager().queryIntentServices(new Intent("android.speech.RecognitionService"), 0)) {
+                    if (r.serviceInfo == null) continue;
+                    JSONObject x = new JSONObject(); x.put("id", new android.content.ComponentName(r.serviceInfo.packageName, r.serviceInfo.name).flattenToString());
+                    x.put("pkg", r.serviceInfo.packageName); x.put("label", String.valueOf(r.loadLabel(getPackageManager()))); a.put(x);
+                }
+                o.put("services", a);
+                for (String l : new String[]{"uz", "ru", "en"}) o.put("vosk_" + l, hasModel(l));
+                return o.toString();
+            } catch (Throwable e) { return "{}"; }
+        }
+        @JavascriptInterface
+        public void asrSet(String key, String val) {
+            android.content.SharedPreferences.Editor e = asrPrefs().edit();
+            if ("enBig".equals(key) || "voskFirst".equals(key)) e.putBoolean(key, "1".equals(val) || "true".equals(val)); else e.putString(key, val == null ? "" : val);
+            e.apply();
+            MainActivity.this.runOnUiThread(new Runnable() { public void run() { try { if (MainActivity.this.sr != null) { MainActivity.this.sr.destroy(); MainActivity.this.sr = null; } } catch (Throwable ignored) { } } });
+        }
+        /** Android 13+: telefon ichidagi Google tanish uchun til paketini yuklab olishni soʻrash */
+        @JavascriptInterface
+        public boolean asrDeviceDownload(final String lang) {
+            if (Build.VERSION.SDK_INT < 33 || !deviceAsrAvailable()) return false;
+            MainActivity.this.runOnUiThread(new Runnable() { public void run() {
+                try {
+                    SpeechRecognizer d = SpeechRecognizer.createOnDeviceSpeechRecognizer(MainActivity.this);
+                    Intent i = new Intent("android.speech.action.RECOGNIZE_SPEECH");
+                    i.putExtra("android.speech.extra.LANGUAGE", "uz".equals(lang) ? "uz-UZ" : "ru".equals(lang) ? "ru-RU" : "en-US");
+                    d.triggerModelDownload(i);
+                    MainActivity.this.ui.postDelayed(new Runnable() { public void run() { try { d.destroy(); } catch (Throwable ignored) { } } }, 4000);
+                } catch (Throwable e) { MainActivity.this.js("onNote", "Til paketini yuklab boʻlmadi: " + e.getMessage()); }
+            } });
+            return true;
+        }
+
+        /* ---- 11.12 · Diary kalendari: telefondagi Google / Samsung / Outlook kalendarlari (CalBridge) ---- */
+        @JavascriptInterface
+        public boolean calPerm() { return CalBridge.perm(MainActivity.this); }
+        @JavascriptInterface
+        public void calAsk() {
+            MainActivity.this.runOnUiThread(new Runnable() { public void run() {
+                if (CalBridge.perm(MainActivity.this)) { MainActivity.this.js("onCalPerm", "ok", ""); return; }
+                try { MainActivity.this.requestPermissions(new String[]{"android.permission.READ_CALENDAR", "android.permission.WRITE_CALENDAR"}, 21); }
+                catch (Throwable e) { MainActivity.this.js("onCalPerm", "no", ""); }
+            } });
+        }
+        @JavascriptInterface
+        public String calList() { return CalBridge.list(MainActivity.this); }
+        @JavascriptInterface
+        public String calEvents(double from, double to, String ids) { return CalBridge.events(MainActivity.this, (long) from, (long) to, ids); }
+        @JavascriptInterface
+        public double calSave(String json) { return CalBridge.save(MainActivity.this, json); }
+        @JavascriptInterface
+        public int calRemind(double id) { return CalBridge.remind(MainActivity.this, (long) id); }
+        @JavascriptInterface
+        public boolean calDelete(double id) { return CalBridge.delete(MainActivity.this, (long) id); }
+        @JavascriptInterface
+        public boolean calVisible(double cal, boolean on) { return CalBridge.visible(MainActivity.this, (long) cal, on); }
+        @JavascriptInterface
+        public void calOpen(double id, double begin) { CalBridge.open(MainActivity.this, (long) id, (long) begin); }
+        @JavascriptInterface
+        public void calSync() { new Thread(new Runnable() { public void run() { CalBridge.sync(MainActivity.this); } }).start(); }
+        @JavascriptInterface
+        public void calAddAccount() {
+            try { Intent i = new Intent(android.provider.Settings.ACTION_ADD_ACCOUNT); i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK); MainActivity.this.startActivity(i); } catch (Throwable ignored) { }
         }
 
         /* ---- Sinxron fayl (masalan Google Diskdagi «Ovoza-sinxron.json»): ilova har oʻzgarishda shu faylga yozadi ---- */
