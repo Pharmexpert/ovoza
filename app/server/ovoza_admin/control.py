@@ -269,7 +269,8 @@ async def api_ping(req: Request):
             purposes=CASE WHEN excluded.purposes<>'[]' THEN excluded.purposes ELSE purposes END,
             app=CASE WHEN excluded.app<>'' THEN excluded.app ELSE app END""",
                   (dev, now(), now(), ver, lang, ch, mode, purposes, appid))
-        c.execute("INSERT OR REPLACE INTO daily(day,dev,ver,app) VALUES(?,?,?,?)", (day(), dev, ver, appid))
+        c.execute("INSERT INTO daily(day,dev,ver,app) VALUES(?,?,?,?) ON CONFLICT(day,dev) DO UPDATE SET ver=excluded.ver, "
+                  "app=CASE WHEN excluded.app!='' THEN excluded.app ELSE daily.app END", (day(), dev, ver, appid))
         if secrets.randbelow(200) == 0:
             c.execute("DELETE FROM daily WHERE day<?", (day(time.time() - 400 * 86400),))
     unread = 0

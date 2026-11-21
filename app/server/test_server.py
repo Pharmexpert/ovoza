@@ -702,6 +702,7 @@ SENT.clear(); TG.process_update(au("/vitals"))
 ok(any("Android Vitals" in k.get("text", "") for m, k in SENT), "vitals: /vitals buyrugʻi")
 # 10.2.2: «Aniqlashtirish» — navbat API
 _mp3 = b"ID3" + os.urandom(5000)
+open(os.path.join(d, "stt_refine_on"), "w").close()  # 11.13: «Aniqlashtirish» serverda yoqilgan boʻlsa
 r = s.post(f"/api/stt_refine?dev={D1}&lang=uz", content=_mp3, headers={"Content-Type": "audio/mpeg"}).json()
 ok(r.get("ok") and len(r.get("id", "")) == 16, "stt_refine: ish navbatga qoʻyildi")
 g = s.get(f"/api/stt_refine/{r['id']}?dev={D1}").json(); ok(g.get("st") == "queued" and g.get("pos") >= 1, "stt_refine: holat — navbatda")

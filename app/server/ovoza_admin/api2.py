@@ -370,7 +370,7 @@ MODELS_DEFAULT = {
     "uz_base": {"url": "https://ovoza.cloud/ovoza/api/model/uz_base1.onnx", "sha256": "7e1f019aabfa8d7f45e48683252e33c428f3fd2fecb22e31407bbadc591fdd9d", "size": 61328067},
     "uz_dec_hq": {"url": "https://ovoza.cloud/ovoza/api/model/uz_dec_hq3.onnx", "sha256": "77484f74641298f70fce20b4669b213e8616b42a52d7d9c915b031032087c37c", "size": 28751064},
     # 10.3: Ovoza ayol ovozi (Navoiy oqituvchi-shogird, 24 kHz, f24 100k, fp16)
-    "uz_fem": {"url": "https://ovoza.cloud/ovoza/api/model/uz_fem1.onnx", "sha256": "b2cd6d404e816ab29739a260fb4035db7d07265ffc48a7db195c5decc111a54e", "size": 57859184},
+    "uz_fem": {"url": "https://ovoza.cloud/ovoza/api/model/uz_fem1.onnx", "sha256": "b2cd6d404e816ab29739a260fb4035db7d07265ffc48a7db195c5decc111a54e", "size": 57859184}, "uz_male": {"url": "https://ovoza.cloud/ovoza/api/model/uz_male1.onnx", "sha256": "ec38c94a425a79ad83c3dbb6d536a0bf8a1ad5b981ff291aa8d4491d911431d5", "size": 57859184},
 }
 
 
