@@ -12,6 +12,7 @@ from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, Redirect
 
 from .app import DATA, TPL, admin, app, audit, check_csrf, db, get_cfg, is_super, limited, page
 from .tgbot_info import FAQ, FEAT, SITE
+from . import closedtest as CT
 
 TOKF = DATA / "tg.token"
 FILES = DATA / "tg"; FILES.mkdir(exist_ok=True)
@@ -237,11 +238,11 @@ PROFILE = {
 }
 CMDS = {
     "uz": [("start", "Boshlash"), ("features", "Imkoniyatlar"), ("faq", "Koʻp beriladigan savollar"), ("install", "Oʻrnatish va yangilash"), ("bug", "Xato haqida xabar"),
-           ("idea", "Taklif yuborish"), ("q", "Savol berish"), ("rate", "Baho va fikr"), ("profile", "Profilim (FISh, email)"), ("my", "Mening murojaatlarim"), ("code", "Premium kodi"), ("lang", "Tilni oʻzgartirish")],
+           ("idea", "Taklif yuborish"), ("q", "Savol berish"), ("rate", "Baho va fikr"), ("profile", "Profilim (FISh, email)"), ("my", "Mening murojaatlarim"), ("code", "Premium kodi"), ("apps", "Ilovalar oilasi — test havolalari"), ("lang", "Tilni oʻzgartirish")],
     "ru": [("start", "Начать"), ("features", "Возможности"), ("faq", "Частые вопросы"), ("install", "Установка и обновление"), ("bug", "Сообщить об ошибке"),
-           ("idea", "Отправить предложение"), ("q", "Задать вопрос"), ("rate", "Оценка и отзыв"), ("profile", "Мой профиль (ФИО, e-mail)"), ("my", "Мои обращения"), ("code", "Premium-код"), ("lang", "Сменить язык")],
+           ("idea", "Отправить предложение"), ("q", "Задать вопрос"), ("rate", "Оценка и отзыв"), ("profile", "Мой профиль (ФИО, e-mail)"), ("my", "Мои обращения"), ("code", "Premium-код"), ("apps", "Приложения Ovoza — ссылки на тест"), ("lang", "Сменить язык")],
     "en": [("start", "Start"), ("features", "Features"), ("faq", "FAQ"), ("install", "Install and update"), ("bug", "Report a bug"),
-           ("idea", "Send an idea"), ("q", "Ask a question"), ("rate", "Rate and review"), ("profile", "My profile (name, e-mail)"), ("my", "My requests"), ("code", "Premium code"), ("lang", "Change language")],
+           ("idea", "Send an idea"), ("q", "Ask a question"), ("rate", "Rate and review"), ("profile", "My profile (name, e-mail)"), ("my", "My requests"), ("code", "Premium code"), ("apps", "Ovoza apps — test links"), ("lang", "Change language")],
 }
 KB = {  # doimiy pastki klaviatura: tugma matni → buyruq (KBCMD tartibida)
     "uz": [["🐞 Xato", "💡 Taklif", "❓ Savol"], ["⭐ Baho va fikr", "✨ Imkoniyatlar", "📖 FAQ"], ["📲 Oʻrnatish / yangilash", "👤 Profilim", "📋 Murojaatlarim"], ["🎁 Premium kod", "🌐 Til"]],
@@ -322,6 +323,20 @@ PARTNERS = {"tehnikum": {"code": "TEHNIKUM", "name": "Tehnikum"}}
 TXT_PARTNER = {"uz": "🎓 {name} bitiruvchilari biz uchun doim alohida hurmatda — Ovoza Premium 1 yil bepul!\n\nPromokod: {code}\nIlovada: Profil → Premium → «Kodni kiritish» → {code}. Barcha imkoniyatlar ochiladi.\n\nFikr va takliflaringizni shu botga yozing — har birini oʻqiymiz 🙏",
                "ru": "🎓 Выпускники {name} у нас всегда на особом счету — год Ovoza Premium бесплатно!\n\nПромокод: {code}\nВ приложении: Профиль → Premium → «Ввести код» → {code}. Откроются все возможности.\n\nОтзывы и предложения пишите в этот бот — мы читаем каждое 🙏",
                "en": "🎓 {name} graduates always hold a special place with us — one year of Ovoza Premium free!\n\nPromo code: {code}\nIn the app: Profile → Premium → “Enter code” → {code}. All features unlock.\n\nSend feedback and ideas to this bot — we read every one 🙏"}
+
+
+def src_base(src):
+    """11.14: manba ilova qoʻshimchasi bilan kelishi mumkin («tehnikum_reader») — hamkor/manba qismi."""
+    return CT.parse_src(src)[0]
+
+
+def optin_msg(chat, lang, u=None, first=None):
+    """4 ilovaning yopiq test (opt-in) havolalari. Tasdiqlanmagan boʻlsa — havola tasdiqdan keyin ishlashi haqida ogohlantirish.
+    Avtomatik tasdiqlanmaydi: Gmail'ni Play roʻyxatiga admin qoʻshadi (approve)."""
+    u = u or tguser(chat)
+    ok = bool(u and u["appr"]) or bool(u and u["email"] and u["email"].lower() in testers())
+    first = first or CT.parse_src(u["src"] if u else "")[1]
+    return send(chat, CT.optin_text(lang, ok, first), reply_markup=kb(lang))
 
 
 def partner_code(chat, lang, key):
@@ -509,7 +524,7 @@ def approve(chat, by="admin"):
     if not u or not u["email"]:
         return False
     add_testers([u["email"]]); set_u(chat, appr=int(time.time()))
-    r = send(chat, TXT["appr"][L(u["lang"])].format(email=u["email"]), reply_markup=kb(u["lang"]))
+    r = send(chat, TXT["appr"][L(u["lang"])].format(email=u["email"]) + "\n\n" + CT.optin_text(u["lang"], True, CT.parse_src(u["src"])[1]), reply_markup=kb(u["lang"]))
     audit("telegram", f"ariza tasdiqlandi: {u['email']} (chat {chat}, {by})")
     return bool(r.get("ok"))
 
@@ -527,9 +542,11 @@ def reg_finish(chat, lang, user):
         head += "\n✅ Bu Gmail testerlar roʻyxatida bor — avtomatik tasdiqlandi."
     admin_note(chat, head, **({} if known or not em else {"reply_markup": {"inline_keyboard": [[{"text": "✅ Play'ga qoʻshdim — tasdiqlash", "callback_data": f"appr:{chat}"}]]}}))
     if known:
-        approve(chat, "avto")
-    if (u["src"] or "") in PARTNERS:
-        partner_code(chat, lang, u["src"])
+        approve(chat, "avto")  # tasdiq xabarida 4 ilova havolasi bor
+    elif em:
+        optin_msg(chat, lang, u)  # 11.14: Gmail olindi — ilovalar oilasi havolalari (tasdiqdan keyin ishlaydi)
+    if src_base(u["src"]) in PARTNERS:
+        partner_code(chat, lang, src_base(u["src"]))
 
 
 def reg_step(m, chat, lang, user, u, text):
@@ -613,7 +630,7 @@ def handle_tester(m, chat, lang, user):
     if cmd == "/start":
         arg = text.split(" ", 1)[1].strip()[:24] if " " in text else ""
         arg = arg.lower()
-        if arg and re.match(r"^[a-z0-9_-]+$", arg) and (arg in PARTNERS or not (u and u["src"])):
+        if arg and re.match(r"^[a-z0-9_-]+$", arg) and (src_base(arg) in PARTNERS or not (u and u["src"])):
             set_u(chat, src=arg)
         if not u or not u["n"]:
             admin_note(chat, f"👤 Yangi tester botga qoʻshildi: {user.get('first_name') or ''} {user.get('last_name') or ''}" + (f" (@{user['username']})" if user.get("username") else "") + f" · til: {lang}" + (f" · manba: {arg}" if arg else ""))
@@ -621,8 +638,10 @@ def handle_tester(m, chat, lang, user):
             say(chat, "start", lang, name=user.get("first_name") or "")
             return reg_start(chat, lang)
         say(chat, "start", lang, name=user.get("first_name") or "")
-        if arg in PARTNERS:
-            partner_code(chat, lang, arg)
+        if arg and u["email"]:
+            optin_msg(chat, lang, first=CT.parse_src(arg)[1])  # 11.14: manba bilan qayta kirdi — ilovalar havolalari
+        if src_base(arg) in PARTNERS:
+            partner_code(chat, lang, src_base(arg))
         return
     if not cmd and u and u["reg"] in STEPS and (text or m.get("contact")) and not m.get("photo"):
         if reg_step(m, chat, lang, user, u, text):
@@ -636,7 +655,10 @@ def handle_tester(m, chat, lang, user):
         set_u(chat, cat=None)
         return send(chat, TXT["rate_done"][L(lang)], reply_markup=kb(lang))
     if cmd == "/install":
-        return say(chat, "install", lang)
+        say(chat, "install", lang)
+        return optin_msg(chat, lang, u) if u and u["email"] else None
+    if cmd in ("/apps", "/ilovalar"):
+        return optin_msg(chat, lang, u)
     if cmd == "/lang":
         return call("sendMessage", chat_id=chat, text=TXT["lang"][L(lang)], reply_markup=LANGKB)
     if cmd in ("/help",):
@@ -662,8 +684,8 @@ def handle_tester(m, chat, lang, user):
             return say(chat, "cat", lang, cat=CATN[cat][L(lang)])
         text = rest; forced = cat
     if cmd == "/code":
-        if u and (u["src"] or "") in PARTNERS:
-            return partner_code(chat, lang, u["src"])
+        if u and src_base(u["src"]) in PARTNERS:
+            return partner_code(chat, lang, src_base(u["src"]))
         code = (get_cfg().get("tester_code") or "").strip()
         return say(chat, "code", lang, code=code) if code else say(chat, "nocode", lang)
     if cmd == "/my":

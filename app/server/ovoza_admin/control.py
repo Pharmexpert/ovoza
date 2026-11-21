@@ -39,6 +39,12 @@ def init():
                 c.execute(f"ALTER TABLE pings ADD COLUMN {col}")
             except Exception:
                 pass
+        # 11.14: qaysi ilova (mahsulot: ovoza|reader|english|diary) — yopiq test har ilova boʻyicha; eski yozuvlar '' = uz.ovoza
+        for tb in ("pings", "daily"):
+            try:
+                c.execute(f"ALTER TABLE {tb} ADD COLUMN app TEXT DEFAULT ''")
+            except Exception:
+                pass
         # 10.1.4: parol, bloklash, sessiyalarni bekor qilish, admin izohi
         for col in ("pw TEXT", "blocked INTEGER DEFAULT 0", "revoked_before INTEGER DEFAULT 0", "note TEXT", "pw_at INTEGER"):
             try:
@@ -254,13 +260,16 @@ async def api_ping(req: Request):
     ver = str(j.get("ver", ""))[:20]; lang = str(j.get("lang", ""))[:5]; ch = str(j.get("ch", ""))[:8]
     mode = str(j.get("mode", ""))[:8] if j.get("mode") in ("pro", "simple", "kids", "elder") else ""  # 10.0: ixtiyoriy
     purposes = json.dumps([str(x)[:20] for x in j.get("purposes", [])][:10]) if isinstance(j.get("purposes"), list) else "[]"
+    from .closedtest import norm_app
+    appid = norm_app(j.get("app"))  # 11.14: ilova (mahsulot); eski mijozlarda yoʻq → '' (= uz.ovoza)
     with db() as c:
-        c.execute("""INSERT INTO pings(dev,first,last,ver,lang,ch,n,mode,purposes) VALUES(?,?,?,?,?,?,1,?,?)
+        c.execute("""INSERT INTO pings(dev,first,last,ver,lang,ch,n,mode,purposes,app) VALUES(?,?,?,?,?,?,1,?,?,?)
             ON CONFLICT(dev) DO UPDATE SET last=excluded.last, ver=excluded.ver, lang=excluded.lang, ch=excluded.ch, n=n+1,
             mode=CASE WHEN excluded.mode<>'' THEN excluded.mode ELSE mode END,
-            purposes=CASE WHEN excluded.purposes<>'[]' THEN excluded.purposes ELSE purposes END""",
-                  (dev, now(), now(), ver, lang, ch, mode, purposes))
-        c.execute("INSERT OR REPLACE INTO daily VALUES(?,?,?)", (day(), dev, ver))
+            purposes=CASE WHEN excluded.purposes<>'[]' THEN excluded.purposes ELSE purposes END,
+            app=CASE WHEN excluded.app<>'' THEN excluded.app ELSE app END""",
+                  (dev, now(), now(), ver, lang, ch, mode, purposes, appid))
+        c.execute("INSERT OR REPLACE INTO daily(day,dev,ver,app) VALUES(?,?,?,?)", (day(), dev, ver, appid))
         if secrets.randbelow(200) == 0:
             c.execute("DELETE FROM daily WHERE day<?", (day(time.time() - 400 * 86400),))
     unread = 0

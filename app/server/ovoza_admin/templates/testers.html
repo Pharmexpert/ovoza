@@ -8,16 +8,28 @@
 <a class="card kpi" href="?f=noapp" style="text-decoration:none"><b>{{ kpi.acc }}</b><span>Ilovaga hisob bilan kirgan (roʻyxatdagilardan)</span></a>
 <a class="card kpi" href="?f=act" style="text-decoration:none"><b>{{ kpi.act24 }}</b><span>Soʻnggi 24 soatda faol · maqsad {{ ts.need }}</span></a>
 </div>
-<div class="card"><h2>Yopiq test: {{ ts.days }}/14 kun · {{ ts.d1 }}/{{ ts.need }} faol qurilma (24 soat)</h2>
+<div class="card"><h2>Yopiq test — 4 ilova (har biriga alohida {{ kpi.apps[0].need }} tester × {{ kpi.apps[0].window }} kun)</h2>
+<div class="grid" style="margin-top:6px">{% for p in kpi.apps %}
+<div class="card" style="margin:0;padding:12px 14px;border:1px solid var(--line,#e3e3e3)">
+<div class="row" style="justify-content:space-between;gap:6px"><b>{{ p.icon }} {{ p.name }}</b>{% if p.prod %}<span class="pill ok small">Production</span>{% elif p.ready %}<span class="pill ok small">Ariza berish mumkin</span>{% else %}<span class="pill warn small">Yopiq test</span>{% endif %}</div>
+<div style="font-size:1.35rem;font-weight:800;margin:4px 0">{{ p.users }} / {{ p.need }} <span class="small muted" style="font-weight:500">tester</span> · {{ p.streak }} / {{ p.window }} <span class="small muted" style="font-weight:500">kun</span></div>
+<div style="color:var(--fg,#222)">{{ bars(p)|safe }}</div>
+<div class="small muted">Bugun faol: <b>{{ p.today }}</b> · ≥{{ p.need }} faol kunlar (14 kunda): <b>{{ p.ok_days }}</b>{% if p.start %} · test {{ p.start }} dan ({{ p.since }} kun){% endif %}</div>
+<div class="small">{% if p.prod %}Production'da — {{ p.pkg }}{% elif p.ready %}✅ 14 kun bajarildi — Play Console → «Apply for production»{% else %}Eng erta ariza sanasi: <b>{{ p.earliest }}</b>{% endif %}</div>
+<div class="small"><a href="?f=app:{{ p.id }}">Testerlar ({{ p.users }})</a> · <a href="{{ p.optin }}" target="_blank" rel="noopener">Opt-in havolasi ↗</a></div>
+</div>{% endfor %}</div>
+<p class="small muted" style="margin:8px 0 0">Tester — «Ovoza testers» roʻyxatidagi yoki botda tasdiqlangan Gmail. Hisoblanadi: shu Gmail bilan ilovaga kirgan va oʻsha kuni ilova faollik belgisini yuborgan (Maxfiylik → «Anonim statistika» yoqiq). Ustunlar: kunlik faol testerlar, yashil — ≥{{ kpi.apps[0].need }}; uzuk chiziq — {{ kpi.apps[0].need }}. «Kun» — ≥{{ kpi.apps[0].need }} faol testerli uzluksiz kunlar (bugun hali tugamagan). Eski versiyalar ilova belgisini yubormaydi va yangilanguncha uz.ovoza hisoblanadi. Ochiq sahifa (faqat sonlar): <a href="{{ url_for('testlar_public') }}" target="_blank" rel="noopener">/testlar ↗</a></p></div>
+
+<div class="card"><h2>uz.ovoza yopiq test: {{ ts.days }}/14 kun · {{ ts.d1 }}/{{ ts.need }} faol qurilma (24 soat)</h2>
 <div style="display:grid;gap:8px"><div class="small">Kunlar ({{ ts.start }} → {{ ts.ready }})<div style="height:10px;border-radius:6px;background:var(--md-surface-2,#eee)"><div style="height:10px;border-radius:6px;width:{{ ts.pct_days }}%;background:var(--acc,#1f6f5c)"></div></div></div>
 <div class="small">Faol testerlar<div style="height:10px;border-radius:6px;background:var(--md-surface-2,#eee)"><div style="height:10px;border-radius:6px;width:{{ ts.pct_testers }}%;background:var(--acc,#1f6f5c)"></div></div></div></div>
 <p class="small muted" style="margin:6px 0 0">Ilovani hali ochmagan testerlarga <a href="{{ url_for('tg_page') }}">bot</a> orqali eslatma yuboring yoki <a href="{{ url_for('notices_page') }}">bildirishnoma</a> qiling. 14 kun tugagach: Play Console → «Production'ga kirish uchun ariza».</p></div>
 
 <div class="card"><h2>Manbalar boʻyicha voronka (bot)</h2>
 <div class="tw"><table><tr><th>Manba</th><th>Botni ochgan</th><th>Roʻyxatdan oʻtgan</th><th>Gmail kiritgan</th><th>Tasdiqlangan</th><th>Ilovada hisob</th><th>24 soatda faol</th><th>Konversiya</th></tr>
-{% for k, d in kpi.src.items() %}<tr><td><a href="?f=src:{{ k }}"><b>{{ SRCN.get(k, k) }}</b></a></td><td>{{ d.start }}</td><td>{{ d.reg }}</td><td>{{ d.email }}</td><td>{{ d.appr }}</td><td>{{ d.acc }}</td><td>{{ d.act }}</td>
+{% for k, d in kpi.src.items() %}<tr><td><a href="?f=src:{{ k }}"><b>{{ SRCN.get(k, k) }}</b></a>{% if d.apps %}<div class="small muted">{% for a, n in d.apps.items() %}{{ CT.ICON[a] }} {{ CT.NAME[a] }}: {{ n }}{{ ' · ' if not loop.last }}{% endfor %}</div>{% endif %}</td><td>{{ d.start }}</td><td>{{ d.reg }}</td><td>{{ d.email }}</td><td>{{ d.appr }}</td><td>{{ d.acc }}</td><td>{{ d.act }}</td>
 <td>{{ (d.acc * 100 // d.start) if d.start else 0 }}%</td></tr>{% else %}<tr><td colspan="8" class="muted">Botda hali foydalanuvchi yoʻq</td></tr>{% endfor %}</table></div>
-<p class="small muted" style="margin:6px 0 0">Manba — taklif havolasidagi belgi: <code>t.me/Ovoza1_bot?start=tehnikum</code> (Tehnikum posti), <code>?start=email</code> (xat), <code>?start=tg</code> (Telegram post). Konversiya = ilovada hisob ochganlar / botni ochganlar.</p></div>
+<p class="small muted" style="margin:6px 0 0">Manba — taklif havolasidagi belgi: <code>t.me/Ovoza1_bot?start=tehnikum</code> (Tehnikum posti), <code>?start=email</code> (xat), <code>?start=tg</code> (Telegram post), <code>?start=instruktorai</code> (Instruktor.ai kanali), <code>?start=instagram</code>, <code>?start=bot</code> (bot eʼloni), <code>?start=site</code> (sayt). Ilovani ham belgilash mumkin: <code>?start=instagram_reader</code>, <code>…_english</code>, <code>…_diary</code>, <code>…_ovoza</code> — bot shu ilova havolasini birinchi beradi. Konversiya = ilovada hisob ochganlar / botni ochganlar.</p></div>
 <div class="grid2">
 <div class="card"><h2>Testerlarni qoʻshish</h2>
 <form method="post" action="{{ url_for('testers_add') }}" style="display:grid;gap:8px"><input type="hidden" name="token" value="{{ csrf }}">
@@ -34,17 +46,18 @@
 <a class="btn" href="https://t.me/Ovoza1_bot" target="_blank" rel="noopener">@Ovoza1_bot ↗</a>
 </div></div></div>
 
-<div class="card"><div class="row" style="gap:6px">{% for k, v in [('', 'Hammasi'), ('bot', 'Botdagilar'), ('pending', 'Tasdiq kutmoqda'), ('noemail', 'Gmail kiritmagan'), ('noapp', 'Ilovaga kirmagan'), ('act', 'Bugun faol'), ('noplay', 'Play roʻyxatida yoʻq'), ('src:tehnikum', '🎓 Tehnikum')] %}<a class="btn sm{{ ' pri' if f==k }}" href="?f={{ k }}">{{ v }}</a>{% endfor %}<span class="muted">{{ rows|length }} ta</span></div>
-<div class="tw"><table><tr><th>Email</th><th>Holat</th><th>Play</th><th>Bot (FISh)</th><th>Ilova hisobi</th><th>Versiya</th><th>Faol kunlar</th><th>Oxirgi faollik</th><th></th></tr>
-{% for r in rows %}<tr><td>{% if r.noemail %}<b>{{ ('@' ~ r.bot.uname) if r.bot.uname else (r.bot.name or r.bot.chat) }}</b><div class="small muted">Gmail kiritilmagan</div>{% elif r.acc %}<a href="{{ url_for('user_card', email=r.email) }}"><b>{{ r.email }}</b></a>{% else %}<b>{{ r.email }}</b>{% endif %}{% if r.src %}<div class="small muted">{{ SRCN.get(r.src, r.src) }}</div>{% endif %}</td>
+<div class="card"><div class="row" style="gap:6px">{% for k, v in [('', 'Hammasi'), ('bot', 'Botdagilar'), ('pending', 'Tasdiq kutmoqda'), ('noemail', 'Gmail kiritmagan'), ('noapp', 'Ilovaga kirmagan'), ('act', 'Bugun faol'), ('noplay', 'Play roʻyxatida yoʻq'), ('src:tehnikum', '🎓 Tehnikum'), ('app:ovoza', '🎙 Ovoza'), ('app:reader', '📖 Reader'), ('app:english', '🇬🇧 English'), ('app:diary', '📔 Diary')] %}<a class="btn sm{{ ' pri' if f==k }}" href="?f={{ k }}">{{ v }}</a>{% endfor %}<span class="muted">{{ rows|length }} ta</span></div>
+<div class="tw"><table><tr><th>Email</th><th>Holat</th><th>Play</th><th>Bot (FISh)</th><th>Ilova hisobi</th><th>Ilovalar</th><th>Versiya</th><th>Faol kunlar</th><th>Oxirgi faollik</th><th></th></tr>
+{% for r in rows %}<tr><td>{% if r.noemail %}<b>{{ ('@' ~ r.bot.uname) if r.bot.uname else (r.bot.name or r.bot.chat) }}</b><div class="small muted">Gmail kiritilmagan</div>{% elif r.acc %}<a href="{{ url_for('user_card', email=r.email) }}"><b>{{ r.email }}</b></a>{% else %}<b>{{ r.email }}</b>{% endif %}{% if r.src %}<div class="small muted">{{ srcl(r.src) }}</div>{% endif %}</td>
 <td><span class="pill {{ STEPS[r.step][1] }}">{{ STEPS[r.step][0] }}</span></td>
 <td>{{ '✅' if r.play else '—' }}</td>
 <td>{% if r.bot %}{{ r.bot.fio or r.bot.name or '—' }}{% if r.bot.uname %}<div class="small muted">@{{ r.bot.uname }}{% if r.bot.src %} · {{ r.bot.src }}{% endif %}</div>{% endif %}{% else %}<span class="muted">botda yoʻq</span>{% endif %}</td>
 <td>{% if r.acc %}<span class="pill ok">{{ 'Google' if r.acc.via=='google' else 'Email' }}</span> <span class="small muted">{{ r.ndev }} qur.</span>{% else %}—{% endif %}</td>
+<td>{% for a in r.apps %}<span title="{{ CT.NAME[a] }}">{{ CT.ICON[a] }}</span>{% else %}—{% endfor %}</td>
 <td class="mono small">{{ r.ver or '—' }}</td><td>{{ r.days or '—' }}</td><td class="mono small">{{ r.last|dt if r.last else '—' }}</td>
 <td>{% if r.bot %}<details><summary class="btn sm">✉️</summary><form method="post" action="{{ url_for('testers_dm') }}" style="display:grid;gap:6px;min-width:240px;margin-top:6px"><input type="hidden" name="token" value="{{ csrf }}"><input type="hidden" name="chat" value="{{ r.bot.chat }}"><textarea name="text" rows="3" maxlength="3500" placeholder="Botga xabar ({{ r.bot.lang }})"></textarea><button class="sm pri">Yuborish</button></form></details>{% endif %}
 {% if r.bot and not r.bot.appr and r.bot.reg=='done' %}<form method="post" action="{{ url_for('testers_approve') }}"><input type="hidden" name="token" value="{{ csrf }}"><input type="hidden" name="chat" value="{{ r.bot.chat }}"><button class="sm pri">Tasdiqlash</button></form>{% endif %}</td></tr>
-{% else %}<tr><td colspan="9" class="muted">Tester topilmadi</td></tr>{% endfor %}</table></div></div>
+{% else %}<tr><td colspan="10" class="muted">Tester topilmadi</td></tr>{% endfor %}</table></div></div>
 <script>(function(){var sig=null,u="{{ url_for('testers_state') }}";function busy(){var a=document.activeElement;return a&&(a.tagName=='TEXTAREA'||a.tagName=='INPUT')||[].some.call(document.querySelectorAll('textarea'),function(t){return t.value.trim()})}
 function tick(){fetch(u,{credentials:'same-origin'}).then(function(r){return r.json()}).then(function(j){if(sig===null){sig=j.sig;return}if(j.sig!==sig&&!busy()){location.reload()}}).catch(function(){})}
 tick();setInterval(tick,15000)})();</script>

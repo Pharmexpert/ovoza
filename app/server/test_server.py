@@ -461,6 +461,33 @@ ok(any("Test xabar" in k["text"] for m, k in SENT if m == "sendMessage" and k["c
 t = tok(s.get("/testers").text); SENT.clear(); s.post("/testers/dm", data={"chat": "630", "text": "Paneldan salom", "token": t})
 ok(any(k["chat_id"] == 630 and "Paneldan salom" in k["text"] for m, k in SENT if m == "sendMessage"), "panel: testerlar markazidan botga xabar")
 
+# 11.14 yopiq test 4 ilova boʻyicha: ping «app», testerlar markazi kartalari, /testlar, bot havolalari
+DR, DO = "r1r1r1r1-2222-3333-4444-555555555555", "o1o1o1o1-2222-3333-4444-555555555555"
+ok(s.post("/api/ping", json={"dev": DR, "ver": "11.14.0", "lang": "uz", "ch": "play", "app": "reader"}).json()["ok"], "ping: app=reader qabul qilindi")
+s.post("/api/ping", json={"dev": DR, "ver": "11.14.0", "lang": "uz", "ch": "play"})  # app siz keyingi ping ilovani oʻchirmaydi
+s.post("/api/ping", json={"dev": DO, "ver": "11.12.0", "lang": "uz", "ch": "play"})  # eski mijoz
+with db() as c:
+    ok(c.execute("SELECT app FROM pings WHERE dev=?", (DR,)).fetchone()[0] == "reader" and c.execute("SELECT app FROM pings WHERE dev=?", (DO,)).fetchone()[0] == ""
+       and c.execute("SELECT app FROM daily WHERE dev=?", (DR,)).fetchone()[0] == "reader", "ping: pings/daily.app saqlandi, eski mijoz — ''")
+    c.execute("INSERT OR REPLACE INTO accounts(email,created,last,via,devs) VALUES(?,?,?,?,?)", ("known.tester@gmail.com", 0, int(time.time()), "google", json.dumps([DR, DO])))
+h = s.get("/testers").text
+ok("Yopiq test — 4 ilova" in h and "Ovoza Reader" in h and "Ovoza Diary" in h and "<svg" in h and "Eng erta ariza sanasi" in h, "testerlar markazi: 4 ilova kartasi va ustunli grafik")
+ok("known.tester@gmail.com" in s.get("/testers?f=app:reader").text and "known.tester@gmail.com" not in s.get("/testers?f=app:diary").text, "testerlar markazi: ilova filtri")
+pub = TestClient(app).get("/testlar")
+ok(pub.status_code == 200 and "max-age=60" in pub.headers.get("cache-control", "") and "@gmail" not in pub.text and "known.tester" not in pub.text
+   and "Ovoza English" in pub.text and "start=site" in pub.text, "/testlar: kirishsiz, faqat sonlar, 60 s kesh")
+SENT.clear()
+for txt in ("/start instagram_reader", "Rahimov Bek", "rahimov.bek@gmail.com", "⏭ Пропустить"):
+    s.post("/api/tg/" + sec, json=upd(640, txt), headers=H)
+with db() as c: ok(tuple(c.execute("SELECT src, appr FROM tg_users WHERE chat=640").fetchone()) == ("instagram_reader", None), "tg: manba ilova bilan saqlandi, avto-tasdiq yoʻq")
+om = [k["text"] for m, k in SENT if m == "sendMessage" and k["chat_id"] == 640 and "apps/testing/uz.ovoza.reader" in k["text"]]
+ok(om and om[-1].index("Ovoza Reader") < om[-1].index("Ovoza English") and "uz.ovoza.diary" in om[-1] and "администратор" in om[-1], "tg: Gmail'dan keyin 4 ilova havolasi (Reader birinchi), tasdiqdan keyin ishlashi aytildi")
+SENT.clear(); TG.approve(640, "test")
+ok(any(k["chat_id"] == 640 and "одобрена" in k["text"] and "uz.ovoza.english" in k["text"] for m, k in SENT if m == "sendMessage"), "tg: tasdiq xabarida 4 ilova havolasi")
+SENT.clear(); s.post("/api/tg/" + sec, json=upd(641, "/start tehnikum_diary"), headers=H)
+with db() as c: ok(c.execute("SELECT src FROM tg_users WHERE chat=641").fetchone()[0] == "tehnikum_diary", "tg: hamkor manbasi ilova qoʻshimchasi bilan")
+SENT.clear(); s.post("/api/tg/" + sec, json=upd(641, "/code"), headers=H); ok("TEHNIKUM" in SENT[-1][1]["text"], "tg: tehnikum_diary — hamkor promokodi saqlanadi")
+
 # 10.1.4 bildirishnomalar
 t = tok(s.get("/notices").text)
 s.post("/notices", data={"token": t, "kind": "alert", "t_uz": "Muhim eʼlon", "t_ru": "Важно", "b_uz": "Matn", "push": "1", "ch": "play", "url": "javascript:x"})
