@@ -576,6 +576,44 @@ def train_stt_fix(req: Request, since: int = 0):
     return {"ok": True, "rows": rows}
 
 
+# ======================= 11.11: lugʻat tarjimasini tuzatish (ext98) =======================
+# Foydalanuvchi rozilik bilan yuboradi: faqat inglizcha soʻz, eski va yangi oʻzbekcha tarjima. Tekshirilgach lugʻat paketiga kiritiladi.
+def _lex_fix_init():
+    with db() as c:
+        c.execute("CREATE TABLE IF NOT EXISTS lex_fix(id INTEGER PRIMARY KEY AUTOINCREMENT, dev TEXT, w TEXT, old TEXT, fixed TEXT, lang TEXT, ver TEXT, at INTEGER)")
+
+
+_lex_fix_init()
+
+
+@app.post("/api/lex_fix")
+async def api_lex_fix(req: Request):
+    j = await req.json(); dev = str(j.get("dev", ""))
+    if not DEV_RE.match(dev):
+        return {"ok": False, "err": "dev"}
+    w = str(j.get("w", "")).strip()[:80]; fixed = str(j.get("fixed", "")).strip()[:200]
+    lang = str(j.get("lang", "uz"))[:5]
+    if len(w) < 1 or len(fixed) < 1 or lang not in ("uz", "ru"):
+        return {"ok": False, "err": "text"}
+    if limited("lx:" + dev, 200, 86400) or limited("lxi:" + ip(req), 600, 86400):
+        return {"ok": False, "err": "rate"}
+    with db() as c:
+        c.execute("INSERT INTO lex_fix(dev,w,old,fixed,lang,ver,at) VALUES(?,?,?,?,?,?,?)",
+                  (dev, w, str(j.get("old", ""))[:300], fixed, lang, str(j.get("ver", ""))[:20], int(time.time())))
+    return {"ok": True}
+
+
+@app.get("/api/train/lex_fix")
+def train_lex_fix(req: Request, since: int = 0):
+    """Lugʻat tuzatishlari (qurilma ID siz); bir soʻzga bir nechta foydalanuvchi bir xil tuzatish bersa — ishonchli."""
+    if not _train_ok(req):
+        raise HTTPException(403, "ruxsat yoʻq")
+    with db() as c:
+        rows = [dict(r) for r in c.execute("SELECT id, w, old, fixed, lang, ver, at FROM lex_fix WHERE id>? ORDER BY id LIMIT 5000", (since,))]
+        votes = [dict(r) for r in c.execute("SELECT lower(w) w, fixed, COUNT(DISTINCT dev) n FROM lex_fix GROUP BY lower(w), fixed HAVING n>=2 ORDER BY n DESC LIMIT 2000")]
+    return {"ok": True, "rows": rows, "agreed": votes}
+
+
 # ======================= 10.2.2: «Aniqlashtirish» — diktovkani serverda aniqroq qayta tanish (BuzzASR, bepul navbat) =======================
 # Ilova diktovka MP3 ini (rozilik bilan) yuboradi; stt_worker.py (alohida xizmat, past ustuvorlik) navbat bilan qayta taniydi.
 # Audio qayta ishlangach darhol oʻchiriladi; natija matni 24 soatdan soʻng oʻchiriladi.

@@ -1,0 +1,17 @@
+/* 11.11 · ext103: katta tugmali tinglash — yuqori kontrast, yirik shrift */
+.lis103{position:fixed;inset:0;z-index:60;display:none;flex-direction:column;background:#0B0F19;color:#FFF;padding:max(12px,env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom))}
+.lis103.on{display:flex;animation:l3in .25s ease both}
+@keyframes l3in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.l3top{display:flex;align-items:center;gap:10px;min-height:56px}
+.l3top b{flex:1 1 auto;min-width:0;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.l3top span{font-size:15px;color:#C9D2E3;font-variant-numeric:tabular-nums}
+.l3x{width:56px;height:56px;border:0;border-radius:50%;background:#1E2638;color:#FFF;font-size:22px}
+.l3txt{flex:1 1 auto;min-height:0;overflow-y:auto;display:flex;align-items:center;font-size:clamp(26px,7.5vw,40px);line-height:1.35;font-weight:600;padding:12px 4px;touch-action:pan-y}
+.l3row{display:flex;gap:12px;margin-top:12px}
+.l3b{flex:1 1 0;min-height:104px;border:0;border-radius:28px;background:#1E2638;color:#FFF;font-size:38px;line-height:1}
+.l3b.l3p{flex:1.4 1 0;background:#FFD54A;color:#0B0F19;font-size:44px}
+.l3b:active,.l3s:active{transform:scale(.97)}
+.l3row.sm .l3s{flex:1 1 0;min-height:64px;border:0;border-radius:20px;background:#1E2638;color:#FFF;font-size:20px;font-weight:700}
+.l3h{margin:12px 2px 0;font-size:14px;color:#C9D2E3;text-align:center;line-height:1.4}
+.lis103 button:focus-visible{outline:4px solid #FFD54A;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.lis103.on{animation:none}}

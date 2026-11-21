@@ -30,3 +30,6 @@ li.lx90{border-left:3px solid var(--acc)}
 .lxx .lxw{font-weight:600;color:var(--accent)}
 /* 11.9: mavzudan tayyor toʻplam */
 .lxcl .lxset{display:block;width:100%;margin:6px 0 8px;justify-content:center}
+
+/* 11.11: foydalanuvchi tuzatgan tarjima */
+.o.lxfx{background:var(--accent-soft);border-radius:10px;padding:4px 8px;margin:4px 0}

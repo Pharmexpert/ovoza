@@ -711,3 +711,22 @@ Akmal (11.9.0 skrinshotlari bilan): «Bosh menyu va sozlamalar juda murakkab —
 | Animatsiya | kirish ekranida toʻlqinli belgi va navbat bilan chiqadigan qatorlar, qadamlar orasida surilish, tanlovda «pop», yakunda chizilgan ✓ (`#onbOk`), Sozlamalar/lugʻat sahifalari surilib ochiladi; `prefers-reduced-motion` da oʻchadi | t101 |
 
 Eslatma: `--lapis/--firuza/--zafaron` oʻzgaruvchilari boshqa modullar uchun saqlangan (ext87, ext54 rang nomi «Lojuvard»), lekin bosh ekranda faqat `--accent` ishlatiladi.
+
+## 21.11.2026 (sakkizinchi bosqich) — takliflar toʻplami (11.11.0, code 127)
+
+Akmal: «Barchasini tasdiqlayman, oʻzing rejali ketma-ket davom et. Alifboni hozir joriy qilmaymiz.» (yangi alifbo rejimi — **qilinmaydi**, keyinga qoldirildi)
+
+| Ish | Modul | Natija | Sinov |
+|---|---|---|---|
+| Lugʻat: «Tarjimani tuzatish» | ext98, ext90, server `api2.py` | kartada ✎; tuzatish telefonda darhol qoʻllanadi (karta, «Lugʻatimga qoʻshish», toʻplam, roʻyxat); rozilik bilan `POST /api/lex_fix` (faqat soʻz, eski va yangi tarjima), internet yoʻq boʻlsa navbat (`lexfixQ`). `GET /api/train/lex_fix` — `agreed`: ≥2 qurilma bir xil tuzatgan juftliklar. **Serverga deploy kerak** (`6-server-koprik.bat`), unga qadar tuzatishlar telefonda navbatda turadi | t102 |
+| Soha atamalari | ext99, `assets/uzw.txt` (34 151 soʻz) | tibbiyot/farmatsevtika, huquq, iqtisod paketlari; faqat umumiy roʻyxatda yoʻq soʻz, birinchi harf(lar) mos, 9–10 harfda 1, 11+ da 2 farq, qolgani oʻzbekcha qoʻshimcha. HANDOVER+LITSENZIYA matnida 2 957 soʻzdan 0 ta notoʻgʻri almashtirish | t102 |
+| Talaffuz bahosi | ext100 | Vosk `conf`: ≥0,75 yashil, past — sariq; ball ishonchni hisobga oladi; th, w/v, -ed, -ing, h, oxirgi undoshlar boʻyicha maslahat; `pr100` — qiyin soʻzlar va alohida mashq. (Soʻz darajasidagi baho avvaldan bor edi — kengaytirildi) | t102 |
+| Shifrlangan zaxira | ext101 | Maxfiylik → «Zaxirani parol bilan shifrlash»: «Fayl saqlash» AES-GCM 256 + PBKDF2-SHA256 250 000; parol saqlanmaydi; tiklashda parol soʻraladi. Avtomatik sinxron fayl shifrlanmaydi (ikki telefon) | t102 |
+| Diary: kayfiyat va teglar | ext101 | muharrirda 5 darajali kayfiyat (`n.mood`), kalendarda belgi, #teglar (`tg101` kesh), teg boʻyicha roʻyxat, oylik xulosa | t102 |
+| Majlis bayonnomasi | ext102 | Eksport → «Majlis bayonnomasi»: qarorlar, topshiriqlar (masʼul, muddat), ishtirokchilar, kun tartibi → DOCX (jadval bilan) yoki yangi qayd. Qoidaga asoslangan, internetsiz; soʻzlovchini ovozdan ajratish yoʻq | t102 (python-docx) |
+| Katta tugmali tinglash | ext103 | kitob panelida «Aa»: yirik gap, 3 ta ≥100 px tugma, surish/ikki marta urish, tebranish, TalkBack yorliqlari; Sozlamalar → Ovoz → «Kitob ochilganda oʻzi yoqilsin». Litsenziyasi aniq darsliklar kutubxonasi — **qilinmadi** (manba kerak) | t102 |
+| «Nima yangi?» | ext44 | 11.11 bandlari, mahsulotga qarab saralanadi | t102 |
+
+Google bilan kirish (Reader/English/Diary): har paket uchun Android OAuth mijozi Google Cloud konsolida yaratilishi kerak — paket nomi + imzo SHA-1.
+Yuklash kaliti SHA-1: `38:2A:55:DD:89:87:43:D5:00:73:A4:1E:79:B3:0D:DD:9F:BC:58:0F`; Play'dan oʻrnatilganda — Play Console → «App integrity» dagi ilova imzo kaliti SHA-1.
+Soʻng `products/<id>.json` da `googleSignIn:true`.

@@ -298,12 +298,15 @@ function card(r) {
     (r.t && tname(r.t) ? ' <button class="lxcat" data-t="' + esc(r.t) + '">' + esc(T(tname(r.t))) + '</button>' : '');
   li.appendChild(h);
   const mt = ' <small class="lxmtx">' + esc(T('mashina tarjimasi')) + '</small>';
-  if (r.uz && r.uz.length) li.insertAdjacentHTML('beforeend', '<div class="o"><i>UZ</i>' + esc(r.uz.join(' · ')) + '</div>');
+  /* 11.11: foydalanuvchi tuzatgan tarjima (ext98) — asl tarjima oʻrnida */
+  const FX = S(() => window.__o98 && window.__o98.get(r.w));
+  if (FX) li.insertAdjacentHTML('beforeend', '<div class="o lxfx"><i>UZ</i>' + esc(FX) + ' <small class="lxmtx">' + esc(T('sizning tarjimangiz')) + '</small></div>');
+  else if (r.uz && r.uz.length) li.insertAdjacentHTML('beforeend', '<div class="o"><i>UZ</i>' + esc(r.uz.join(' · ')) + '</div>');
   else if (r.um) li.insertAdjacentHTML('beforeend', '<div class="o lxmt"><i>UZ</i>' + esc(r.um) +
     (r.gm ? ' <small class="lxmtx">' + esc(T('soʻzma-soʻz')) + '</small>' : mt) + '</div>');
   else if (r.ut) li.insertAdjacentHTML('beforeend', '<div class="o lxmt"><i>UZ</i>' + esc(r.ut) +
     ' <small class="lxmtx">' + esc(T('transliteratsiya')) + '</small></div>');
-  if (r.gm && !(r.uz && r.uz.length)) li.insertAdjacentHTML('beforeend', '<div class="o lxmt"><i>UZ</i>' +
+  if (r.gm && !(r.uz && r.uz.length) && !FX) li.insertAdjacentHTML('beforeend', '<div class="o lxmt"><i>UZ</i>' +
     '<b class="lxgm">' + esc(T('maʼnosi')) + ':</b> ' + esc(r.gm) + mt + '</div>');
   if (r.ru && r.ru.length) li.insertAdjacentHTML('beforeend', '<div class="o"><i>RU</i>' + esc(r.ru.join(' · ')) + '</div>');
   else if (r.rm) li.insertAdjacentHTML('beforeend', '<div class="o lxmt"><i>RU</i>' + esc(r.rm) + mt + '</div>');
@@ -344,9 +347,10 @@ function card(r) {
         });
       } catch (e) { toast(T('Tarjima qilib boʻlmadi')) }
     }));
+  if (window.__o98) t.append(ibtn('pen', T('Tarjimani tuzatish'), ev => { if (ev) ev.stopPropagation(); window.__o98.edit(r, () => { const n = card(r); li.replaceWith(n); S(() => i18Tree(n)) }) }));
   t.append(ibtn('bookPlus', 'Lugʻatimga qoʻshish', () => {
     const B = bo ? bo[0] : {};
-    const uz = (r.uz && r.uz[0]) || MT[r.w] || r.um || r.ut || (B.uz && B.uz[0]) || B.um || '';
+    const uz = FX || (r.uz && r.uz[0]) || MT[r.w] || r.um || r.ut || (B.uz && B.uz[0]) || B.um || '';
     const ru = (r.ru && r.ru[0]) || r.rm || (B.ru && B.ru[0]) || B.rm || '';
     /* izohga: taʼrif, mavzu va ikkita misol — takrorlashda koʻrinib turadi */
     const note = [(r.p && r.p[0] && r.p[0].d && r.p[0].d[0]) || '',
@@ -388,7 +392,7 @@ function addSet(code, n) {
   for (const x of tlist(code)) {
     const w = x[0]; if (!w || have.has(String(w).toLowerCase())) continue;
     const r = lookup(w, 1)[0]; if (!r) continue;
-    const uz = (r.uz && r.uz[0]) || r.gm || r.um || r.ut || '';
+    const uz = S(() => window.__o98 && window.__o98.get(r.w)) || (r.uz && r.uz[0]) || r.gm || r.um || r.ut || '';
     const ru = (r.ru && r.ru[0]) || r.rm || '';
     if (!uz && !ru) continue;
     const ex = exFor(r).slice(0, 2).map(e => e.t);

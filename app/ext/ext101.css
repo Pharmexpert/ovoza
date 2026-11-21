@@ -1,0 +1,9 @@
+/* 11.11 · ext101: Diary — kayfiyat paneli, kalendarda kayfiyat, teglar */
+.md101{display:flex;align-items:center;gap:4px;padding:6px 12px;border-bottom:1px solid var(--line)}
+.md101 .mdl{font-size:13px;color:var(--muted);margin-right:auto}
+.md101 button{width:44px;height:44px;border:0;border-radius:50%;background:none;font-size:22px;line-height:1;opacity:.45;filter:grayscale(.6);transition:transform .16s cubic-bezier(.2,1.4,.4,1),opacity .2s ease}
+.md101 button.on{opacity:1;filter:none;background:var(--accent-soft);transform:scale(1.12)}
+.dcd{position:relative}.dcd .md{position:absolute;right:1px;top:-2px;font-size:11px;line-height:1;pointer-events:none}
+.tg101{padding:4px 2px 0}.tg101 .tgm{margin:6px 2px;font-size:14px}.tg101 .tgh{margin:6px 2px;font-size:13px}
+.tg101 .tgc{flex-wrap:wrap;gap:6px;padding:0}.tg101 .tgc small{color:var(--muted);margin-left:2px}
+@media (prefers-reduced-motion:reduce){.md101 button{transition:none}}

@@ -123,7 +123,7 @@ function bigOpen(q){ensureBig();V={tab:'th',q:q&&q.length>1?q:'',th:'',L:'',sh:'
 function bigClose(){scr('big97',false);S(()=>tabSync())}
 function bigBack(){if(V.w){V.w=V.stack.pop()||'';bigRender();return}if(V.q){V.q='';$('bgQ').value='';bigRender();return}if(V.th){V.th='';bigRender();return}bigClose()}
 function word(w){if(V.w)V.stack.push(V.w);V.w=w;bigRender();$('bgBody').scrollTop=0}
-const gloss=r=>(r.uz&&r.uz.length?r.uz.join(', '):r.gm||r.um||r.ut||(r.ru&&r.ru[0])||r.rm||S(()=>r.p[0].d[0])||'');
+const gloss=r=>S(()=>window.__o98&&__o98.get(r.w))||(r.uz&&r.uz.length?r.uz.join(', '):r.gm||r.um||r.ut||(r.ru&&r.ru[0])||r.rm||S(()=>r.p[0].d[0])||'');
 const rowH=(w,g)=>'<button type="button" class="w97" data-w="'+E(w)+'"><b class="noi18n">'+E(w)+'</b>'+(g?'<small class="noi18n">'+E(String(g).slice(0,90))+'</small>':'')+'</button>';
 function find(q){const o=O();let hits=S(()=>o.lookup(q,40))||[];
   if(!hits.length||/[^\x00-\x7F]/.test(q)){const seen=new Set(hits.map(x=>x.w.toLowerCase()));
