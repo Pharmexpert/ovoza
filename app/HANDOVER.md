@@ -757,6 +757,15 @@ Akmal (21.11.2026): `g_ema_148000.pt` (57,4 MB) va undan eksport qilingan `ovoza
 - Mavjud `uz_text.onnx` bilan mos: z uzunligi va hop 384 bir xil, 3 jumlada chiqish uzunligi teng, eski dekoderga nisbatan spektral korrelyatsiya ≈0,91, sintez ≈13% tez.
 - `UzTts.pcm` endi `[b,s]` va `[b,1,s]` chiqishni qabul qiladi (keyingi eksportlar Squeeze siz boʻlsa ham ishlaydi).
 - English va Diary'da `uz_text.onnx`/`uz_dec_hq.onnx` endi `dropAssets` da emas — oʻzbekcha ovoz 4 ilovaning hammasida (APK ≈ +86 MB English/Diary, +29 MB Ovoza/Reader).
-- fp16 siqish qilinmadi: `onnxconverter-common` oʻrnatish bulut muhitida rad etildi. Keyinroq Akmal kompyuterida `onnxconverter_common.float16.convert_float_to_float16(keep_io_types=True)` bilan ~28,7 MB ga tushirish mumkin (oldingi uz_dec_hq kabi).
-- Litsenziya: bu checkpoint qaysi asosdan (base_mms → CC-BY-NC yoki boshqa) davom ettirilgani `docs/LITSENZIYA.md` da Akmal tasdigʻi bilan yozilishi kerak; tasdiqlanguncha bepul rejim cheklovi oldingidek.
+- Litsenziya (Akmal, 21.11.2026): checkpoint Akmalning oʻz boshlangʻich modelidan oʻqitilgan, MMS dan emas. fp16 siqish — Akmal qarori bilan QILINMAYDI.
+
+### 21.11.2026 — 16 KB sahifa va Play (uz.ovoza)
+- Production 11.0.0 (160): Tesseract4Android 4.7.0 ning arm64 .so lari 2**12 → Play siyosati buzilishi. Tuzatish 11.1.0 dan beri (Tesseract 4.8.0).
+- `fix/16kb-page-size` tarmogʻi (f3ccaa7 asosida): `tools/check_16kb.sh`, `docs/16KB.md`. Akmal tanlovi: Production'ga **11.12.0, code 161** (hozirgi kod).
+  `Ovoza-11.12.0.aab` (161) — 16 KB MOS; code 128 fayllari `Ovoza-11.12.0-code128.*`.
+- Yuklash kaliti almashtirilgan (Play xati 12.11: kuchga kirish 14.11 11:20 UTC, SHA-1 38:2A…58:0F = keys/ovozxat.jks).
+- Imzo SHA-1: uz.ovoza 4E:B0:A1:E2:1E:54:B8:CA:24:7B:A8:94:8D:1C:31:CF:7B:CD:84:5C; Reader 97:C4:B0:7E:05:54:95:45:62:45:0C:34:1E:FC:4B:CA:8B:D9:28:BC;
+  Diary 87:8A:07:22:3E:DC:75:CE:FE:CD:17:CF:65:74:EB:F4:65:A3:F1:B7; English 2F:75:6A:30:3B:5A:EB:38:B7:E2:13:0E:AE:D3:A8:72:F7:AC:42:5C; yuklash (hammasi) 38:2A:55:DD:89:87:43:D5:00:73:A4:1E:79:B3:0D:DD:9F:BC:58:0F.
+- GCP ovoza-511710 OAuth Android mijozlari: mavjud — uz.ovoza (24:B9… eski yuklash), uz.ovoza Play (05:53:8B…), uz.ovoza.test; 21.11 yaratildi — uz.ovoza.reader (Play 97:C4…, yuklash 38:2A…). Qoldi: diary, english (Play + yuklash), uz.ovoza (4E:B0…, 38:2A…).
+- Chrome vositasi bir chaqiruvda 10 MB dan katta faylni yuklay olmaydi: AAB `/mnt/user-data/outputs/_p161/` da 9,5 MB lik 22 boʻlakka boʻlingan (sahifada Blob sifatida yigʻib, Play input'iga DataTransfer orqali berish rejasi).
 

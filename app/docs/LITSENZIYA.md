@@ -192,6 +192,7 @@ Toʻliq xeshlar — `src/uz/ovozxat/Models.java`; server `GET /api/models.json` 
 
 ### 21.11.2026 — uz_dec_hq.onnx almashtirildi (11.12)
 Yangi dekoder Ovoza'ning oʻz oʻqitishi: `g_ema_148000.pt` → `ovoza_dekoder_148000.onnx` (manba SHA-256 8ca4c362…c856), serverda `/ovoza/api/train/f/`.
-Checkpoint qaysi boshlangʻich vaznlardan davom ettirilgani (MMS → CC-BY-NC hosilasi yoki boshqa) bu yerda Akmal tasdigʻi bilan qayd etiladi.
-Tasdiqlanguncha Ovozxat UZ v2 qatoridagi cheklov (tijorat/Premium MP3 uchun emas) amal qiladi.
+Akmal tasdigʻi (21.11.2026): 148000 checkpoint Akmal oʻzi ishlab chiqqan boshlangʻich modeldan oʻqitilgan, **MMS dan emas** —
+MMS ning CC-BY-NC cheklovi bu dekoderga oʻtmaydi. Dekoder fp32 holida qoladi (siqilmaydi — Akmal qarori).
+Eslatma: u bilan ishlaydigan `uz_text.onnx` (matn → latent) hali Ovozxat UZ v2 qatoridagi holatda — tijorat rejimida ishlatishdan oldin uning kelib chiqishi alohida tasdiqlanadi.
 
