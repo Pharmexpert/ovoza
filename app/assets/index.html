@@ -12572,7 +12572,8 @@ function moodBar(){if(ME!=='diary')return;const qe=document.getElementById('qe')
   paintBar()}
 function paintBar(){const bar=document.getElementById('md101'),E=S(()=>Q().E());if(!bar||!E||!E.n)return;bar.querySelectorAll('button').forEach(b=>{const on=+b.dataset.m===(E.n.mood||0);b.classList.toggle('on',on);b.setAttribute('aria-checked',String(on))})}
 const dk=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-const notes=()=>{const q=Q();if(!q)return[];S(()=>q.load());return (S(()=>q.DB().notes)||[]).filter(n=>!n.trash)};
+/* q.load() chaqirilmaydi: diskdan qayta oʻqish hali yozilmagan (250 ms kechikishli) oʻzgarishlarni, masalan qulf maʼlumotini, oʻchirib yuborardi */
+const notes=()=>{const q=Q();if(!q)return[];return (S(()=>q.DB().notes)||[]).filter(n=>!n.trash)};
 /* teglar: matndagi #soʻz; yozuv oʻzgarmaguncha kesh */
 let TC=null;
 function tagsOf(n){TC=TC||S(()=>LS.get('tg101',{}))||{};const c=TC[n.id];if(c&&c.u===n.updated)return c.t;
@@ -12594,7 +12595,7 @@ function decorate(){if(ME!=='diary')return;const wrap=document.getElementById('d
   row.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const L=(tagIndex().get(b.dataset.t)||[]).slice().sort((a,b)=>(b.created||0)-(a.created||0));
     S(()=>pickSheet(b.dataset.t,L.map(n=>[n.id,(n.mood?MOOD[n.mood-1]+' ':'')+(n.title||T('Nomsiz qayd')),new Date(n.created||n.updated||0).toLocaleDateString()]),null,id=>Q().edit(id)))});
   S(()=>i18Tree(row))}
-let q101=0;S(()=>new MutationObserver(()=>{if(ME!=='diary')return;clearTimeout(q101);q101=setTimeout(()=>{S(moodBar);S(decorate)},120)}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']}));
+let q101=0;S(()=>new MutationObserver(()=>{if(ME!=='diary')return;clearTimeout(q101);q101=setTimeout(()=>{if(document.documentElement.classList.contains('dlock')||document.getElementById('dlVeil')||document.getElementById('qlPin'))return;S(moodBar);S(decorate)},120)}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']}));
 const TR={'Zaxirani parol bilan shifrlash':['Шифровать резервную копию паролем','Encrypt backups with a password'],
  'Saqlangan zaxira faylini parolsiz hech kim ocha olmaydi. Parol saqlanmaydi — unutmang.':['Без пароля сохранённую копию никто не откроет. Пароль не сохраняется — не забудьте его.','No one can open the saved backup without the password. It is not stored — do not forget it.'],
  'Endi zaxira fayli saqlanayotganda parol soʻraladi':['Теперь при сохранении копии будет запрошен пароль','A password will now be asked when saving a backup'],
