@@ -21,7 +21,7 @@ function refresh(force){const now=Date.now();if(!force&&now-lastCfg<30*60e3)retu
 /* 2) murojaat javoblari */
 async function sup(force){const now=Date.now();if(!force&&now-lastSup<15*60e3)return;lastSup=now;const o=window.__o49;if(!o||!o.api||Lg('pingOff',false))return;
   let prof={};try{prof=Lg('profile',{})||{}}catch(e){}
-  const r=await o.api('/ping',{dev:o.dev(),ver:o.ver(),lang:lang(),ch:o.ch(),mode:Lg('mode','')||prof.mode||'',purposes:(prof.purposes||[]).join(',')});
+  const r=await o.api('/ping',{dev:o.dev(),ver:o.ver(),lang:lang(),ch:o.ch(),app:(o.pid?o.pid():((window.OVZ_PRODUCT&&OVZ_PRODUCT.id)||'ovoza')),mode:Lg('mode','')||prof.mode||'',purposes:(prof.purposes||[]).join(',')});
   if(r&&r.ok&&r.support_unread>0&&Lg('supNote',0)!==r.support_unread){Ls('supNote',r.support_unread);
     try{toast(T('Murojaatingizga javob keldi'),T('Ochish'),()=>{try{o.supOpen()}catch(e){}})}catch(e){}}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return;refresh(false);sup(false);minCheck()});

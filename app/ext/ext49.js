@@ -7,11 +7,13 @@ function api(path,body){return new Promise(ok=>{if(!N.api){ok(null);return}const
   try{N.api(id,path,body?JSON.stringify(body):'')}catch(e){delete W[id];ok(null)}})}
 const dev=()=>{try{return N.apiDevice()}catch(e){return ''}},ch=()=>{try{return N.appChannel()}catch(e){return 'side'}},ver=()=>{try{return N.appVersion()}catch(e){return ''}},code=()=>{try{return +N.appCode()||0}catch(e){return 0}};
 const lang=()=>typeof uiLang!=='undefined'?uiLang:'uz';
+/* 11.14: qaysi ilova (mahsulot) — testerlar markazida har ilova boʻyicha yopiq test kuzatuvi uchun */
+const pid=()=>{try{return (window.OVZ_PRODUCT&&OVZ_PRODUCT.id)||'ovoza'}catch(e){return 'ovoza'}};
 const L=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},S=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 let unread=0;
 /* 1) Kuniga bir marta anonim faollik belgisi (Maxfiylik boʻlimida oʻchiriladi) */
 async function ping(){if(L('pingOff',false))return;const d=new Date().toISOString().slice(0,10);if(L('pingDay','')===d)return;
-  const r=await api('/ping',{dev:dev(),ver:ver(),lang:lang(),ch:ch()});if(r&&r.ok){S('pingDay',d);unread=r.support_unread||0;badge();if(unread)toast(T('Murojaatingizga javob keldi'),T('Ochish'),supOpen)}}
+  const r=await api('/ping',{dev:dev(),ver:ver(),lang:lang(),ch:ch(),app:pid()});if(r&&r.ok){S('pingDay',d);unread=r.support_unread||0;badge();if(unread)toast(T('Murojaatingizga javob keldi'),T('Ochish'),supOpen)}}
 /* 2) Yangilanish: sinov/tashqi nusxa — APK havolasi; Play nusxasi — faqat Play sahifasi */
 const cmpV=(a,b)=>{const x=String(a).split(/[.-]/).map(n=>parseInt(n,10)||0),y=String(b).split(/[.-]/).map(n=>parseInt(n,10)||0);for(let i=0;i<Math.max(x.length,y.length);i++){if((x[i]||0)!==(y[i]||0))return (x[i]||0)-(y[i]||0)}return 0};
 async function upd(manual){const d=new Date().toISOString().slice(0,10);if(!manual&&L('updDay','')===d)return;const c=ch();
@@ -55,7 +57,7 @@ async function verify(pre){const em=await window.__o34.inSheet(T('Emailingiz'),p
   const c=await window.__o34.inSheet(T('Emailga kelgan 6 xonali kod'),'','123456');if(!c)return;
   const v=await api('/auth/email/verify',{email:em.trim(),code:c,dev:dev()});
   if(v&&v.ok){S('acct',{email:v.email,token:v.token});toast(T('Email tasdiqlandi'));if($('supB'))form()}else toast(T('Kod notoʻgʻri yoki muddati oʻtgan'))}
-window.__o49={api,ping,upd,supOpen,verify,diag,dev,ch,ver,code,acct:()=>L('acct',null),setAcct:a=>S('acct',a)};
+window.__o49={api,ping,upd,supOpen,verify,diag,dev,ch,ver,code,pid,acct:()=>L('acct',null),setAcct:a=>S('acct',a)};
 /* Profil → «Yordam va xato hisoboti» endi murojaat oynasini ochadi */
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-q="help"]');if(!b)return;e.stopImmediatePropagation();e.preventDefault();try{scr('pf',false)}catch(x){}supOpen()},true);
 /* Sozlamalar → Maxfiylik: faollik belgisini oʻchirish */
