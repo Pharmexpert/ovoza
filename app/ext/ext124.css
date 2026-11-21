@@ -1,0 +1,7 @@
+/* 11.13 · ext124: qulaylik — ≥ 48 dp bosish maydoni (koʻrinmas kengaytma, dizayn oʻzgarmaydi) */
+.t48r{position:relative}
+.t48::before{content:"";position:absolute;left:50%;top:50%;width:max(100%,48px);height:max(100%,48px);transform:translate(-50%,-50%);border-radius:inherit;background:transparent;pointer-events:auto}
+/* asosiy ekranlarda ikkinchi darajali matn ≥ 14 px */
+#tabbar .tbl{font-size:max(.875rem,14px)}
+#setBody .row1 small,#setBody .n97 small,#pfBody .row1 small{font-size:max(.875rem,14px)}
+#hub .q80 span,#hub .h80d{font-size:max(.875rem,14px)}

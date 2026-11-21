@@ -76,7 +76,11 @@ final class ReadAloud {
         }
         OnlineTts.speak(a, s.get(i), lang, OnlineTts.male(a), a.rateNow(), true, new OnlineTts.Listener() {
             public void start() { if (gen != my) return; a.pauseRec(true); a.js("onRead", "idx", String.valueOf(i)); }
-            public void done() { if (gen != my) return; online(my, i + 1); }
+            public void done() { if (gen != my) return;
+                /* 11.13: «Gaplar orasidagi pauza» uzunroq tanlangan boʻlsa — onlayn ovozda ham qoʻshimcha sukut */
+                int extra = Math.round((UzNorm.pauseK - 1f) * 300f / Math.max(0.5f, a.rateNow()));
+                if (extra > 20) new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(new Runnable() { public void run() { if (gen == my) online(my, i + 1); } }, extra);
+                else online(my, i + 1); }
             public void fallback(String why) {
                 if (gen != my) return;
                 if (OnlineTts.noteOk(why)) a.js("onRead", "note", "Onlayn ovozga ulanib boʻlmadi — oflayn ovoz bilan davom etilmoqda");
@@ -122,7 +126,7 @@ final class ReadAloud {
         t.speak(txt.isEmpty() ? " " : txt, TextToSpeech.QUEUE_ADD, null, id);
         /* 10.2.3: gaplar orasida tinish belgisiga mos pauza (telefon TTS gaplarni uzluksiz ulab yuborardi) */
         MainActivity a = A; float r = a == null ? 1f : Math.max(0.5f, a.rateNow());
-        int ms = txt.isEmpty() ? 0 : Math.round(TtsText.endPause(txt) / r);
+        int ms = txt.isEmpty() ? 0 : Math.round(UzNorm.pause(TtsText.endPause(txt)) / r);
         if (ms > 0) try { t.playSilentUtterance(ms, TextToSpeech.QUEUE_ADD, id + ":s"); } catch (Throwable ignored) {}
     }
 

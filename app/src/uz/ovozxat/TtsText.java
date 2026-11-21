@@ -18,6 +18,7 @@ final class TtsText {
     static String normalize(String raw, String lang) {
         if (raw == null) return "";
         boolean uz = "uz".equals(lang), ru = "ru".equals(lang);
+        if (uz) raw = UzNorm.applyUser(raw);   // 11.13: foydalanuvchi talaffuz lugʻati
         String t = raw.replaceAll("<[^>]*>", " ")
                 .replace("&nbsp;", " ").replace("&amp;", uz ? " va " : ru ? " и " : " and ")
                 .replaceAll("[\\u200B\\uFEFF\\u00AD]", "").replace(' ', ' ');

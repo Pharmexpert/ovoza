@@ -111,6 +111,14 @@ final class UzNorm {
         for (Object[] r : USER) t = ((Pattern) r[0]).matcher(t).replaceAll(java.util.regex.Matcher.quoteReplacement((String) r[1]));
         return t;
     }
+    /** 11.13: foydalanuvchi lugʻatini onlayn/telefon TTS matniga ham qoʻllash (oflayn UzTts — normalize() ichida). */
+    static String applyUser(String t) {
+        if (t == null || USER.isEmpty()) return t;
+        return user(t.replaceAll("(?i)([og])[ʻ‘’`´'ʼ‛]", "$1ʻ"));
+    }
+    /** 11.13: gaplar orasidagi pauza koeffitsienti (Sozlamalar → Ovoz → «Gaplar orasidagi pauza»): 0,5–2,5. */
+    static volatile float pauseK = 1f;
+    static int pause(int ms) { return Math.round(ms * pauseK); }
 
     /* ---------------- asosiy funksiya ---------------- */
     /** Matn → kirill, faqat soʻz va tinish belgilari (pauza uchun). */
@@ -458,7 +466,7 @@ final class UzNorm {
             char ch = c.charAt(i);
             boolean end = ".!?".indexOf(ch) >= 0, nl = ch == '\n', soft = ",;:()\"–".indexOf(ch) >= 0;
             if ((ch == '?' || ch == '!') && PROS && cur.toString().replaceAll("[\\s–]", "").length() > 0) cur.append(ch == '?' ? " 0" : " 1"); // v3 prosodiya belgisi
-            if (end || nl) { add(out, cur, nl ? 420 : 280); continue; }
+            if (end || nl) { add(out, cur, pause(nl ? 420 : 280)); continue; }
             if (soft) {
                 if (!PUNCT) { add(out, cur, ";:".indexOf(ch) >= 0 ? 320 : 220); continue; }
                 int lim = out.isEmpty() ? 90 : 160;
@@ -469,7 +477,7 @@ final class UzNorm {
             cur.append(VOCAB.indexOf(ch) >= 0 ? ch : ' ');
             if (cur.length() > (out.isEmpty() ? 150 : 230) && ch == ' ') add(out, cur, 120);
         }
-        add(out, cur, 300);
+        add(out, cur, pause(300));
         return out;
     }
     private static void add(List<Object[]> out, StringBuilder cur, int p) {

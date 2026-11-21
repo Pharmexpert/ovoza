@@ -1,0 +1,17 @@
+/* 11.13 · ext113: diktovkadan keyin «Tuzatish» paneli */
+.fx113{margin:8px 0 4px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);font-size:15px;line-height:1.5}
+.fx113[hidden]{display:none}
+.fx113 .fxh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.fx113 .fxh b{font-size:15px}
+.fx113 .fxh small{flex:1;min-width:140px;font-size:14px;color:var(--muted)}
+.fx113 .fxx{min-width:48px;min-height:48px;border:0;background:none;color:var(--ink);font-size:18px;border-radius:12px}
+.fx113 .fxr{display:flex;align-items:flex-start;gap:8px;padding:6px 0;border-top:1px solid var(--line)}
+.fx113 .fxt{flex:1;margin:0;font-size:15px;line-height:2.4;word-break:break-word}
+.fx113 .fxw{display:inline-block;min-height:48px;min-width:48px;padding:0 8px;margin:0 1px;vertical-align:middle;border:1.5px dashed #9a6400;border-radius:10px;
+  background:rgba(255,183,0,.16);color:var(--ink);font:inherit;line-height:44px}
+.fx113 .fxe{display:flex;align-items:center;gap:6px;min-height:48px;min-width:48px;max-width:42%;padding:4px 10px;border:1px solid var(--line);border-radius:12px;
+  background:none;color:var(--accent);font:inherit;font-size:14px;text-align:left}
+.fx113 .fxe svg{flex:none;width:18px;height:18px}
+:root[data-theme="dark"] .fx113 .fxw{border-color:#ffcf66;background:rgba(255,200,60,.18)}
+body.fx113on #uncBar{display:none}
+.fxta{min-height:110px;width:100%;box-sizing:border-box;resize:vertical;font:inherit;font-size:16px;line-height:1.45}

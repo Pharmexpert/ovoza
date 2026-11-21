@@ -1,0 +1,16 @@
+/* 11.13 · ext122: Reader — bir bosishda tarjima, uyqu taymeri belgisi */
+.tp122{position:fixed;left:12px;right:12px;max-width:420px;margin:0 auto;z-index:75;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:16px;
+  box-shadow:0 10px 30px rgba(0,0,0,.18);padding:6px 10px 10px;animation:tp122in .12s ease-out}
+@keyframes tp122in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.tp122 .tph{display:flex;align-items:center;gap:6px}
+.tp122 .tph b{flex:1;font-size:1.1rem;min-width:0;overflow-wrap:anywhere}
+.tp122 .tph small{font-size:.875rem;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:1px 5px}
+.tp122 .tph .ib{min-width:48px;min-height:48px}
+.tp122 .tpl{list-style:none;margin:2px 0 8px;padding:0;display:flex;flex-direction:column;gap:4px}
+.tp122 .tpl li{display:flex;gap:8px;font-size:1rem;line-height:1.35}
+.tp122 .tpl i{font-style:normal;font-size:.875rem;color:var(--muted);min-width:22px;padding-top:3px}
+.tp122 .tpn{margin:2px 0 8px;font-size:.9rem;color:var(--muted)}
+.tp122 .tpa{display:flex;gap:8px}
+.tp122 .tpa .tb{flex:1;min-height:48px;justify-content:center}
+#krSlp87 .e122{font-size:.875rem;margin-left:2px}
+@media (prefers-reduced-motion:reduce){.tp122{animation:none}}

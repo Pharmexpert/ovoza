@@ -4,6 +4,8 @@
   try{localStorage.setItem('set97flat','1')}catch(e){}
   /* 11.12: kirish majburiy — eski sinovlar ixtiyoriy oqimni tekshiradi (authRequired:false bilan bir xil); majburiy oqim — t103 */
   try{localStorage.setItem('authOpt','1')}catch(e){}
+  /* 11.13: eski sinovlar — koʻp qadamli tanishuv (ext50) va parolli kirish oynasi (ext66); yangi bitta ekran (ext114) va parolsiz kirish (ext115) — t114/t115 */
+  try{localStorage.setItem('uxLegacy','1')}catch(e){}
   const store={};
   const sync=(url)=>{const x=new XMLHttpRequest();x.open('GET',url,false);try{x.send();return x.status===200?x.responseText:''}catch(e){return ''}};
   const calls=[]; window.__calls=calls;

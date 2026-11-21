@@ -1,0 +1,34 @@
+/* 11.13 · ext120: Diary — haftalik xulosa */
+.wk120 .scroll{padding:12px 16px 96px}
+.wk120 h4{margin:18px 0 8px;font-size:1rem}
+.wk120n{display:flex;align-items:center;gap:8px;justify-content:space-between;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:4px}
+.wk120n b{font-size:1rem;text-align:center}
+.wk120n small{color:var(--muted);font-weight:400;font-size:.875rem}
+.wk120n .ib{min-width:48px;min-height:48px;font-size:1.4rem}
+.wk120n .ib[disabled]{opacity:.35}
+.wk120g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.wk120k{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.wk120k b{font-size:1.35rem}
+.wk120k span{font-size:.9rem;font-weight:600}
+.wk120k small{color:var(--muted);font-size:.875rem;line-height:1.25}
+.wk120m{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.wk120m li{display:grid;grid-template-columns:28px 80px 1fr 28px;align-items:center;gap:8px;font-size:.9rem}
+.wk120m .e{font-size:1.25rem}
+.wk120m .bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden}
+.wk120m .bar i{display:block;height:100%;background:var(--accent);border-radius:6px}
+.wk120m b{text-align:right}
+.wk120d{display:flex;justify-content:space-between;align-items:flex-end;height:76px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:8px 10px}
+.wk120d span{display:flex;flex-direction:column;align-items:center;gap:4px;flex:1}
+.wk120d i{width:14px;border-radius:7px;background:var(--line)}
+.wk120d span.on i{background:var(--accent)}
+.wk120d small{font-size:.875rem;color:var(--muted)}
+.wk120t{display:flex;flex-wrap:wrap;gap:8px}
+.wk120t span{padding:8px 12px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:.9rem}
+.wk120e{font-size:.9rem}
+.wk120s{width:100%;margin-top:18px;min-height:48px;justify-content:center}
+.wk120go{margin:8px 0;min-height:56px}
+.wk120c{display:flex;align-items:center;gap:4px;margin:8px 0;background:var(--surface);border:1px solid var(--accent);border-radius:16px;padding:4px 4px 4px 0}
+.wk120co{flex:1;min-height:56px;text-align:left;padding:8px 14px;display:flex;flex-direction:column;gap:2px}
+.wk120co b{font-size:1rem}
+.wk120co small{color:var(--muted);font-size:.9rem}
+.wk120c .ib{min-width:48px;min-height:48px}

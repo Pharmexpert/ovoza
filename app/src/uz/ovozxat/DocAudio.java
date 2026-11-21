@@ -145,7 +145,7 @@ final class DocAudio {
                     long len = pcm.length * 1000L / (2L * encRate);
                     segs.put(new JSONObject().put("t0", ms).put("t1", ms + len).put("text", s));
                     ms += len;
-                    byte[] gap = new byte[(encRate * 2 * 300 / 1000) & ~1]; enc.write(gap, 0, gap.length); ms += 300;
+                    int gms = UzNorm.pause(300); byte[] gap = new byte[(encRate * 2 * gms / 1000) & ~1]; enc.write(gap, 0, gap.length); ms += gms;
                     if (all.length() > 0) all.append(' '); all.append(s);
                     cb.progress(i + 1, n);
                 }

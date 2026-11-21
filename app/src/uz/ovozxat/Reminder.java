@@ -50,7 +50,7 @@ public class Reminder extends BroadcastReceiver {
             return;
         }
         notificationManager.createNotificationChannel(new NotificationChannel(CH, prefs.getString("chan", "Kunlik oʻqish eslatmasi"), 3));
-        PendingIntent activity = PendingIntent.getActivity(context, 2, new Intent(context, (Class<?>) MainActivity.class).addFlags(335544320).putExtra("screen", "hub"), 201326592);
+        PendingIntent activity = PendingIntent.getActivity(context, 2, new Intent(context, (Class<?>) MainActivity.class).addFlags(335544320).putExtra("screen", "review"), 201326592);  // 11.13: «Bugun takrorlash» (ext121); soʻz boʻlmasa JS bosh ekranni ochadi
         String string = prefs.getString("title", "Ovoza: bugungi mashgʻulot");
         String string2 = prefs.getString("body", "Bugungi soʻzlarni takrorlash vaqti keldi.");
         try {
