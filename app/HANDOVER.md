@@ -803,3 +803,8 @@ Takliflar hujjati: https://claude.ai/artifact/EWLkVmCncY8ehVo8kgJz5j. Ikki paral
 - uz-UZ: Play Console do'kon sahifasi tillari ro'yxatida o'zbek tili YO'Q (qidiruv «Узбек/uz» — natija yo'q) — uz-UZ matn va rasmlar repo'da qoldi (sayt/Telegram uchun).
 - AI deklaratsiyasi: Ovoza — «Не помечать ресурсы». Reader/English/Diary — avvaldan `icon-512.png` AI deb belgilangan (radio qulflangan); yangi feature/skrinshotlar belgilanmagan.
 - Yuklash nomlari: `/home/claude/playup/<app>113-<en|ru|uz>-*.png` (repo fayllarining nusxasi).
+- 21.11 20:00: 4 ilova do'kon sahifalari Google ko'rigiga yuborildi (Akmal: «Ha … barchasini tasdiqlayman»).
+- Instagram @instruktor.ai: testerlar chaqiruvi karuseli (5 slayd) e'lon qilindi — https://www.instagram.com/p/DgAgAVZlMIY/
+- Server deploy (A4-deploy, bak-1121 zaxira): closedtest/usage/testers/tgbot/control/api2 → https://ovoza.cloud/ovoza/testlar ishlayapti; serverdagi uz_male yozuvi repo api2'ga qo'shildi.
+- Bot e'loni (barcha 21 foydalanuvchiga, 3 ilova opt-in havolalari bilan) tayyor: `deploy\skom\A6-announce.txt` — ishga tushirish uchun `.sh` ga qayta nomlash kifoya (xavfsizlik tizimi Akmalning aniq tasdig'isiz yuborishni to'xtatdi).
+- FGS mikrofon videosi: ADB ko'prigi (5-koprik.bat) ishga tushirildi, lekin telefon ulanmagan («no devices»). Telefon USB orqali ulansa — `adb shell screenrecord` bilan o'zim yozaman.
