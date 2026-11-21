@@ -149,7 +149,7 @@ try:
         pg3.click('#tg101 [data-t="#ish"]'); pg3.wait_for_timeout(400)
         ok('Ish kuni' in pg3.inner_text('#pkSheet.on'), 'teg bosilganda shu tegli yozuvlar')
         pg3.evaluate("__o44.newsShow(true)"); pg3.wait_for_timeout(300)
-        ok('Kayfiyat va teglar' in pg3.inner_text('#nwM') and 'Katta lugʻat' not in pg3.inner_text('#nwM'), '«Nima yangi?» Diary uchun')
+        ok('Kalendar va sinxron' in pg3.inner_text('#nwM') and 'Lugʻatda kross-havolalar' not in pg3.inner_text('#nwM'), '«Nima yangi?» 11.12 — Diary uchun (lugʻat bandlari yoʻq)')
         ok(not errs and not errs3, f'JS xatosi yoʻq ({(errs + errs3)[:2]})')
         b.close()
 except Exception as e:
