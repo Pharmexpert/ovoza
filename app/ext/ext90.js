@@ -54,9 +54,10 @@ App.onPad = function (pack, st, p) {
 };
 /* ovoz modellari «voicepack» (fast-follow): Play oʻzi yuklaydi; ilova ochilganda tugallanmagan boʻlsa — davom ettirish */
 setTimeout(() => S(() => { if (!N.padState) return; const v = JSON.parse(N.padState('voicepack')) || {}; if (v.s === 'none' || v.s === 'err') N.padFetch('voicepack') }), 5000);
-function idx() {
+function idx(quiet) {
   if (IDX === undefined) {
     const raw = S(() => N.asset('lx_idx.json')) || '';
+    if (!raw && quiet) return null;                // 11.12: holat tekshiruvi — paketni yuklashni boshlamaydi
     if (!raw && padNeed()) return null;            // paket hali yoʻq — keshlamaymiz, tayyor boʻlgach qayta oʻqiladi
     try { IDX = JSON.parse(raw || 'null') } catch (e) { IDX = null }
   }

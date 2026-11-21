@@ -96,7 +96,7 @@ S(()=>new MutationObserver(ms=>{const B=$('setBody');if(!B)return;
 /* ================= 3. Katta lugʻat: koʻrinadigan kirish va varaqlash ekrani ================= */
 const O=()=>window.__o90||{};
 /* 11.12: avval APK ichidagi baza tekshiriladi (Play'dan tashqari oʻrnatishda paket holati «none» boʻladi — bu «yuklanmoqda» degani emas) */
-function bigState(){const o=O();if(!o.idx)return 'none';if(S(()=>o.idx()))return 'ok';
+function bigState(){const o=O();if(!o.idx)return 'none';if(S(()=>o.idx(true)))return 'ok';
   const pad=S(()=>N.padState?JSON.parse(N.padState('lexpack')||'{}'):null);
   return pad&&pad.s&&pad.s!=='ready'&&pad.s!=='na'?'pad':'none'}
 function libRow(){const lib=$('lib'),q=$('q');if(!lib||!q)return;let b=$('big97go');const st=bigState();
