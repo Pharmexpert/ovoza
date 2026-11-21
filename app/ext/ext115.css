@@ -1,0 +1,12 @@
+/* 11.13 · ext115: parolsiz kirish (email + 6 xonali kod) */
+.pw115h{display:none!important}
+.p115w{margin-top:2px}
+.p115 .p115h{margin:0 0 10px;font-size:15px;line-height:1.45}
+.p115 .p115n{margin:10px 0 0;font-size:14px;text-align:center}
+.p115 .tb.big{min-height:52px}
+.p115 .gtrow{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:6px}
+.p115 .gtlink,.p115host .p115pw{min-height:48px;font-size:14px}
+.p115host .p115pw{display:block;margin:6px auto 0}
+.p115 .gterr{margin:0 0 10px;font-size:14px;line-height:1.4}
+.p115 .gtl{font-size:14px}
+#gate.g115 .gtlegal .lnk{display:inline-flex;align-items:center;min-height:48px;vertical-align:middle}

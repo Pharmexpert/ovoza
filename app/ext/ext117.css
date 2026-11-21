@@ -1,0 +1,13 @@
+/* 11.13 · ext117: diktovka rejimi (Onlayn | Internetsiz) va faol dvigatel belgisi */
+.mode117{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:4px 12px 2px}
+.seg117{display:inline-flex;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)}
+.seg117 button{display:inline-flex;align-items:center;gap:6px;min-height:48px;min-width:48px;padding:0 14px;border:0;background:none;color:var(--ink);font:inherit;font-size:15px}
+.seg117 button svg{width:18px;height:18px;flex:none}
+.seg117 button+button{border-left:1px solid var(--line)}
+.seg117 button.on{background:var(--accent);color:#fff;font-weight:600}
+:root[data-theme="dark"] .seg117 button.on{color:#0D0E0E}
+.chip117{display:inline-flex;align-items:center;gap:6px;min-height:48px;padding:0 12px;border:0;border-radius:24px;background:var(--accent-soft);color:var(--ink);font:inherit;font-size:14px;max-width:100%;text-align:left}
+.chip117 i{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}
+.chip117.warn i{background:#c77700}
+.chip117 span{overflow:hidden;text-overflow:ellipsis}
+body.m117 #eng{display:none}

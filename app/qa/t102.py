@@ -104,7 +104,7 @@ try:
             pg.evaluate("document.getElementById('askNo').click()")
         # ---------- 5. «Nima yangi?» ----------
         pg.evaluate("__o44.newsShow(true)"); pg.wait_for_timeout(400); t = pg.inner_text('#nwM')
-        ok('11.12' in t and 'Yangi oʻzbekcha ovoz' in t and 'Kalendar va sinxron' not in t, '«Nima yangi?» 11.12 — Ovoza uchun (Diary bandlari yoʻq)')
+        ok('11.13' in t and 'Tinish belgilari va tuzatish' in t and 'Ovoz bilan tadbir' not in t, '«Nima yangi?» 11.13 — Ovoza uchun (Diary bandlari yoʻq)')
         pg.evaluate("document.getElementById('nwOk').click()")
         # ---------- 6. katta tugmali tinglash ----------
         pg.evaluate("document.getElementById('set').classList.remove('on');__o20.navTo('kt')"); pg.wait_for_timeout(300)
@@ -149,7 +149,7 @@ try:
         pg3.click('#tg101 [data-t="#ish"]'); pg3.wait_for_timeout(400)
         ok('Ish kuni' in pg3.inner_text('#pkSheet.on'), 'teg bosilganda shu tegli yozuvlar')
         pg3.evaluate("__o44.newsShow(true)"); pg3.wait_for_timeout(300)
-        ok('Kalendar va sinxron' in pg3.inner_text('#nwM') and 'Lugʻatda kross-havolalar' not in pg3.inner_text('#nwM'), '«Nima yangi?» 11.12 — Diary uchun (lugʻat bandlari yoʻq)')
+        ok('Ovoz bilan tadbir' in pg3.inner_text('#nwM') and '10 daqiqalik reja' not in pg3.inner_text('#nwM'), '«Nima yangi?» 11.13 — Diary uchun (English bandlari yoʻq)')
         ok(not errs and not errs3, f'JS xatosi yoʻq ({(errs + errs3)[:2]})')
         b.close()
 except Exception as e:

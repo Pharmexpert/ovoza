@@ -520,6 +520,7 @@ public class MainActivity extends Activity implements RecognitionListener {
     protected void onCreate(Bundle bundle) {
         AzureTts.init(this);
         try { OnlineTts.migrate10(this); } catch (Throwable ignored) {}
+        try { android.content.SharedPreferences tp = getSharedPreferences("tts", 0); UzNorm.setUser(tp.getString("uzLex", "")); UzNorm.pauseK = tp.getFloat("pauseK", 1f); } catch (Throwable ignored) {}  // 11.13
         try { AudioLib.purgeTrash(this); } catch (Throwable ignored) {}
         installCrashLog();
         super.onCreate(bundle);
@@ -957,7 +958,7 @@ public class MainActivity extends Activity implements RecognitionListener {
         intent.putExtra("android.speech.extra.LANGUAGE", str);
         intent.putExtra("android.speech.extra.LANGUAGE_PREFERENCE", str);
         intent.putExtra("android.speech.extra.PARTIAL_RESULTS", true);
-        intent.putExtra("android.speech.extra.MAX_RESULTS", 1);
+        intent.putExtra("android.speech.extra.MAX_RESULTS", 3); // 11.13: n-best — «Tuzatish» panelida muqobil variantlar (ext113)
         intent.putExtra("calling_package", getPackageName());
         intent.putExtra("android.speech.extra.ENABLE_FORMATTING", "quality");
         if (this.srDevice) intent.putExtra("android.speech.extra.PREFER_OFFLINE", true);
@@ -998,6 +999,28 @@ public class MainActivity extends Activity implements RecognitionListener {
     public static String first(Bundle bundle) {
         ArrayList<String> stringArrayList;
         return (bundle == null || (stringArrayList = bundle.getStringArrayList("results_recognition")) == null || stringArrayList.isEmpty() || stringArrayList.get(0) == null) ? "" : stringArrayList.get(0);
+    }
+
+    /** 11.13 (ext113): Google natijasi + muqobil variantlar (n-best, ≤ 3) va ishonch bahosi (bor boʻlsa) — {"text","alts":[…],"conf":[…]} */
+    public static String resJson(Bundle bundle, String first) {
+        try {
+            JSONObject o = new JSONObject().put("text", first);
+            ArrayList<String> l = bundle == null ? null : bundle.getStringArrayList("results_recognition");
+            if (l != null && l.size() > 1) {
+                JSONArray a = new JSONArray();
+                for (int i = 1; i < l.size() && i < 3; i++) if (l.get(i) != null) a.put(l.get(i));
+                o.put("alts", a);
+            }
+            float[] c = bundle == null ? null : bundle.getFloatArray("confidence_scores");
+            if (c != null && c.length > 0) {
+                JSONArray b = new JSONArray();
+                for (int i = 0; i < c.length && i < 3; i++) b.put((double) c[i]);
+                o.put("conf", b);
+            }
+            return o.toString();
+        } catch (Exception unused) {
+            return jsonOf("text", first);
+        }
     }
 
     public static String jsonOf(String str, String str2) {
@@ -1115,7 +1138,7 @@ public class MainActivity extends Activity implements RecognitionListener {
                     MainActivity.this.lastPart = "";
                     String first = MainActivity.first(bundle);
                     if (!first.isEmpty()) {
-                        MainActivity.this.js("onResult", MainActivity.jsonOf("text", first));
+                        MainActivity.this.js("onResult", MainActivity.resJson(bundle, first));
                         if (MainActivity.this.drec != null) {
                             MainActivity.this.drec.segment(first);
                         }
@@ -1143,7 +1166,7 @@ public class MainActivity extends Activity implements RecognitionListener {
                     MainActivity.this.lastPart = "";
                     String first = MainActivity.first(bundle);
                     if (!first.isEmpty()) {
-                        MainActivity.this.js("onResult", MainActivity.jsonOf("text", first));
+                        MainActivity.this.js("onResult", MainActivity.resJson(bundle, first));
                     }
                     if (MainActivity.this.drec != null) {
                         MainActivity.this.drec.segment(first);
@@ -2177,6 +2200,10 @@ public class MainActivity extends Activity implements RecognitionListener {
         public void uzLexSet(String v) { MainActivity.this.getSharedPreferences("tts", 0).edit().putString("uzLex", v == null ? "" : v).apply(); UzNorm.setUser(v); }
         /** Lugʻat qoʻllangandan keyingi matn (tekshirish uchun) */
         @JavascriptInterface
+        public void setPauseScale(float k) { UzNorm.pauseK = Math.max(0.3f, Math.min(3f, k)); MainActivity.this.getSharedPreferences("tts", 0).edit().putFloat("pauseK", UzNorm.pauseK).apply(); }
+        @JavascriptInterface
+        public float pauseScale() { return UzNorm.pauseK; }
+        @JavascriptInterface
         public String uzNormPreview(String t) { if (!UzNorm.userLoaded) UzNorm.setUser(uzLexGet()); return UzNorm.normalize(t); }
 
         @JavascriptInterface
@@ -2657,6 +2684,23 @@ public class MainActivity extends Activity implements RecognitionListener {
             if ("enBig".equals(key) || "voskFirst".equals(key)) e.putBoolean(key, "1".equals(val) || "true".equals(val)); else e.putString(key, val == null ? "" : val);
             e.apply();
             MainActivity.this.runOnUiThread(new Runnable() { public void run() { try { if (MainActivity.this.sr != null) { MainActivity.this.sr.destroy(); MainActivity.this.sr = null; } } catch (Throwable ignored) { } } });
+        }
+        /** 11.13 (ext116 «Nima qilish kerak»): tizim sozlamalari — app (ruxsatlar), wifi (internet), storage (xotira), voice (nutq xizmati) */
+        @JavascriptInterface
+        public boolean sysSettings(final String which) {
+            try {
+                Intent i;
+                if ("app".equals(which)) { i = new Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS); i.setData(android.net.Uri.parse("package:" + getPackageName())); }
+                else if ("wifi".equals(which)) i = new Intent(android.provider.Settings.ACTION_WIRELESS_SETTINGS);
+                else if ("storage".equals(which)) i = new Intent(android.provider.Settings.ACTION_INTERNAL_STORAGE_SETTINGS);
+                else if ("voice".equals(which)) i = new Intent("com.android.settings.VOICE_INPUT_SETTINGS");
+                else i = new Intent(android.provider.Settings.ACTION_SETTINGS);
+                i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                MainActivity.this.startActivity(i);
+                return true;
+            } catch (Throwable e) {
+                try { Intent j = new Intent(android.provider.Settings.ACTION_SETTINGS); j.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK); MainActivity.this.startActivity(j); return true; } catch (Throwable ignored) { return false; }
+            }
         }
         /** Android 13+: telefon ichidagi Google tanish uchun til paketini yuklab olishni soʻrash */
         @JavascriptInterface
@@ -3232,7 +3276,7 @@ public class MainActivity extends Activity implements RecognitionListener {
         public void api(final String id, final String path0, final String json) {
             /* 10.1.4: «/api/…» bilan kelgan yoʻl ham qabul qilinadi (server paket URL lari) */
             final String path = path0 != null && path0.startsWith("/api/") ? path0.substring(4) : path0;
-            if (path == null || !path.matches("/(ping|support|update|auth/[a-z/]+|profile|sources|packs|pack/[A-Za-z0-9_.-]+|config|stats|convert|models\\.json|account/delete|notices)(\\?[A-Za-z0-9_=&.%-]*)?")) { MainActivity.this.js("onApi", id, ""); return; }
+            if (path == null || !path.matches("/(ping|support|update|auth/[a-z/]+|profile|sources|packs|pack/[A-Za-z0-9_.-]+|config|stats|convert|models\\.json|account/delete|notices|stt_fix|lex_fix|stt_refine_on|usage)(\\?[A-Za-z0-9_=&.%-]*)?")) { MainActivity.this.js("onApi", id, ""); return; }
             new Thread(() -> { String r = (json == null || json.isEmpty()) ? Pro.get(path) : Pro.post(path, json); MainActivity.this.js("onApi", id, r == null ? "" : r); }).start();
         }
         @JavascriptInterface

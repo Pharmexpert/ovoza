@@ -614,6 +614,50 @@ def train_lex_fix(req: Request, since: int = 0):
     return {"ok": True, "rows": rows, "agreed": votes}
 
 
+# ======================= 11.13: ixtiyoriy anonim foydalanish statistikasi (ilova ext125) =======================
+# Faqat foydalanuvchi yoqsa (odatda oʻchiq): tasodifiy oʻrnatish ID (serverda xeshlanadi), ilova, versiya, kunlar boʻyicha
+# funksiya nomi → son. Matn va shaxsiy maʼlumot qabul qilinmaydi (tekshiruv: usage.parse). 400 kundan eski yozuvlar oʻchiriladi.
+from . import usage as _usage
+
+
+def _usage_init():
+    with db() as c:
+        c.execute("CREATE TABLE IF NOT EXISTS usage_ev(h TEXT, app TEXT, ver TEXT, d TEXT, k TEXT, n INTEGER, at INTEGER, PRIMARY KEY(h, d, k))")
+
+
+_usage_init()
+
+
+@app.post("/api/usage")
+async def api_usage(req: Request):
+    try:
+        j = await req.json()
+    except Exception:
+        return {"ok": False, "err": "json"}
+    err, iid, app_id, ver, rows = _usage.parse(j)
+    if err:
+        return {"ok": False, "err": err}
+    if limited("us:" + iid, 6, 86400) or limited("usi:" + ip(req), 300, 86400):
+        return JSONResponse({"ok": False, "err": "rate"}, 429)
+    h = dev_hash(iid)
+    with db() as c:
+        for d, k, n in rows:
+            c.execute("INSERT OR REPLACE INTO usage_ev VALUES(?,?,?,?,?,?,?)", (h, app_id, ver, d, k, n, now()))
+        c.execute("DELETE FROM usage_ev WHERE at<?", (now() - 400 * 86400,))
+    return {"ok": True, "saved": len(rows)}
+
+
+@app.get("/api/train/usage")
+def train_usage(req: Request, days: int = 30):
+    """Jamlanma (X-Train-Token): kun, ilova, funksiya → jami son va oʻrnatishlar soni. Oʻrnatish ID lari qaytarilmaydi."""
+    if not _train_ok(req):
+        raise HTTPException(403, "ruxsat yoʻq")
+    since = time.strftime("%Y-%m-%d", time.gmtime(time.time() - max(1, min(int(days), 400)) * 86400))
+    with db() as c:
+        rows = [dict(r) for r in c.execute("SELECT d, app, k, SUM(n) n, COUNT(DISTINCT h) installs FROM usage_ev WHERE d>=? GROUP BY d, app, k ORDER BY d DESC, n DESC LIMIT 20000", (since,))]
+    return {"ok": True, "rows": rows}
+
+
 # ======================= 10.2.2: «Aniqlashtirish» — diktovkani serverda aniqroq qayta tanish (BuzzASR, bepul navbat) =======================
 # Ilova diktovka MP3 ini (rozilik bilan) yuboradi; stt_worker.py (alohida xizmat, past ustuvorlik) navbat bilan qayta taniydi.
 # Audio qayta ishlangach darhol oʻchiriladi; natija matni 24 soatdan soʻng oʻchiriladi.

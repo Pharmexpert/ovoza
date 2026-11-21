@@ -769,3 +769,30 @@ Akmal (21.11.2026): `g_ema_148000.pt` (57,4 MB) va undan eksport qilingan `ovoza
 - GCP ovoza-511710 OAuth Android mijozlari: mavjud — uz.ovoza (24:B9… eski yuklash), uz.ovoza Play (05:53:8B…), uz.ovoza.test; 21.11 yaratildi — uz.ovoza.reader (Play 97:C4…, yuklash 38:2A…). Qoldi: diary, english (Play + yuklash), uz.ovoza (4E:B0…, 38:2A…).
 - Chrome vositasi bir chaqiruvda 10 MB dan katta faylni yuklay olmaydi: AAB `/mnt/user-data/outputs/_p161/` da 9,5 MB lik 22 boʻlakka boʻlingan (sahifada Blob sifatida yigʻib, Play input'iga DataTransfer orqali berish rejasi).
 
+## 21.11.2026 (oʻninchi bosqich) — 11.13: tasdiqlangan takliflar (Akmal: «Barcha faylda bergan takliflarni tasdiqlayman»)
+Takliflar hujjati: https://claude.ai/artifact/EWLkVmCncY8ehVo8kgJz5j. Ikki parallel yoʻnalishda joriy qilindi.
+
+| Modul | Nima | Sinov |
+|---|---|---|
+| ext112 | Diktovkadan keyin ru/en tinish belgilari va katta harf (uz — ext68), ovozli buyruqlar («nuqta», «vergul», «yangi qator» / «точка»… / "period"…); `window.__dictPost(text,lang)` — `fmt()` va qayd muharriri | t112 |
+| ext113 | «Tuzatish» paneli: noaniq soʻzlar (Vosk conf, Google alts, lugʻatda yoʻq), 3 tagacha variant; «Bu gap notoʻgʻri yozildi» → `asrFb`, yuborish faqat Maxfiylik → «Diktovka tuzatishlarini yuborish» yoqilsa (`/api/stt_fix`) | t113 |
+| ext114 | Birinchi ochilish — bitta ekran: til, 5 s «Sinab koʻring», kirish (majburiy kirish va internetsiz `acctGrace`) | t114 |
+| ext115 | Kirish: Google birinchi, email + 6 xonali kod (parolsiz, `/api/auth/email/start|verify`), «Parol bilan kirish» | t115 |
+| ext116 | Xatolarni oddiy tilda tushuntirish + «Nima qilish kerak» (`__o116.explain/say/showHelp`) | t116 |
+| ext117 | Diktovka ekranida «Onlayn | Internetsiz» va faol dvigatel belgisi | t117 |
+| qa/asr_wer.py, qa/asr_ref/{uz,ru,en}.txt | WER/CER oʻlchovi (3×50 gap) — telefonda oʻlchash uchun | `--selftest` |
+| ext118 | Ovoz: tezlik 0,5–2×, gaplar orasidagi pauza, talaffuz lugʻati roʻyxati (UzNorm/TtsText/LexTts/ReadAloud/DocAudio) | t118 |
+| ext119 | Diary: ovoz bilan tadbir (uz/ru/en sana-vaqt tahlili, 16/16 namuna), ext110 muharriri orqali tasdiqlash | t119 |
+| ext120 | Diary: haftalik xulosa (dushanba 09:00, `N.noteRemind`) | t120 |
+| ext121 | «Bugun takrorlash» (1/3/7/14/30 kun), kunlik eslatma `screen=review` | t121 |
+| ext122 | Reader: bir bosishda tarjima (matnli kitoblar; PDF — eski karta), uyqu taymeri kengaytirildi | t122 |
+| ext123 | English: «Bugungi reja · 10 daqiqa» (eski #hubLesson yashirildi, t94 moslandi), talaffuz tarixi 14 kun | t123, t94 |
+| ext124 | Navigatsiya (Reader/Diary: ildiz tabdan «Orqaga» — boshlangʻich tab), 48 dp, belgisiz ikonkalarga nom | t124 |
+| ext125 | Ixtiyoriy anonim statistika (odatda oʻchiq, `/api/usage`), Yordamda «Xato hisobotini yuborish» | t125 |
+
+- MainActivity: Google `MAX_RESULTS` 3 + `resJson()` (alts, conf), `sysSettings()`, `setPauseScale/pauseScale`; **Bridge.api oq roʻyxatiga `stt_fix|lex_fix|stt_refine_on|usage` qoʻshildi** — ilgari telefondan bu yoʻllar jimgina boʻsh qaytardi (ext69/ext98 yuborishlari ishlamagan).
+- `qa/mock_native.js`: `uxLegacy='1'` — eski sinovlar koʻp bosqichli onboarding va parol oynasi bilan; t114/t115 uni olib tashlaydi.
+- Server deploy kerak: `server/ovoza_admin/usage.py`, `api2.py` (`POST /api/usage`, `GET /api/train/usage`).
+- Ochiq: Diary'da `"start":"main"` birinchi ochilish ekranini yopadi va kirish oynasi chiqadi (eski va yangi oqimda ham); telefonda oʻlchanmagan: WER, bildirishnomalar, taymer, pauza.
+- «Nima yangi?» 11.13 (ext44), t102 moslandi; ext44 11.12 tarjimalari `I18.map` ga yuklanishidan oldinga koʻchirildi (ti18n_leaks 24 → 0).
+

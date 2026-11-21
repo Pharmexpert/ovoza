@@ -681,5 +681,12 @@ g = s.get(f"/api/stt_refine/{r['id']}?dev={D1}").json(); ok(g.get("st") == "queu
 ok(s.get(f"/api/stt_refine/{r['id']}?dev=boshqa-qurilma-12345").json().get("err") == "nf", "stt_refine: boshqa qurilma natijani koʻrmaydi")
 ok(s.post(f"/api/stt_refine?dev={D1}&lang=ru", content=_mp3).json().get("err") == "lang", "stt_refine: faqat oʻzbekcha")
 ok(s.post(f"/api/stt_refine?dev={D1}&lang=uz", content=b"x" * 100).json().get("err") == "short", "stt_refine: juda qisqa audio rad etiladi")
+# 11.13: ixtiyoriy anonim foydalanish statistikasi (ext125)
+_iid = "ab" * 16
+r = s.post("/api/usage", json={"iid": _iid, "app": "reader", "ver": "11.13.0", "days": [{"d": "2026-11-20", "ev": {"scr:kr": 3, "srs_known": 7, "matn bilan": 1, "x" * 60: 2}}]}).json()
+ok(r.get("ok") and r.get("saved") == 2, "usage: 2 ta toʻgʻri kalit saqlandi, matnli/uzun kalit rad etildi")
+ok(s.post("/api/usage", json={"iid": "dev-abc", "app": "reader", "days": []}).json().get("err") == "iid", "usage: faqat tasodifiy 32 hex ID")
+ok(s.post("/api/usage", json={"iid": _iid, "app": "boshqa", "days": []}).json().get("err") == "app", "usage: nomaʼlum ilova rad etildi")
+ok(s.get("/api/train/usage").status_code == 403, "usage: jamlanma faqat train token bilan")
 TG.call = _real_call
 print("FAILS:", len(F)); sys.exit(1 if F else 0)

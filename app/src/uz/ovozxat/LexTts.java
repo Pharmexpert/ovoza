@@ -163,6 +163,6 @@ final class LexTts {
 
     /** Lex.uz da ishlatiladigan matn tozalash: HTML va koʻrinmas belgilar olib tashlanadi; qolgani xizmatning oʻzida qayta ishlanadi. */
     static String prepare(String raw) {
-        return raw.replaceAll("<[^>]*>", " ").replaceAll("[\\u200B\\uFEFF\\u00AD]", "").replace(' ', ' ');
+        return UzNorm.applyUser(raw).replaceAll("<[^>]*>", " ").replaceAll("[\\u200B\\uFEFF\\u00AD]", "").replace(' ', ' ');
     }
 }

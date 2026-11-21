@@ -1,0 +1,29 @@
+/* 11.13 · ext118: ovozli oʻqishni sozlash va talaffuz lugʻati */
+.vt118 .vt118h{margin:10px 0 6px;font-weight:600;font-size:.95rem}
+.vt118 .chips button{min-height:48px;padding:0 14px;font-size:.9rem}
+.vt118 #vtTry{margin:10px 0 6px;min-height:48px}
+.vt118 .row1{min-height:56px}
+#stg_voice #setRate button{min-height:48px;font-size:.9rem}
+.lx118 .scroll{padding:12px 16px 96px}
+.lx118i{color:var(--muted);font-size:.9rem;line-height:1.45;margin:0 0 12px}
+.lx118l{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-direction:column;gap:6px}
+.lx118l li{display:flex;align-items:center;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:4px 4px 4px 0}
+.lx118l .lxR{flex:1;min-width:0;min-height:52px;text-align:left;padding:6px 12px;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.lx118l .lxR b{font-size:1rem;overflow-wrap:anywhere}
+.lx118l .lxR small{color:var(--muted);font-size:.9rem;overflow-wrap:anywhere}
+.lx118l .ib,.lx118 .top .ib{min-width:48px;min-height:48px}
+.lx118e{background:var(--surface);border:1px dashed var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.lx118e p{color:var(--muted);font-size:.9rem;margin:6px 0 0}
+.lx118a{width:100%;min-height:48px;margin-top:8px;justify-content:center}
+.lx118d{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.35);display:flex;align-items:flex-end;opacity:0;transition:opacity .18s}
+.lx118d.on{opacity:1}
+.lx118b{width:100%;background:var(--surface);border-radius:20px 20px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));transform:translateY(16px);transition:transform .18s}
+.lx118d.on .lx118b{transform:none}
+.lx118b h4{margin:0 0 10px;font-size:1.05rem}
+.lx118b label{display:flex;flex-direction:column;gap:4px;font-size:.9rem;color:var(--muted);margin-bottom:10px}
+.lx118b input{min-height:48px;border:1px solid var(--line);border-radius:12px;padding:0 12px;font-size:1rem;background:var(--bg);color:var(--ink)}
+.lx118f{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.lx118f .sp{flex:1}
+.lx118f .tb{min-height:48px;flex:none}
+@media (prefers-reduced-motion:reduce){.lx118d,.lx118b{transition:none}}
+.lx118 .muted,.srs121 .muted,.prh123 .muted,.wk120 .muted,.vo119 .muted{font-size:.9rem}

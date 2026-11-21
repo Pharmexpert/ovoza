@@ -1,0 +1,20 @@
+/* 11.13 · ext119: Diary — ovoz bilan voqea */
+#cal110 .c110q .c119mic{min-width:48px;min-height:48px;color:var(--accent)}
+.vo119{position:fixed;inset:0;z-index:85;background:rgba(0,0,0,.35);display:flex;align-items:flex-end;opacity:0;transition:opacity .18s}
+.vo119.on{opacity:1}
+.vo119b{width:100%;background:var(--surface);color:var(--ink);border-radius:20px 20px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+.vo119b h4{margin:0 0 4px;font-size:1.05rem}
+.vo119x{margin:0 0 10px;color:var(--muted);font-size:.9rem}
+.vo119l{display:flex;gap:8px;margin-bottom:10px}
+.vo119l button{min-width:56px;min-height:48px;border-radius:999px;border:1px solid var(--line);font-weight:600;font-size:.9rem}
+.vo119l button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.vo119t{min-height:64px;border-radius:14px;background:var(--bg);padding:12px;font-size:1.1rem;line-height:1.4}
+.vo119s{min-height:20px;margin:6px 0;color:var(--muted);font-size:.9rem}
+.vo119i{display:flex;flex-direction:column;gap:4px;font-size:.9rem;color:var(--muted);margin-bottom:10px}
+.vo119i input{min-height:48px;border:1px solid var(--line);border-radius:12px;padding:0 12px;font-size:1rem;background:var(--bg);color:var(--ink)}
+.vo119f{display:flex;gap:8px}
+.vo119f .tb{min-height:48px;flex:1;justify-content:center}
+.vo119f #voMic{flex:0 0 56px}
+.ev119h{display:flex;gap:8px;align-items:flex-start;margin:6px 0 8px;padding:8px 10px;border-radius:12px;background:var(--bg);font-size:.9rem;color:var(--ink)}
+.ev119h svg{width:18px;height:18px;flex:none;margin-top:2px;color:var(--accent)}
+@media (prefers-reduced-motion:reduce){.vo119{transition:none}}

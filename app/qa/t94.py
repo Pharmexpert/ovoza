@@ -51,10 +51,11 @@ try:
         ok(not pg.is_visible('#hub'), '«Gapirib yozish» → yozish ekrani'); pg.close()
 
         pg = page('english'); pg.evaluate("__o20.navTo('hub')"); pg.wait_for_timeout(500)
-        ok(pg.is_visible('#hubLesson') and 'Bugungi dars' in pg.inner_text('#hubLesson') and '10 daqiqa' in pg.inner_text('#hubLesson'), 'English: «Bugungi dars · 10 daqiqa»')
-        ok(pg.evaluate("document.querySelectorAll('.hlsteps li').length") == 3 and pg.locator('.hbig').count() == 0, '3 bosqich (5 soʻz, takrorlash, mashq), boshqa katta tugma yoʻq')
+        # 11.13: eski «Bugungi dars» (#hubLesson) oʻrniga ext123 «Bugungi reja · 10 daqiqa» (#pl123) — 5 soʻz, talaffuz, tinglash
+        ok(pg.is_visible('#pl123') and '10 daqiqa' in pg.inner_text('#pl123') and not pg.is_visible('#hubLesson'), 'English: «Bugungi reja · 10 daqiqa»')
+        ok(pg.evaluate("document.querySelectorAll('#pl123 .pl123i').length") == 3 and pg.locator('.hbig').count() == 0, '3 band (5 soʻz, talaffuz, tinglash), boshqa katta tugma yoʻq')
         pg.screenshot(path='/tmp/t94_english.png')
-        pg.click('#hubLesson'); pg.wait_for_timeout(500)
+        pg.evaluate("document.querySelector('#pl123 [data-i=\"0\"]').click()"); pg.wait_for_timeout(500)
         ok(pg.is_visible('#study'), 'bosilganda birinchi bosqich — yangi soʻzlar ochildi'); pg.close()
 
         pg = page('diary')

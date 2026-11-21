@@ -1,0 +1,42 @@
+/* 11.13 · ext123: English — kunlik reja va talaffuz natijalari */
+html.pl123on #hubTop .hlesson,html.pl123on #hubTop .hlsteps{display:none}
+.pl123{margin:10px 0;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:12px 12px 6px}
+.pl123h{display:flex;align-items:center;justify-content:space-between;padding:0 4px 6px}
+.pl123h b{font-size:1.05rem}
+.pl123h span{font-weight:600;color:var(--accent)}
+.pl123 ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.pl123i{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:6px 4px;border-radius:12px;text-align:left}
+.pl123i .ck{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--line);flex:none;color:var(--accent)}
+.pl123i .ck svg{width:18px;height:18px}
+.pl123i.ok .ck{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+.pl123i .tx{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
+.pl123i .tx b{font-size:1rem}
+.pl123i.ok .tx b{text-decoration:line-through;text-decoration-color:var(--muted)}
+.pl123i .tx small{color:var(--muted);font-size:.875rem}
+.pl123r{display:flex;align-items:center;gap:8px;min-height:48px;width:100%;padding:0 8px;color:var(--accent);font-weight:600;font-size:.95rem;border-top:1px solid var(--line);margin-top:4px}
+.pl123r svg{width:20px;height:20px}
+.prh123 .scroll{padding:12px 16px 96px}
+.prh123 h4{margin:18px 0 8px;font-size:1rem}
+.ph123k{display:grid;grid-template-columns:1.4fr 1fr;gap:8px}
+.ph123k>div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:2px}
+.ph123k b{font-size:1.6rem}
+.ph123k span{font-size:.9rem}
+.ph123k small{font-size:.875rem}
+.ph123k small.up{color:#13795B}
+.ph123k small.dn{color:#B4232A}
+.ph123c{width:100%;height:auto;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:6px}
+.ph123c .gl{stroke:var(--line);stroke-width:1}
+.ph123c .ax,.ph123c .dl{font-size:13px;fill:var(--muted)}
+.ph123c .dl{text-anchor:middle}
+.ph123c .vl{font-size:13px;fill:var(--ink);text-anchor:middle}
+.ph123c .b1{fill:var(--accent)}
+.ph123c .b2{fill:#C98A00}
+.ph123c .b3{fill:#C2410C}
+.ph123c .b0{fill:var(--line)}
+.ph123w{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.ph123w li{display:grid;grid-template-columns:120px 1fr 44px;gap:8px;align-items:center;font-size:.9rem}
+.ph123w .bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden}
+.ph123w .bar i{display:block;height:100%;background:var(--accent)}
+.ph123w b{text-align:right}
+.ph123h{font-size:.95rem;line-height:1.5}
+.ph123b{width:100%;min-height:48px;justify-content:center;margin-top:10px}
