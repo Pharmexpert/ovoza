@@ -796,3 +796,10 @@ Takliflar hujjati: https://claude.ai/artifact/EWLkVmCncY8ehVo8kgJz5j. Ikki paral
 - Ochiq: Diary'da `"start":"main"` birinchi ochilish ekranini yopadi va kirish oynasi chiqadi (eski va yangi oqimda ham); telefonda oʻlchanmagan: WER, bildirishnomalar, taymer, pauza.
 - «Nima yangi?» 11.13 (ext44), t102 moslandi; ext44 11.12 tarjimalari `I18.map` ga yuklanishidan oldinga koʻchirildi (ti18n_leaks 24 → 0).
 
+
+### Play do'kon sahifalari 11.13 (21.11.2026)
+- 4 ilova (Ovoza, Reader, English, Diary): en-US va ru-RU matnlari (`app/store/play-11.13/<app>/listing.json`) + yangi feature 1024×500 va telefon skrinshotlari (Ovoza 8 ta, qolganlari 6 ta) yuklandi; Reader/English/Diary uchun ru-RU tili qo'shildi.
+- Holat: «Изменения, готовые к отправке на проверку» — Обзор публикации'da turibdi, **ko'rikka yuborilmagan** (Akmal tasdig'i kerak).
+- uz-UZ: Play Console do'kon sahifasi tillari ro'yxatida o'zbek tili YO'Q (qidiruv «Узбек/uz» — natija yo'q) — uz-UZ matn va rasmlar repo'da qoldi (sayt/Telegram uchun).
+- AI deklaratsiyasi: Ovoza — «Не помечать ресурсы». Reader/English/Diary — avvaldan `icon-512.png` AI deb belgilangan (radio qulflangan); yangi feature/skrinshotlar belgilanmagan.
+- Yuklash nomlari: `/home/claude/playup/<app>113-<en|ru|uz>-*.png` (repo fayllarining nusxasi).
