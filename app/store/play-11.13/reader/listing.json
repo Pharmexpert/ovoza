@@ -1,0 +1,44 @@
+{
+ "package": "uz.ovoza.reader",
+ "version": "11.13.0",
+ "category": "Books & Reference",
+ "limits": {
+  "title": 30,
+  "short": 80,
+  "full": 4000
+ },
+ "listings": {
+  "en-US": {
+   "title": "Ovoza Reader — listen",
+   "short": "Listen to PDF, EPUB, DjVu and FB2 in a natural Uzbek voice — even offline.",
+   "full": "Ovoza Reader reads books, documents and articles aloud in a natural Uzbek voice — even without the internet. Tap any word for an instant translation.\n\nLISTEN\n• Offline Uzbek voice; Russian and English with your phone's voices\n• Sentence-by-sentence highlighting so you can follow along\n• Speed 0.5–2× and adjustable pauses between sentences\n• Picks up where you stopped\n• Sleep timer: 15, 30, 60 minutes or to the end of the chapter, with \"+15 min\"\n• Large-button listening mode, lock-screen and Bluetooth controls\n\nYOUR LIBRARY\n• PDF, EPUB, DjVu, FB2, DOCX, TXT, MOBI, RTF, ODT and CBZ\n• Covers, folders, recent books and favourites\n• Web page by link — menus and ads are removed, the article stays\n• Photo or scan (OCR): text is recognised on the phone, without the internet\n• Text from the clipboard\n\nTRANSLATE WHILE YOU READ\n• Tap a word — its Uzbek and Russian meaning appears at once\n• Tap again to open the full dictionary card\n• Full dictionary of about 387,000 English words and phrases with Uzbek and Russian translations, definitions and examples\n• Save words to your notebook; \"Review today\" brings them back after 1, 3, 7, 14 and 30 days\n\nNOTES ON DOCUMENTS\n• Highlighter, pen and text notes on PDF pages\n• Bookmarks and notes in every book\n\nYour books stay on your phone. Part of the Ovoza family."
+  },
+  "ru-RU": {
+   "title": "Ovoza Reader — слушай",
+   "short": "Слушайте PDF, EPUB, DjVu и FB2 живым узбекским голосом — даже офлайн.",
+   "full": "Ovoza Reader читает книги, документы и статьи вслух живым узбекским голосом — даже без интернета. Нажмите на любое слово — и сразу увидите перевод.\n\nСЛУШАЙТЕ\n• Узбекский голос без интернета; русский и английский — голосами телефона\n• Подсветка предложений, чтобы следить за текстом\n• Скорость 0,5–2× и настраиваемые паузы между предложениями\n• Продолжение с места остановки\n• Таймер сна: 15, 30, 60 минут или до конца главы, кнопка «+15 мин»\n• Режим крупных кнопок, управление с экрана блокировки и Bluetooth\n\nВАША БИБЛИОТЕКА\n• PDF, EPUB, DjVu, FB2, DOCX, TXT, MOBI, RTF, ODT и CBZ\n• Обложки, папки, недавние книги и избранное\n• Веб-страница по ссылке — меню и реклама убираются, остаётся статья\n• Фото или скан (OCR): текст распознаётся на телефоне, без интернета\n• Текст из буфера обмена\n\nПЕРЕВОД ПРИ ЧТЕНИИ\n• Нажмите на слово — сразу появится узбекское и русское значение\n• Повторное касание открывает полную карточку словаря\n• Большой словарь: около 387 000 английских слов и выражений с узбекским и русским переводом, определениями и примерами\n• Сохраняйте слова в тетрадь; «Повторить сегодня» вернёт их через 1, 3, 7, 14 и 30 дней\n\nЗАМЕТКИ В ДОКУМЕНТАХ\n• Маркер, ручка и текстовые заметки на страницах PDF\n• Закладки и заметки в каждой книге\n\nВаши книги хранятся на телефоне. Часть семейства Ovoza."
+  },
+  "uz-UZ": {
+   "title": "Ovoza Reader — tinglash",
+   "short": "PDF, EPUB, DjVu va FB2 ni jonli oʻzbekcha ovozda tinglang — internetsiz ham.",
+   "full": "Ovoza Reader kitob, hujjat va maqolalarni jonli oʻzbekcha ovozda oʻqib beradi — internetsiz ham. Istalgan soʻzga bosing — tarjimasi darhol chiqadi.\n\nTINGLANG\n• Internetsiz oʻzbekcha ovoz; rus va ingliz tillari — telefon ovozlari bilan\n• Gaplar belgilanib boradi — matnni kuzatib borasiz\n• Tezlik 0,5–2× va gaplar orasidagi pauzani sozlash\n• Qayerda toʻxtagan boʻlsangiz, oʻsha joydan davom etadi\n• Uyqu taymeri: 15, 30, 60 daqiqa yoki bob oxirigacha, «+15 daqiqa»\n• Katta tugmali tinglash, bloklangan ekran va Bluetooth tugmalari\n\nKUTUBXONANGIZ\n• PDF, EPUB, DjVu, FB2, DOCX, TXT, MOBI, RTF, ODT va CBZ\n• Muqovalar, papkalar, oxirgi kitoblar va saralanganlar\n• Veb-sahifa havola orqali — menyu va reklama olib tashlanadi, maqola qoladi\n• Rasm yoki skaner (OCR): matn telefonning oʻzida, internetsiz taniladi\n• Bufer xotiradagi matn\n\nOʻQIB TURIB TARJIMA\n• Soʻzga bosing — oʻzbekcha va ruscha maʼnosi darhol chiqadi\n• Yana bosilsa — lugʻatning toʻliq kartasi ochiladi\n• Katta lugʻat: 387 mingga yaqin inglizcha soʻz va ibora — oʻzbekcha va ruscha tarjima, taʼrif va misollar\n• Soʻzlarni daftarga saqlang; «Bugun takrorlash» ularni 1, 3, 7, 14 va 30 kundan keyin qaytaradi\n\nHUJJATLARDA QAYDLAR\n• PDF sahifasida marker, qalam va matnli izoh\n• Har bir kitobda xatchoʻp va qaydlar\n\nKitoblaringiz telefoningizda saqlanadi. Ovoza oilasining bir qismi."
+  }
+ },
+ "char_counts": {
+  "en-US": {
+   "title": 21,
+   "short": 74,
+   "full": 1311
+  },
+  "ru-RU": {
+   "title": 21,
+   "short": 69,
+   "full": 1304
+  },
+  "uz-UZ": {
+   "title": 23,
+   "short": 76,
+   "full": 1342
+  }
+ }
+}

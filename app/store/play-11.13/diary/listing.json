@@ -1,0 +1,44 @@
+{
+ "package": "uz.ovoza.diary",
+ "version": "11.13.0",
+ "category": "Productivity",
+ "limits": {
+  "title": 30,
+  "short": 80,
+  "full": 4000
+ },
+ "listings": {
+  "en-US": {
+   "title": "Ovoza Diary — voice journal",
+   "short": "Speak your diary: Uzbek speech becomes text. Calendar sync and weekly summary.",
+   "full": "Ovoza Diary is a voice journal for days when there is no time to type. Tap the microphone and speak — your words become text with punctuation, in Uzbek, Russian or English.\n\nSPEAK YOUR DIARY\n• Dictation in Uzbek, Russian and English with punctuation and capital letters\n• Voice commands: \"period\", \"comma\", \"new line\"\n• Mood for every entry (5 levels) and #tags\n• Templates for a diary entry, meeting, to-do list and ideas\n• Photos, handwriting and PDF inside an entry\n\nCALENDAR\n• Month view with your entries, mood and events\n• Works with the calendars on your phone: Google, Samsung, Exchange/Outlook and CalDAV\n• Create and edit events: all day, time, place, calendar, reminder and repeat\n• Day agenda and quick add for any date\n• Voice events: say \"Tomorrow at 10 am dentist\" — the form is filled in, you check it and tap Save\n\nLOOK BACK\n• Weekly summary every Monday: entries, mood, events and top tags\n• Monthly mood and tags\n• \"On this day\": entries from the same date in past years\n\nPRIVATE AND SAFE\n• Lock the diary with a PIN or fingerprint; entries are stored encrypted\n• Backup to a file or Google Drive, optionally encrypted with your password\n• Export as a PDF booklet\n\nYour entries stay on your phone. Part of the Ovoza family."
+  },
+  "ru-RU": {
+   "title": "Ovoza Diary — дневник голосом",
+   "short": "Ведите дневник голосом: речь становится текстом. Календарь и итоги недели.",
+   "full": "Ovoza Diary — голосовой дневник для дней, когда некогда печатать. Нажмите на микрофон и говорите — речь превращается в текст с пунктуацией, на узбекском, русском или английском.\n\nДНЕВНИК ГОЛОСОМ\n• Диктовка на узбекском, русском и английском с пунктуацией и заглавными буквами\n• Голосовые команды: «точка», «запятая», «новая строка»\n• Настроение для каждой записи (5 уровней) и #теги\n• Шаблоны: запись дня, встреча, список дел и идеи\n• Фото, рукописный ввод и PDF внутри записи\n\nКАЛЕНДАРЬ\n• Месячный вид с записями, настроением и событиями\n• Работает с календарями телефона: Google, Samsung, Exchange/Outlook и CalDAV\n• Создание и изменение событий: весь день, время, место, календарь, напоминание и повтор\n• План на день и быстрое добавление на любую дату\n• События голосом: скажите «Завтра в 10 утра стоматолог» — форма заполнится, проверьте и нажмите «Сохранить»\n\nОГЛЯНИТЕСЬ НАЗАД\n• Итоги недели каждый понедельник: записи, настроение, события и популярные теги\n• Настроение и теги за месяц\n• «В этот день»: записи с той же даты в прошлые годы\n\nЛИЧНОЕ И НАДЁЖНОЕ\n• Блокировка дневника PIN-кодом или отпечатком пальца; записи хранятся в зашифрованном виде\n• Резервная копия в файл или на Google Диск, по желанию — с шифрованием паролем\n• Экспорт в PDF-книжку\n\nВаши записи хранятся на телефоне. Часть семейства Ovoza."
+  },
+  "uz-UZ": {
+   "title": "Ovoza Diary — ovozli kundalik",
+   "short": "Kundalikni gapirib yozing: nutq matnga aylanadi. Kalendar va haftalik xulosa.",
+   "full": "Ovoza Diary — yozishga vaqt boʻlmagan kunlar uchun ovozli kundalik. Mikrofonni bosing va gapiring — nutqingiz tinish belgilari bilan matnga aylanadi: oʻzbek, rus yoki ingliz tilida.\n\nKUNDALIKNI GAPIRIB YOZING\n• Oʻzbek, rus va ingliz tillarida diktovka — tinish belgilari va bosh harflar bilan\n• Ovozli buyruqlar: «nuqta», «vergul», «yangi qator»\n• Har bir yozuv uchun kayfiyat (5 daraja) va #teglar\n• Shablonlar: kundalik, uchrashuv, vazifalar roʻyxati va gʻoyalar\n• Yozuv ichida rasm, qoʻlyozma va PDF\n\nKALENDAR\n• Yozuvlar, kayfiyat va tadbirlar bilan oylik koʻrinish\n• Telefondagi kalendarlar bilan ishlaydi: Google, Samsung, Exchange/Outlook va CalDAV\n• Tadbir yaratish va tahrirlash: kun boʻyi, vaqt, joy, kalendar, eslatma va takrorlash\n• Kun jadvali va istalgan sanaga tez qoʻshish\n• Ovoz bilan tadbir: «Ertaga soat 10 da shifokor» deng — maydonlar toʻldiriladi, tekshirib «Saqlash»ni bosasiz\n\nORTGA NAZAR\n• Har dushanba haftalik xulosa: yozuvlar, kayfiyat, tadbirlar va asosiy teglar\n• Oylik kayfiyat va teglar\n• «Shu kuni»: oʻtgan yillardagi shu sanadagi yozuvlar\n\nSHAXSIY VA XAVFSIZ\n• Kundalikni PIN yoki barmoq izi bilan qulflash; yozuvlar shifrlab saqlanadi\n• Faylga yoki Google Diskka zaxira, xohlasangiz — parol bilan shifrlangan\n• PDF kitobcha sifatida eksport\n\nYozuvlaringiz telefoningizda saqlanadi. Ovoza oilasining bir qismi."
+  }
+ },
+ "char_counts": {
+  "en-US": {
+   "title": 27,
+   "short": 78,
+   "full": 1242
+  },
+  "ru-RU": {
+   "title": 29,
+   "short": 74,
+   "full": 1317
+  },
+  "uz-UZ": {
+   "title": 29,
+   "short": 77,
+   "full": 1343
+  }
+ }
+}

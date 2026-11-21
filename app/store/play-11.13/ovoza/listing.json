@@ -1,0 +1,44 @@
+{
+ "package": "uz.ovoza",
+ "version": "11.13.0",
+ "category": "Productivity",
+ "limits": {
+  "title": 30,
+  "short": 80,
+  "full": 4000
+ },
+ "listings": {
+  "en-US": {
+   "title": "Ovoza: Dictation & Reader",
+   "short": "Uzbek, Russian & English dictation, read-aloud and a 387,000-entry dictionary",
+   "full": "Ovoza turns your voice into text and text into voice — in Uzbek, Russian and English. Dictate, listen to books, translate, take notes and learn new words in one app.\n\nDICTATION\n• Speak and the text appears with punctuation and capital letters\n• Uzbek, Russian and English — switch with one tap\n• Voice commands: \"period\", \"comma\", \"new line\"\n• In Uzbek, times, numbers and phone numbers are written as digits\n• Unclear words are marked, with up to 3 suggestions to fix them\n• Online and offline engines; the active one is always shown\n• Keeps recording in the background; home-screen widget and quick tile\n\nREAD ALOUD\n• PDF, EPUB, DjVu, FB2, DOCX, TXT and more\n• Offline Uzbek voice — no internet needed\n• Sentence highlighting, speed 0.5–2×, sleep timer\n• Add a web page by link or a photo of a page (OCR)\n• Tap any word in a book to see its translation\n\nTRANSLATION\n• Conversation translator: each person speaks in their own language and the phone translates aloud\n• Translate text between Uzbek, Russian and English\n\nDICTIONARY AND LEARNING\n• Full dictionary: about 387,000 English words and phrases with Uzbek and Russian translations, definitions, examples, IPA, synonyms and 46 topics\n• Linked cards: tap a word in a definition or example to open its card\n• Study deck of 15,406 words from A1 to C2\n• Flashcards, exercises, placement test and pronunciation practice with a score\n• \"Review today\": saved words return after 1, 3, 7, 14 and 30 days\n\nNOTES\n• Voice notes, folders, templates, photos, handwriting and reminders\n• Export to TXT, Word (DOCX) and PDF; Cyrillic ↔ Latin in one tap\n• Meeting minutes: decisions, tasks and deadlines collected into a document\n• Lock private notes with PIN or fingerprint\n\nYOUR DATA\n• Notes, books, recordings and vocabulary are stored on your phone\n• Backup to a file or Google Drive, optionally encrypted with your password\n• Sign in once to keep your progress when you change phones\n• Anonymous statistics can be turned off in Settings\n\nOptional Ovoza Premium adds extras such as audiobook export. Dictation, translation, the dictionary and notes stay free.\n\nIELTS is a registered trademark of the British Council, IDP and Cambridge University Press & Assessment. Ovoza is not affiliated with or endorsed by them."
+  },
+  "ru-RU": {
+   "title": "Ovoza: диктовка и чтение",
+   "short": "Диктовка и чтение вслух на узбекском, русском, английском. Словарь 387 000",
+   "full": "Ovoza превращает голос в текст, а текст — в голос: на узбекском, русском и английском. Диктовка, чтение вслух, перевод, заметки и изучение слов — в одном приложении.\n\nДИКТОВКА\n• Говорите — текст появляется с пунктуацией и заглавными буквами\n• Узбекский, русский и английский — переключение одним касанием\n• Голосовые команды: «точка», «запятая», «новая строка»\n• В узбекском время, числа и номера телефонов пишутся цифрами\n• Неясные слова отмечаются, есть до 3 вариантов исправления\n• Онлайн- и офлайн-распознавание; активный движок всегда виден\n• Запись в фоне, виджет и кнопка в быстрых настройках\n\nЧТЕНИЕ ВСЛУХ\n• PDF, EPUB, DjVu, FB2, DOCX, TXT и другие форматы\n• Узбекский голос без интернета\n• Подсветка предложений, скорость 0,5–2×, таймер сна\n• Добавление веб-страницы по ссылке или фото страницы (OCR)\n• Нажмите на слово в книге — увидите перевод\n\nПЕРЕВОД\n• Переводчик беседы: каждый говорит на своём языке, телефон переводит вслух\n• Перевод текста между узбекским, русским и английским\n\nСЛОВАРЬ И ОБУЧЕНИЕ\n• Большой словарь: около 387 000 английских слов и выражений с узбекским и русским переводом, определениями, примерами, транскрипцией, синонимами и 46 темами\n• Связанные карточки: нажмите на слово в определении или примере — откроется его карточка\n• Учебный набор из 15 406 слов от A1 до C2\n• Карточки, упражнения, тест уровня и тренировка произношения с оценкой\n• «Повторить сегодня»: сохранённые слова возвращаются через 1, 3, 7, 14 и 30 дней\n\nЗАМЕТКИ\n• Голосовые заметки, папки, шаблоны, фото, рукописный ввод и напоминания\n• Экспорт в TXT, Word (DOCX) и PDF; кириллица ↔ латиница одним касанием\n• Протокол встречи: решения, задачи и сроки собираются в документ\n• Блокировка личных заметок PIN-кодом или отпечатком пальца\n\nВАШИ ДАННЫЕ\n• Заметки, книги, записи и словарь хранятся на телефоне\n• Резервная копия в файл или на Google Диск, по желанию — с шифрованием паролем\n• Войдите один раз, чтобы сохранить прогресс при смене телефона\n• Анонимную статистику можно отключить в настройках\n\nOvoza Premium (по желанию) добавляет, например, экспорт аудиокниг. Диктовка, перевод, словарь и заметки остаются бесплатными.\n\nIELTS — зарегистрированный товарный знак British Council, IDP и Cambridge University Press & Assessment. Ovoza не связана с ними."
+  },
+  "uz-UZ": {
+   "title": "Ovoza: diktovka va oʻqish",
+   "short": "Oʻzbek, rus va ingliz tilida diktovka, ovozli oʻqish va 387 000 soʻzlik lugʻat",
+   "full": "Ovoza ovozingizni matnga, matnni esa ovozga aylantiradi — oʻzbek, rus va ingliz tillarida. Diktovka, kitob tinglash, tarjima, qaydlar va soʻz oʻrganish — bitta ilovada.\n\nDIKTOVKA\n• Gapiring — matn tinish belgilari va bosh harflar bilan yoziladi\n• Oʻzbek, rus va ingliz tillari — bir bosishda almashadi\n• Ovozli buyruqlar: «nuqta», «vergul», «yangi qator»\n• Oʻzbekchada vaqt, son va telefon raqamlari raqam bilan yoziladi\n• Noaniq soʻzlar belgilanadi, tuzatish uchun 3 tagacha variant\n• Onlayn va internetsiz tanish; faol dvigatel doim koʻrinadi\n• Fonda yozish, bosh ekran vidjeti va tezkor sozlama tugmasi\n\nOVOZLI OʻQISH\n• PDF, EPUB, DjVu, FB2, DOCX, TXT va boshqa formatlar\n• Internetsiz ishlaydigan oʻzbekcha ovoz\n• Gaplar belgilanib boradi, tezlik 0,5–2×, uyqu taymeri\n• Veb-sahifani havola orqali yoki sahifa rasmini (OCR) qoʻshish\n• Kitobdagi soʻzga bosing — tarjimasi chiqadi\n\nTARJIMA\n• Suhbat tarjimoni: har kim oʻz tilida gapiradi, telefon ovoz chiqarib tarjima qiladi\n• Oʻzbek, rus va ingliz tillari orasida matn tarjimasi\n\nLUGʻAT VA OʻRGANISH\n• Katta lugʻat: 387 mingga yaqin inglizcha soʻz va ibora — oʻzbekcha va ruscha tarjima, taʼrif, misollar, transkripsiya, sinonimlar va 46 mavzu\n• Bogʻlangan kartalar: taʼrif yoki misoldagi soʻzga bosing — uning kartasi ochiladi\n• A1 dan C2 gacha 15 406 soʻzlik oʻquv toʻplami\n• Kartochkalar, mashqlar, daraja testi va baholanadigan talaffuz mashqi\n• «Bugun takrorlash»: saqlangan soʻzlar 1, 3, 7, 14 va 30 kundan keyin qaytadi\n\nQAYDLAR\n• Ovozli qaydlar, papkalar, shablonlar, rasm, qoʻlyozma va eslatmalar\n• TXT, Word (DOCX) va PDF eksport; kirill ↔ lotin bir bosishda\n• Majlis bayonnomasi: qarorlar, topshiriqlar va muddatlar hujjatga yigʻiladi\n• Shaxsiy qaydlarni PIN yoki barmoq izi bilan qulflash\n\nMAʼLUMOTLARINGIZ\n• Qaydlar, kitoblar, yozuvlar va lugʻat telefoningizda saqlanadi\n• Faylga yoki Google Diskka zaxira, xohlasangiz — parol bilan shifrlangan\n• Telefon almashtirganda natijalar saqlanib qolishi uchun bir marta kiring\n• Anonim statistikani Sozlamalarda oʻchirish mumkin\n\nIxtiyoriy Ovoza Premium, masalan, audiokitob eksportini qoʻshadi. Diktovka, tarjima, lugʻat va qaydlar bepul qoladi.\n\nIELTS — British Council, IDP va Cambridge University Press & Assessment roʻyxatdan oʻtkazgan savdo belgisi. Ovoza ular bilan bogʻliq emas."
+  }
+ },
+ "char_counts": {
+  "en-US": {
+   "title": 25,
+   "short": 77,
+   "full": 2259
+  },
+  "ru-RU": {
+   "title": 24,
+   "short": 74,
+   "full": 2262
+  },
+  "uz-UZ": {
+   "title": 25,
+   "short": 78,
+   "full": 2295
+  }
+ }
+}
