@@ -80,9 +80,9 @@ try:
     pg.evaluate("__o75.nav('main')"); pg.wait_for_timeout(500)
     pg.fill('#text','Salom dunyo, bu oʻzbekcha matn'); pg.wait_for_timeout(300); pg.evaluate("__o79.paintConv()")
     ok(pg.evaluate("!document.getElementById('conv79').hidden"),'Daftar: «Lotin → Кирилл» tugmasi koʻrinadi')
-    pg.click('#conv79'); pg.wait_for_timeout(300)
+    pg.wait_for_function("!document.getElementById('toast').classList.contains('show')",timeout=10000); pg.click('#conv79'); pg.wait_for_timeout(300)
     v=pg.input_value('#text'); ok(v=='Салом дунё, бу ўзбекча матн', f'kirillga oʻgirildi: {v}')
-    pg.click('#conv79'); pg.wait_for_timeout(300)
+    pg.wait_for_function("!document.getElementById('toast').classList.contains('show')",timeout=10000); pg.click('#conv79'); pg.wait_for_timeout(300)
     v=pg.input_value('#text'); ok(v=='Salom dunyo, bu oʻzbekcha matn', f'lotinga qaytdi: {v}')
     # --- N12: papka skanerida yangi kitob roʻyxat boshida qoladi ---
     order=pg.evaluate("""(()=>{const O=window.__o34;if(!O||!O.addBooks)return 'noapi';

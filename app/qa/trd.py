@@ -100,9 +100,12 @@ with sync_playwright() as p:
     # EPUB: soʻz kartasi
     lid = ids['long.epub']; pg.evaluate('id=>__o34.openBook(id)', lid); pg.wait_for_timeout(900)
     w = pg.evaluate(WORD_CLICK); pg.mouse.click(w['x'], w['y']); pg.wait_for_timeout(700)
-    ok(pg.is_visible('#wcard.on'), 'EPUB: soʻzga bir marta bosilganda karta ochildi')
+    # 11.13 (ext122): bir bosish — tezkor tarjima oynasi; «Batafsil» — toʻliq karta
+    ok(pg.is_visible('#tp122'), 'EPUB: soʻzga bir marta bosilganda tezkor tarjima oynasi')
+    ok(w['w'] in pg.inner_text('#tp122'), 'tezkor oynada bosilgan soʻz')
+    pg.evaluate("document.getElementById('tpMore').click()"); pg.wait_for_timeout(600)
+    ok(pg.is_visible('#wcard.on'), 'EPUB: «Batafsil» — soʻz kartasi ochildi')
     ok(pg.eval_on_selector('#wcW', 'e=>e.textContent') == w['w'], f"kartada soʻz: {w['w']!r}")
-    ok(pg.eval_on_selector_all('#krText .wtap', 'e=>e.length') == 1, 'soʻz ostiga vaqtinchalik chiziq (.wtap)')
     ok(not pg.evaluate("()=>document.getElementById('kr').classList.contains('imm')"), 'bosish immersiv rejimni almashtirmadi')
     pg.wait_for_timeout(300); body = pg.eval_on_selector('#wcB', 'e=>e.innerText'); ok(len(body.strip()) > 3, 'karta tanasi: maʼno yoki tarjima bor — ' + repr(body[:60]))
     pg.screenshot(path=f'{OUT}/05_card_epub.png')
@@ -183,7 +186,8 @@ with sync_playwright() as p:
     # ---------- RU interfeys: tarjimasiz satrlar ----------
     p2 = newpage(ctx, "localStorage.setItem('uiLang',JSON.stringify('ru'))"); ids2 = scan(p2)
     p2.evaluate('id=>__o34.openBook(id)', ids2['long.epub']); p2.wait_for_timeout(800); w2 = p2.evaluate(WORD_CLICK); p2.mouse.click(w2['x'], w2['y']); p2.wait_for_timeout(600)
-    txt = p2.eval_on_selector('#wcard', 'e=>e.innerText'); bad = [t for t in ['Lugʻatga oʻtish', 'Soʻz daftariga', 'Izoh', 'Lugʻatda yoʻq'] if t in txt]
+    tp = p2.eval_on_selector('#tp122', 'e=>e.innerText'); p2.evaluate("document.getElementById('tpMore').click()"); p2.wait_for_timeout(600)
+    txt = p2.eval_on_selector('#wcard', 'e=>e.innerText') + tp; bad = [t for t in ['Lugʻatga oʻtish', 'Soʻz daftariga', 'Izoh', 'Lugʻatda yoʻq', 'Batafsil', 'Katta lugʻat'] if t in txt]
     ok(not bad, 'ru: karta tugmalari tarjima qilingan' + ('' if not bad else ': ' + ', '.join(bad))); p2.screenshot(path=f'{OUT}/12_ru_card.png'); p2.close()
     pg.close(); b.close()
 srv.shutdown()

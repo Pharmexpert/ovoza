@@ -40,7 +40,7 @@ with sync_playwright() as p:
         h=pg.evaluate("document.getElementById('tabbar').getBoundingClientRect().height"); ok(abs(h-80)<1.5,f'tabbar balandligi 80px (={h})')
         ic=pg.evaluate("document.querySelector('#tabbar button svg').getBoundingClientRect().width"); ok(abs(ic-24)<1,f'tabbar ikonka 24px (={ic})')
         pill=pg.evaluate("(()=>{const r=document.querySelector('#tabbar button[aria-current=page] .tbi').getBoundingClientRect();return [r.width,r.height]})()"); ok(abs(pill[1]-32)<1 and pill[0]>=56,f'faol pill {pill[0]:.0f}×{pill[1]:.0f}')
-        lb=pg.evaluate("parseFloat(getComputedStyle(document.querySelector('#tabbar .tbl')).fontSize)"); ok(10<=lb<=12.5,f'yorliq {lb:.1f}px')
+        lb=pg.evaluate("parseFloat(getComputedStyle(document.querySelector('#tabbar .tbl')).fontSize)"); ok(10<=lb<=14.5,f'yorliq {lb:.1f}px (11.13: kamida 14px — ext124)')
         clip=pg.evaluate("[...document.querySelectorAll('#tabbar .tbl')].filter(e=>e.scrollWidth>e.clientWidth+1).map(e=>e.textContent)"); ok(not clip,'tabbar yorliqlari kesilmagan (360px) '+str(clip))
         bot=pg.evaluate("innerHeight-document.querySelector('section.on.root').getBoundingClientRect().bottom"); ok(abs(bot-80)<1.5,f'root ekran tabbar ustida tugaydi (boʻsh joy {bot:.0f}px)')
         # 3. tugma, karta, switch, sheet
