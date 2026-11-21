@@ -749,3 +749,14 @@ Profil — sozlamalar kabi roʻyxat; Google avtorizatsiya majburiy.
 | Nutqni tanish | MainActivity (`srComponent`, `makeSr`, `choose`, `asrInfo/asrSet/asrDeviceDownload`), ext111, Manifest `<queries>` | Google tanish xizmati aniq tanlanadi (Samsung standart xizmati oʻzbekchani bilmay, jimgina Vosk small ga oʻtardi); internetsiz — telefon ichidagi Google (Android 12+), soʻng Vosk; inglizcha kengaytirilgan Vosk modeli (0.22-lgraph, 128 MB); Sozlamalar → Diktovka: dvigatel, xizmat, til paketlari | t103 |
 
 Haqiqiy telefonda tekshirilmagan: tanish aniqligi (oʻlchov kerak), kalendar sinxroni, majburiy kirishda Google tugmasi (Reader/English/Diary — OAuth mijozlari yaratilmaguncha faqat email).
+
+### 11.12 — yangi oʻzbekcha ovoz dekoderi (148000 EMA)
+Akmal (21.11.2026): `g_ema_148000.pt` (57,4 MB) va undan eksport qilingan `ovoza_dekoder_148000.onnx` (57,4 MB, `/ovoza/api/train/f/…`, X-Train-Token) — barcha ilovalarga.
+- Manba ONNX SHA-256 `8ca4c362f3d7b071713d99b1ff4721549fe43b27a9a56c5e59de39f16400c856` (57 415 028 B), kirish `z [1,192,T]`, chiqish `wav [1,1,T·384]`, 24 kHz.
+- `assets/uz_dec_hq.onnx` oʻrniga qoʻyildi: chiqish `Squeeze` bilan `waveform [b,s]` ga keltirildi, metamaʼlumot `sample_rate=24000`, `hop=384` qoʻshildi (tovush bir xil, maxdiff 0,0). Yangi SHA-256 `f8b7037b24691072f3dcc3672b2287cbaf9cac304f2a907226acec9a93904d14`, 57 415 258 B, fp32.
+- Mavjud `uz_text.onnx` bilan mos: z uzunligi va hop 384 bir xil, 3 jumlada chiqish uzunligi teng, eski dekoderga nisbatan spektral korrelyatsiya ≈0,91, sintez ≈13% tez.
+- `UzTts.pcm` endi `[b,s]` va `[b,1,s]` chiqishni qabul qiladi (keyingi eksportlar Squeeze siz boʻlsa ham ishlaydi).
+- English va Diary'da `uz_text.onnx`/`uz_dec_hq.onnx` endi `dropAssets` da emas — oʻzbekcha ovoz 4 ilovaning hammasida (APK ≈ +86 MB English/Diary, +29 MB Ovoza/Reader).
+- fp16 siqish qilinmadi: `onnxconverter-common` oʻrnatish bulut muhitida rad etildi. Keyinroq Akmal kompyuterida `onnxconverter_common.float16.convert_float_to_float16(keep_io_types=True)` bilan ~28,7 MB ga tushirish mumkin (oldingi uz_dec_hq kabi).
+- Litsenziya: bu checkpoint qaysi asosdan (base_mms → CC-BY-NC yoki boshqa) davom ettirilgani `docs/LITSENZIYA.md` da Akmal tasdigʻi bilan yozilishi kerak; tasdiqlanguncha bepul rejim cheklovi oldingidek.
+

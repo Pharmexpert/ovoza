@@ -47,10 +47,7 @@
     "vocab",
     "pron"
   ],
-  "dropAssets": [
-    "uz_text.onnx",
-    "uz_dec_hq.onnx"
-  ],
+  "dropAssets": [],
   "hero": {
     "mode": "learn",
     "quick": [

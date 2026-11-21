@@ -39,6 +39,8 @@ final class UzTts {
 
     /** Ilova ichidagi «Ovozxat UZ v2» modeli (lex.uz ovozi yozuvlarida oʻqitilgan; ogʻirliklari fp16): ikki qism —
      *  uz_text.onnx (matn → latent) va dekoder: uz_dec_hq.onnx (yuqori sifat) yoki uz_dec_fast.onnx (≈3× tez, distillyatsiya).
+     *  11.12 (21.11.2026): uz_dec_hq.onnx — Ovoza dekoderi 148000 EMA (g_ema_148000.pt, 24 kHz, hop 384, fp32, 57,4 MB);
+     *  manba ONNX SHA-256 8ca4c362…c856, chiqishi [b,s] ga keltirilgan va sample_rate=24000 metamaʼlumoti qoʻshilgan.
      *  Birinchi ishlatilganda assets'dan files/models ga bir marta koʻchiriladi (ONNX Runtime fayl yoʻli bilan ochadi). */
     static final String A_TEXT = "uz_text.onnx", A_HQ = "uz_dec_hq.onnx", A_FAST = "uz_dec_fast.onnx";
     private static Boolean hasBundled;
@@ -197,7 +199,7 @@ final class UzTts {
             else {
                 OnnxTensor z = (OnnxTensor) r.get(0);
                 java.util.Map<String, OnnxTensor> in = new HashMap<>(); in.put("z", z);
-                try (OrtSession.Result r2 = dec(c, batch).run(in)) { w = ((float[][]) r2.get(0).getValue())[0]; }
+                try (OrtSession.Result r2 = dec(c, batch).run(in)) { Object v = r2.get(0).getValue(); w = v instanceof float[][][] ? ((float[][][]) v)[0][0] : ((float[][]) v)[0]; } /* 11.12: [b,s] yoki [b,1,s] */
             }
         }
         w = trim(w, mono ? rateMono : (dec(c, batch) == decFast ? rateFast : rateHq));

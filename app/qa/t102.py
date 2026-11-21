@@ -104,7 +104,7 @@ try:
             pg.evaluate("document.getElementById('askNo').click()")
         # ---------- 5. «Nima yangi?» ----------
         pg.evaluate("__o44.newsShow(true)"); pg.wait_for_timeout(400); t = pg.inner_text('#nwM')
-        ok('11.11' in t and 'Majlis bayonnomasi' in t and 'Kayfiyat va teglar' not in t, '«Nima yangi?» 11.11 — Ovoza uchun (Diary bandlari yoʻq)')
+        ok('11.12' in t and 'Yangi oʻzbekcha ovoz' in t and 'Kalendar va sinxron' not in t, '«Nima yangi?» 11.12 — Ovoza uchun (Diary bandlari yoʻq)')
         pg.evaluate("document.getElementById('nwOk').click()")
         # ---------- 6. katta tugmali tinglash ----------
         pg.evaluate("document.getElementById('set').classList.remove('on');__o20.navTo('kt')"); pg.wait_for_timeout(300)

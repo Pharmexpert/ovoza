@@ -177,7 +177,7 @@ mavzu nomlari va soʻz sanogʻi — `assets/lt_idx.json` da, har bir mavzuning s
 | nllb_dec | … decoder_model_merged_quantized.onnx | dd66608c…0676b | 475 505 771 |
 | mms_uz | HF davron112/mms-tts-uzb-cyrl-onnx … model.onnx | 13800c7f…d0a68 | 114 291 987 |
 | uz_text | assets (lite: fayldan) | 4de11dec…6259f | 29 066 085 |
-| uz_dec_hq | assets (lite: fayldan) | bec357be…86567 | 28 751 064 |
+| uz_dec_hq | assets (lite: fayldan) — 11.12: Ovoza dekoderi 148000 EMA (`g_ema_148000.pt`) | f8b7037b…04d14 | 57 415 258 |
 
 Toʻliq xeshlar — `src/uz/ovozxat/Models.java`; server `GET /api/models.json` bilan ustiga yozish mumkin (docs/BUILD_10.md).
 
@@ -189,3 +189,9 @@ Toʻliq xeshlar — `src/uz/ovozxat/Models.java`; server `GET /api/models.json` 
 | Maʼlumot: ISSAI Uzbek Speech Corpus | huggingface.co/datasets/issai/Uzbek_Speech_Corpus | CC BY 4.0 (manba koʻrsatilishi shart: «Ilova haqida») | ha |
 | Maʼlumot: lex.uz yozuvlari | lex.uz nutq sintezi, ruxsat bilan | lex.uz ruxsati | ruxsat doirasida |
 | Maʼlumot: koʻngilli diktorlar | imzolangan rozilik xati (tijorat foydalanishi kiritilgan) | rozilik xati | ha |
+
+### 21.11.2026 — uz_dec_hq.onnx almashtirildi (11.12)
+Yangi dekoder Ovoza'ning oʻz oʻqitishi: `g_ema_148000.pt` → `ovoza_dekoder_148000.onnx` (manba SHA-256 8ca4c362…c856), serverda `/ovoza/api/train/f/`.
+Checkpoint qaysi boshlangʻich vaznlardan davom ettirilgani (MMS → CC-BY-NC hosilasi yoki boshqa) bu yerda Akmal tasdigʻi bilan qayd etiladi.
+Tasdiqlanguncha Ovozxat UZ v2 qatoridagi cheklov (tijorat/Premium MP3 uchun emas) amal qiladi.
+

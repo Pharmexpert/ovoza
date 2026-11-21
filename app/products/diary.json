@@ -38,8 +38,6 @@
   "dropAssets": [
     "deck_*.json",
     "nllb_*.txt",
-    "uz_text.onnx",
-    "uz_dec_hq.onnx",
     "lx_*.json",
     "lf_*.json",
     "lv_*.json",
