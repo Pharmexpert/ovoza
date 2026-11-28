@@ -812,3 +812,9 @@ Takliflar hujjati: https://claude.ai/artifact/EWLkVmCncY8ehVo8kgJz5j. Ikki paral
 - Rasmlar serverda: /var/lib/ovoza/pub/demo/ovoza-3apps-{uz,ru,ibrat}.jpg → https://ovoza.cloud/demo/… (Apache Alias /demo/).
 - TEHNIKUM.FAMILY (ruscha) va t.me/instruktorai (Ibrat doda) — namunalar Akmalning bot chatida, forward qilish uchun.
 - 21.11 22:40: @Ovoza1_bot t.me/instruktorai kanaliga admin qilindi → Ibrat doda posti joylandi: https://t.me/instruktorai/422 (rasm tepada, «Testga qo'shilish» + 3 ilova tugmalari). Keyingi kanal postlari ham shu yo'l bilan (chat_id="@instruktorai"). IG izohidagi %23 ni Akmal ilovada o'zi tahrirlaydi (API caption tahririga ruxsat bermaydi).
+
+## 29.11.2026 — obuna, sarlavha, FGS video
+- Play Console: `ovoza_premium` (Ovoza Premium) yaratildi va FAOL: monthly 19 900, quarterly 49 000, yearly 149 000 soʻm (175 mamlakat, narx UZS dan avtomatik); har biriga 7 kunlik bepul sinov (`monthly-trial7`, `quarterly-trial7`, `yearly-trial7`; mezon — ilovada hech qachon obuna boʻlmaganlar). Akmal tasdiqlagan (28.11). Panel paywall (CFG.paywall) hali oʻchiq.
+- Sarlavha: en-US «Ovoza: Voice to Text & Reader» (29), qisqa tavsif «Uzbek, Russian & English voice to text, read-aloud and vocabulary builder»; ru-RU «Ovoza: Голос в текст и чтение» + «Голос в текст, чтение вслух и тренажёр слов: узбекский, русский, английский». Saqlandi, tekshiruvga yuborish Akmal tasdigʻini kutmoqda (Обзор публикации: 4 ta oʻzgarish).
+- FGS mikrofon videosi: play/ovoza-background-dictation-microphone.mp4 (Samsung S938B, Android 17, 162). MUHIM: DictService faqat Vosk dvigatelida ishlaydi; «Avto»da Google SpeechRecognizer fonda yozmaydi — deklaratsiyada koʻrsatish kerak.
+- Statistika (28.11): Play «10+», 28 kunda 3 oʻrnatish (oldin ~17), oʻrnatilgan 10–12, MAU 8. uz.ovoza da «1 нарушение правил» belgisi — koʻrib chiqish kerak.

@@ -28,7 +28,9 @@ Hozirgi holat (8.9): obuna talabi **oʻchiq** — barcha imkoniyatlar hamma uchu
 |---|---|---|
 | Oylik (`monthly`) | 19 900 soʻm | Sinab koʻrish uchun |
 | 3 oylik (`quarterly`) | 49 000 soʻm | IELTS tayyorgarlik davri |
-| Yillik (`yearly`) | 149 000 soʻm | −38 %, 7 kunlik bepul sinov bilan |
+| Yillik (`yearly`) | 149 000 soʻm | −38 % |
+
+29.11.2026: Akmal tasdiqladi; barcha 3 rejaga 7 kunlik bepul sinov qoʻshildi, Play Console da faol.
 
 Boshqa mamlakatlarga narxni Play avtomatik moslaydi. Talabalar va hamkorlarga — paneldagi bepul kirish kodlari.
 
