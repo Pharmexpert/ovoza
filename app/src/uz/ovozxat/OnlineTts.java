@@ -37,7 +37,7 @@ final class OnlineTts {
     /** Oʻzbekcha onlayn dvijok: «lex» — lex.uz xizmati (odatiy), «ms» — Microsoft Madina/Sardor */
     static String uzEngine(Context c) { return c.getSharedPreferences(PREF, 0).getString("uz", "lex"); }
     static void setUzEngine(Context c, String v) { c.getSharedPreferences(PREF, 0).edit().putString("uz", "ms".equals(v) ? "ms" : "lex").apply(); }
-    static boolean lex(Context c, String lang) { return "uz".equals(lang) && !"ms".equals(uzEngine(c)); }
+    static boolean lex(Context c, String lang) { return "uz".equals(lang) && !"ms".equals(uzEngine(c)) && LexTts.avail(); }
 
     /** Bitta boʻlak: avval keshdan; boʻlmasa (internet ruxsat etilgan boʻlsa) lex.uz yoki Microsoft dan olinib keshga yoziladi.
      *  lex.uz javob bermasa — shu boʻlak Microsoft ovozi bilan (u lex kaliti ostida saqlanmaydi). */

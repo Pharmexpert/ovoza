@@ -17,6 +17,9 @@ import java.util.Set;
  *  Soʻrov: POST https://lex.uz/getaudio.ashx {"text": …} → MP3 (24 kHz, mono). Lotin va kirill yozuvi qabul qilinadi. */
 final class LexTts {
     static final String URL_UZ = "https://lex.uz/getaudio.ashx";
+    /** 11.13.2: lex.uz 401/403 («Invalid or missing token») qaytarsa — xizmat 6 soatga oʻchiriladi, ilova darhol oflayn ovozga oʻtadi. */
+    static volatile long offUntil;
+    static boolean avail() { return System.currentTimeMillis() >= offUntil; }
 
     /** Bitta boʻlak → MP3. Xizmat baʼzi boʻlaklarda 500 qaytaradi — unda oxirgi tinish belgisisiz va ikkiga boʻlib qayta soʻraladi. */
     static byte[] synth(String text, int timeoutMs) throws IOException { return synth(text, timeoutMs, 0); }
@@ -66,6 +69,7 @@ final class LexTts {
             try (OutputStream o = c.getOutputStream()) { o.write(body); }
             int code = c.getResponseCode();
             if (code == 500) throw new Http500("lex.uz 500");
+            if (code == 401 || code == 403) { offUntil = System.currentTimeMillis() + 6 * 3600000L; throw new IOException("lex.uz yopiq: " + code); }
             if (code != 200) throw new IOException("lex.uz javobi: " + code);
             String ct = c.getContentType();
             if (ct != null && !ct.startsWith("audio")) throw new IOException("lex.uz audio qaytarmadi: " + ct);
