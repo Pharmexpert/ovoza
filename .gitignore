@@ -15,3 +15,7 @@ graphify-out/manifest.json
 graphify-out/.graphify_build.json
 graphify-out/.graphify_root
 app/assets/_*.html
+
+# Maxfiy: shifrlangan kalit toʻplamlari hech qachon repozitoriyga tushmasin
+*.tar.gz.enc
+*.enc
