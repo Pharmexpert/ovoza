@@ -858,3 +858,13 @@ Akmal: «kodni ochamiz», «ikkala shifrlangan kalit faylini repozitoriy tarixid
   - api2.py `/api/model/` endi `tiny_*.tzf.gz` ni ham beradi.
   - **Yig'ish tekshirildi: R8 OK, 1 dex.** Imzolash bajarilmadi — `OVOZA_SECRETS_PASS` yo'q.
 - **Qoldi:** (1) Akmaldan `OVOZA_SECRETS_PASS`; (2) 2 ta model faylini serverga qo'yish (`/var/lib/ovoza/models/`), fayllar `/mnt/user-data/outputs/tiny_*.tzf.gz`; (3) 165 ni yig'ish va Play'ga yuklash; (4) repozitoriyni public qilish; (5) GPL §6 — manba havolasini ilova ichida va do'kon tavsifida ko'rsatish.
+
+## 19.12.2026 — 11.14.0 (165) chiqarildi: tinyasr, Vosk olib tashlandi
+Akmal: «Tasdiqlayman, barcha vakolatni berdim, bilib-bilib bajar» + «Ovoza darhol Production'ga yubor».
+- **Serverda:** `tiny_uz.tzf.gz` (34 MB) va `tiny_enruuk.tzf.gz` (33 MB) → `/var/lib/ovoza/train/`, `api2.py` ga `^tiny_[a-z]{2,8}\.tzf\.gz$` qoidasi qo'shildi (deploy: E1-tiny.sh), `ovoza.service` qayta ishga tushdi. Tekshirildi: https://ovoza.cloud/ovoza/api/model/tiny_uz.tzf.gz → 200/206, gzip.
+  DIQQAT: serverdagi api2.py to'g'ridan-to'g'ri sed bilan tuzatildi (`api2.py.bak-tiny` zaxira). Keyingi to'liq deploy'da repo versiyasi ustidan yozadi — repo'da ham shu o'zgarish bor (commit 30c39ce), muammo yo'q.
+- **XATO VA TUZATISH:** oila ilovalari (Reader/English/Diary) uchun avval `PRODUCT=<id> ./build_all.sh` ishga tushirilishi SHART; faqat `build_aab.sh` ni chaqirish oldingi `build/` papkasini qayta ishlatadi va uchala AAB ham `uz.ovoza` paketi bilan chiqadi. Play Console rad etdi («Пакет должен называться uz.ovoza.reader»). To'g'ri ketma-ketlik bilan qayta yig'ildi; Diary yana 120 MB (noto'g'ri yig'ilganda 199 MB edi) — hajm farqi tekshiruv belgisi.
+- **Tekshiruvga yuborildi (19.12 ~01:30):** uz.ovoza — Production 100 % + Alpha; Reader/English/Diary — Alpha. Hammasi 165 (11.14.0). Policy Center: «Проблем не найдено».
+- O'rnatish hajmi 31,2 MB (+433 KB), modellar talab bo'yicha yuklanadi.
+- Vaqtinchalik `/demo/aab-380716df77de0ba3/` papkasi va `aab165.conf` o'chirildi (E6-clean.sh).
+- **QOLDI:** repozitoriyni public qilish — `gh` proxy orqali ruxsat yo'q, Akmal GitHub Settings → General → Change visibility dan o'zi qiladi. GPL-3.0 talabi: ilova tarqatilgach manba kodi ochiq bo'lishi shart.
