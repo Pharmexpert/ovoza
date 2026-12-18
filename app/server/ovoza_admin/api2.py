@@ -487,7 +487,7 @@ _MODEL_NAMES = {"uz_text.onnx", "uz_dec_hq.onnx", "uz_dec_hq3.onnx", "uz_dec_fas
 
 @app.get("/api/model/{name}")
 def model_file(name: str):
-    if name not in _MODEL_NAMES and not re.match(r"^uz_(base|fem|male)\d{1,4}\.onnx$", name):  # 10.3: «Yangi ovoz (sinov)», ayol va erkak ovozlari versiyalari
+    if name not in _MODEL_NAMES and not re.match(r"^uz_(base|fem|male)\d{1,4}\.onnx$", name) and not re.match(r"^tiny_[a-z]{2,8}\.tzf\.gz$", name):  # 10.3: «Yangi ovoz (sinov)», ayol va erkak ovozlari versiyalari
         raise HTTPException(404, "topilmadi")
     for d in (DATA / "models", DATA / "train"):
         f = d / name
