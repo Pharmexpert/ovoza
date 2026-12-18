@@ -868,3 +868,13 @@ Akmal: «Tasdiqlayman, barcha vakolatni berdim, bilib-bilib bajar» + «Ovoza da
 - O'rnatish hajmi 31,2 MB (+433 KB), modellar talab bo'yicha yuklanadi.
 - Vaqtinchalik `/demo/aab-380716df77de0ba3/` papkasi va `aab165.conf` o'chirildi (E6-clean.sh).
 - **QOLDI:** repozitoriyni public qilish — `gh` proxy orqali ruxsat yo'q, Akmal GitHub Settings → General → Change visibility dan o'zi qiladi. GPL-3.0 talabi: ilova tarqatilgach manba kodi ochiq bo'lishi shart.
+
+## 19.12.2026 — 165 Play'da jonli
+
+- **uz.ovoza 11.14.0 (165):** Google tekshiruvidan o'tdi, **Production 100 %** (19.12, 00:58) va **Alpha** (01:00) da nashr qilindi. Nashr sahifasida kutilayotgan o'zgarish yo'q («Последняя публикация: 19 декабря 2026 г.»).
+- **Reader / English / Diary 165 (Alpha):** hamon «На рассмотрении» (tekshiruvda). Oilaviy ilovalar odatda asosiy ilovadan kechroq o'tadi.
+- **Policy Center:** «Проблем не найдено».
+- **Android Vitals (28 kun):** 165 bo'yicha yangi sboy yo'q. Yagona yozuv — `android.os.Parcel.nativeWriteFileDescriptor` (RuntimeException), **164** versiyasida, 1 foydalanuvchi / 1 hodisa, 17.12. Kuzatuvda qoldiriladi.
+- **Ogohlantirishlar (o'zgarmagan, bizning kodimiz emas):** `BOOT_COMPLETED` cheklovi `androidx.lifecycle.w.t` / `androidx.lifecycle.w.u` da; edge-to-edge bo'yicha 2 ta tavsiya. 11.14.1 rejasiga kiritildi.
+- **GitHub:** repozitoriy **public**, GPL-3.0. Kalit fayllari 404 (yo'q), LICENSE va UCHINCHI_TOMON.md 200.
+- **Keyingi qadam:** tinyasr dvijogi hali birorta ham haqiqiy telefonda sinalmagan — Akmaldan o'zbek/rus/ingliz diktovkasini sinash so'raldi.
