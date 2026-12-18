@@ -843,3 +843,18 @@ Takliflar hujjati: https://claude.ai/artifact/EWLkVmCncY8ehVo8kgJz5j. Ikki paral
 - GigaAM (ai-sage/GigaAM-Multilingual) — MIT, serverdagi BuzzASR o'rniga to'g'ridan-to'g'ri mos (aniqroq va ~19x tez), lekin oqimli emas (24 s gacha bo'lak) → telefonda oflayn diktovka uchun yaramaydi.
 - Play Console (18.12 tekshirildi): Reader/English/Diary — har birida **1 tester** (kamida 12 kerak), 14 kunlik hisob boshlanmagan; «Рабочая версия» qulflangan («Сейчас вы не можете опубликовать рабочую версию»). ovoza.cloud/ovoza/testlar ham shuni ko'rsatadi (0/0/1 tester).
 - Android 15 BOOT_COMPLETED ogohlantirishi: bizning `uz.ovozxat.Reminder` receiver'i faqat AlarmManager'ni qayta tiklaydi, hech qanday foreground service ishga tushirmaydi (`startForegroundService` faqat DictService.start va PlaybackService'da, ikkalasi ham foydalanuvchi harakatidan). Ogohlantirish R8 birlashtirgan `androidx.lifecycle` kodiga tegishli — kutubxona tomonidan.
+
+## 18.12.2026 kechasi — GPL qarori, kod ochildi, tinyasr joriy qilindi
+Akmal: «kodni ochamiz», «ikkala shifrlangan kalit faylini repozitoriy tarixidan o'chirishga ruxsat berdim».
+- **Xavfsizlik:** `secrets.tar.gz.enc` va `secrets-2026-11.tar.gz.enc` git-filter-repo bilan 128 ta commitdan butunlay olib tashlandi, barcha tarmoqlar `--force` bilan qayta yuklandi; GitHub'da 404. `.gitignore` ga `*.enc` qo'shildi. Zaxira: `/mnt/user-data/outputs/ovoza-zaxira/` (bundle + 2 fayl). Repozitoriy hozircha **private**, 0 fork — kalitlar hech qachon ochiq bo'lmagan.
+- Qattiq kodlangan token/parol topilmadi (sirlar faqat muhit o'zgaruvchilaridan). `texnopharm@gmail.com` va server IP allaqachon ochiq (Play sahifasi, DNS).
+- **LICENSE** (GPL-3.0) va **UCHINCHI_TOMON.md** qo'shildi.
+- **tinyasr joriy qilindi** (11.14.0, kod 165):
+  - NDK r27c bilan Rust tinyasr → `libtinyasr.a` (arm64-v8a, armeabi-v7a; 32-bitda `-C target-feature=+neon` shart).
+  - `tiny_jni.c` → `libtinyasr_jni.so` (6,2 / 5,3 MB), 16 KB sahifa tekislangan, manba: `/home/claude/tiny/`.
+  - `Tiny.java` (JNI) va `TinyRec.java` (Vosk `Recognizer` bilan bir xil interfeys) — MainActivity oqimi o'zgarmadi.
+  - Vosk/JNA butunlay olib tashlandi (javac classpath, .so nusxalash, proguard).
+  - Modellar: `https://ovoza.cloud/ovoza/api/model/tiny_uz.tzf.gz` (34 MB) va `tiny_enruuk.tzf.gz` (33 MB; rus+ingliz bitta faylda). `silero_vad.onnx` (2,2 MB, MIT) assets ichida.
+  - api2.py `/api/model/` endi `tiny_*.tzf.gz` ni ham beradi.
+  - **Yig'ish tekshirildi: R8 OK, 1 dex.** Imzolash bajarilmadi — `OVOZA_SECRETS_PASS` yo'q.
+- **Qoldi:** (1) Akmaldan `OVOZA_SECRETS_PASS`; (2) 2 ta model faylini serverga qo'yish (`/var/lib/ovoza/models/`), fayllar `/mnt/user-data/outputs/tiny_*.tzf.gz`; (3) 165 ni yig'ish va Play'ga yuklash; (4) repozitoriyni public qilish; (5) GPL §6 — manba havolasini ilova ichida va do'kon tavsifida ko'rsatish.
