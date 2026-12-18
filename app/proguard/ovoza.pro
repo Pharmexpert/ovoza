@@ -6,11 +6,9 @@
 -keep class uz.ovozxat.** { *; }
 -keepclassmembers class * { @android.webkit.JavascriptInterface <methods>; }
 
-# Nutqni tanish: Vosk (JNA orqali libvosk.so — metod nomlari oʻzgarmasligi shart)
--keep class org.vosk.** { *; }
--keep class com.sun.jna.** { *; }
--keepclassmembers class * extends com.sun.jna.** { *; }
--keep interface * extends com.sun.jna.Library { *; }
+# Nutqni tanish: tinyasr (libtinyasr_jni.so — JNI nomlari oʻzgarmasligi shart)
+-keep class uz.ovozxat.Tiny { *; }
+-keepclasseswithmembernames class * { native <methods>; }
 
 # ONNX Runtime (JNI)
 -keep class ai.onnxruntime.** { *; }
@@ -50,8 +48,6 @@
 -dontwarn javax.**
 -dontwarn java.**
 -dontwarn sun.**
--dontwarn org.vosk.**
--dontwarn com.sun.jna.**
 -dontwarn ai.onnxruntime.**
 -dontwarn de.sciss.**
 -dontwarn org.json.**

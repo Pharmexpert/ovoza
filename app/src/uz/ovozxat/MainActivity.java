@@ -59,19 +59,15 @@ import java.util.zip.ZipEntry;
 import java.util.zip.ZipInputStream;
 import org.json.JSONArray;
 import org.json.JSONObject;
-import org.vosk.Model;
-import org.vosk.Recognizer;
-import org.vosk.android.RecognitionListener;
-import org.vosk.android.SpeechService;
 import uz.ovozxat.DictRec;
 import uz.ovozxat.DocAudio;
 import uz.ovozxat.UzTts;
 
-public class MainActivity extends Activity implements RecognitionListener {
+public class MainActivity extends Activity {
     private static final String HF = "https://huggingface.co/Xenova/nllb-200-distilled-600M/resolve/main/onnx/";
     private static final Map<String, String> MODELS;
     /* 11.12: kengaytirilgan inglizcha Vosk modeli (128 MB, WER ≈ 5–10% · kichik modelda ≈ 10–15%) */
-    static final String EN_BIG = "https://alphacephei.com/vosk/models/vosk-model-en-us-0.22-lgraph.zip";
+    static final String EN_BIG = "https://ovoza.cloud/ovoza/api/model/tiny_enruuk.tzf.gz"; /* 11.14: tinyasr — kengaytirilgan model endi kerak emas */
     private boolean srDevice = false;  // joriy SpeechRecognizer telefon ichidagi (on-device) mi
     android.content.SharedPreferences asrPrefs() { return getSharedPreferences("asr", 0); }
 
@@ -120,7 +116,7 @@ public class MainActivity extends Activity implements RecognitionListener {
     private static final int RC_EXPORT = 41;
     private static final int RC_IMPORT = 42;
     private DictRec drec;
-    private Model model;
+    private long tinyModels;
     private String modelLang;
     private volatile String pendingExport;
     private volatile boolean pendingZip;
@@ -129,9 +125,9 @@ public class MainActivity extends Activity implements RecognitionListener {
     private ParcelFileDescriptor[] pipe;
     private boolean pipeMode;
     private volatile OutputStream pipeOut;
-    private Recognizer recognizer;
+    private TinyRec recognizer;
     private FrameLayout root;
-    private SpeechService service;
+
     private SpeechRecognizer sr;
     int srNet = 0;
     private String srLang;
@@ -186,16 +182,15 @@ public class MainActivity extends Activity implements RecognitionListener {
     private final AtomicInteger trEpoch = new AtomicInteger();
     private boolean ttsReady = false;
 
-    @Override // org.vosk.android.RecognitionListener
-    public void onTimeout() {
+        public void onTimeout() {
     }
 
     static {
         HashMap hashMap = new HashMap();
         MODELS = hashMap;
-        hashMap.put("uz", "https://alphacephei.com/vosk/models/vosk-model-small-uz-0.22.zip");
-        hashMap.put("ru", "https://alphacephei.com/vosk/models/vosk-model-small-ru-0.22.zip");
-        hashMap.put("en", "https://alphacephei.com/vosk/models/vosk-model-small-en-us-0.15.zip");
+        hashMap.put("uz", "https://ovoza.cloud/ovoza/api/model/tiny_uz.tzf.gz");
+        hashMap.put("ru", "https://ovoza.cloud/ovoza/api/model/tiny_enruuk.tzf.gz");
+        hashMap.put("en", "https://ovoza.cloud/ovoza/api/model/tiny_enruuk.tzf.gz");
         MT_SIZE = new long[]{419120483, 475505771};
         MT_FILE = new String[]{Translator.ENC, Translator.DEC};
     }
@@ -801,6 +796,44 @@ public class MainActivity extends Activity implements RecognitionListener {
         return new File(modelDir(str), ".ok").exists();
     }
 
+    /** tinyasr til kodi: ilovaning «uz/ru/en» kodidan model tiliga. */
+    static String tinyLang(String lang) {
+        if ("uz".equals(lang)) return "uz-Latn";
+        if ("ru".equals(lang)) return "ru";
+        return "en";
+    }
+
+    /** silero_vad.onnx ni assets dan files/models/ ga bir marta koʻchiradi. */
+    private File vadFile() throws Exception {
+        File f = new File(new File(getFilesDir(), "models"), "silero_vad.onnx");
+        if (!f.exists() || f.length() < 1000) {
+            f.getParentFile().mkdirs();
+            File t = new File(f.getParentFile(), "vad.tmp");
+            java.io.InputStream in = getAssets().open("silero_vad.onnx");
+            java.io.FileOutputStream out = new java.io.FileOutputStream(t);
+            byte[] b = new byte[65536];
+            int n;
+            while ((n = in.read(b)) > 0) out.write(b, 0, n);
+            out.close();
+            in.close();
+            if (!t.renameTo(f)) throw new Exception("VAD faylini joylab boʻlmadi");
+        }
+        return f;
+    }
+
+    /** tinyasr modellarini ochadi; 0 — xato (sababi Tiny.nLastError()). */
+    long tinyLoad(String lang) throws Exception {
+        if (!Tiny.available()) throw new Exception("tinyasr kutubxonasi yuklanmadi");
+        File asr = new File(modelDir(lang), "model.tzf");
+        if (!asr.exists()) throw new Exception("Model fayli yoʻq");
+        long m = Tiny.nLoad(asr.getAbsolutePath(), vadFile().getAbsolutePath());
+        if (m != 0) {
+            int cpu = Runtime.getRuntime().availableProcessors();
+            Tiny.nSetThreads(m, cpu >= 6 ? 3 : (cpu >= 4 ? 2 : 1));
+        }
+        return m;
+    }
+
     private void begin(String str) {
         if (!hasModel(str)) {
             js("onState", "nomodel", str);
@@ -825,15 +858,18 @@ public class MainActivity extends Activity implements RecognitionListener {
         @Override // java.lang.Runnable
         public void run() {
             try {
-                if (MainActivity.this.model == null || !this.val$lang.equals(MainActivity.this.modelLang)) {
-                    if (MainActivity.this.model != null) {
-                        MainActivity.this.model.close();
-                        MainActivity.this.model = null;
+                if (MainActivity.this.tinyModels == 0 || !this.val$lang.equals(MainActivity.this.modelLang)) {
+                    if (MainActivity.this.tinyModels != 0) {
+                        Tiny.nFreeModels(MainActivity.this.tinyModels);
+                        MainActivity.this.tinyModels = 0;
                     }
-                    MainActivity.this.model = new Model(MainActivity.this.modelDir(this.val$lang).getAbsolutePath());
+                    MainActivity.this.tinyModels = MainActivity.this.tinyLoad(this.val$lang);
+                    if (MainActivity.this.tinyModels == 0) {
+                        throw new Exception(Tiny.nLastError());
+                    }
                     MainActivity.this.modelLang = this.val$lang;
                 }
-                final Model model = MainActivity.this.model;
+                final long model = MainActivity.this.tinyModels;
                 MainActivity.this.runOnUiThread(new Runnable() { // from class: uz.ovozxat.MainActivity.9.1
                     @Override // java.lang.Runnable
                     public void run() {
@@ -842,16 +878,18 @@ public class MainActivity extends Activity implements RecognitionListener {
                         }
                         try {
                             MainActivity.this.stopService();
-                            MainActivity.this.recognizer = new Recognizer(model, 16000.0f);
-                            try { MainActivity.this.recognizer.setWords(true); } catch (Throwable ignored) {} // 10.2.1: soʻz ishonchi (noaniq soʻzlarni belgilash)
-                            final Recognizer recognizer = MainActivity.this.recognizer;
+                            MainActivity.this.recognizer = new TinyRec(model, MainActivity.tinyLang(AnonymousClass9.this.val$lang), 1, true);
+                            if (!MainActivity.this.recognizer.ok()) {
+                                throw new Exception("tinyasr sessiyasini ochib boʻlmadi");
+                            }
+                            final TinyRec recognizer = MainActivity.this.recognizer;
                             final DictRec dictRec = new DictRec(MainActivity.this, AnonymousClass9.this.val$lang, MainActivity.this.dictSave);
                             dictRec.setSink(new DictRec.Sink() { // from class: uz.ovozxat.MainActivity.9.1.1
                                 @Override // uz.ovozxat.DictRec.Sink
                                 public void pcm(byte[] bArr, int i) {
                                     synchronized (recognizer) {
-                                        Recognizer recognizer2 = MainActivity.this.recognizer;
-                                        Recognizer recognizer3 = recognizer;
+                                        TinyRec recognizer2 = MainActivity.this.recognizer;
+                                        TinyRec recognizer3 = recognizer;
                                         if (recognizer2 != recognizer3) {
                                             return;
                                         }
@@ -880,7 +918,7 @@ public class MainActivity extends Activity implements RecognitionListener {
                     }
                 });
             } catch (Throwable th) {
-                MainActivity.this.model = null;
+                MainActivity.this.tinyModels = 0;
                 MainActivity.this.modelLang = null;
                 MainActivity.this.js("onState", "error", "Modelni ochib boʻlmadi: " + th.getMessage());
             }
@@ -892,7 +930,7 @@ public class MainActivity extends Activity implements RecognitionListener {
         DictService.stop(this);
         DictRec dictRec = this.drec;
         if (dictRec != null) {
-            Recognizer recognizer = this.recognizer;
+            TinyRec recognizer = this.recognizer;
             dictRec.halt();
             if (recognizer != null) {
                 synchronized (recognizer) {
@@ -914,19 +952,7 @@ public class MainActivity extends Activity implements RecognitionListener {
             }
             endCapture(str);
         }
-        SpeechService speechService = this.service;
-        if (speechService != null) {
-            try {
-                speechService.stop();
-            } catch (Throwable unused2) {
-            }
-            try {
-                this.service.shutdown();
-            } catch (Throwable unused3) {
-            }
-            this.service = null;
-        }
-        Recognizer recognizer2 = this.recognizer;
+        TinyRec recognizer2 = this.recognizer;
         if (recognizer2 != null) {
             try {
                 recognizer2.close();
@@ -1260,23 +1286,19 @@ public class MainActivity extends Activity implements RecognitionListener {
         js("onState", "idle", "");
     }
 
-    @Override // org.vosk.android.RecognitionListener
-    public void onPartialResult(String str) {
+        public void onPartialResult(String str) {
         js("onPartial", str);
     }
 
-    @Override // org.vosk.android.RecognitionListener
-    public void onResult(String str) {
+        public void onResult(String str) {
         js("onResult", str);
     }
 
-    @Override // org.vosk.android.RecognitionListener
-    public void onFinalResult(String str) {
+        public void onFinalResult(String str) {
         js("onResult", str);
     }
 
-    @Override // org.vosk.android.RecognitionListener
-    public void onError(Exception exc) {
+        public void onError(Exception exc) {
         stopService();
         js("onState", "error", "Ovozni yozishda xato: " + exc.getMessage());
     }
@@ -1433,12 +1455,6 @@ public class MainActivity extends Activity implements RecognitionListener {
         runOnUiThread(new Runnable() { // from class: uz.ovozxat.MainActivity.14
             @Override // java.lang.Runnable
             public void run() {
-                if (MainActivity.this.service != null) {
-                    try {
-                        MainActivity.this.service.setPause(z);
-                    } catch (Throwable unused) {
-                    }
-                }
                 if (MainActivity.this.drec != null) {
                     MainActivity.this.drec.setPaused(z);
                 }
@@ -1631,7 +1647,7 @@ public class MainActivity extends Activity implements RecognitionListener {
                             MainActivity.this.runOnUiThread(new Runnable() { // from class: uz.ovozxat.MainActivity.17.1
                                 @Override // java.lang.Runnable
                                 public void run() {
-                                    if (MainActivity.this.service == null) {
+                                    if (true) {
                                         MainActivity.this.getWindow().clearFlags(128);
                                     }
                                 }
@@ -1746,112 +1762,62 @@ public class MainActivity extends Activity implements RecognitionListener {
     }
 
     public void download(final String str) {
-        final String str2 = ("en".equals(str) && asrPrefs().getBoolean("enBig", false)) ? EN_BIG : MODELS.get(str);
-        if (str2 == null || !this.downloading.add(str)) {
+        final String url = MODELS.get(str);
+        if (url == null || !this.downloading.add(str)) {
             return;
         }
-        this.netIo.execute(new Runnable() { // from class: uz.ovozxat.MainActivity.19
-            @Override // java.lang.Runnable
+        this.netIo.execute(new Runnable() {
+            @Override
             public void run() {
-                File file = new File(MainActivity.this.getCacheDir(), str + ".zip");
-                File file2 = new File(new File(MainActivity.this.getFilesDir(), "models"), str + ".tmp");
+                File tmp = new File(new File(MainActivity.this.getFilesDir(), "models"), str + ".tmp");
+                File dir = MainActivity.this.modelDir(str);
                 try {
                     MainActivity.this.js("onDl", str, "0");
-                    HttpURLConnection httpURLConnection = (HttpURLConnection) new URL(str2).openConnection();
-                    httpURLConnection.setConnectTimeout(20000);
-                    httpURLConnection.setReadTimeout(30000);
-                    if (httpURLConnection.getResponseCode() != 200) {
-                        throw new Exception("HTTP " + httpURLConnection.getResponseCode());
+                    HttpURLConnection cn = (HttpURLConnection) new URL(url).openConnection();
+                    cn.setConnectTimeout(30000);
+                    cn.setReadTimeout(60000);
+                    cn.setInstanceFollowRedirects(true);
+                    cn.connect();
+                    if (cn.getResponseCode() / 100 != 2) {
+                        throw new Exception("HTTP " + cn.getResponseCode());
                     }
-                    long contentLengthLong = httpURLConnection.getContentLengthLong();
-                    byte[] bArr = new byte[65536];
-                    InputStream inputStream = httpURLConnection.getInputStream();
-                    try {
-                        FileOutputStream fileOutputStream = new FileOutputStream(file);
-                        int i = -1;
-                        long j = 0;
-                        while (true) {
-                            try {
-                                int read = inputStream.read(bArr);
-                                if (read <= 0) {
-                                    break;
-                                }
-                                fileOutputStream.write(bArr, 0, read);
-                                j += read;
-                                int i2 = contentLengthLong > 0 ? (int) ((95 * j) / contentLengthLong) : 0;
-                                if (i2 != i) {
-                                    MainActivity.this.js("onDl", str, String.valueOf(i2));
-                                    i = i2;
-                                }
-                            } catch (Throwable th) {
-                                try { fileOutputStream.close(); } catch (Throwable th2) { th.addSuppressed(th2); }
-                                throw th;
-                            }
+                    long total = cn.getContentLengthLong();
+                    MainActivity.rm(tmp);
+                    tmp.mkdirs();
+                    File out = new File(tmp, "model.tzf");
+                    java.io.InputStream raw = cn.getInputStream();
+                    java.util.zip.GZIPInputStream gz = new java.util.zip.GZIPInputStream(new java.io.BufferedInputStream(raw, 65536), 65536);
+                    FileOutputStream fo = new FileOutputStream(out);
+                    byte[] b = new byte[65536];
+                    long got = 0;
+                    int pct = -1, n;
+                    /* siqilgan oqimda aniq foiz yoʻq: chiqish hajmini taxminiy 1,15x deb olamiz */
+                    long approx = total > 0 ? (long) (total * 1.15d) : 0;
+                    while ((n = gz.read(b)) > 0) {
+                        fo.write(b, 0, n);
+                        got += n;
+                        int p2 = approx > 0 ? (int) Math.min(99L, (99 * got) / approx) : 0;
+                        if (p2 != pct) {
+                            MainActivity.this.js("onDl", str, String.valueOf(p2));
+                            pct = p2;
                         }
-                        fileOutputStream.close();
-                        if (inputStream != null) {
-                            inputStream.close();
-                        }
-                        MainActivity.rm(file2);
-                        file2.mkdirs();
-                        String str3 = file2.getCanonicalPath() + File.separator;
-                        ZipInputStream zipInputStream = new ZipInputStream(new FileInputStream(file));
-                        while (true) {
-                            try {
-                                ZipEntry nextEntry = zipInputStream.getNextEntry();
-                                if (nextEntry == null) {
-                                    zipInputStream.close();
-                                    if (!new File(file2, "am").isDirectory()) {
-                                        throw new Exception("Model toʻliq emas");
-                                    }
-                                    File modelDir = MainActivity.this.modelDir(str);
-                                    MainActivity.rm(modelDir);
-                                    if (!file2.renameTo(modelDir)) {
-                                        throw new Exception("Modelni joylab boʻlmadi");
-                                    }
-                                    new File(modelDir, ".ok").createNewFile();
-                                    MainActivity.this.js("onDlDone", str, "ok", "");
-                                    return;
-                                }
-                                String name = nextEntry.getName();
-                                int indexOf = name.indexOf(47);
-                                if (indexOf >= 0 && indexOf != name.length() - 1) {
-                                    File file3 = new File(file2, name.substring(indexOf + 1));
-                                    if (!file3.getCanonicalPath().startsWith(str3)) {
-                                        throw new Exception("Arxiv notoʻgʻri");
-                                    }
-                                    if (nextEntry.isDirectory()) {
-                                        file3.mkdirs();
-                                    } else {
-                                        file3.getParentFile().mkdirs();
-                                        fileOutputStream = new FileOutputStream(file3);
-                                        while (true) {
-                                            try {
-                                                int read2 = zipInputStream.read(bArr);
-                                                if (read2 <= 0) {
-                                                    break;
-                                                } else {
-                                                    fileOutputStream.write(bArr, 0, read2);
-                                                }
-                                            } finally {
-                                            }
-                                        }
-                                        fileOutputStream.close();
-                                    }
-                                }
-                            } finally {
-                            }
-                        }
-                    } finally {
                     }
-                } catch (Throwable th2) {
-                    try {
-                        MainActivity.rm(file2);
-                        MainActivity.this.js("onDlDone", str, "fail", String.valueOf(th2.getMessage()));
-                    } finally {
-                        file.delete();
-                        MainActivity.this.downloading.remove(str);
+                    fo.close();
+                    gz.close();
+                    if (out.length() < 1000000) {
+                        throw new Exception("Model toʻliq emas");
                     }
+                    MainActivity.rm(dir);
+                    if (!tmp.renameTo(dir)) {
+                        throw new Exception("Modelni joylab boʻlmadi");
+                    }
+                    new File(dir, ".ok").createNewFile();
+                    MainActivity.this.js("onDlDone", str, "ok", "");
+                } catch (Throwable th) {
+                    MainActivity.rm(tmp);
+                    MainActivity.this.js("onDlDone", str, "fail", String.valueOf(th.getMessage()));
+                } finally {
+                    MainActivity.this.downloading.remove(str);
                 }
             }
         });
@@ -2360,13 +2326,13 @@ public class MainActivity extends Activity implements RecognitionListener {
                 }
                 return MainActivity.delTree(MainActivity.this.mtDir());
             }
-            if ((!"uz".equals(str) && !"ru".equals(str) && !"en".equals(str)) || MainActivity.this.service != null || MainActivity.this.drec != null || MainActivity.this.srActive) {
+            if ((!"uz".equals(str) && !"ru".equals(str) && !"en".equals(str)) || MainActivity.this.drec != null || MainActivity.this.srActive) {
                 return false;
             }
             try {
-                if (MainActivity.this.model != null && str.equals(MainActivity.this.modelLang)) {
-                    MainActivity.this.model.close();
-                    MainActivity.this.model = null;
+                if (MainActivity.this.tinyModels != 0 && str.equals(MainActivity.this.modelLang)) {
+                    Tiny.nFreeModels(MainActivity.this.tinyModels);
+                    MainActivity.this.tinyModels = 0;
                 }
             } catch (Throwable unused2) {
             }

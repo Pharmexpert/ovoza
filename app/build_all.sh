@@ -14,7 +14,7 @@ ROOT=$(pwd)
 SDK=/home/claude/sdk
 BT=$SDK/build-tools/36.0.0
 AJ=$SDK/platforms/android-36/android.jar
-LIBS=/home/claude/vosk/classes.jar:/home/claude/jna/classes.jar:/home/claude/ort/classes.jar:/home/claude/jump3r/classes.jar
+LIBS=/home/claude/ort/classes.jar:/home/claude/jump3r/classes.jar
 OUT=/mnt/user-data/outputs
 ABIS=${ABIS:-"arm64-v8a armeabi-v7a"}
 B=build; rm -rf $B; mkdir -p $B/res $B/gen $B/cls $B/apk/lib
@@ -107,8 +107,8 @@ if [ "$PRODUCT" != "ovoza" ]; then
   for g in $(python3 -c "import json;print(' '.join(json.load(open('$PJ')).get('dropAssets',[])))"); do rm -f $B/apk/assets/$g; done
 fi
 # LITE=1: modelsiz kichik APK (<30 MB) — oʻzbekcha oflayn ovoz fayllari ilovada «fayldan oʻrnatish» orqali qoʻshiladi
-if [ "$LITE" = "1" ]; then rm -f $B/apk/assets/*.onnx; NAME=$NAME-lite; fi
-for abi in $ABIS; do mkdir -p $B/apk/lib/$abi; for n in vosk jna ort; do cp /home/claude/$n/jni/$abi/*.so $B/apk/lib/$abi/; done; done
+if [ "$LITE" = "1" ]; then find $B/apk/assets -maxdepth 1 -name "*.onnx" ! -name "silero_vad.onnx" -delete; NAME=$NAME-lite; fi
+for abi in $ABIS; do mkdir -p $B/apk/lib/$abi; cp /home/claude/ort/jni/$abi/*.so $B/apk/lib/$abi/; cp /home/claude/tiny/$abi/libtinyasr_jni.so $B/apk/lib/$abi/; done
 cp $B/base.apk $B/unsigned.apk
 # .onnx va .so siqilmaydi (extractNativeLibs=false — .so toʻgʻridan-toʻgʻri APK dan yuklanadi, 16 KB tekislash)
 ( cd $B/apk && zip -q -r -X -n .onnx:.so ../unsigned.apk classes.dex assets lib )
