@@ -826,3 +826,20 @@ Takliflar hujjati: https://claude.ai/artifact/EWLkVmCncY8ehVo8kgJz5j. Ikki paral
 - 05.12 ~01:40–02:00: 11.13.2 (164) AAB'lar Play Console'ga yuklandi: brauzer 10 MB chegarasi sababli fayllar vaqtincha ovoza.cloud/demo/aab-<tasodifiy>/ ga qo'yildi (Apache CORS faqat play.google.com uchun), sahifa ichida fetch → DataTransfer → input[type=file]. Keyin papka va aab164.conf o'chirildi.
 - Reader/English/Diary Alpha 164 — Google tekshiruviga yuborildi (Akmal: «O'zing bajar barcha vakolatni berdim»). uz.ovoza Production 100 % + Alpha 164 qoralamasi saqlangan, «Обзор публикации»da yuborish Akmalning aniq tasdig'ini kutmoqda (avtomatik klassifikator Production'ni to'xtatdi). Ovoza 164 uchun ReTrace mapping (13 MB) yuklandi.
 - 05.12 09:46 (Akmal: «Ovoza 164 ni Production'ga yubor»): uz.ovoza 164 Production 100 % + Alpha tekshiruvga yuborildi. Policy Center: «Проблем не найдено».
+
+## 18.12.2026 — ASR solishtirish va tinyasr litsenziya to'sig'i
+- O'lchov (FLEURS test, har tilda bir xil 100 gap, 2 yadroli bulut CPU, matn kichik harf + tinish belgisiz):
+  | Model | uz WER | ru WER | en WER | RTF |
+  |---|---|---|---|---|
+  | Vosk small (hozirgi) | 28,8 | 21,8 | 22,7 | 0,09–0,16 |
+  | tinyasr fayl (beam 4) | 9,6 | 7,2 | 8,1 | 0,02–0,03 |
+  | tinyasr oqimli (greedy) | 11,1 | 8,5 | 9,1 | 0,27–0,29 |
+  | GigaAM ctc 221M | 15,6 | 8,7 | 15,9 | 0,05 |
+  | GigaAM large_ctc 585M | 11,8 | 7,2 | 12,9 | 0,12 |
+  | BuzzASR (server, 40 gap) | 18,6 | — | — | 2,35 |
+  Raqamsiz gaplarda GigaAM large: uz 7,5 / ru 3,5 / en 8,8 (raqamlarni so'z bilan yozadi).
+  Skriptlar va har gap bo'yicha matnlar: /mnt/user-data/outputs/asr_solishtirish_natijalar.tar.gz
+- tinyasr (github.com/dkaraush/tinyasr): kod ham, models/*.tzf ham **GPL-3.0-or-later**. Ilovaga statik bog'lansa — butun APK manba kodi GPL ostida ochilishi shart. Bepul tarqatish buni qoplamaydi. Akmalning qaroriga qo'yildi (3 variant: tijorat litsenziyasi so'rash / Ovoza'ni ochiq kodli qilish / alohida GPL «dvijok ilovasi» + RecognitionService orqali chaqirish).
+- GigaAM (ai-sage/GigaAM-Multilingual) — MIT, serverdagi BuzzASR o'rniga to'g'ridan-to'g'ri mos (aniqroq va ~19x tez), lekin oqimli emas (24 s gacha bo'lak) → telefonda oflayn diktovka uchun yaramaydi.
+- Play Console (18.12 tekshirildi): Reader/English/Diary — har birida **1 tester** (kamida 12 kerak), 14 kunlik hisob boshlanmagan; «Рабочая версия» qulflangan («Сейчас вы не можете опубликовать рабочую версию»). ovoza.cloud/ovoza/testlar ham shuni ko'rsatadi (0/0/1 tester).
+- Android 15 BOOT_COMPLETED ogohlantirishi: bizning `uz.ovozxat.Reminder` receiver'i faqat AlarmManager'ni qayta tiklaydi, hech qanday foreground service ishga tushirmaydi (`startForegroundService` faqat DictService.start va PlaybackService'da, ikkalasi ham foydalanuvchi harakatidan). Ogohlantirish R8 birlashtirgan `androidx.lifecycle` kodiga tegishli — kutubxona tomonidan.
