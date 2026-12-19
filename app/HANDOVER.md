@@ -891,3 +891,9 @@ Akmal: «Tasdiqlayman, barcha vakolatni berdim, bilib-bilib bajar» + «Ovoza da
 - **Instagram @instruktor.ai:** 3 slaydli karusel — https://www.instagram.com/p/DhHmzmGjY7g/ (media id 18012252858006550).
 - **TEHNIKUM.FAMILY:** bot u guruhda aʼzo emas — matn va `4_tehnikum.png` Akmalga berildi, oʻzi joylaydi.
 - **Matn qarorlari:** sovgʻa hamma joyda «Ovoza English (IELTS) kurslariga butunlay bepul»; ochiq kod / GPL / GitHub haqidagi matn Akmalning koʻrsatmasi bilan barcha postlardan olib tashlandi.
+
+### 19.12.2026, 11:00 — tarqatmada admin chiqib qolishi (tuzatildi)
+- Akmalga eʼlon kelmagan edi. Sabab: tarqatma soʻrovi `WHERE admin=0 ...` — **admin tarqatmadan chiqarib tashlanadi**. Bu eski skriptlarda ham shunday boʻlgan.
+- `tg_users` holati: JAMI **24**, admin **1** (chat 520379637 — Akmal), del 0, tarqatmaga kirgan **23**.
+- Tuzatish: `F3-admin.sh` bilan eʼlon adminga ham yuborildi (rasm + matn, OK).
+- **Qoida:** keyingi tarqatmalarda soʻrov `COALESCE(reg,'')!='del'` boʻlsin (admin sharti olib tashlansin) yoki oxirida adminga nusxa yuborilsin.
