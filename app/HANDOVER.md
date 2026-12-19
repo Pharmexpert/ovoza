@@ -883,3 +883,11 @@ Akmal: «Tasdiqlayman, barcha vakolatni berdim, bilib-bilib bajar» + «Ovoza da
 - **Reader / English / Diary 165 (Alpha):** tekshiruvdan o'tdi — «Доступен выбранным тестировщикам». To'rttala ilova ham 165 da.
 - **Policy Center (uz.ovoza):** «Проблем не найдено».
 - **Vitals (28 kun):** 165 bo'yicha sboy yo'q. Faqat eski `android.os.Parcel.nativeWriteFileDescriptor` (164, 1 foydalanuvchi, 17.12).
+
+### 19.12.2026, 10:45 — 11.14.0 eʼloni yuborildi
+- **Leafletlar:** `app/store/promo-testers/leaflet1114.py` → 4 ta karta 1080×1350 (`out1114/`), serverda `https://ovoza.cloud/demo/lf/*.png` va `*.jpg` (Instagram uchun JPEG).
+- **Bot (@Ovoza1_bot):** 23 foydalanuvchi — 20 tasiga rasm albomi va matn yetdi; 3 tasi botni bloklagan.
+- **Kanal @instruktorai:** post №574 — https://t.me/instruktorai/574 (3_ibrat.png bilan).
+- **Instagram @instruktor.ai:** 3 slaydli karusel — https://www.instagram.com/p/DhHmzmGjY7g/ (media id 18012252858006550).
+- **TEHNIKUM.FAMILY:** bot u guruhda aʼzo emas — matn va `4_tehnikum.png` Akmalga berildi, oʻzi joylaydi.
+- **Matn qarorlari:** sovgʻa hamma joyda «Ovoza English (IELTS) kurslariga butunlay bepul»; ochiq kod / GPL / GitHub haqidagi matn Akmalning koʻrsatmasi bilan barcha postlardan olib tashlandi.
