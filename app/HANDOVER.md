@@ -878,3 +878,8 @@ Akmal: «Tasdiqlayman, barcha vakolatni berdim, bilib-bilib bajar» + «Ovoza da
 - **Ogohlantirishlar (o'zgarmagan, bizning kodimiz emas):** `BOOT_COMPLETED` cheklovi `androidx.lifecycle.w.t` / `androidx.lifecycle.w.u` da; edge-to-edge bo'yicha 2 ta tavsiya. 11.14.1 rejasiga kiritildi.
 - **GitHub:** repozitoriy **public**, GPL-3.0. Kalit fayllari 404 (yo'q), LICENSE va UCHINCHI_TOMON.md 200.
 - **Keyingi qadam:** tinyasr dvijogi hali birorta ham haqiqiy telefonda sinalmagan — Akmaldan o'zbek/rus/ingliz diktovkasini sinash so'raldi.
+
+### 19.12.2026, 09:30 (Toshkent) — rejalashtirilgan tekshiruv
+- **Reader / English / Diary 165 (Alpha):** tekshiruvdan o'tdi — «Доступен выбранным тестировщикам». To'rttala ilova ham 165 da.
+- **Policy Center (uz.ovoza):** «Проблем не найдено».
+- **Vitals (28 kun):** 165 bo'yicha sboy yo'q. Faqat eski `android.os.Parcel.nativeWriteFileDescriptor` (164, 1 foydalanuvchi, 17.12).
