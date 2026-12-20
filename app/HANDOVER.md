@@ -926,3 +926,11 @@ Akmal: «Tasdiqlayman, barcha vakolatni berdim, bilib-bilib bajar» + «Ovoza da
 - **Pochta yuborilmadi.** Sabab: serverdagi SMTP — Gmail (`texnopharm@gmail.com`). Namuna xatda `From: info@ovoza.cloud` qoʻyildi, lekin Gmail uni **`Ovoza <texnopharm@gmail.com>`** ga almashtirib yubordi (Gmailʼda tasdiqlanmagan alias).
 - Tekshiruv: `ovoza.cloud` domenida **MX, SPF, DMARC yozuvlari yoʻq** — yaʼni `info@ovoza.cloud` pochta qutisi mavjud emas, alias tasdiqlash kodi ham kelmaydi.
 - Variantlar Akmalga berildi: (a) domenga pochta (MX+SPF+DKIM) sozlash, (b) Brevo/Resend kabi xizmat orqali domenni tasdiqlash, (c) hozircha `Ovoza <texnopharm@gmail.com>` + `Reply-To: info@ovoza.cloud` bilan yuborish.
+
+### 20.12.2026 — ovoza.cloud domen pochtasi (Postfix + OpenDKIM)
+- Serverda **Postfix 3.6.4** va **OpenDKIM 2.11** oʻrnatildi va ishlamoqda. 25-port tashqariga ochiq, Gmail MX bevosita qabul qilmoqda (`250 2.0.0 OK`).
+- `myhostname=mail.ovoza.cloud`, DKIM selector **ovz1** (2048-bit), kalit `/etc/dkimkeys/ovoza.cloud/`. Alias: `info@`, `postmaster@`, `abuse@` → `texnopharm@gmail.com` (`/etc/postfix/virtual`). Relay yopiq (`mynetworks` faqat localhost).
+- **Holat:** jo'natuvchi endi haqiqatan `info@ovoza.cloud`, lekin **DKIM/DMARC yozuvlari DNSda yoʻq** — Gmail namunalarni **spamga** tushirdi.
+- DNS `ahost.uz` da (NS: rdns1–3.ahost.uz). Qoʻshiladigan yozuvlar: `app/server/mail/DNS-yozuvlari.txt` — DKIM TXT (`ovz1._domainkey`), SPF yangilash, DMARC. Akmalga berildi, u qoʻshadi.
+- **Xat dizayni:** `app/server/mail/mk_mail.py` — Ovoza uslubidagi HTML xat (uz/ru/en), leaflet rasmi, xato jadvali, 3 ilova, qadamlar, CTA tugma; `text/plain` muqobili bilan. Rasm: `https://ovoza.cloud/demo/lf/5_taklif.jpg`.
+- **Tarqatish DNS yozuvlari qoʻshilgandan keyin** — avval qayta namuna, spamga tushmasligi tasdiqlangach 30 ta foydalanuvchiga.

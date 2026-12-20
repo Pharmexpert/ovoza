@@ -1,0 +1,61 @@
+═══════════════════════════════════════════════════════════════════════
+ovoza.cloud — POCHTA UCHUN DNS YOZUVLARI
+Qayerga: ahost.uz → ovoza.cloud → DNS boshqaruvi
+═══════════════════════════════════════════════════════════════════════
+
+Server tomoni TAYYOR: Postfix va OpenDKIM o'rnatildi, info@ovoza.cloud dan
+xat ketyapti. Qolgani — quyidagi 3 ta yozuvni DNS'ga qo'shish.
+
+
+───────────────────────────────────────────────────────────────────────
+1) DKIM  — ENG MUHIMI (busiz xatlar spamga tushadi)
+───────────────────────────────────────────────────────────────────────
+Tur:    TXT
+Nom:    ovz1._domainkey
+        (ba'zi panellarda to'liq yoziladi: ovz1._domainkey.ovoza.cloud)
+Qiymat (bitta qatorda, bo'shliqsiz ko'chiring):
+
+v=DKIM1; h=sha256; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAt9XYm90rDLBopcKMgoNxZbOp+/XAy++MQXoE0AtWHgTWtfLCNn2srWEWzfqwEv4t+p/+IVFyiDG+TGZ9MMUDGBT/wf61HNmQ92ncc9UrRNj6RHkaoUBpbNw14kHs5Erw1nRXXtM25sBCnILvpr33RFE93WYHdzyFoLVyPzsvumJhshUDkzwF9Lknce8rm3BemITI0x9YQXJcwY84QEb5fWcpoBEsAbE/nf/GDKOT4JHuHeWM+H7q6tvbIsOpHkKxTqAfJJ9Wsa8SjoXl1YeelFHgfvWI1KQ2bw8UH5iLkaAdz2Aw+71roUUN4EJW2bCp43goNqhHQ0UJdHx4+jRwvQIDAQAB
+
+
+───────────────────────────────────────────────────────────────────────
+2) SPF  — mavjud yozuvni ALMASHTIRING
+───────────────────────────────────────────────────────────────────────
+Tur:    TXT
+Nom:    @   (ya'ni ovoza.cloud)
+Hozir:  v=spf1 +a +mx +ip4:185.196.212.52 ~all
+Bo'lsin: v=spf1 a mx ip4:178.218.207.185 ip4:185.196.212.52 ~all
+
+(178.218.207.185 — bizning serverimiz. Hozirgi yozuv ham ishlayapti,
+lekin serverimiz IP'sini aniq yozib qo'ygan ma'qul.)
+
+
+───────────────────────────────────────────────────────────────────────
+3) DMARC
+───────────────────────────────────────────────────────────────────────
+Tur:    TXT
+Nom:    _dmarc
+Qiymat: v=DMARC1; p=none; rua=mailto:info@ovoza.cloud; adkim=r; aspf=r
+
+(p=none — kuzatuv rejimi. Bir-ikki hafta ishlagach p=quarantine qilamiz.)
+
+
+───────────────────────────────────────────────────────────────────────
+4) IXTIYORIY — mail subdomeni
+───────────────────────────────────────────────────────────────────────
+Tur:  A        Nom: mail        Qiymat: 178.218.207.185
+
+
+═══════════════════════════════════════════════════════════════════════
+QO'SHGANDAN KEYIN
+═══════════════════════════════════════════════════════════════════════
+Yozuvlar tarqalishi 15 daqiqadan 2 soatgacha davom etadi. Keyin menga
+"DNS qo'shildi" deb yozsangiz:
+  • DKIM, SPF va DMARC'ni tekshiraman
+  • yangi namuna xat yuborib, spamga tushmasligini tasdiqlayman
+  • shundan keyingina 30 ta foydalanuvchiga tarqataman
+
+QO'SHIMCHA ESLATMA — teskari DNS (PTR)
+Serverning PTR yozuvi hozir "davlatfarmakopeyasi.uz" ni ko'rsatmoqda.
+Uni VPS provayderi panelida "mail.ovoza.cloud" ga o'zgartirsangiz,
+pochta ishonchliligi yanada ortadi. Shart emas, lekin foydali.
