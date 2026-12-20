@@ -919,3 +919,10 @@ Akmal: «Tasdiqlayman, barcha vakolatni berdim, bilib-bilib bajar» + «Ovoza da
 ### 20.12.2026 — dastlabki foydalanuvchilarga taklif (LOYIHA)
 - `5_taklif.png` leafleti (`leaflet1114.py` da 5-karta) va `Ovoza-taklif-matnlari.txt`: e-pochta xati (uz/ru/en), bot xabari, ilova ichidagi bildirishnoma matni.
 - Auditoriya: ilovaga hisob ochgan ~36 foydalanuvchi. **Hali yuborilmadi** — Akmalning tasdigʻi kutilmoqda (xat yuborish uchun alohida ruxsat shart).
+
+### 20.12.2026 — taklif yuborildi (bot + ilova), pochta TOʻXTATILDI
+- **Ilova bildirishnomasi:** `news` id=**2**, kind=update, push=1, pinned=1, uch tilda. Ilovadagi 🔔 markazida chiqadi.
+- **Bot:** 25 chatdan **22** tasiga yetdi (3 tasi botni bloklagan), `5_taklif.png` leafleti bilan.
+- **Pochta yuborilmadi.** Sabab: serverdagi SMTP — Gmail (`texnopharm@gmail.com`). Namuna xatda `From: info@ovoza.cloud` qoʻyildi, lekin Gmail uni **`Ovoza <texnopharm@gmail.com>`** ga almashtirib yubordi (Gmailʼda tasdiqlanmagan alias).
+- Tekshiruv: `ovoza.cloud` domenida **MX, SPF, DMARC yozuvlari yoʻq** — yaʼni `info@ovoza.cloud` pochta qutisi mavjud emas, alias tasdiqlash kodi ham kelmaydi.
+- Variantlar Akmalga berildi: (a) domenga pochta (MX+SPF+DKIM) sozlash, (b) Brevo/Resend kabi xizmat orqali domenni tasdiqlash, (c) hozircha `Ovoza <texnopharm@gmail.com>` + `Reply-To: info@ovoza.cloud` bilan yuborish.
