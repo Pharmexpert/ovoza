@@ -897,3 +897,12 @@ Akmal: «Tasdiqlayman, barcha vakolatni berdim, bilib-bilib bajar» + «Ovoza da
 - `tg_users` holati: JAMI **24**, admin **1** (chat 520379637 — Akmal), del 0, tarqatmaga kirgan **23**.
 - Tuzatish: `F3-admin.sh` bilan eʼlon adminga ham yuborildi (rasm + matn, OK).
 - **Qoida:** keyingi tarqatmalarda soʻrov `COALESCE(reg,'')!='del'` boʻlsin (admin sharti olib tashlansin) yoki oxirida adminga nusxa yuborilsin.
+
+### 20.12.2026 — testerlik arizalari va statistika tekshiruvi
+- **Arizalar:** botda 14 ta ariza — **hammasi tasdiqlangan** (`reg=done`, `appr` qoʻyilgan), kutayotgani yoʻq. Oxirgi ariza 31.10.
+- **Play tester roʻyxati:** «Ovoza testers» — **24 manzil**; toʻrtala trek (uz.ovoza Alpha, reader, english, diary Alpha) ayni shu roʻyxatga ulangan va belgilangan. Botdagi 14 arizaning hammasi roʻyxat ichida. **Play tomonda qoʻshiladigan narsa yoʻq.**
+- **Toʻsiq arizada emas, faollikda:** 14 kunlik oynada reader 5 qurilma / 2 faol kun, english 5 / 2, diary 3 / 1, ovoza 18 / 9. Soʻnggi 24 soatda faol tester 0 (maqsad 12).
+- **Muhim kuzatuv:** `accounts` jadvalida 36 ta hisob ilovaga kirgan, lekin koʻpchiligi tester roʻyxatida yoʻq — Playʼdan oʻzi topib oʻrnatgan real foydalanuvchilar. Roʻyxatga taklif qilinsa, 12×14 talabiga hissa qoʻsha oladi. Qaror Akmalda. (Pochta manzillari bu yerga yozilmaydi — repozitoriy ochiq.)
+- **Eʼlon natijasi (48 soat):** botga 1 yangi foydalanuvchi, 0 yangi ariza.
+- **Play 28 kun:** uz.ovoza oʻrnatish 16 (+433 %), oylik faol qurilma 11 (+38 %), oʻrnatilgan foydalanuvchi ~13–15/kun (92 % Oʻzbekiston, 7 % Turkiya). Reader/English/Diary — oylik faol qurilma 1 tadan.
+- **Ochiq murojaat:** №5 — ⭐⭐⭐⭐⭐ sharh, javob berilmagan.
