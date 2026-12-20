@@ -149,6 +149,25 @@ C['4_tehnikum'] = page(f"""
 <div class=badge style="background:#1B3F8F">2<small>daqiqa</small></div></div>
 """, 'linear-gradient(155deg,#243B6B 0%,#0F1C3A 100%)', '#1B3F8F', '#8FD8C2')
 
+# 5 — Shaxsiy taklif (Playʼdan pochta bilan roʻyxatdan oʻtgan foydalanuvchilarga)
+C['5_taklif'] = page(f"""
+<div class=blob style="width:640px;height:640px;right:-200px;top:-190px"></div>
+<div class=blob style="width:360px;height:360px;left:-140px;bottom:300px;opacity:.10"></div>
+<div class=top><img src="{b64('src/icon_ovoza.png')}"><div><div class=n>Ovoza 11.14.0</div><div class=s>oʻzbekcha nutq texnologiyalari</div></div></div>
+<div class=pill>SHAXSIY TAKLIF · DASTLABKI FOYDALANUVCHILARGA</div>
+<h1>Siz <em>birinchilardansiz</em></h1>
+<p class=lead>Ovozaʼga hisob ochgan sanoqli odamdan birisiz. Shuning uchun yangi ilovalarni sinash imkoniyati avval sizga berilmoqda.</p>
+{chart()}
+<div class=lg><span><b style="background:rgba(255,255,255,.3)"></b>avval</span><span><b style="background:#FFE08A"></b>hozir</span></div>
+<div style="display:flex;gap:18px;margin-top:30px;position:relative;z-index:2">
+{''.join(f'<div style="flex:1;background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.25);border-radius:26px;padding:20px 18px;text-align:center"><img src="{b64("src/icon_"+a+".png")}" style="width:64px;height:64px;border-radius:17px"><div style="font:700 25px/1.15 Inter;margin-top:12px">{n}</div><div style="font:500 18px/1.3 Inter;opacity:.85;margin-top:6px">{d}</div></div>' for a, n, d in [("reader","Reader","Kitob va PDF tinglash"),("english","English","Talaffuz mashqi"),("diary","Diary","Gapirib yozish")])}
+</div>
+<div style="position:relative;z-index:2;margin-top:28px;font:600 25px/1.4 Inter">Uchalasi ham — va Ovozaʼning oʻzi ham — <span style="color:#FFE08A">butunlay bepul</span>.</div>
+<div class=foot><div class=qr>{svg('qr_bot.svg')}</div><div class=ft><div class=k>Testerlikka qoʻshilish: @Ovoza1_bot</div>
+<div class=u style="color:#0B7A5F">t.me/Ovoza1_bot</div><div class=h>Gmailʼingizni yuboring → 3 ta havola · kuniga bir marta ochish kifoya</div></div>
+<div class=badge style="background:#0B7A5F">3<small>yangi ilova</small></div></div>
+""", GREEN, '#0B7A5F')
+
 with sync_playwright() as p:
     b = p.chromium.launch()
     for name, html in C.items():

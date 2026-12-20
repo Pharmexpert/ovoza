@@ -906,3 +906,16 @@ Akmal: «Tasdiqlayman, barcha vakolatni berdim, bilib-bilib bajar» + «Ovoza da
 - **Eʼlon natijasi (48 soat):** botga 1 yangi foydalanuvchi, 0 yangi ariza.
 - **Play 28 kun:** uz.ovoza oʻrnatish 16 (+433 %), oylik faol qurilma 11 (+38 %), oʻrnatilgan foydalanuvchi ~13–15/kun (92 % Oʻzbekiston, 7 % Turkiya). Reader/English/Diary — oylik faol qurilma 1 tadan.
 - **Ochiq murojaat:** №5 — ⭐⭐⭐⭐⭐ sharh, javob berilmagan.
+
+### 20.12.2026 — kechki eslatma tizimi (11.14.1)
+- Yangi modul `app/server/ovoza_admin/nudge.py`: har kuni **20:00 (Toshkent)** faqat **oʻsha kuni ilovani ochmagan** testerlarga bitta qisqa eslatma. Bugun ochganlar bezovta qilinmaydi.
+- Mantiq: tester Gmail → `accounts.devs` → `daily` jadvalida bugungi yozuv bormi. Yoʻq boʻlsa — eslatma; qurilmasi yoʻq boʻlsa «hali oʻrnatmagansiz» matni.
+- Uch tilda (uz/ru/en), tugmalarda Play va hali ochilmagan oila ilovalarining opt-in havolalari.
+- `tgbot._daily_loop` ga ulandi; admin uchun **`/nudge`** buyrugʻi — kimga ketishini koʻrsatadi, yubormaydi.
+- Sozlama: `config.tg → nudge {on:1, hour:20, min:0, stop:22}`. Serverga joylandi, `ovoza.service` qayta ishga tushirildi, `/testlar` 200.
+- Birinchi tekshiruvda: bugun ochmagan **14** tester (7 tasi umuman oʻrnatmagan).
+- Zaxira: `/opt/ovoza/ovoza_admin/tgbot.py.bak-nudge`.
+
+### 20.12.2026 — dastlabki foydalanuvchilarga taklif (LOYIHA)
+- `5_taklif.png` leafleti (`leaflet1114.py` da 5-karta) va `Ovoza-taklif-matnlari.txt`: e-pochta xati (uz/ru/en), bot xabari, ilova ichidagi bildirishnoma matni.
+- Auditoriya: ilovaga hisob ochgan ~36 foydalanuvchi. **Hali yuborilmadi** — Akmalning tasdigʻi kutilmoqda (xat yuborish uchun alohida ruxsat shart).

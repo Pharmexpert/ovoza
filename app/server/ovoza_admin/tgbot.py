@@ -982,6 +982,15 @@ def process_update(upd):
         from . import mos
         if mos.handle(_T, m, chat, bool(isadm["admin"])):
             return {"ok": True}
+        if isadm["admin"] and (m.get("text") or "").strip() == "/nudge":
+            from . import nudge as _N
+            rows = _N.pending()
+            d = _N.cfg()
+            head = "⏰ Kechki eslatma — %s, soat %s:%02d\nBugun ochmaganlar: <b>%s</b>\n\n" % (
+                "YOQILGAN" if d.get("on") else "oʻchiq", d.get("hour", 20), int(d.get("min", 0)), len(rows))
+            body = "\n".join("• %s%s" % (r["email"] or r["chat"], "" if r["installed"] else " (oʻrnatmagan)") for r in rows[:30])
+            call("sendMessage", chat_id=chat, text=head + body, parse_mode="HTML")
+            return
         if isadm["admin"] and (m.get("text") or "").strip() == "/vitals":
             from . import vitals
             call("sendMessage", chat_id=chat, text=vitals.report(), disable_web_page_preview=True)
@@ -1072,6 +1081,11 @@ def _daily_loop():
             vitals.tick(_T)
         except Exception as e:
             audit("vitals", "xato: " + str(e)[:200])
+        try:  # 11.14.1: bugun ilovani ochmagan testerlarga kechki eslatma (20:00)
+            from . import nudge, tgbot as _T2
+            nudge.tick(_T2)
+        except Exception as e:
+            audit("telegram", "eslatma (ochmaganlar) xatosi: " + str(e)[:200])
         time.sleep(60)
 
 
