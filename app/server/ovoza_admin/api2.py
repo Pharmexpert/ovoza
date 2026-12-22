@@ -1014,6 +1014,74 @@ async def web_role(req: Request):
     return {"ok": True}
 
 
+# ——— 11.18 veb boshqaruv paneli: hisoblar va rollar ————————————————————————
+# Sahifa: /app/admin.html (WEB_DIR ichida). Bu yerda faqat maʼlumot beriladi.
+# Ruxsat: faqat «admin» va «owner». Administrator oʻzidan yuqori rol bera olmaydi.
+
+
+def _web_admin(req: Request):
+    role, key, email = webauth.who(req)
+    if role not in ("owner", "admin"):
+        raise HTTPException(403, "ruxsat yoʻq")
+    return role, email
+
+
+@app.get("/api/web/admin/users")
+def web_admin_users(req: Request, q: str = "", limit: int = 50, offset: int = 0):
+    """Hisoblar roʻyxati: pochta, rol, qoʻshilgan va oxirgi faollik sanasi, blok holati."""
+    _role, _em = _web_admin(req)
+    q = (q or "").strip().lower()[:80]
+    lim = max(1, min(int(limit or 50), 200))
+    off = max(0, int(offset or 0))
+    where, args = "", []
+    if q:
+        where = " WHERE email LIKE ?"
+        args.append("%" + q + "%")
+    with db() as c:
+        total = c.execute("SELECT COUNT(*) n FROM accounts" + where, args).fetchone()["n"]
+        rows = c.execute(
+            "SELECT email, created, last, via, role, blocked, quota_mb, daily_sec"
+            " FROM accounts" + where + " ORDER BY COALESCE(last, created) DESC LIMIT ? OFFSET ?",
+            args + [lim, off]).fetchall()
+    out = []
+    for r in rows:
+        em = r["email"]
+        out.append({
+            "email": em,
+            "rol": webauth.role_of(em, r),
+            "rol_nomi": webauth.NAMES.get(webauth.role_of(em, r), ""),
+            "qoshilgan": r["created"] or 0,
+            "oxirgi": r["last"] or 0,
+            "usul": r["via"] or "",
+            "bloklangan": bool(r["blocked"]),
+            "ega": em == webauth.OWNER,
+        })
+    return {"ok": True, "jami": total, "rollar": list(webauth.ROLES), "nomlar": webauth.NAMES,
+            "royxat": out, "limit": lim, "offset": off}
+
+
+@app.post("/api/web/admin/block")
+async def web_admin_block(req: Request):
+    """Hisobni bloklash yoki blokdan chiqarish. Egani va oʻzini bloklab boʻlmaydi."""
+    _role, me = _web_admin(req)
+    try:
+        j = await req.json()
+    except Exception:
+        j = {}
+    email = str(j.get("email", "")).strip().lower()
+    on = 1 if j.get("blok") else 0
+    if not webauth.EMAIL_RE.match(email):
+        raise HTTPException(400, "pochta notoʻgʻri")
+    if email == webauth.OWNER or email == (me or "").strip().lower():
+        raise HTTPException(400, "bu hisobni bloklab boʻlmaydi")
+    with db() as c:
+        n = c.execute("UPDATE accounts SET blocked=? WHERE email=?", (on, email)).rowcount
+    if not n:
+        raise HTTPException(404, "hisob topilmadi")
+    audit("web-blok", "%s → %s" % (email[:64], "blok" if on else "ochiq"))
+    return {"ok": True, "bloklangan": bool(on)}
+
+
 # ——— 11.16 veb platforma: ilovaning oʻzi (brauzerda) ————————————————————————
 WEB_DIR = DATA / "web"
 WEB_DIR.mkdir(parents=True, exist_ok=True)

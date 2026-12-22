@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ovoza — boshqaruv paneli</title>
+<style>
+  :root{
+    --bg:#eceff9; --surface:#fff; --ink:#171B2A; --muted:#565B6E; --line:#E1E4EF;
+    --accent:#2E3EA8; --accent-soft:rgba(46,62,168,.08);
+    --ok:#0B7A5F; --warn:#B45309; --danger:#B42318; --radius:14px;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --bg:#0f1318; --surface:#171b23; --ink:#e8ecf4; --muted:#9aa3b5; --line:#262c38;
+      --accent:#8fa0ff; --accent-soft:rgba(143,160,255,.12);
+      --ok:#5fd3b0; --warn:#f0b357; --danger:#ff8a7a;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0f1318; --surface:#171b23; --ink:#e8ecf4; --muted:#9aa3b5; --line:#262c38;
+    --accent:#8fa0ff; --accent-soft:rgba(143,160,255,.12);
+    --ok:#5fd3b0; --warn:#f0b357; --danger:#ff8a7a;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+  .wrap{max-width:1100px;margin:0 auto;padding:22px 16px 60px}
+  header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+  .logo{width:38px;height:38px;flex:0 0 auto}
+  h1{font-size:1.25rem;margin:0;letter-spacing:-.01em}
+  .sub{color:var(--muted);font-size:.84rem;margin-top:2px}
+  .spacer{margin-left:auto}
+  .me{font-size:.84rem;color:var(--muted);text-align:right;line-height:1.35}
+  .me b{color:var(--ink);display:block;font-size:.92rem}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+  .tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:14px;margin-bottom:14px}
+  input[type=search]{flex:1 1 240px;min-width:0;padding:10px 13px;border:1px solid var(--line);
+    border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+  button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);
+    background:var(--surface);color:var(--ink);padding:9px 14px}
+  button:hover:not(:disabled){background:var(--accent-soft)}
+  button:disabled{opacity:.5;cursor:default}
+  button.pri{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+  button.pri:hover:not(:disabled){filter:brightness(1.07);background:var(--accent)}
+  button.sm{padding:6px 11px;font-size:.86rem}
+  select{font:inherit;padding:7px 9px;border-radius:9px;border:1px solid var(--line);
+    background:var(--surface);color:var(--ink)}
+  .stat{display:flex;gap:18px;flex-wrap:wrap;padding:14px;margin-bottom:14px;font-size:.9rem}
+  .stat b{font-size:1.15rem;display:block}
+  .stat span{color:var(--muted)}
+  table{width:100%;border-collapse:collapse;font-size:.9rem}
+  th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
+  th{font-size:.76rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+  tr:last-child td{border-bottom:0}
+  td.em{font-weight:500;word-break:break-all}
+  .tag{display:inline-block;padding:2px 9px;border-radius:999px;font-size:.78rem;font-weight:600;
+    background:var(--accent-soft);color:var(--accent)}
+  .tag.ok{background:rgba(11,122,95,.12);color:var(--ok)}
+  .tag.bad{background:rgba(180,35,24,.12);color:var(--danger)}
+  .muted{color:var(--muted)}
+  .msg{padding:16px;text-align:center;color:var(--muted)}
+  .err{padding:22px;text-align:center}
+  .err h2{margin:0 0 8px;font-size:1.05rem}
+  .pager{display:flex;gap:10px;align-items:center;justify-content:center;padding:14px}
+  .scroll{overflow-x:auto}
+  @media (max-width:640px){
+    th:nth-child(4),td:nth-child(4),th:nth-child(5),td:nth-child(5){display:none}
+    .wrap{padding:16px 12px 48px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#0B7A5F"/><g stroke="#fff" stroke-width="3.2" stroke-linecap="round"><line x1="43" y1="32" x2="55" y2="32"/><line x1="42.2" y1="36.2" x2="53.2" y2="40.8"/><line x1="39.8" y1="39.8" x2="48.3" y2="48.3"/><line x1="36.2" y1="42.2" x2="40.8" y2="53.2"/><line x1="32" y1="43" x2="32" y2="55"/><line x1="27.8" y1="42.2" x2="23.2" y2="53.2"/><line x1="24.2" y1="39.8" x2="15.7" y2="48.3"/><line x1="21.8" y1="36.2" x2="10.8" y2="40.8"/><line x1="21" y1="32" x2="9" y2="32"/><line x1="21.8" y1="27.8" x2="10.8" y2="23.2"/><line x1="24.2" y1="24.2" x2="15.7" y2="15.7"/><line x1="27.8" y1="21.8" x2="23.2" y2="10.8"/><line x1="32" y1="21" x2="32" y2="9"/><line x1="36.2" y1="21.8" x2="40.8" y2="10.8"/><line x1="39.8" y1="24.2" x2="48.3" y2="15.7"/><line x1="42.2" y1="27.8" x2="53.2" y2="23.2"/></g><circle cx="32" cy="32" r="6.5" fill="none" stroke="#FFC447" stroke-width="4.5"/></svg>
+    <div>
+      <h1>Boshqaruv paneli</h1>
+      <div class="sub">Hisoblar va rollar · ovoza.cloud</div>
+    </div>
+    <div class="spacer"></div>
+    <div class="me" id="me"></div>
+    <a href="/app/" style="text-decoration:none"><button type="button">Platformaga</button></a>
+  </header>
+
+  <div id="gate" class="card err" hidden>
+    <h2 id="gateH">Ruxsat yoʻq</h2>
+    <p class="muted" id="gateP">Bu sahifa faqat administrator va ega uchun.</p>
+    <a href="/app/" style="text-decoration:none"><button class="pri" type="button">Platformada kirish</button></a>
+  </div>
+
+  <div id="main" hidden>
+    <div class="card stat" id="stat"></div>
+
+    <div class="card tools">
+      <input type="search" id="q" placeholder="Pochta boʻyicha qidirish" autocomplete="off">
+      <button class="pri" type="button" id="find">Qidirish</button>
+      <button type="button" id="reload">Yangilash</button>
+    </div>
+
+    <div class="card scroll">
+      <table>
+        <thead><tr>
+          <th>Pochta</th><th>Rol</th><th>Holat</th><th>Qoʻshilgan</th><th>Oxirgi faollik</th><th></th>
+        </tr></thead>
+        <tbody id="rows"><tr><td colspan="6" class="msg">Yuklanmoqda…</td></tr></tbody>
+      </table>
+      <div class="pager" id="pager" hidden>
+        <button type="button" id="prev">← Oldingi</button>
+        <span class="muted" id="page"></span>
+        <button type="button" id="next">Keyingi →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var LIM = 50, off = 0, total = 0, meRole = '', meEmail = '', roles = [], names = {};
+  var $ = function (id) { return document.getElementById(id); };
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+  function sana(t) {
+    if (!t) return '—';
+    var d = new Date(t * 1000);
+    if (isNaN(d.getTime())) return '—';
+    return d.toLocaleDateString('uz-UZ', { year: 'numeric', month: 'short', day: 'numeric' });
+  }
+  function api(path, body) {
+    var o = { credentials: 'same-origin', headers: { 'Content-Type': 'application/json' } };
+    if (body) { o.method = 'POST'; o.body = JSON.stringify(body); }
+    return fetch(path, o).then(function (r) {
+      if (r.status === 403 || r.status === 401) { var e = new Error('ruxsat'); e.code = 403; throw e; }
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    });
+  }
+  function deny(title, text) {
+    $('main').hidden = true;
+    $('gate').hidden = false;
+    if (title) $('gateH').textContent = title;
+    if (text) $('gateP').textContent = text;
+  }
+
+  function rowHtml(u) {
+    var canRole = !u.ega && u.email !== meEmail && (meRole === 'owner' || meRole === 'admin');
+    var opts = roles.filter(function (r) { return r !== 'guest'; }).map(function (r) {
+      var blocked = meRole === 'admin' && (r === 'admin' || r === 'owner');
+      return '<option value="' + r + '"' + (r === u.rol ? ' selected' : '') +
+        (blocked ? ' disabled' : '') + '>' + esc(names[r] || r) + '</option>';
+    }).join('');
+    var sel = canRole
+      ? '<select data-email="' + esc(u.email) + '" class="rolsel">' + opts + '</select>'
+      : '<span class="tag">' + esc(u.rol_nomi || u.rol) + '</span>';
+    var holat = u.bloklangan
+      ? '<span class="tag bad">Bloklangan</span>'
+      : '<span class="tag ok">Faol</span>';
+    var act = (u.ega || u.email === meEmail) ? '<span class="muted">—</span>'
+      : '<button class="sm blk" type="button" data-email="' + esc(u.email) + '" data-on="' +
+        (u.bloklangan ? '0' : '1') + '">' + (u.bloklangan ? 'Blokdan chiqarish' : 'Bloklash') + '</button>';
+    return '<tr>' +
+      '<td class="em">' + esc(u.email) + (u.ega ? ' <span class="tag">ega</span>' : '') + '</td>' +
+      '<td>' + sel + '</td>' +
+      '<td>' + holat + '</td>' +
+      '<td class="muted">' + sana(u.qoshilgan) + '</td>' +
+      '<td class="muted">' + sana(u.oxirgi) + '</td>' +
+      '<td>' + act + '</td></tr>';
+  }
+
+  function paint(d) {
+    roles = d.rollar || roles; names = d.nomlar || names; total = d.jami || 0;
+    var list = d.royxat || [];
+    $('rows').innerHTML = list.length
+      ? list.map(rowHtml).join('')
+      : '<tr><td colspan="6" class="msg">Hisob topilmadi</td></tr>';
+    var bl = list.filter(function (u) { return u.bloklangan; }).length;
+    $('stat').innerHTML =
+      '<div><b>' + total + '</b><span>jami hisob</span></div>' +
+      '<div><b>' + list.length + '</b><span>shu sahifada</span></div>' +
+      '<div><b>' + bl + '</b><span>bloklangan</span></div>';
+    var pages = Math.max(1, Math.ceil(total / LIM));
+    var cur = Math.floor(off / LIM) + 1;
+    $('pager').hidden = total <= LIM;
+    $('page').textContent = cur + ' / ' + pages;
+    $('prev').disabled = off <= 0;
+    $('next').disabled = off + LIM >= total;
+    wire();
+  }
+
+  function load() {
+    var q = encodeURIComponent($('q').value.trim());
+    $('rows').innerHTML = '<tr><td colspan="6" class="msg">Yuklanmoqda…</td></tr>';
+    api('/api/web/admin/users?limit=' + LIM + '&offset=' + off + (q ? '&q=' + q : ''))
+      .then(paint)
+      .catch(function (e) {
+        if (e.code === 403) deny();
+        else $('rows').innerHTML = '<tr><td colspan="6" class="msg">Xatolik: ' + esc(e.message) + '</td></tr>';
+      });
+  }
+
+  function wire() {
+    [].forEach.call(document.querySelectorAll('.rolsel'), function (s) {
+      s.onchange = function () {
+        var em = s.dataset.email, want = s.value;
+        s.disabled = true;
+        api('/api/web/role', { email: em, rol: want })
+          .then(function () { load(); })
+          .catch(function (e) { alert('Rolni oʻzgartirib boʻlmadi: ' + e.message); s.disabled = false; });
+      };
+    });
+    [].forEach.call(document.querySelectorAll('.blk'), function (b) {
+      b.onclick = function () {
+        var em = b.dataset.email, on = b.dataset.on === '1';
+        if (!confirm(em + '\n\n' + (on ? 'Bu hisob bloklansinmi?' : 'Blokdan chiqarilsinmi?'))) return;
+        b.disabled = true;
+        api('/api/web/admin/block', { email: em, blok: on })
+          .then(function () { load(); })
+          .catch(function (e) { alert('Boʻlmadi: ' + e.message); b.disabled = false; });
+      };
+    });
+  }
+
+  $('find').onclick = function () { off = 0; load(); };
+  $('q').addEventListener('keydown', function (e) { if (e.key === 'Enter') { off = 0; load(); } });
+  $('reload').onclick = function () { load(); };
+  $('prev').onclick = function () { off = Math.max(0, off - LIM); load(); };
+  $('next').onclick = function () { off = off + LIM; load(); };
+
+  api('/api/web/me').then(function (m) {
+    meRole = m.rol || 'guest';
+    meEmail = (m.email || '').toLowerCase();
+    $('me').innerHTML = meEmail
+      ? '<b>' + esc(meEmail) + '</b>' + esc(m.rol_nomi || meRole)
+      : '<b>Mehmon</b>kirilmagan';
+    if (meRole !== 'owner' && meRole !== 'admin') {
+      deny(meEmail ? 'Ruxsat yoʻq' : 'Avval kirish kerak',
+        meEmail ? 'Bu sahifa faqat administrator va ega uchun. Sizning rolingiz: ' + (m.rol_nomi || meRole)
+                : 'Platformada hisobingizga kiring, soʻng bu sahifani oching.');
+      return;
+    }
+    $('main').hidden = false;
+    load();
+  }).catch(function () {
+    deny('Server javob bermadi', 'Keyinroq qayta urinib koʻring.');
+  });
+})();
+</script>
+</body>
+</html>

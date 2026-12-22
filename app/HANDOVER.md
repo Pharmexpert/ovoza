@@ -1351,3 +1351,30 @@ oq maydon qoladi; telefonda til chipi hamon kesiladi (ilovaning oʻz dizayni).
 | «Yordam va ilova haqida» da `11.15.0-web` turardi | `ext/build.py` endi `OVZ_VER` muhit oʻzgaruvchisidan versiyani yozadi: `OVZ_VER=11.17.1 python3 ext/build.py` → `11.17.1-web` |
 
 Kutubxona ekrani kompyuterda allaqachon toʻgʻri edi (chiplar oʻraladi, qidiruv keng).
+
+---
+
+## 23.12.2026 — A6: veb boshqaruv paneli (11.18)
+
+**Sahifa:** https://ovoza.cloud/app/admin.html — `ovoza_admin/web_admin.html` dan
+`DATA/web/admin.html` ga koʻchiriladi (`/app` — `StaticFiles(WEB_DIR, html=True)`,
+shuning uchun alohida marshrut kerak emas). Kirish `ovz_s` kukisi orqali, platformaniki
+bilan bir xil.
+
+**Yangi API (`api2.py`):**
+- `GET /api/web/admin/users?q=&limit=&offset=` — pochta, rol, qoʻshilgan va oxirgi
+  faollik sanasi, kirish usuli, blok holati; qidiruv va sahifalash. Faqat `admin`/`owner`.
+- `POST /api/web/admin/block {email, blok}` — bloklash/ochish. Egani va oʻzini
+  bloklab boʻlmaydi (400). Har oʻzgarish `audit()` ga yoziladi.
+- Rol tayinlash avvaldan bor: `POST /api/web/role` (administrator `admin`/`owner`
+  rolini bera olmaydi).
+
+**Tekshirildi (serverda, ega kukisi bilan):** roʻyxat 47 hisob, qidiruv ishlaydi,
+egani bloklash urinishi 400 qaytardi; kirmasdan `GET .../users` → 403; sahifa 200;
+mehmon koʻrinishi 1200 va 390 px da 0 xato bilan chizildi.
+
+**DIQQAT — tekshirish kerak:** `accounts` jadvalidagi hisoblarning koʻpi bir xil
+naqshdagi gmail manzillariga oʻxshaydi (ingliz ism-familiyasi + nuqta + 5 raqam).
+Bu bot roʻyxatdan oʻtishi boʻlishi mumkin. Manzillar bu yerga yozilmaydi — repozitoriy
+ochiq; roʻyxatni /app/admin.html panelidan koʻrish mumkin. Akmalning qaroridan keyin
+tozalanadi yoki roʻyxatdan oʻtishga cheklov qoʻyiladi.
