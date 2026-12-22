@@ -1300,3 +1300,16 @@ yoʻq (uchinchi tomon `.so` fayllari stripped).
 faqat `/demo/aab` yoʻliga CORS sarlavhasi qoʻshilgan (zaxira `/root/vhost.bak.cors`).
 Mapping fayli uchun ham shu usul kerak boʻldi: Play'ning input'i faqat `.txt,.map`
 qabul qiladi, brauzer kengaytmasi esa 10 MB gacha fayl yuklaydi.
+
+**Yakuniy holat (23.12, 01:30).** Toʻrtala ilova ham 168 (11.17.1) bilan
+tekshiruvda: `uz.ovoza` — Production 100 % + Alpha; Reader, English, Diary — Alpha.
+Oilaviy ilovalar birinchi marta toʻgʻri nom bilan yigʻildi (`Ovoza-Reader-…`,
+`Ovoza-English-…`, `Ovoza-Diary-…`), uchalasida ham `assets/_*` fayllari yoʻq.
+
+**Tozalandi:** serverdagi `pub/demo/aab/` papkasi va `train/` dagi boʻlaklar
+oʻchirildi, Apache'dagi vaqtinchalik `<Location /demo/aab>` CORS bloki olib
+tashlandi (`demo/aab` endi 404; `/app` 200, `microphone=(self)` saqlandi).
+Disk 55 %.
+
+**A roʻyxatidan bajarilganlar:** A1 (oila 168), A2 (mapping — faqat 168 uchun;
+167 niki yoʻqolgan edi, lekin 167 endi nashr qilinmaydi), A3 (tozalash).
