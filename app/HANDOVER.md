@@ -1313,3 +1313,30 @@ Disk 55 %.
 
 **A roʻyxatidan bajarilganlar:** A1 (oila 168), A2 (mapping — faqat 168 uchun;
 167 niki yoʻqolgan edi, lekin 167 endi nashr qilinmaydi), A3 (tozalash).
+
+---
+
+## 23.12.2026 (kechasi) — platforma ergonomikasi va dizayni (11.18, web.ui)
+
+**Deploy yoʻli (MUHIM).** `/app` Apache orqali `127.0.0.1:8090/app` ga proxy qilinadi,
+sahifa esa `DATA/web/index.html` dan oʻqiladi (`api2.py`, `WEB_DIR`). `pub/app/` ga
+nusxa koʻchirish HECH NARSA bermaydi — bir sikl shunga ketdi.
+
+**Tekshirilgan holat (Playwright, 1440 / 1680 / 390 px, 0 ta sahifa xatosi):**
+
+| Muammo | Yechim |
+| --- | --- |
+| Yon menyu kirish va tanishtiruv ekranlarida ham turardi | `html.gated` va `#onb.on` boʻlsa yashiriladi, karta butun ekran markazida |
+| Pastdagi «Boshlash» paneli matnni kesib qoʻyardi | `#onbBody` ga 104px, panel ustida oq soʻnish (gradient) |
+| `#gtH` sarlavhasi atrofida fokus chizigʻi | `outline:none` (dastur bergan fokus uchun) |
+| Til chiplari kompyuterda «Oʻzbe…» boʻlib kesilardi | `#langs` kengligi erkin, `text-overflow:clip` |
+| Ustun 880px — keng ekranda boʻsh joy koʻp | 980px (≥1280), 1080px (≥1600) |
+| Bosh menyu plitkalari yigʻiq va 6 tor ustun | keng ekranda bir marta ochiladi, 4–5 ustun |
+| Yon menyudagi belgi — koʻk mikrofon | ilovaning haqiqiy yashil logotipi |
+| Klaviatura bilan ishlash yoʻq edi | Alt+1…Alt+6, «Tarkibga oʻtish» havolasi, chipda eslatma |
+| Sichqoncha uchun holat oʻzgarishi yoʻq edi | karta/plitka koʻtariladi, nozik aylantirish chizigʻi |
+| Ekran ochilmay qolsa boʻsh sahifa | har 2 soniyada tekshiruv — bosh menyu ochiladi |
+
+**Hali ochiq (platforma boʻyicha):** tanishtiruvdagi oʻng yuqoridagi «Keyinroq»
+kirish oynasini qayta ochadi (ichkariga kiritmaydi); qisqa ekranlarda pastda boʻsh
+oq maydon qoladi; telefonda til chipi hamon kesiladi (ilovaning oʻz dizayni).
