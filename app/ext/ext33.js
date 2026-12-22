@@ -12,23 +12,23 @@ const ovzName=id=>{const v=ovzList().filter(o=>o.id===id)[0];return v?v.nom:id};
 function lumo(){try{return JSON.parse(N.lumoState())}catch(e){return null}}
 function lumoRow(){const L=lumo();if(!L)return null;
   return L.ready
-    ? ['lumo_off',T('Internetsiz ishlayapti')+' ✓',T('Model telefonda — internetsiz ham shu ovozlarda oʻqiydi. Bosilsa — oʻchiriladi')+' ('+(L.bytes/1048576).toFixed(0)+' MB)']
-    : ['lumo_dl',T('Internetsiz ishlash uchun yuklab olish'),T('46 MB, bir marta. Shundan soʻng toʻrttala ovoz ham internetsiz ishlaydi')];}
+    ? ['lumo_off',t18('Internetsiz ishlayapti')+' ✓',t18('Model telefonda — internetsiz ham shu ovozlarda oʻqiydi. Bosilsa — oʻchiriladi')+' ('+(L.bytes/1048576).toFixed(0)+' MB)']
+    : ['lumo_dl',t18('Internetsiz ishlash uchun yuklab olish'),t18('46 MB, bir marta. Shundan soʻng toʻrttala ovoz ham internetsiz ishlaydi')];}
 function ovzSheet(){const vs=ovzList();if(!vs.length){toast('Bu funksiya ilovaning yangi versiyasida ishlaydi');return}
   const sel=ovzSel();
   const rows=vs.map(o=>[o.id,o.nom+(o.id===sel?' ✓':''),
-    lumo()&&lumo().ready?T('Telefonda, internetsiz'):T('Serverda sintez qilinadi — model telefonga yuklanmaydi')]);
+    lumo()&&lumo().ready?t18('Telefonda, internetsiz'):t18('Serverda sintez qilinadi — model telefonga yuklanmaydi')]);
   const lr=lumoRow(); if(lr)rows.push(lr);
   pickSheet('Ovoza ovozi',rows,sel,k=>{
-    if(k==='lumo_dl'){try{N.lumoDownload();toast(T('Ovoz modeli yuklanmoqda…'))}catch(e){};return}
-    if(k==='lumo_off'){askSheet(T('Oflayn ovoz modeli oʻchirilsinmi?'),(lumo().bytes/1048576).toFixed(0)+' MB joy boʻshaydi. Ovozlar yana serverdan olinadi.',{ok:T('Oʻchirish'),danger:true})
-      .then(y=>{if(y){try{N.lumoDelete()}catch(e){};toast(T('Oflayn ovoz modeli oʻchirildi'));row()}});return}
+    if(k==='lumo_dl'){try{N.lumoDownload();toast(t18('Ovoz modeli yuklanmoqda…'))}catch(e){};return}
+    if(k==='lumo_off'){askSheet(t18('Oflayn ovoz modeli oʻchirilsinmi?'),(lumo().bytes/1048576).toFixed(0)+' MB joy boʻshaydi. Ovozlar yana serverdan olinadi.',{ok:t18('Oʻchirish'),danger:true})
+      .then(y=>{if(y){try{N.lumoDelete()}catch(e){};toast(t18('Oflayn ovoz modeli oʻchirildi'));row()}});return}
     try{if(N.setOvozaVoice)N.setOvozaVoice(k);if(N.setTtsUzEngine)N.setTtsUzEngine('ovoza')}catch(e){}
     toast(ovzName(k)+' tanlandi');row()})}
 setTimeout(()=>{if(!window.App)return;App.onLumo=(st,v)=>{
-  if(st==='progress'){toast(T('Ovoz modeli yuklanmoqda…')+' '+v+'%');return}
-  if(st==='done'){toast(T('Tayyor — ovozlar endi internetsiz ishlaydi'));row();return}
-  toast(T('Yuklab boʻlmadi')+': '+v)}},60);
+  if(st==='progress'){toast(t18('Ovoz modeli yuklanmoqda…')+' '+v+'%');return}
+  if(st==='done'){toast(t18('Tayyor — ovozlar endi internetsiz ishlaydi'));row();return}
+  toast(t18('Yuklab boʻlmadi')+': '+v)}},60);
 const onlineNow=()=>{try{return !!(N.ttsOnlineNow&&N.ttsOnlineNow())}catch(e){return false}};
 const VN={f:{uz:'Madina',ru:'Svetlana',en:'Ava'},m:{uz:'Sardor',ru:'Dmitriy',en:'Andrew'}};
 function cacheMb(){try{return (JSON.parse(N.ttsCacheInfo()).bytes/1048576).toFixed(1)}catch(e){return '0'}}
@@ -41,7 +41,7 @@ function sheet(){if(!has()){toast('Bu funksiya ilovaning yangi versiyasida ishla
     ['offline','Oflayn (internetsiz)','Oʻzbekcha: yuklab olinadigan ovoz modeli (114 MB); ruscha va inglizcha: telefonning ovozi.'],
     ['lex','Oʻzbekcha: Lex.uz ovozi'+(ue==='lex'?' ✓':''),'Lex.uz saytidagi dvijok (odatiy)'],
     ['ms','Oʻzbekcha: Microsoft ovozi'+(ue==='ms'?' ✓':''),'Madina yoki Sardor'],
-    ['ovoza','Oʻzbekcha: Ovoza ovozlari'+(ue==='ovoza'?' ✓':''),T('Nilufar, Madina, Jasur, Bekzod. Ruscha va inglizcha ham Ovoza ovozlarida oʻqiladi')+(ue==='ovoza'?' · hozir: '+ovzName(ovzSel()):'')],
+    ['ovoza','Oʻzbekcha: Ovoza ovozlari'+(ue==='ovoza'?' ✓':''),t18('Nilufar, Madina, Jasur, Bekzod. Ruscha va inglizcha ham Ovoza ovozlarida oʻqiladi')+(ue==='ovoza'?' · hozir: '+ovzName(ovzSel()):'')],
     ['f','Ayol ovozi'+(v==='f'?' ✓':''),VN.f.uz+' · '+VN.f.ru+' · '+VN.f.en+' (onlayn)'],
     ['m','Erkak ovozi'+(v==='m'?' ✓':''),VN.m.uz+' · '+VN.m.ru+' · '+VN.m.en+' (onlayn)'],
     ['pre','Daftardagi matnni internetsiz oʻqishga saqlash','Matn hozir lex.uz ovozida yuklab olinadi; keyin internet boʻlmasa ham shu ovozda oʻqiladi'],
