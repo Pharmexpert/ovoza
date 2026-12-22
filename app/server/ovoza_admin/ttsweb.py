@@ -30,6 +30,9 @@ MODELS = Path(os.environ.get("OVOZA_TTS_MODELS", DATA / "models"))
 CACHE = Path(os.environ.get("OVOZA_TTS_CACHE", DATA / "ttscache"))
 SR = 24000                      # uz_dec_hq.onnx metamaʼlumoti
 MAX_CHARS = 4000                # bitta soʻrovdagi eng uzun matn
+# 11.15: uchta ovoz — «base» (ikki bosqichli: uz_text + uz_dec_hq), «fem» va «male» (bitta model, APK dagi bilan bir xil)
+VOICES = ("base", "fem", "male")
+DEF_VOICE = os.environ.get("OVOZA_TTS_VOICE", "base")
 
 # UzTts.java dagi jadval — belgi → model id
 _KV = (" 44", "0 36", "1 37", "2 38", "3 42", "4 39", "5 43", "6 40", "а 1", "б 9", "в 24", "г 8",
@@ -144,61 +147,136 @@ def clauses(text, limit=220):
     return parts
 
 
+def trim(w, sr):
+    """Boʻlak boshidagi/oxiridagi ortiqcha jimlikni kesish (UzTts.trim bilan bir xil mantiq)."""
+    import numpy as np
+    f = max(1, sr // 100); n = len(w) // f
+    if n < 8:
+        return w
+    mx = float(np.max(np.abs(w)) or 0.0)
+    thr = max(0.004, mx * 0.03)
+    lo = np.max(np.abs(w[:n * f].reshape(n, f)), axis=1) > thr
+    idx = np.nonzero(lo)[0]
+    if idx.size == 0:
+        return w
+    a, b = int(idx[0]), int(idx[-1])
+    s0, e0 = max(0, (a - 3) * f), min(len(w), (b + 7) * f)
+    o = np.array(w[s0:e0], dtype="float32")
+    g = np.linspace(0.0, 1.0, min(f, len(o)), dtype="float32")
+    o[:len(g)] *= g
+    if len(g):
+        o[len(o) - len(g):] *= g[::-1]
+    return o
+
+
+def _ver(name):
+    m = re.search(r"(\d+)\.onnx$", name)
+    return int(m.group(1)) if m else 0
+
+
+def _pick(pat):
+    """Eng yangi versiyali model fayli (uz_fem1.onnx → uz_fem2.onnx) — models/ yoki train/ papkasidan."""
+    best = None
+    for d in (MODELS, MODELS.parent / "train"):
+        try:
+            fs = list(d.glob(pat))
+        except Exception:
+            continue
+        for f in fs:
+            if f.is_file() and (best is None or _ver(f.name) > _ver(best.name)):
+                best = f
+    return best
+
+
+def files_of(voice):
+    """Ovoz uchun model fayllari: «base» — ikki bosqichli, «fem»/«male» — bitta model. Yoʻq boʻlsa None."""
+    if voice == "base":
+        t, d = MODELS / "uz_text.onnx", MODELS / "uz_dec_hq.onnx"
+        return (t, d) if t.is_file() and d.is_file() else None
+    f = _pick("uz_fem*.onnx" if voice == "fem" else "uz_male*.onnx") if voice in ("fem", "male") else None
+    return (f,) if f else None
+
+
 class Engine:
-    """ONNX sessiyalari — birinchi soʻrovda ochiladi va ochiq qoladi."""
+    """ONNX sessiyalari — har bir ovoz birinchi soʻrovda ochiladi va ochiq qoladi."""
 
     def __init__(self):
-        self.txt = self.dec = None
+        self.ses = {}                 # ovoz -> (matn/mono sessiya, dekoder|None, chastota)
         self.lock = threading.Lock()
 
-    def ready(self):
-        return (MODELS / "uz_text.onnx").exists() and (MODELS / "uz_dec_hq.onnx").exists()
+    def ready(self, voice=DEF_VOICE):
+        return files_of(voice) is not None
 
-    def _open(self):
-        if self.txt is not None:
-            return
+    def voices(self):
+        return [v for v in VOICES if files_of(v)]
+
+    def _sr(self, s, dflt=SR):
+        try:
+            v = (s.get_modelmeta().custom_metadata_map or {}).get("sample_rate")
+            return int(str(v).strip()) if v else dflt
+        except Exception:
+            return dflt
+
+    def _open(self, voice):
+        if voice in self.ses:
+            return self.ses[voice]
+        fs = files_of(voice)
+        if not fs:
+            raise RuntimeError("«%s» ovozi uchun model topilmadi" % voice)
         import onnxruntime as ort
         o = ort.SessionOptions()
         o.intra_op_num_threads = int(os.environ.get("OVOZA_TTS_THREADS", "2"))
         o.graph_optimization_level = ort.GraphOptimizationLevel.ORT_ENABLE_ALL
-        self.txt = ort.InferenceSession(str(MODELS / "uz_text.onnx"), o, providers=["CPUExecutionProvider"])
-        self.dec = ort.InferenceSession(str(MODELS / "uz_dec_hq.onnx"), o, providers=["CPUExecutionProvider"])
+        s0 = ort.InferenceSession(str(fs[0]), o, providers=["CPUExecutionProvider"])
+        if len(fs) == 2:
+            dec = ort.InferenceSession(str(fs[1]), o, providers=["CPUExecutionProvider"])
+            got = (s0, dec, self._sr(dec))
+        else:
+            got = (s0, None, self._sr(s0))
+        self.ses[voice] = got
+        return got
 
-    def wave(self, text, speed=1.0):
-        """Matn → 24 kHz float32 toʻlqin (numpy massiv)."""
+    def wave(self, text, speed=1.0, voice=DEF_VOICE):
+        """Matn → float32 toʻlqin (numpy massiv) va uning chastotasi: (y, sr)."""
         import numpy as np
-        if not self.ready():
-            raise RuntimeError("TTS modellari topilmadi")
+        voice = voice if voice in VOICES else DEF_VOICE
         with self.lock:
-            self._open()
-            outs, pause = [], np.zeros(int(SR * 0.18), dtype="float32")
+            s0, dec, sr = self._open(voice)
+            names = {i.name: i for i in s0.get_inputs()}
+            sp_t = names["speed"].type if "speed" in names else ""
+            sp_dt = "float16" if "float16" in sp_t else "float32"
+            outs, pause = [], np.zeros(int(sr * 0.18), dtype="float32")
             for part in clauses(to_cyr(text)) or [""]:
                 ids = ids_of(part)
                 if not ids:
                     continue
                 a = np.array([ids], dtype="int64")
-                m = np.ones_like(a)
-                sp = np.array([max(0.5, min(2.0, float(speed)))], dtype="float32")
-                z = self.txt.run(["z"], {"input_ids": a, "attention_mask": m, "speed": sp})[0]
-                w = self.dec.run(None, {"z": z})[0]
+                feed = {"input_ids": a, "attention_mask": np.ones_like(a)}
+                if "speed" in names:
+                    feed["speed"] = np.array([max(0.5, min(2.0, float(speed)))], dtype=sp_dt)
+                if dec is None:
+                    w = s0.run(["waveform"], feed)[0]
+                else:
+                    z = s0.run(["z"], feed)[0]
+                    w = dec.run(None, {"z": z})[0]
                 w = np.asarray(w, dtype="float32")
                 w = w[0][0] if w.ndim == 3 else w[0]
-                outs.append(w); outs.append(pause)
+                outs.append(trim(w, sr)); outs.append(pause)
             if not outs:
                 raise RuntimeError("oʻqiladigan matn yoʻq")
             y = np.concatenate(outs)
             peak = float(np.max(np.abs(y)) or 1.0)
-            return (y / peak * 0.95).astype("float32")
+            return (y / peak * 0.95).astype("float32"), sr
 
 
 ENG = Engine()
 
 
-def _key(text, speed, fmt):
-    return hashlib.sha256(("%s|%.2f|%s" % (text, speed, fmt)).encode()).hexdigest()[:32]
+def _key(text, speed, fmt, voice):
+    return hashlib.sha256(("%s|%.2f|%s|%s" % (text, speed, fmt, voice)).encode()).hexdigest()[:32]
 
 
-def synth(text, speed=1.0, fmt="mp3"):
+def synth(text, speed=1.0, fmt="mp3", voice=DEF_VOICE):
     """Matn → (bayt, mime). Natija keshlanadi — bir xil matn qayta sintez qilinmaydi."""
     text = (text or "").strip()
     if not text:
@@ -206,24 +284,31 @@ def synth(text, speed=1.0, fmt="mp3"):
     if len(text) > MAX_CHARS:
         text = text[:MAX_CHARS]
     fmt = "mp3" if fmt == "mp3" else "wav"
+    voice = voice if voice in VOICES else DEF_VOICE
     CACHE.mkdir(parents=True, exist_ok=True)
-    f = CACHE / (_key(text, speed, fmt) + "." + fmt)
+    f = CACHE / (_key(text, speed, fmt, voice) + "." + fmt)
     mime = "audio/mpeg" if fmt == "mp3" else "audio/wav"
     if f.exists() and f.stat().st_size > 0:
         return f.read_bytes(), mime
-    y = ENG.wave(text, speed)
+    y, sr = ENG.wave(text, speed, voice)
     raw = y.tobytes()
     args = ["ffmpeg", "-nostdin", "-hide_banner", "-loglevel", "error",
-            "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "pipe:0"]
+            "-f", "f32le", "-ar", str(sr), "-ac", "1", "-i", "pipe:0"]
     args += (["-c:a", "libmp3lame", "-b:a", "64k"] if fmt == "mp3" else ["-c:a", "pcm_s16le"])
     args += ["-y", str(f)]
-    p = subprocess.run(args, input=raw, capture_output=True, timeout=180)
+    p = subprocess.run(args, input=raw, capture_output=True, timeout=300)
     if p.returncode != 0 or not f.exists():
         raise RuntimeError((p.stderr or b"").decode()[:200] or "kodlash xatosi")
     return f.read_bytes(), mime
 
 
+NAMES = {"base": "Ovoza bazaviy ovozi", "fem": "Ovoza ayol ovozi", "male": "Ovoza erkak ovozi"}
+
+
 def status():
-    return {"tayyor": ENG.ready(), "modellar": str(MODELS), "sr": SR,
+    av = ENG.voices()
+    return {"tayyor": bool(av), "modellar": str(MODELS), "sr": SR,
+            "ovozlar": [{"id": v, "nom": NAMES.get(v, v)} for v in av],
+            "odatiy": DEF_VOICE if DEF_VOICE in av else (av[0] if av else None),
             "kesh": len(list(CACHE.glob("*"))) if CACHE.exists() else 0,
-            "litsenziya": "CC-BY-NC — faqat bepul rejim"}
+            "litsenziya": "base — CC-BY-NC (faqat bepul rejim); fem/male — tijorat ruxsatli"}

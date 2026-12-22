@@ -824,8 +824,11 @@ async def web_tts(req: Request):
     except Exception:
         speed = 1.0
     fmt = "wav" if (body.get("fmt") == "wav") else "mp3"
+    voice = (body.get("voice") or "").strip() or ttsweb.DEF_VOICE
+    if voice not in ttsweb.VOICES:
+        voice = ttsweb.DEF_VOICE
     try:
-        data, mime = ttsweb.synth(text, speed=speed, fmt=fmt)
+        data, mime = ttsweb.synth(text, speed=speed, fmt=fmt, voice=voice)
     except Exception as e:
         audit("web-tts", "xato: " + str(e)[:160])
         raise HTTPException(503, "ovoz xizmati javob bermadi")

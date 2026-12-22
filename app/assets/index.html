@@ -36,6 +36,7 @@
       RECtick = 0, REClvl = 0, REClang = 'uz', RECbusy = false;
   function app() { return window.App || null; }
   function state(s, m) { var A = app(); if (A && A.onState) try { A.onState(s, m || ''); } catch (e) {} }
+  function fire(n, a, b) { var A = app(); if (A && A[n]) try { A[n](a, b); } catch (e) {} }
   function toast(m) { var A = app(); if (A && A.onToast) try { A.onToast(m); } catch (e) {} else if (window.console) console.warn(m); }
   function level() {
     if (!RECan) return;
@@ -51,6 +52,97 @@
     try { if (RECstream) RECstream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {}
     RECstream = null; RECmr = null;
   }
+  /* ——— o'zbekcha ovoz: /api/web/tts ——————————————————————————————————— */
+  var TTS = { voice: 'base', have: ['base', 'fem', 'male'], rate: 1, au: null, gen: 0 };
+  try { var sv = localStorage.getItem('ovz:uzvoice'); if (sv) TTS.voice = sv; } catch (e) {}
+  try {
+    fetch('/api/web/tts').then(function (r) { return r.json(); }).then(function (j) {
+      if (j && j.ovozlar && j.ovozlar.length) {
+        TTS.have = j.ovozlar.map(function (o) { return o.id; });
+        if (TTS.have.indexOf(TTS.voice) < 0) TTS.voice = j.odatiy || TTS.have[0];
+      }
+    }).catch(function () {});
+  } catch (e) {}
+
+  function uzSpeak(text) {
+    if (!text) return;
+    var g = ++TTS.gen;
+    try { if (TTS.au) { TTS.au.pause(); TTS.au = null; } } catch (e) {}
+    fetch('/api/web/tts', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text: text, speed: TTS.rate || 1, voice: TTS.voice, fmt: 'mp3' })
+    }).then(function (r) {
+      if (!r.ok) throw new Error('tts ' + r.status);
+      return r.blob();
+    }).then(function (b) {
+      if (g !== TTS.gen) return;                      /* oradan to'xtatilgan bo'lsa — tashlab yuboriladi */
+      var au = new Audio(URL.createObjectURL(b));
+      TTS.au = au;
+      au.onended = au.onerror = function () { if (g === TTS.gen) TTS.au = null; };
+      au.play().catch(function () {});
+    }).catch(function (e) {
+      if (g !== TTS.gen) return;
+      toast('Ovoz xizmati javob bermadi');
+    });
+  }
+
+  /* ——— o'qish rejimi: gap ketidan gap, keyingisi oldindan tayyorlanadi ————— */
+  var RD = { gen: 0, au: null };
+
+  function ttsUrl(text, lang) {
+    var L = String(lang || 'uz');
+    if (L.indexOf('uz') !== 0) return Promise.resolve(null);       /* ru/en — brauzer ovozi */
+    return fetch('/api/web/tts', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text: text, speed: TTS.rate || 1, voice: TTS.voice, fmt: 'mp3' })
+    }).then(function (r) { if (!r.ok) throw new Error('tts ' + r.status); return r.blob(); })
+      .then(function (b) { return URL.createObjectURL(b); });
+  }
+
+  function readStop() {
+    RD.gen++;
+    try { if (RD.au) { RD.au.pause(); RD.au.src = ''; RD.au = null; } } catch (e) {}
+    try { speechSynthesis.cancel(); } catch (e) {}
+  }
+
+  function read(list, lang, from) {
+    readStop();
+    if (!list) return;
+    var g = ++RD.gen, uz = String(lang || 'uz').indexOf('uz') === 0;
+    fire('onRead', 'engine', uz ? 'ovoza-server' : 'brauzer');
+    var next = uz ? ttsUrl(list[from], lang) : null;
+
+    function step(i) {
+      if (g !== RD.gen) return;
+      if (i >= list.length) { fire('onRead', 'done', ''); return; }
+      fire('onRead', 'idx', String(i));
+      if (!uz) {
+        try {
+          var u = new SpeechSynthesisUtterance(String(list[i] || ''));
+          u.lang = String(lang).indexOf('ru') === 0 ? 'ru-RU' : 'en-US';
+          u.rate = Math.max(0.5, Math.min(2, TTS.rate || 1));
+          u.onend = function () { step(i + 1); };
+          u.onerror = function () { step(i + 1); };
+          speechSynthesis.speak(u);
+        } catch (e) { step(i + 1); }
+        return;
+      }
+      var cur = next;
+      next = (i + 1 < list.length) ? ttsUrl(list[i + 1], lang) : null;   /* keyingisi fonda tayyorlanadi */
+      cur.then(function (url) {
+        if (g !== RD.gen) return;
+        var au = new Audio(url); RD.au = au;
+        au.onended = function () { try { URL.revokeObjectURL(url); } catch (e) {} step(i + 1); };
+        au.onerror = function () { try { URL.revokeObjectURL(url); } catch (e) {} step(i + 1); };
+        au.play().catch(function () { step(i + 1); });
+      }).catch(function () {
+        if (g !== RD.gen) return;
+        fire('onRead', 'error', 'Ovoz xizmati javob bermadi');
+      });
+    }
+    step(from);
+  }
+
   function send() {
     var parts = RECbuf.slice(); RECbuf = []; freeMic();
     if (!parts.length || RECbusy) { state('idle'); return; }
@@ -104,18 +196,47 @@
     setStatusColor: function () {},
     sysSettings: function () { miss('sysSettings'); },
     openTtsSettings: function () { miss('openTtsSettings'); },
-    /* TTS: rus va ingliz — brauzer ovozi; o'zbekcha server sintezini kutadi (2-bosqich) */
+    /* TTS: o'zbekcha — serverdagi Ovoza ovozlari (base/fem/male); rus va ingliz — brauzer ovozi */
     speak: function (text, lang) {
-      var L = String(lang || 'uz');
-      if (L.indexOf('uz') === 0) { miss('speak:uz'); return; }
+      var L = String(lang || 'uz'), t = String(text == null ? '' : text);
+      if (L.indexOf('uz') === 0) { uzSpeak(t); return; }
       try {
-        var u = new SpeechSynthesisUtterance(String(text == null ? '' : text));
+        var u = new SpeechSynthesisUtterance(t);
         u.lang = L.indexOf('ru') === 0 ? 'ru-RU' : 'en-US';
+        u.rate = Math.max(0.5, Math.min(2, TTS.rate || 1));
         speechSynthesis.cancel(); speechSynthesis.speak(u);
       } catch (e) { miss('speak'); }
     },
-    speakNow: function (t, l) { W.speak(t, l); },
-    stopSpeak: function () { try { speechSynthesis.cancel(); } catch (e) {} },
+    speakNow: function (t, l, r) { if (r) W.setRate(r); W.speak(t, l); },
+    stopSpeak: function () {
+      try { speechSynthesis.cancel(); } catch (e) {}
+      try { if (TTS.au) { TTS.au.pause(); TTS.au.src = ''; TTS.au = null; } } catch (e) {}
+      TTS.gen++;
+    },
+    setRate: function (r) { TTS.rate = Math.max(0.5, Math.min(2, parseFloat(r) || 1)); },
+
+    /* o'qish rejimi: gaplarni ketma-ket o'qiydi, App.onRead('idx'|'done'|'error'|'engine') */
+    readStart: function (json, lang, from) {
+      var list;
+      try { list = JSON.parse(String(json || '[]')); } catch (e) { list = []; }
+      if (!list.length) { readStop(); fire('onRead', 'done', ''); return; }
+      read(list, String(lang || 'uz'), Math.max(0, parseInt(from, 10) || 0));
+    },
+    readStop: function () { readStop(); },
+
+    /* o'zbekcha ovozni tanlash: base — bazaviy, fem — ayol, male — erkak (serverda, yuklab olish shart emas) */
+    uzOfflineModel: function () { return TTS.voice; },
+    setUzOfflineModel: function (v) {
+      v = String(v || '');
+      if (TTS.have.indexOf(v) >= 0) { TTS.voice = v; try { localStorage.setItem('ovz:uzvoice', v); } catch (e) {} }
+    },
+    uzVoiceReady: function (v) { return TTS.have.indexOf(String(v || '')) >= 0; },
+    uzVoiceInfo: function () { return '0'; },               /* serverda turadi — yuklab olinmaydi */
+    uzVoiceDownload: function (v) { fire('onUzVoice', String(v || ''), 'done'); },
+    uzVoiceDelete: function () {},
+    uzTtsReady: function () { return TTS.have.length > 0; },
+    uzQuality: function () { return 'hq'; },
+    setUzQuality: function () {},
 
     /* ——— diktovka: mikrofon → server (2-bosqich) ——————————————————————————— */
     hasModel: function () { return true; },          /* server tanlaydi, qurilmaga model kerak emas */
@@ -238,24 +359,18 @@
   proRestore: function(){ miss('proRestore'); },
   proState: function(){ miss('proState'); return '{}'; },
   qPick: function(){ miss('qPick'); },
-  readStart: function(){ miss('readStart'); },
-  readStop: function(){ miss('readStop'); },
   secAuth: function(){ miss('secAuth'); },
   secAvail: function(){ miss('secAvail'); return 0; },
   secHas: function(){ miss('secHas'); return false; },
   secStore: function(){ miss('secStore'); },
   setNotifChannel: function(){ miss('setNotifChannel'); },
   setPauseScale: function(){ miss('setPauseScale'); },
-  setRate: function(){ miss('setRate'); },
   setReminder: function(){ miss('setReminder'); },
   setReminderText: function(){ miss('setReminderText'); },
   setTtsMode: function(){ miss('setTtsMode'); },
   setTtsUzEngine: function(){ miss('setTtsUzEngine'); },
   setTtsVoice: function(){ miss('setTtsVoice'); },
-  setUzOfflineModel: function(){ miss('setUzOfflineModel'); },
-  setUzQuality: function(){ miss('setUzQuality'); },
   setWidget: function(){ miss('setWidget'); },
-  shareB64: function(){ miss('shareB64'); },
   shareToApp: function(){ miss('shareToApp'); return false; },
   shareUri: function(){ miss('shareUri'); },
   sleepLeft: function(){ miss('sleepLeft'); return 0; },
@@ -287,16 +402,10 @@
   uzLexGet: function(){ miss('uzLexGet'); return '{}'; },
   uzLexSet: function(){ miss('uzLexSet'); },
   uzMmsReady: function(){ miss('uzMmsReady'); return false; },
-  uzOfflineModel: function(){ miss('uzOfflineModel'); return ''; },
-  uzQuality: function(){ miss('uzQuality'); return ''; },
   uzTtsBundled: function(){ miss('uzTtsBundled'); return false; },
   uzTtsDelete: function(){ miss('uzTtsDelete'); },
   uzTtsDownload: function(){ miss('uzTtsDownload'); },
-  uzTtsReady: function(){ miss('uzTtsReady'); return false; },
   uzUpdCheck: function(){ miss('uzUpdCheck'); },
-  uzVoiceDownload: function(){ miss('uzVoiceDownload'); },
-  uzVoiceInfo: function(){ miss('uzVoiceInfo'); return '{}'; },
-  uzVoiceReady: function(){ miss('uzVoiceReady'); return false; },
     /* tashxis uchun: tayyor audio blobini xuddi diktovka kabi yuboradi */
     __send: function (blob, lang) { RECbuf = [blob]; REClang = String(lang || 'uz').slice(0, 2); send(); },
     __missing: function () { return JSON.parse(JSON.stringify(MISS)); }
