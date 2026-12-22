@@ -942,3 +942,14 @@ Akmal: «Tasdiqlayman, barcha vakolatni berdim, bilib-bilib bajar» + «Ovoza da
 - Taklif: 6 ta rol (bosh admin, admin, moderator, muallif, foydalanuvchi, mehmon), `accounts` ga `role/quota_mb/daily_sec/blocked` ustunlari, 7 ta yangi jadval, `/kabinet` paneli, 5 bosqich ~12 hafta.
 - **Hal qilinmagan savollar Akmalda:** fayllar serverda saqlansinmi; mehmon rejimi kerakmi; qaysi manzil (`ovoza.cloud` yoki `app.ovoza.cloud`); birinchi qaysi mahsulot.
 - **Eng jiddiy ogohlantirish:** veb'da ovoz serverga boradi — APK'dagi «hammasi telefon ichida» va'dasi bajarilmaydi, buni ochiq yozish shart.
+
+### 22.12.2026 — veb 2-bosqich: diktovka xizmati (kod tayyor, serverga joylanmadi)
+- **`server/asr/tinyasrd.rs`** — tinyasr ustidagi doimiy ishchi: model bir marta yuklanadi, stdin orqali topshiriq oladi. **Statik musl** (1,4 MB) — serverning glibc versiyasiga bogʻliq emas. Protokol va yigʻish: `server/asr/README.md`.
+- **`ovoza_admin/asrweb.py`** — ishchilar hovuzi (model boʻyicha, kerak boʻlganda ishga tushadi), ffmpeg orqali 16 kHz mono f32, oʻzbek imlosi tuzatish (ş/ç/ö/ğ → sh/ch/oʻ/gʻ — `TinyRec.java` bilan bir xil).
+- **`api2.py`**: `GET /api/web/asr` (xizmat holati va limit), `POST /api/web/asr` (audio → matn). Rol boʻyicha: mehmon 120 s/soʻrov va 10 daq/kun, foydalanuvchi 600 s va 60 daq/kun. Kunlik sarf — yangi `web_usage` jadvali.
+- **`ext/nat.web.js`**: `N.start/stop/micLevel` — MediaRecorder (opus) → `POST /api/web/asr` → `App.onResult`. Tashxis uchun `OVZ_NAT_WEB.__send(blob, lang)`.
+- **Oʻlchangan (konteynerda, 2 oqim):** uz 13,7 s → 1,4 s; ru 16,9 s → 1,4 s; en 10,6 s → 0,4 s. Brauzerdan toʻliq oqim: 13,7 s audio **2,1 s** da matnga aylandi, imlo toʻgʻri.
+- **Serverga yuklandi (train API):** `web_tinyasrd`, `web_silero_vad.onnx.gz`, `up_asrweb.py`, `up_api2.py`. Joylash skripti **`deploy/skom/J2-asr.sh` navbatda turibdi** — koʻprik (`6-server-koprik.bat`) 20.12 dan beri ishlamayapti.
+- Skript shuni tekshiradi: ffmpeg bormi (yoʻq boʻlsa `apt-get install -y ffmpeg` kerak), ishchi model yuklay oladimi, `/api/web/asr` javob beradimi.
+- **Keyingisi:** oʻzbekcha TTS serverda. Modellar serverda bor (`uz_fem1.onnx`, `uz_male1.onnx`, 58 MB), lekin matn tayyorlash quvuri (`uz_text`, 29 MB) ilovadagi mantiqni takrorlashni talab qiladi.
+- QA (`qa/run_all.sh`): 26 test oʻtdi, `ti18n` yiqildi — sabab eski yoʻl `/home/claude/qa/i18n_missing.json`, mening oʻzgarishimga aloqasi yoʻq.
