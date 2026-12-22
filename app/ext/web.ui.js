@@ -56,6 +56,27 @@
     '  body.ovzweb{padding-left:var(--ovz-rail)}',
     '  body.ovzweb::before{left:calc(50% + var(--ovz-rail)/2)}',
     '  body.ovzweb section.screen{left:var(--ovz-rail);bottom:0;height:100vh;max-height:100vh}',
+    /* 11.17 — ekranning OʻZI ustunga aylanadi. Avval ekran butun enlikni egallab, oq fon bilan
+       ustunni koʻrinmas qilardi; ext30 esa yon boʻshliqni ekran enligidan hisoblab (226px!)
+       ichki tarkibni 428px ga siqib qoʻyardi. */
+    '  body.ovzweb section.screen:not(#onb){width:min(100%,var(--ovz-wrap));right:auto;',
+    '    left:calc(var(--ovz-rail) + max(0px,(100vw - var(--ovz-rail) - var(--ovz-wrap))/2));',
+    '    border-left:1px solid var(--line,#E1E4EF);border-right:1px solid var(--line,#E1E4EF)}',
+    '  body.ovzweb section.screen:not(#onb)>*:not(.top){padding-left:30px!important;padding-right:30px!important}',
+    '  body.ovzweb #setBody,body.ovzweb #pfBody{grid-template-columns:repeat(2,minmax(0,1fr))!important}',
+    /* sozlamalar/profil roʻyxati bitta oʻram ichida — u ikkala ustunni egallasin, aks holda
+       oʻng yarmi boʻsh qolardi */
+    '  body.ovzweb #setBody>.nav97,body.ovzweb #pfBody>.nav97,',
+    '  body.ovzweb #setBody>.grp,body.ovzweb #pfBody>.grp{grid-column:1/-1;width:100%;',
+    '    max-width:660px;margin-inline:auto}',
+    /* chiplar qatori: telefonda yon surilardi, kompyuterda keyingi qatorga oʻtsin */
+    '  body.ovzweb .chips,body.ovzweb .tabs,body.ovzweb .segs,body.ovzweb .filt,',
+    '  body.ovzweb [class*="chip"],body.ovzweb [class*="tabs"]{flex-wrap:wrap!important;overflow-x:visible!important}',
+    /* kirish oynasi: markazda, kartaga oʻxshab */
+    '  body.ovzweb #gate{background:var(--md-surface-2,#eceff9)}',
+    '  body.ovzweb #gate .gtw{min-height:auto;margin:48px auto;background:var(--surface,#fff);',
+    '    border:1px solid var(--line,#E1E4EF);border-radius:20px;padding:30px 26px;',
+    '    box-shadow:0 10px 36px rgba(23,27,42,.07)}',
     '  body.ovzweb .ovzbar,body.ovzweb nav:has(>[data-t="hub"]),body.ovzweb div:has(>[data-t="hub"])',
     '  {display:none!important}',
     '}',

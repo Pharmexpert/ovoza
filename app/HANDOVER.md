@@ -1062,3 +1062,28 @@ chiqadi — brauzerda ishonchliroq yoʻl.
 GIS skripti CSP tufayli bloklanmaydi; sahifada 0 xato; mikrofondan yozuv → `POST /api/web/asr` → 200;
 `/api/auth/email/login` serverdan haqiqiy javob qaytaradi (avval `N.api` stub boʻlgani uchun
 «Server bilan aloqa yoʻq» chiqardi).
+
+## 22.12.2026 (davomi) — platformaning kompyuter koʻrinishi, 2-bosqich
+
+**Mehmon rejimi.** `nat.web.js` brauzerda `OVZ_PRODUCT.authRequired` ni `false` qiladi (setter orqali,
+chunki `OVZ_PRODUCT` bizdan keyin eʼlon qilinishi mumkin). APK'ga taʼsir qilmaydi: u yerda
+`window.Native` bor va blok umuman ishlamaydi. Natijada kirish oynasida «Keyinroq» tugmasi chiqadi
+va ilova hisobsiz ishlaydi — Akmal soʻragan mehmon rejimi.
+
+**Ichki ekranlar tartibi.** Asosiy sabab: `ext30.css` `section.screen>*:not(.top)` ga
+`padding:max(14px,calc((100% - 720px)/2))` qoʻyadi, lekin foiz EKRAN enligidan hisoblanadi.
+Ekran 1172 px boʻlgani uchun yon boʻshliq 226 px chiqib, 880 px li ustun ichida tarkib 428 px ga
+siqilardi — Sozlamalar roʻyxatida sarlavhalar uch qatorga boʻlinib, izohlar «...» bilan kesilgan edi.
+Yechim: kompyuterda `section.screen` ning OʻZI ustunga aylanadi (`width:min(100%,880px)`, markazda,
+yon chiziqlar bilan), yon boʻshliq esa 30 px ga tushadi. Shu bilan birga ekranning oq foni butun
+enlikni bosib, markazdagi ustunni koʻrinmas qilayotgani ham tuzaldi.
+
+Qoʻshimcha: `#setBody`/`#pfBody` roʻyxati (`.nav97`) ikkala ustunni egallaydi va 660 px da
+markazlashadi; chiplar qatori kompyuterda keyingi qatorga oʻtadi (telefonda yon surilishi qoladi);
+kirish oynasi kartaga oʻxshab markazlashtirildi.
+
+**Tuzatilgan xato.** Lugʻatdagi «**undefined** soʻz va ibora · izoh, misol, transkripsiya» —
+`ext97.js` da `I` bor, lekin `I.n` yoʻq holat hisobga olinmagan edi (`I` → `I&&I.n`).
+
+**Tekshirildi:** 1440 px (ustun koʻrinadi, Sozlamalar/Lugʻat/Kutubxona toʻgʻri), 1024 px va 390 px
+(telefon tartibi oʻzgarmagan, chap menyu chiqmaydi), har uchalasida 0 ta sahifa xatosi.

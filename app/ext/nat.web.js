@@ -7,6 +7,25 @@
    OVZ_NAT_WEB.__missing() hozirgacha nimalar so'ralganini qaytaradi. */
 (function () {
   'use strict';
+  /* 11.17 — mehmon rejimi: brauzerda kirish MAJBURIY EMAS (Akmal, 20.12.2026: «Roʻyxatdan
+     oʻtmasdan sinab koʻrish kerak»). APK'da hech narsa oʻzgarmaydi: u yerda window.Native bor,
+     shuning uchun bu blok umuman ishlamaydi. ext66 `OVZ_PRODUCT.authRequired` ni oʻqiydi, lekin u
+     bizdan KEYIN eʼlon qilinishi mumkin — shuning uchun setter orqali ushlab turamiz. */
+  if (!window.Native) {
+    try {
+      var _P0 = window.OVZ_PRODUCT;
+      var fix = function (v) {
+        var o = {}; for (var k in (v || {})) o[k] = v[k];
+        o.authRequired = false; return o;
+      };
+      Object.defineProperty(window, 'OVZ_PRODUCT', {
+        configurable: true,
+        get: function () { return _P0; },
+        set: function (v) { _P0 = fix(v); }
+      });
+      window.OVZ_PRODUCT = _P0 || {};
+    } catch (e) {}
+  }
   var P = (window.OVZ_PRODUCT || {});
   var MISS = Object.create(null);
   function miss(name) {

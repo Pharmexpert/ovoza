@@ -10,6 +10,25 @@
    OVZ_NAT_WEB.__missing() hozirgacha nimalar so'ralganini qaytaradi. */
 (function () {
   'use strict';
+  /* 11.17 — mehmon rejimi: brauzerda kirish MAJBURIY EMAS (Akmal, 20.12.2026: «Roʻyxatdan
+     oʻtmasdan sinab koʻrish kerak»). APK'da hech narsa oʻzgarmaydi: u yerda window.Native bor,
+     shuning uchun bu blok umuman ishlamaydi. ext66 `OVZ_PRODUCT.authRequired` ni oʻqiydi, lekin u
+     bizdan KEYIN eʼlon qilinishi mumkin — shuning uchun setter orqali ushlab turamiz. */
+  if (!window.Native) {
+    try {
+      var _P0 = window.OVZ_PRODUCT;
+      var fix = function (v) {
+        var o = {}; for (var k in (v || {})) o[k] = v[k];
+        o.authRequired = false; return o;
+      };
+      Object.defineProperty(window, 'OVZ_PRODUCT', {
+        configurable: true,
+        get: function () { return _P0; },
+        set: function (v) { _P0 = fix(v); }
+      });
+      window.OVZ_PRODUCT = _P0 || {};
+    } catch (e) {}
+  }
   var P = (window.OVZ_PRODUCT || {});
   var MISS = Object.create(null);
   function miss(name) {
@@ -13204,7 +13223,8 @@ function libRow(){const lib=$('lib'),q=$('q');if(!lib||!q)return;let b=$('big97g
   if(st==='none'){if(b)b.remove();return}
   if(!b){b=document.createElement('button');b.type='button';b.id='big97go';b.className='big97go';q.insertAdjacentElement('afterend',b);b.onclick=()=>{S(()=>vib(8));bigOpen(($('q').value||'').trim())}}
   const I=st==='ok'?O().idx():null,k=st+'|'+(I?I.n:0)+'|'+(typeof uiLang!=='undefined'?uiLang:'');if(b.dataset.k===k)return;b.dataset.k=k;
-  b.innerHTML='<span class="ri" aria-hidden="true">'+S(()=>svg('bookOpen'))+'</span><b>'+E(T('Katta lugʻat'))+'<small>'+(I?'<span class="noi18n">'+fmt(I.n)+'</span> '+E(T('soʻz va ibora · izoh, misol, transkripsiya')):E(T('Bir marta yuklab olinadi — keyin internetsiz ishlaydi')))+'</small></b><span class="chev" aria-hidden="true">›</span>';
+  /* 11.17: I.n boʻlmasa «undefined soʻz va ibora» chiqib qolardi (veb'da indeks hali yoʻq) */
+  b.innerHTML='<span class="ri" aria-hidden="true">'+S(()=>svg('bookOpen'))+'</span><b>'+E(T('Katta lugʻat'))+'<small>'+(I&&I.n?'<span class="noi18n">'+fmt(I.n)+'</span> '+E(T('soʻz va ibora · izoh, misol, transkripsiya')):E(T('Bir marta yuklab olinadi — keyin internetsiz ishlaydi')))+'</small></b><span class="chev" aria-hidden="true">›</span>';
   S(()=>i18Tree(b))}
 try{const _lr=libRender;libRender=function(){const r=_lr.apply(this,arguments);S(libRow);return r}}catch(e){}
 setTimeout(()=>S(libRow),900);
@@ -15611,6 +15631,27 @@ Object.assign(window.App,App2);prHook();
     '  body.ovzweb{padding-left:var(--ovz-rail)}',
     '  body.ovzweb::before{left:calc(50% + var(--ovz-rail)/2)}',
     '  body.ovzweb section.screen{left:var(--ovz-rail);bottom:0;height:100vh;max-height:100vh}',
+    /* 11.17 — ekranning OʻZI ustunga aylanadi. Avval ekran butun enlikni egallab, oq fon bilan
+       ustunni koʻrinmas qilardi; ext30 esa yon boʻshliqni ekran enligidan hisoblab (226px!)
+       ichki tarkibni 428px ga siqib qoʻyardi. */
+    '  body.ovzweb section.screen:not(#onb){width:min(100%,var(--ovz-wrap));right:auto;',
+    '    left:calc(var(--ovz-rail) + max(0px,(100vw - var(--ovz-rail) - var(--ovz-wrap))/2));',
+    '    border-left:1px solid var(--line,#E1E4EF);border-right:1px solid var(--line,#E1E4EF)}',
+    '  body.ovzweb section.screen:not(#onb)>*:not(.top){padding-left:30px!important;padding-right:30px!important}',
+    '  body.ovzweb #setBody,body.ovzweb #pfBody{grid-template-columns:repeat(2,minmax(0,1fr))!important}',
+    /* sozlamalar/profil roʻyxati bitta oʻram ichida — u ikkala ustunni egallasin, aks holda
+       oʻng yarmi boʻsh qolardi */
+    '  body.ovzweb #setBody>.nav97,body.ovzweb #pfBody>.nav97,',
+    '  body.ovzweb #setBody>.grp,body.ovzweb #pfBody>.grp{grid-column:1/-1;width:100%;',
+    '    max-width:660px;margin-inline:auto}',
+    /* chiplar qatori: telefonda yon surilardi, kompyuterda keyingi qatorga oʻtsin */
+    '  body.ovzweb .chips,body.ovzweb .tabs,body.ovzweb .segs,body.ovzweb .filt,',
+    '  body.ovzweb [class*="chip"],body.ovzweb [class*="tabs"]{flex-wrap:wrap!important;overflow-x:visible!important}',
+    /* kirish oynasi: markazda, kartaga oʻxshab */
+    '  body.ovzweb #gate{background:var(--md-surface-2,#eceff9)}',
+    '  body.ovzweb #gate .gtw{min-height:auto;margin:48px auto;background:var(--surface,#fff);',
+    '    border:1px solid var(--line,#E1E4EF);border-radius:20px;padding:30px 26px;',
+    '    box-shadow:0 10px 36px rgba(23,27,42,.07)}',
     '  body.ovzweb .ovzbar,body.ovzweb nav:has(>[data-t="hub"]),body.ovzweb div:has(>[data-t="hub"])',
     '  {display:none!important}',
     '}',

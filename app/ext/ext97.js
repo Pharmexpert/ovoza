@@ -103,7 +103,8 @@ function libRow(){const lib=$('lib'),q=$('q');if(!lib||!q)return;let b=$('big97g
   if(st==='none'){if(b)b.remove();return}
   if(!b){b=document.createElement('button');b.type='button';b.id='big97go';b.className='big97go';q.insertAdjacentElement('afterend',b);b.onclick=()=>{S(()=>vib(8));bigOpen(($('q').value||'').trim())}}
   const I=st==='ok'?O().idx():null,k=st+'|'+(I?I.n:0)+'|'+(typeof uiLang!=='undefined'?uiLang:'');if(b.dataset.k===k)return;b.dataset.k=k;
-  b.innerHTML='<span class="ri" aria-hidden="true">'+S(()=>svg('bookOpen'))+'</span><b>'+E(T('Katta lugʻat'))+'<small>'+(I?'<span class="noi18n">'+fmt(I.n)+'</span> '+E(T('soʻz va ibora · izoh, misol, transkripsiya')):E(T('Bir marta yuklab olinadi — keyin internetsiz ishlaydi')))+'</small></b><span class="chev" aria-hidden="true">›</span>';
+  /* 11.17: I.n boʻlmasa «undefined soʻz va ibora» chiqib qolardi (veb'da indeks hali yoʻq) */
+  b.innerHTML='<span class="ri" aria-hidden="true">'+S(()=>svg('bookOpen'))+'</span><b>'+E(T('Katta lugʻat'))+'<small>'+(I&&I.n?'<span class="noi18n">'+fmt(I.n)+'</span> '+E(T('soʻz va ibora · izoh, misol, transkripsiya')):E(T('Bir marta yuklab olinadi — keyin internetsiz ishlaydi')))+'</small></b><span class="chev" aria-hidden="true">›</span>';
   S(()=>i18Tree(b))}
 try{const _lr=libRender;libRender=function(){const r=_lr.apply(this,arguments);S(libRow);return r}}catch(e){}
 setTimeout(()=>S(libRow),900);
