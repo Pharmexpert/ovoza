@@ -79,6 +79,16 @@
        oʻtirgan odam uchun. Kompyuterda monitor qarshisida hech kim oʻtirmaydi, shuning uchun
        aylantirmaymiz va suhbatdosh tarafini yuqoriga, oddiy holatda qoldiramiz. */
     '  body.ovzweb #cv81 .cvb{transform:none}',
+    /* 11.18 · Suhbat tarjimoni: telefonda ikki yarim ustma-ust turadi. Kompyuterda ekran
+       keng, balandligi kam — shuning uchun yonma-yon qoʻyamiz: chapda suhbatdosh,
+       oʻrtada boshqaruv, oʻngda siz. Har yarmi balandlikni toʻliq egallaydi. */
+    '  body.ovzweb #cv81{flex-direction:row}',
+    '  body.ovzweb #cv81>.cvh{flex:1 1 0;min-width:0;height:auto}',
+    '  body.ovzweb #cv81>.cvmid{flex:0 0 76px;flex-direction:column;justify-content:center;gap:16px;',
+    '    border-left:1px solid var(--line,#E1E4EF);border-right:1px solid var(--line,#E1E4EF);height:auto}',
+    /* Jonli subtitr — uzoqdan oʻqish uchun; ustunga siqilmasin, butun ekranni egallasin */
+    '  body.ovzweb #cap86{left:0!important;right:0!important;width:100vw!important;',
+    '    max-width:none!important;border:0!important}',
     /* matn uzun boʻlsa yarim ekranga sigʻmay kesilib qolardi — aylantiriladigan qilamiz */
     '  body.ovzweb #cv81 .cvh{overflow-y:auto;min-height:0}',
     '  body.ovzweb #cv81{left:calc(var(--ovz-rail) + max(0px,(100vw - var(--ovz-rail) - var(--ovz-wrap))/2));',
