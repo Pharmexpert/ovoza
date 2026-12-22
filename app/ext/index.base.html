@@ -765,7 +765,7 @@ function icon(el,n){const keep=[...el.children].filter(c=>c.tagName!=='svg');el.
 document.querySelectorAll('[data-i]').forEach(el=>{const keep=[...el.childNodes];el.innerHTML=svg(el.dataset.i);keep.forEach(c=>el.appendChild(c))});
 
 const $=id=>document.getElementById(id);
-const N=window.Native||{hasModel:()=>false,hasMt:()=>false,isDark:()=>false,isOnline:()=>false,paste:()=>'',load:()=>'',save:()=>true,asset:()=>'[]',download(){},start(){},stop(){},copy(){},share(){},translate(){},cancelTr(){},speak(){},stopSpeak(){}};
+const N=window.Native||window.OVZ_NAT_WEB||{hasModel:()=>false,hasMt:()=>false,isDark:()=>false,isOnline:()=>false,paste:()=>'',load:()=>'',save:()=>true,asset:()=>'[]',download(){},start(){},stop(){},copy(){},share(){},translate(){},cancelTr(){},speak(){},stopSpeak(){}};
 const LANG={uz:{n:'oʻzbek',t:'Oʻzbekcha',s:'UZ',mb:49},ru:{n:'rus',t:'Ruscha',s:'RU',mb:44},en:{n:'ingliz',t:'Inglizcha',s:'EN',mb:39}};
 const cap=s=>s[0].toUpperCase()+s.slice(1);
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};

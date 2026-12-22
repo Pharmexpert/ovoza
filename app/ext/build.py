@@ -25,6 +25,11 @@ for a, b in [("const TABS=[", "const TABS=(window.OVZ_PRODUCT&&OVZ_PRODUCT.tabs)
     assert out.count(a) == 1, ('product patch', a, out.count(a)); out = out.replace(a, b)
 assert out.count('<head>') == 1
 out = out.replace('<head>', '<head>\n<script>window.OVZ_PRODUCT=' + json.dumps(prod, ensure_ascii=False) + ';</script>', 1)
+# 11.15: veb adapteri (ext*.js emas — asosiy skriptdan OLDIN kerak, chunki N shu yerda tuziladi)
+natp = os.path.join(here, 'nat.web.js')
+if os.path.exists(natp):
+    out = out.replace('<head>', '<head>\n<script>' + open(natp, encoding='utf-8').read() + '</script>', 1)
+    print('nat.web.js qoʻshildi:', os.path.getsize(natp), 'bayt')
 print('product:', PID, prod['package'])
 if css:
     assert out.count('</head>') == 1
