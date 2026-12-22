@@ -933,3 +933,33 @@ async def web_role(req: Request):
         raise HTTPException(400, "rol yoki hisob notoʻgʻri")
     audit("web-rol", "%s → %s" % (str(j.get("email", ""))[:64], want))
     return {"ok": True}
+
+
+# ——— 11.16 veb platforma: ilovaning oʻzi (brauzerda) ————————————————————————
+WEB_DIR = DATA / "web"
+WEB_DIR.mkdir(parents=True, exist_ok=True)
+
+
+@app.get("/api/web/holat")
+def web_holat():
+    """Platforma holati: sahifa bormi, qaysi xizmatlar tayyor."""
+    f = WEB_DIR / "index.html"
+    out = {"sahifa": f.is_file(), "hajm": f.stat().st_size if f.is_file() else 0}
+    try:
+        out["tts"] = ttsweb.status()
+    except Exception as e:
+        out["tts"] = {"xato": str(e)[:120]}
+    try:
+        st = asrweb.POOL.status()
+        out["asr"] = {"ok": bool(st["bin_bor"] and st["modellar"] and st["vad"]), "modellar": st["modellar"]}
+    except Exception as e:
+        out["asr"] = {"xato": str(e)[:120]}
+    return out
+
+
+# Sahifa va uning yordamchi fayllari (js/, pdf/, *.json) — /app/ ostida.
+try:
+    from fastapi.staticfiles import StaticFiles as _SF
+    app.mount("/app", _SF(directory=str(WEB_DIR), html=True), name="ovoza-web")
+except Exception as _e:  # papka yoʻq boʻlsa ham server koʻtarilaveradi
+    pass

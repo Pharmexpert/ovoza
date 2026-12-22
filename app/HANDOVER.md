@@ -998,3 +998,15 @@ Akmal: «Tasdiqlayman, barcha vakolatni berdim, bilib-bilib bajar» + «Ovoza da
 - **`ext/nat.web.js`**: oʻsha oynani veb platformada ham ishlatish uchun `ovozaVoices/ovozaVoice/setOvozaVoice`, `ttsUzEngine`, `ttsMode`, `ttsOnlineNow` qoʻshildi — platformada alohida UI yozilmadi.
 - **Yigʻildi:** `Ovoza-11.16.0.apk` (166), arm64-v8a + armeabi-v7a, R8 OK.
 - Oflayn Lumo (ONNX) — keyingi bosqich; hozircha ilovada internet kerak, lekin kesh tufayli bir marta eshitilgan matn qayta internetsiz oʻqiladi.
+
+### 22.12.2026 — platforma brauzerda ishga tushdi: https://ovoza.cloud/app/
+- Akmal serverni kuchaytirdi: **2 → 4 yadro, 4 → 8 GiB** (410 000 soʻm/oy). Disk 60 GiB qoldi — 82 % band.
+- **`api2.py`**: `GET /api/web/holat` (platforma holati) va `/app` ga `StaticFiles(WEB_DIR, html=True)` ulandi — sahifa va uning yordamchi fayllari (`js/`, `pdf/`, `*.json`) shu yerdan beriladi.
+- **Apache**: `ovoza.cloud-le-ssl.conf` ga `ProxyPass /app http://127.0.0.1:8090/app` qoʻshildi (zaxira: `/root/apache-vhost.bak`, `configtest` bilan tekshirilgan).
+- Serverga joylandi: `web_app.html` (2 MB, yigʻilgan interfeys) → `$OVOZA_DATA/web/index.html`, `web_assets.tgz` (76 MB → 233 MB: 2128 ta fayl).
+- **Oqimlar**: eski `threads.conf` yangisini bosib ketayotgan edi — olib tashlandi, endi `OVOZA_TTS_THREADS=4`, `OVOZA_ASR_THREADS=3`.
+- **4 yadrodan keyingi tezlik** (kesh tozalangan holda): `jasur` RTF 0,040 · `nilufar` 0,283 · `base` 0,409 · `fem` 0,823. Ikki yadroda base 0,888 va fem 1,59 edi — ya’ni **bizning oʻz ovozlarimiz ham endi jonli oʻqishga yetadi**.
+- **Brauzerdan tekshirildi** (Playwright, telefon oʻlchami): sahifa 0 xato bilan ochildi, odatiy ovoz `nilufar`, roʻyxatda 7 ta ovoz, `readStart` 2 ta gapni **1,5 s** da oʻqidi (`engine:ovoza-server → idx:0 → idx:1 → done`). Ochilish ekrani: til tanlash, «Sinab koʻring» (mehmon), Google/email bilan kirish.
+- Eskirgan yozuv tuzatildi: «Ovoza modeli (Vosk)» → «Ovoza modeli» (11.14 da Vosk olib tashlangan edi).
+- **Disk tahlili:** `train/` 21 GB. 30 kundan eski 525 fayl = **17 GB** oʻchirilishi mumkin (`buzz_*` ~3 GB, `nav_*` 7,7 GB, oraliq `*_g*.pt` ~5 GB, `p_data`/`seam` ~1,3 GB); `b_last.pt.*` va sozlamalar saqlanadi. Roʻyxat: `deploy/skom/U2-tozalash-royxat.sh`. **Akmalning ruxsati kutilmoqda.**
+- Jurnal fayllarini (fail2ban, btmp, systemd) tozalash skriptini avtomatik xavfsizlik tekshiruvi bloklab qoʻydi — bu toʻgʻri, ular xavfsizlik jurnallari. Oʻrniga `logrotate` sozlanadi.

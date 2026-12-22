@@ -2,7 +2,7 @@
    Akmal tasdiqlagan taklif (21.11.2026): rejim bir bosishda almashsin va qaysi tanish xizmati ishlayotgani koʻrinib tursin.
    • Til tugmalari ostida #mode117: ikki tugmali almashtirgich (Onlayn | Internetsiz) — mavjud offOnly sozlamasini oʻzgartiradi
      (Sozlamalar → Diktovka → «Faqat oflayn tanish» bilan bir xil). Yozish davom etayotgan boʻlsa — toʻxtatilib, yangi rejimda qayta boshlanadi.
-   • Yonida kichik belgi (role=status): faol dvigatel nomi — «Google (onlayn)», «Google — telefon ichida», «Ovoza modeli (Vosk)».
+   • Yonida kichik belgi (role=status): faol dvigatel nomi — «Google (onlayn)», «Google — telefon ichida», «Ovoza modeli».
      Maʼlumot: N.asrInfo() (ext111 / MainActivity.choose qoidasi) + internet holati + tinglash paytida kelgan dvigatel (onState 'listening').
      Internetsiz model yuklanmagan boʻlsa — «model yuklanmagan» deb ochiq aytiladi.
    • Sarlavhadagi eski #eng tugmasi shu almashtirgich bilan almashtiriladi (yashiriladi). */
@@ -17,11 +17,11 @@ const lang=()=>typeof cur!=='undefined'?cur:'uz';
 /* MainActivity.choose(): vosk → Vosk; auto/google + internet → Google; auto/device + telefon ichida bor → Google (qurilmada); aks holda Vosk */
 function active(){const I=info(),eng=I.engine||'auto',net=online()&&!off(),dev=!!I.device;
   const listening=typeof state!=='undefined'&&state==='listening',e=typeof engine!=='undefined'?engine:'';
-  if(listening&&e==='offline')return {id:'vosk',name:'Ovoza modeli (Vosk)'};
-  if(eng==='vosk')return {id:'vosk',name:'Ovoza modeli (Vosk)'};
+  if(listening&&e==='offline')return {id:'vosk',name:'Ovoza modeli'};
+  if(eng==='vosk')return {id:'vosk',name:'Ovoza modeli'};
   if((eng==='auto'||eng==='google')&&net)return {id:'google',name:'Google (onlayn)'};
   if((eng==='auto'||eng==='device')&&dev)return {id:'device',name:'Google — telefon ichida'};
-  return {id:'vosk',name:'Ovoza modeli (Vosk)'}}
+  return {id:'vosk',name:'Ovoza modeli'}}
 function chipText(){const a=active();let t=T(a.name);
   if(!off()&&!online())t=T('Internet yoʻq')+' · '+t;
   if(a.id==='vosk'&&!S(()=>N.hasModel(lang())))t+=' · '+T('model yuklanmagan');
@@ -52,7 +52,7 @@ window.addEventListener('online',()=>S(render));window.addEventListener('offline
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)S(render)});
 setTimeout(()=>S(build),0);
 const TR={'Diktovka rejimi':['Режим диктовки','Dictation mode'],'Onlayn':['Онлайн','Online'],'Internetsiz':['Без интернета','Offline'],
- 'Ovoza modeli (Vosk)':['Модель Ovoza (Vosk)','Ovoza model (Vosk)'],'Google (onlayn)':['Google (онлайн)','Google (online)'],'Google — telefon ichida':['Google — на устройстве','Google — on device'],
+ 'Ovoza modeli':['Модель Ovoza','Ovoza model'],'Google (onlayn)':['Google (онлайн)','Google (online)'],'Google — telefon ichida':['Google — на устройстве','Google — on device'],
  'Internet yoʻq':['Нет интернета','No internet'],'model yuklanmagan':['модель не загружена','model not downloaded'],'Faol dvigatel':['Активный движок','Active engine'],'Bosing — tanlash':['Нажмите, чтобы выбрать','Tap to choose'],
  'Internetsiz rejim — ovoz telefondan chiqmaydi':['Режим без интернета — звук не покидает телефон','Offline mode — audio never leaves the phone'],'Onlayn rejim — eng aniq tanish':['Онлайн-режим — самое точное распознавание','Online mode — most accurate recognition'],
  'Internet yoʻq — hozircha internetsiz yoziladi':['Нет интернета — пока запись без интернета','No internet — dictating offline for now']};

@@ -13,7 +13,7 @@ const E=s=>{try{return esc(s)}catch(e){return String(s)}};
 const ok=()=>typeof N!=='undefined'&&!!N.asrInfo;
 const info=()=>S(()=>JSON.parse(N.asrInfo()||'{}'))||{};
 const ENG=[['auto','Avto (tavsiya etiladi)','Internet boʻlsa — Google, boʻlmasa — telefon ichidagi Google, soʻng oflayn model'],
- ['google','Google (onlayn)','Eng aniq; internet kerak'],['device','Telefon ichida (Google, internetsiz)','Android 12+; til paketi oʻrnatilgan boʻlishi kerak'],['vosk','Oflayn model (Vosk)','Har doim internetsiz; aniqligi pastroq']];
+ ['google','Google (onlayn)','Eng aniq; internet kerak'],['device','Telefon ichida (Google, internetsiz)','Android 12+; til paketi oʻrnatilgan boʻlishi kerak'],['vosk','Oflayn model (Ovoza)','Har doim internetsiz; telefon ichida ishlaydi']];
 function label(){const I=info(),e=ENG.find(x=>x[0]===(I.engine||'auto'))||ENG[0];const sv=(I.services||[]).find(x=>x.id===I.active);return T(e[1])+(sv?' · '+sv.label:'')}
 function engSheet(){const I=info();pickSheet(T('Nutqni tanish'),ENG.filter(x=>x[0]!=='device'||I.device).map(([k,t,d])=>[k,(k===(I.engine||'auto')?'✓ ':'')+T(t),T(d)]).concat([['svc',T('Tanish xizmati')+'…',T('Telefondagi xizmatlar: Google, Samsung va boshqalar')]]),null,k=>{
   if(k==='svc'){svcSheet();return}S(()=>N.asrSet('engine',k));paint();toast(T('Saqlandi — keyingi diktovkadan qoʻllanadi'))})}

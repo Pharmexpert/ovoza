@@ -51,13 +51,14 @@
   }
   /* ——— o'zbekcha ovoz: /api/web/tts ——————————————————————————————————— */
   var TTS = { voice: 'base', have: ['base', 'fem', 'male'], list: [], rate: 1, au: null, gen: 0 };
-  try { var sv = localStorage.getItem('ovz:uzvoice'); if (sv) TTS.voice = sv; } catch (e) {}
+  var TTSsaved = false;
+  try { var sv = localStorage.getItem('ovz:uzvoice'); if (sv) { TTS.voice = sv; TTSsaved = true; } } catch (e) {}
   try {
     fetch('/api/web/tts').then(function (r) { return r.json(); }).then(function (j) {
       if (j && j.ovozlar && j.ovozlar.length) {
         TTS.list = j.ovozlar;
         TTS.have = j.ovozlar.map(function (o) { return o.id; });
-        if (TTS.have.indexOf(TTS.voice) < 0) TTS.voice = j.odatiy || TTS.have[0];
+        if (!TTSsaved || TTS.have.indexOf(TTS.voice) < 0) TTS.voice = j.odatiy || TTS.have[0];
       }
     }).catch(function () {});
   } catch (e) {}
