@@ -63,6 +63,15 @@ final class OnlineTts {
             if (!netOk) throw new java.io.IOException("keshda yoʻq");
             byte[] m = OvozaTts.synth(c, part, ov, rate, 30000); TtsCache.put(c, k, m); return m;
         }
+        // 11.17: foydalanuvchi Ovoza ovozlarini tanlagan boʻlsa — ruscha va inglizcha ham shu yerdan
+        if (("ru".equals(lang) || "en".equals(lang)) && "ovoza".equals(uzEngine(c)) && OvozaTts.avail()) {
+            String k = TtsCache.key("ovz|" + lang + "|" + Math.round(rate * 100), part);
+            byte[] hit = TtsCache.get(c, k); if (hit != null) return hit;
+            if (netOk) {
+                try { byte[] m = OvozaTts.synth(c, part, null, rate, 30000, lang); TtsCache.put(c, k, m); return m; }
+                catch (java.io.IOException e) { Log.w("OvozaTts", lang + " boʻlmadi, Microsoft ovoziga oʻtamiz: " + e); }
+            }
+        }
         String voice = AzureTts.voice(lang, male);
         if (useLex) {
             String k = TtsCache.key("lex", part);

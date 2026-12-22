@@ -372,6 +372,12 @@ MODELS_DEFAULT = {
     "uz_dec_hq": {"url": "https://ovoza.cloud/ovoza/api/model/uz_dec_hq3.onnx", "sha256": "77484f74641298f70fce20b4669b213e8616b42a52d7d9c915b031032087c37c", "size": 28751064},
     # 10.3: Ovoza ayol ovozi (Navoiy oqituvchi-shogird, 24 kHz, f24 100k, fp16)
     "uz_fem": {"url": "https://ovoza.cloud/ovoza/api/model/uz_fem1.onnx", "sha256": "b2cd6d404e816ab29739a260fb4035db7d07265ffc48a7db195c5decc111a54e", "size": 57859184}, "uz_male": {"url": "https://ovoza.cloud/ovoza/api/model/uz_male1.onnx", "sha256": "ec38c94a425a79ad83c3dbb6d536a0bf8a1ad5b981ff291aa8d4491d911431d5", "size": 57859184},
+    # 11.17: Ovoza ovozlari (Nilufar, Madina, Jasur, Bekzod) telefonda INTERNETSIZ — Lumo ONNX.
+    # Ikkita fayl: enc (tokenlar → holat) va dec (kadrlar → toʻlqin). Jami 46 MB, toʻrttala ovoz birga.
+    "lumo_enc": {"url": "https://ovoza.cloud/ovoza/api/model/lumo_enc.onnx",
+                 "sha256": "2152cf76a4241abfcb0fb66c63f022bf9542372031f47eda7a4d87a011192881", "size": 15539476},
+    "lumo_dec": {"url": "https://ovoza.cloud/ovoza/api/model/lumo_dec.onnx",
+                 "sha256": "a9ab96feea3de56d3ab5cdfa97d66cc99b3df24c6d10c80fe8b9bdc17e1c17c6", "size": 30654758},
 }
 
 
@@ -488,9 +494,11 @@ _MODEL_NAMES = {"uz_text.onnx", "uz_dec_hq.onnx", "uz_dec_hq3.onnx", "uz_dec_fas
 
 @app.get("/api/model/{name}")
 def model_file(name: str):
-    if name not in _MODEL_NAMES and not re.match(r"^uz_(base|fem|male)\d{1,4}\.onnx$", name) and not re.match(r"^tiny_[a-z]{2,8}\.tzf\.gz$", name):  # 10.3: «Yangi ovoz (sinov)», ayol va erkak ovozlari versiyalari
+    if (name not in _MODEL_NAMES and not re.match(r"^uz_(base|fem|male)\d{1,4}\.onnx$", name)
+            and not re.match(r"^tiny_[a-z]{2,8}\.tzf\.gz$", name)
+            and not re.match(r"^lumo_(enc|dec)\.onnx$", name)):   # 11.17: oflayn Ovoza ovozlari  # 10.3: «Yangi ovoz (sinov)», ayol va erkak ovozlari versiyalari
         raise HTTPException(404, "topilmadi")
-    for d in (DATA / "models", DATA / "train"):
+    for d in (DATA / "models", DATA / "lumo_dl", DATA / "train"):
         f = d / name
         if f.is_file():
             return FileResponse(f, media_type="application/octet-stream", filename=name, headers={"Cache-Control": "public, max-age=86400"})

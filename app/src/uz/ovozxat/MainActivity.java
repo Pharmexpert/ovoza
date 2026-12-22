@@ -2425,6 +2425,26 @@ public class MainActivity extends Activity {
             } }, "uzvoice-dl").start();
         }
 
+        /* ——— 11.17: Ovoza ovozlari telefonda, internetsiz (Lumo ONNX) ——— */
+        @JavascriptInterface
+        public String lumoState() {
+            return "{\"ready\":" + LumoTts.ready(MainActivity.this) + ",\"bytes\":" + LumoTts.bytes(MainActivity.this) + "}";
+        }
+        @JavascriptInterface
+        public void lumoDownload() {
+            if (!MainActivity.this.downloading.add("lumo")) return;
+            new Thread(new Runnable() { public void run() {
+                try {
+                    LumoTts.download(MainActivity.this, new LumoTts.Progress() {
+                        public void on(int i) { MainActivity.this.js("onLumo", "progress", String.valueOf(i)); } });
+                    MainActivity.this.js("onLumo", "done", "100");
+                } catch (Throwable th) { MainActivity.this.js("onLumo", "err", String.valueOf(th.getMessage()));
+                } finally { MainActivity.this.downloading.remove("lumo"); }
+            } }, "lumo-dl").start();
+        }
+        @JavascriptInterface
+        public void lumoDelete() { LumoTts.remove(MainActivity.this); }
+
         @JavascriptInterface
         public void uzTtsDelete() {
             UzTts.delete(MainActivity.this);

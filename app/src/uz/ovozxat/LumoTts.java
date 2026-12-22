@@ -152,6 +152,65 @@ final class LumoTts {
         }
     }
 
+    interface Progress { void on(int percent); }
+
+    /**
+     * Ikkala modelni ham serverdan yuklab oladi (jami ≈46 MB) va sha256 bo'yicha tekshiradi.
+     * Yarim yuklangan fayl `.part` bo'lib qoladi va joyiga ko'chirilmaydi.
+     */
+    static void download(Context c, Progress p) throws Exception {
+        Models.refresh(c);
+        String[] keys = {"lumo_enc", "lumo_dec"};
+        File[] dst = {encFile(c), decFile(c)};
+        long total = 0;
+        Models.Entry[] e = new Models.Entry[2];
+        for (int i = 0; i < 2; i++) {
+            e[i] = Models.get(c, keys[i]);
+            if (e[i] == null) throw new java.io.IOException("Model roʻyxatda yoʻq: " + keys[i]);
+            total += Math.max(1, e[i].size);
+        }
+        dir(c).mkdirs();
+        long done = 0;
+        File[] part = new File[2];
+        for (int i = 0; i < 2; i++) {
+            part[i] = new File(dst[i].getPath() + ".part");
+            java.net.HttpURLConnection h = (java.net.HttpURLConnection) new java.net.URL(e[i].url).openConnection();
+            h.setInstanceFollowRedirects(true); h.setConnectTimeout(20000); h.setReadTimeout(60000);
+            try (java.io.InputStream in = new java.io.BufferedInputStream(h.getInputStream());
+                 java.io.OutputStream out = new java.io.BufferedOutputStream(new java.io.FileOutputStream(part[i]))) {
+                byte[] b = new byte[65536]; int n; int last = -1;
+                while ((n = in.read(b)) > 0) {
+                    out.write(b, 0, n); done += n;
+                    int pct = (int) (done * 100 / total);
+                    if (pct != last) { last = pct; p.on(Math.min(99, pct)); }
+                }
+            } finally { h.disconnect(); }
+            if (e[i].size > 0 && part[i].length() != e[i].size) { part[i].delete(); throw new java.io.IOException("Fayl toʻliq yuklanmadi"); }
+            Models.check(c, keys[i], part[i]);
+        }
+        synchronized (LumoTts.class) {
+            close();
+            for (int i = 0; i < 2; i++) {
+                dst[i].delete(); new File(dst[i].getPath() + ".ort.opt").delete();
+                if (!part[i].renameTo(dst[i])) throw new java.io.IOException("Saqlab boʻlmadi");
+            }
+        }
+        p.on(100);
+    }
+
+    /** Modelni o'chirish — joyni bo'shatish uchun. */
+    static void remove(Context c) {
+        synchronized (LumoTts.class) { close(); }
+        for (File f : new File[]{encFile(c), decFile(c)}) {
+            f.delete(); new File(f.getPath() + ".ort.opt").delete(); new File(f.getPath() + ".part").delete();
+        }
+    }
+
+    /** Ikkala faylning jami hajmi (bayt) — sozlamalarda ko'rsatish uchun. */
+    static long bytes(Context c) {
+        return (encFile(c).isFile() ? encFile(c).length() : 0) + (decFile(c).isFile() ? decFile(c).length() : 0);
+    }
+
     /** PCM → WAV bayt massivi. MediaPlayer WAV ni ham MP3 kabi o'ynatadi, kodlash shart emas. */
     static byte[] wav(float[] pcm) {
         int n = pcm.length, bytes = n * 2;

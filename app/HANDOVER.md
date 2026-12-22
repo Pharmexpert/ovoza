@@ -1187,3 +1187,24 @@ To‘liq QA ikkita kamchilik koʻrsatdi, ikkalasi ham oʻz oʻzgarishlarimizdan:
 aylanib chiqqanda 2 ta «Cannot set properties of null (setting textContent)» xatosini qayd etdi.
 Test oʻtadi, qaysi ekran ekani aniqlanmadi — cv81 va TTS tanlash oynasida qayta chiqarib
 boʻlmadi. Kuzatuvda qoldi.
+
+## 22.12.2026 (kechqurun) — 11.17.0 (167) yigʻildi
+
+**Oflayn ovoz — toʻliq zanjir ishlaydi.**
+- Server: `lumo_enc.onnx` / `lumo_dec.onnx` `/var/lib/ovoza/lumo_dl` da, `MODELS_DEFAULT` ga
+  qoʻshildi, `/api/model/<nom>` ularni beradi (sha256 tekshirilgan).
+- Ilova: `LumoTts.download()` ikkalasini yuklab oladi va sha256 bilan tekshiradi; `lumoState`,
+  `lumoDownload`, `lumoDelete` JS interfeysi; `ext33.js` da «Ovoza ovozi» oynasida yuklab olish
+  va oʻchirish qatorlari (ru/en tarjimalari bilan).
+- `OnlineTts.chunk()`: model bor boʻlsa avval **oflayn**, boʻlmasa server.
+
+**Rus va ingliz ham Ovoza ovozlarida.** `OvozaTts.synth(..., lang)` serverga `lang` yuboradi,
+server shu til uchun oʻz ovozini tanlaydi (Piper). Server javob bermasa — eski yoʻl (Microsoft).
+
+**Android 15 ogohlantirishlari — tegilmadi.** `BOOT_COMPLETED` cheklovi `androidx.lifecycle`
+kutubxonasi kodida (bizning `Reminder` faqat eslatma soatlarini tiklaydi, fon xizmati
+ishga tushirmaydi). Kutubxona versiyasini koʻtarish alohida ish, hozircha ogohlantirish holicha.
+
+**DIQQAT — sinovdan oʻtmagan joy:** oflayn sintez haqiqiy Android telefonda hali ishlamagan.
+Kompyuterda ORT bilan tekshirilgan (Java kodining oʻzi, RTF 0,143), lekin ARM protsessorda
+tezlik va xotira boshqacha boʻlishi mumkin. Shuning uchun avval Alpha tavsiya etiladi.

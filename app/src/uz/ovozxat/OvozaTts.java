@@ -66,6 +66,11 @@ final class OvozaTts {
 
     /** Bitta boʻlak → MP3. Hisob tokeni boʻlsa yuboriladi (chegarasi kengroq). */
     static byte[] synth(Context c, String text, String voice, float rate, int timeoutMs) throws IOException {
+        return synth(c, text, voice, rate, timeoutMs, "uz");
+    }
+
+    /** `lang` — "uz" boʻlsa tanlangan Ovoza ovozi, "ru"/"en" boʻlsa serverdagi mos ovoz. */
+    static byte[] synth(Context c, String text, String voice, float rate, int timeoutMs, String lang) throws IOException {
         String t = text == null ? "" : text.trim();
         if (t.isEmpty()) return new byte[0];
         HttpURLConnection h = (HttpURLConnection) new URL(URL_TTS).openConnection();
@@ -84,8 +89,12 @@ final class OvozaTts {
                     h.setRequestProperty("X-Ovoza-Dev", dev);
                 }
             } catch (Throwable ignored) {}
-            String body = "{\"text\":" + LexTts.json(t) + ",\"voice\":\"" + (isVoice(voice) ? voice : VOICES[0])
-                    + "\",\"speed\":" + Math.max(0.5f, Math.min(2f, rate)) + ",\"fmt\":\"mp3\"}";
+            // 11.17: «lang» berilsa server shu til uchun oʻz ovozini tanlaydi (ru/en — Piper)
+            String pick = (lang == null || lang.isEmpty() || "uz".equals(lang))
+                    ? "\"voice\":\"" + (isVoice(voice) ? voice : VOICES[0]) + "\""
+                    : "\"lang\":\"" + lang + "\"";
+            String body = "{\"text\":" + LexTts.json(t) + "," + pick
+                    + ",\"speed\":" + Math.max(0.5f, Math.min(2f, rate)) + ",\"fmt\":\"mp3\"}";
             byte[] raw = body.getBytes(StandardCharsets.UTF_8);
             h.setFixedLengthStreamingMode(raw.length);
             try (OutputStream o = h.getOutputStream()) { o.write(raw); }
