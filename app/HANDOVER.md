@@ -1263,3 +1263,40 @@ Akmal soʻrovi boʻyicha tuzilgan umumiy reestr. Har bir qadam bajarilgach shu y
 | C11 | i18n tekshiruvidagi 2 ta `null.textContent` | Manbasi topilmadi, kuzatuvda |
 | C12 | Haqiqiy mikrofon bilan jonli sinov | Faqat soxta mikrofon (fayl) bilan sinaldi |
 | C13 | 19.12 eʼloni, leafletlar, IG/TG postlari | 48 soatda atigi 1 yangi bot foydalanuvchisi, 0 yangi ariza — natija bermadi |
+
+---
+
+## 23.12.2026 — 11.17.1 (168): 167 bekor qilindi, toza reliz yuborildi
+
+**Sabab.** 11.17.0 (167) AAB'ida QA vaqtinchalik fayllari qolib ketgan edi:
+`assets/_t101_ovoza.html`, `_t101_reader.html`, `_t101_english.html` — jami ~6,2 MB
+(AAB ichida ~2 MB). Ular `qa/run_all.sh` build bilan bir vaqtda ishlagani uchun
+`cp -r assets` orqali paketga tushgan. Akmal qaroriga koʻra 167 tekshiruvdan
+olib tashlandi va oʻrniga toza 11.17.1 (168) yuborildi.
+
+| | 167 | 168 |
+| --- | --- | --- |
+| Oʻrnatish hajmi | 33,2 MB (+2,03 MB) | **31,2 MB (+30,3 KB)** |
+| Yangilanish hajmi | 3,24 MB | **1,25 MB** |
+| `assets/_*` fayllari | 3 ta | **0** |
+
+**Tuzatishlar (ikkalasi ham commit qilindi):**
+- `build_all.sh`: `cp -r assets` dan keyin `rm -f $B/apk/assets/_*` — QA fayllari
+  boshqa hech qachon paketga tushmaydi.
+- `build_aab.sh`: `AAB_NAME` berilmasa, nom `PRODUCT` dan olinadi
+  (`reader` → `Ovoza-Reader`). Ilgari oila ilovalari bir xil `Ovoza-<ver>.aab`
+  nomi bilan chiqib, bir-birining faylini bosib ketardi — 5.12 va 22.12 da shu
+  sabab AAB fayllari yoʻqolgan.
+
+**Play holati (23.12, 00:50):** `uz.ovoza` 168 (11.17.1) — Production 100 % +
+Alpha, ikkalasi ham tekshiruvda. `sha256 77d3d762…`, 199 306 633 bayt.
+**ReTrace mapping fayli yuklandi** (12,9 MB, `mapping.txt`) — bu safar AAB bilan
+bir xil buildan, shuning uchun sboy tahlili ishlaydi. Nativ debug-belgilar hamon
+yoʻq (uchinchi tomon `.so` fayllari stripped).
+
+**Yuklash usuli:** Play Console brauzerdan 200 MB faylni qabul qilmaydi; fayl
+`ovoza.cloud/demo/aab/` ga qoʻyilib, sahifaning oʻzi `fetch` bilan oladi va
+`DataTransfer` orqali `input[type=file]` ga beriladi. Buning uchun Apache'da
+faqat `/demo/aab` yoʻliga CORS sarlavhasi qoʻshilgan (zaxira `/root/vhost.bak.cors`).
+Mapping fayli uchun ham shu usul kerak boʻldi: Play'ning input'i faqat `.txt,.map`
+qabul qiladi, brauzer kengaytmasi esa 10 MB gacha fayl yuklaydi.
