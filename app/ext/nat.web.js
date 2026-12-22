@@ -49,6 +49,23 @@
     try { if (RECstream) RECstream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {}
     RECstream = null; RECmr = null;
   }
+  /* ——— server API va Google bilan kirish ———————————————————————————————— */
+  var GCL = '';                                   /* Google client ID (ilova sozlamasidan) */
+  var gisP = null;
+  function gisLoad() {
+    if (gisP) return gisP;
+    gisP = new Promise(function (ok, no) {
+      if (window.google && google.accounts && google.accounts.id) { ok(); return; }
+      var s = document.createElement('script');
+      s.src = 'https://accounts.google.com/gsi/client';
+      s.async = true; s.defer = true;
+      s.onload = function () { ok(); };
+      s.onerror = function () { no(new Error('gsi')); };
+      document.head.appendChild(s);
+    });
+    return gisP;
+  }
+
   /* ——— o'zbekcha ovoz: /api/web/tts ——————————————————————————————————— */
   var TTS = { voice: 'base', have: ['base', 'fem', 'male'], list: [], rate: 1, au: null, gen: 0 };
   var TTSsaved = false;
@@ -229,6 +246,63 @@
       v = String(v || '');
       if (TTS.have.indexOf(v) >= 0) { TTS.voice = v; try { localStorage.setItem('ovz:uzvoice', v); } catch (e) {} }
     },
+    /* server API: N.api(id, yoʻl, json) → App.onApi(id, javob) — ilovadagi bilan bir xil shartnoma */
+    api: function (id, path, json) {
+      var p = String(path || '');
+      if (p.indexOf('/api/') === 0) p = p.slice(4);
+      if (p.charAt(0) !== '/') p = '/' + p;
+      var o = {};
+      if (json) { o.method = 'POST'; o.headers = { 'Content-Type': 'application/json' }; o.body = json; }
+      fetch('/api' + p, o)
+        .then(function (r) { return r.text(); })
+        .then(function (t) { fire('onApi', String(id), t || ''); })
+        .catch(function () { fire('onApi', String(id), ''); });
+    },
+    /* qurilma belgisi — brauzerda bir marta yasaladi va saqlanadi (serverdagi shart: 16–64 belgi) */
+    apiDevice: function () {
+      var v = '';
+      try { v = localStorage.getItem('ovz:dev') || ''; } catch (e) {}
+      if (!/^[A-Za-z0-9-]{16,64}$/.test(v)) {
+        try { v = (crypto && crypto.randomUUID) ? crypto.randomUUID() : ''; } catch (e) { v = ''; }
+        if (!v) v = 'w' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 12) +
+                    '-' + Math.random().toString(36).slice(2, 12);
+        try { localStorage.setItem('ovz:dev', v); } catch (e) {}
+      }
+      return v;
+    },
+    googleClient: function (c) { GCL = String(c || ''); },
+    /* Google bilan kirish: brauzerda Google Identity Services, natija App.onApi(id, …) ga */
+    googleSignIn: function (id) {
+      var sent = false;
+      var done = function (res) { if (sent) return; sent = true; fire('onApi', String(id), JSON.stringify(res)); };
+      if (!GCL) { done({ ok: false, err: 'na' }); return; }
+      gisLoad().then(function () {
+        try {
+          google.accounts.id.initialize({
+            client_id: GCL,
+            auto_select: false,
+            cancel_on_tap_outside: true,
+            callback: function (resp) {
+              var t = resp && resp.credential;
+              if (!t) { done({ ok: false, err: 'nocred' }); return; }
+              var pay = {};
+              try {
+                pay = JSON.parse(decodeURIComponent(escape(atob(
+                  t.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')))));
+              } catch (e) {}
+              done({ ok: true, idToken: t, email: pay.email || '', name: pay.name || '' });
+            }
+          });
+          google.accounts.id.prompt(function (n) {
+            try {
+              if (n && ((n.isNotDisplayed && n.isNotDisplayed()) || (n.isSkippedMoment && n.isSkippedMoment())))
+                done({ ok: false, err: 'cancel' });
+            } catch (e) {}
+          });
+        } catch (e) { done({ ok: false, err: 'gx' }); }
+      }).catch(function () { done({ ok: false, err: 'na' }); });
+    },
+
     uzVoiceReady: function (v) { return TTS.have.indexOf(String(v || '')) >= 0; },
     /* ovoz tanlash: ilovadagi «Ovoza ovozlari» oynasi veb'da ham shu orqali ishlaydi */
     ovozaVoices: function () {
@@ -297,8 +371,6 @@
   aiKeySet: function(){ miss('aiKeySet'); },
   aiModel: function(){ miss('aiModel'); return ''; },
   aiModelSet: function(){ miss('aiModelSet'); },
-  api: function(){ miss('api'); },
-  apiDevice: function(){ miss('apiDevice'); return ''; },
   asrDeviceDownload: function(){ miss('asrDeviceDownload'); return false; },
   asrSet: function(){ miss('asrSet'); },
   assetB64: function(){ miss('assetB64'); return ''; },
@@ -337,8 +409,6 @@
   crashLog: function(){ miss('crashLog'); return '[]'; },
   deleteModel: function(){ miss('deleteModel'); return false; },
   diag: function(){ miss('diag'); return '{}'; },
-  googleClient: function(){ miss('googleClient'); },
-  googleSignIn: function(){ miss('googleSignIn'); },
   hasMt: function(){ miss('hasMt'); return false; },
   importFile: function(){ miss('importFile'); },
   libConvert: function(){ miss('libConvert'); },

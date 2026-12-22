@@ -1025,3 +1025,14 @@ Akmal: «Tasdiqlayman, barcha vakolatni berdim, bilib-bilib bajar» + «Ovoza da
 - `ext/build.py`: `web.ui.js` oxirgi `</body>` dan oldin qoʻshiladi (`rindex` — yigʻilgan faylda `</body>` ikki marta uchraydi).
 - Brauzerda tekshirildi (1440, 1180 va 390 px): menyu 268px, ustun 880px, telefonda hech narsa oʻzgarmaydi (panel joyida, menyu yoʻq).
 - **Keyingisi:** ekranlar ichini (kutubxona, lugʻat, sozlamalar) kompyuterga moslash; soʻng audio → matn → uch tilga tarjima → ovoz.
+
+### 22.12.2026 — platformada kirish tuzatildi, logotip almashtirildi
+- **Sabab:** `nat.web.js` da `N.api` stub edi — kirish soʻrovlari umuman yuborilmasdi, shundan «Server bilan aloqa yoʻq». Endi `api(id, yoʻl, json)` → `fetch('/api' + yoʻl)` → `App.onApi(id, javob)` (ilovadagi bilan bir xil shartnoma), `apiDevice()` esa brauzerda bir marta yasalib saqlanadigan qurilma belgisini beradi (`^[A-Za-z0-9-]{16,64}$`).
+- Jonli tekshirildi: `POST /api/ping` → `{"ok":true}`, `POST /api/auth/email/login` → yoʻq hisob uchun `{"ok":false,"err":"nouser"}`. Parol bilan kirish ishlaydi.
+- **Logotip:** `.gtlogo` koʻk-feruza gradient va «O» harfi edi — oʻrniga ilovaning haqiqiy belgisi SVG sifatida qoʻyildi (`ext66.js` + `ext66.css`); APK'da ham oʻzgaradi. Brauzerda tasdiqlandi.
+- **Google bilan kirish:** `googleClient(c)` va `googleSignIn(id)` yozildi (Google Identity Services); server tomoni `/api/auth/google` allaqachon bor.
+- **Ikki toʻsiq serverdagi xavfsizlik sarlavhalarida** (`ovoza_admin/app.py`, `_SecHeaders`):
+  1. `Permissions-Policy: microphone=()` — brauzerda **diktovka ishlamaydi**;
+  2. `script-src 'self'` — Google kirish skripti yuklanmaydi (konsolda CSP xatosi).
+  Yechim `/app` yoʻli uchun alohida sarlavhalar boʻlardi. Oʻzgarish **joylanmadi**: avtomatik rejim xavfsizlik sarlavhasini oʻzgartirishni bloklab qoʻydi — bu toʻgʻri qaror, Akmalning ruxsati kerak. Mahalliy fayl tahrirlangan, lekin commit qilinmagan.
+- Google Cloud konsolida `https://ovoza.cloud` ham **Authorized JavaScript origins** roʻyxatiga qoʻshilishi kerak.

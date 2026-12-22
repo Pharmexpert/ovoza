@@ -8,7 +8,8 @@ html.gated #tabbar{visibility:hidden}
 .gtx{position:absolute;top:max(12px,env(safe-area-inset-top));right:8px;width:48px;height:48px;font-size:1.1rem;color:var(--muted)}
 .gtx.gtbk{right:auto;left:8px}
 .gthd{text-align:center;margin:18px 0 22px}
-.gtlogo{width:68px;height:68px;margin:0 auto 12px;border-radius:22px;display:grid;place-items:center;font-size:34px;font-weight:800;color:#fff;background:linear-gradient(135deg,#2F6BFF,#00B894);box-shadow:0 10px 26px -10px rgba(47,107,255,.55)}
+.gtlogo{width:68px;height:68px;margin:0 auto 12px;border-radius:22px;display:grid;place-items:center;overflow:hidden;box-shadow:0 10px 26px -10px rgba(11,122,95,.5)}
+.gtlogo svg{width:100%;height:100%;display:block}
 .gthd h2{margin:0 0 6px;font-size:1.7rem;font-weight:800;letter-spacing:-.02em;outline:none}
 .gtv{margin:0 auto;max-width:340px;color:var(--muted);font-size:.95rem;line-height:1.45}
 .gate .tb.big{width:100%;min-height:52px;justify-content:center;font-size:1rem;font-weight:600;border-radius:14px;margin:0}
