@@ -20,6 +20,11 @@ print('patches applied:', len(patches.PATCHES))
 import json
 PID = os.environ.get('PRODUCT', 'ovoza')
 prod = json.load(open(os.path.join(here, '..', 'products', PID + '.json'), encoding='utf-8'))
+# 11.18: veb versiyasi — OVZ_VER boʻlsa sahifaga yoziladi (nat.web.js shuni koʻrsatadi,
+# aks holda Sozlamalar → «Yordam va ilova haqida» da eski raqam turib qolardi)
+_wv = os.environ.get('OVZ_VER', '')
+if _wv:
+    prod['version'] = _wv + '-web'
 for a, b in [("const TABS=[", "const TABS=(window.OVZ_PRODUCT&&OVZ_PRODUCT.tabs)||["),
              ("const ROOTS=new Set(['hub','kt','lib','au','pf']);", "const ROOTS=new Set(['hub','kt','lib','au','pf'].concat(((window.OVZ_PRODUCT&&OVZ_PRODUCT.tabs)||[]).map(x=>x[0])));")]:
     assert out.count(a) == 1, ('product patch', a, out.count(a)); out = out.replace(a, b)

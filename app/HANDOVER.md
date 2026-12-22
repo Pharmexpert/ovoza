@@ -1340,3 +1340,14 @@ nusxa koʻchirish HECH NARSA bermaydi — bir sikl shunga ketdi.
 **Hali ochiq (platforma boʻyicha):** tanishtiruvdagi oʻng yuqoridagi «Keyinroq»
 kirish oynasini qayta ochadi (ichkariga kiritmaydi); qisqa ekranlarda pastda boʻsh
 oq maydon qoladi; telefonda til chipi hamon kesiladi (ilovaning oʻz dizayni).
+
+**Ikkinchi aylanish (23.12, ~02:30).** Ichki ekranlar tekshirildi:
+
+| Muammo | Yechim |
+| --- | --- |
+| Pastdan chiqadigan varaq (`#pkSheet>.pkb`) butun ekran boʻylab yoyilardi | Kompyuterda markazdagi muloqot oynasi: 640px, 22px burchak, soya, fon qoraytirilgan |
+| Profil roʻyxati 430px tor ustunda, oʻng yarmi boʻsh | `#pfBody`/`#setBody` — bitta markazlashgan 720px ustun (`!important` kerak boʻldi) |
+| Sozlamalar 660px, Profil 894px — bir xil emas edi | Ikkalasi 720px |
+| «Yordam va ilova haqida» da `11.15.0-web` turardi | `ext/build.py` endi `OVZ_VER` muhit oʻzgaruvchisidan versiyani yozadi: `OVZ_VER=11.17.1 python3 ext/build.py` → `11.17.1-web` |
+
+Kutubxona ekrani kompyuterda allaqachon toʻgʻri edi (chiplar oʻraladi, qidiruv keng).

@@ -63,12 +63,15 @@
     '    left:calc(var(--ovz-rail) + max(0px,(100vw - var(--ovz-rail) - var(--ovz-wrap))/2));',
     '    border-left:1px solid var(--line,#E1E4EF);border-right:1px solid var(--line,#E1E4EF)}',
     '  body.ovzweb section.screen:not(#onb)>*:not(.top){padding-left:30px!important;padding-right:30px!important}',
-    '  body.ovzweb #setBody,body.ovzweb #pfBody{grid-template-columns:repeat(2,minmax(0,1fr))!important}',
+    /* 11.18: ikki ustun qilsak, boʻlim sarlavhalari ("BUGUN", "MENING ISHLARIM")
+       ajralib ketardi va oʻng yarmi boʻsh qolardi — bitta markazlashgan ustun toʻgʻri keladi */
+    '  body.ovzweb #setBody,body.ovzweb #pfBody{grid-template-columns:minmax(0,1fr)!important;',
+    '    max-width:720px!important;margin-inline:auto!important;width:100%}',
     /* sozlamalar/profil roʻyxati bitta oʻram ichida — u ikkala ustunni egallasin, aks holda
        oʻng yarmi boʻsh qolardi */
     '  body.ovzweb #setBody>.nav97,body.ovzweb #pfBody>.nav97,',
     '  body.ovzweb #setBody>.grp,body.ovzweb #pfBody>.grp{grid-column:1/-1;width:100%;',
-    '    max-width:660px;margin-inline:auto}',
+    '    max-width:720px;margin-inline:auto}',
     /* chiplar qatori: telefonda yon surilardi, kompyuterda keyingi qatorga oʻtsin */
     '  body.ovzweb .chips,body.ovzweb .tabs,body.ovzweb .segs,body.ovzweb .filt,',
     '  body.ovzweb [class*="chip"],body.ovzweb [class*="tabs"]{flex-wrap:wrap!important;overflow-x:visible!important}',
@@ -130,6 +133,16 @@
     '@media (min-width:1080px){body.ovzweb #hubTiles{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:12px!important}}',
     '@media (min-width:1600px){body.ovzweb #hubTiles{grid-template-columns:repeat(5,minmax(0,1fr))!important}}',
     '@media (min-width:1080px){body.ovzweb #hubTiles .tile{padding:14px 12px!important}}',
+    /* pastdan chiqadigan varaq telefon uchun — kompyuterda butun ekran boʻylab yoyilardi.
+       Endi markazda, muloqot oynasi koʻrinishida */
+    '@media (min-width:1080px){',
+    '  body.ovzweb #pkSheet>.pkb,body.ovzweb .pksh>.pkb{left:0;right:0;margin-inline:auto;',
+    '    width:min(640px,calc(100vw - 96px));bottom:30px;border-radius:22px;',
+    '    max-height:min(78vh,760px);box-shadow:0 26px 70px rgba(23,27,42,.24)}',
+    '  body.ovzweb .sheet{border-radius:22px}',
+    /* muloqot oynasi ortidagi fon biroz qoraytiriladi — eʼtibor oynaga tushadi */
+    '  body.ovzweb #pkSheet.on,body.ovzweb .pksh.on:not(#gate){background:rgba(23,27,42,.26)}',
+    '}',
     /* klaviatura bilan oʻtish uchun havola */
     '#ovzskip{position:fixed;left:-9999px;top:10px;z-index:30;background:var(--accent,#2E3EA8);color:#fff;',
     '  padding:10px 16px;border-radius:10px;font:inherit;font-weight:600;text-decoration:none}',
