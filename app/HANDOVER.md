@@ -1148,3 +1148,23 @@ oʻzbekcha 1,88 s, ruscha 0,79 s, inglizcha 0,76 s; sahifada 0 xato. Serverda RT
 **Litsenziya eslatmasi:** NLLB-200 — **CC-BY-NC**, yaʼni tarjima faqat bepul rejimda. Ovoza
 hozir butunlay bepul, shuning uchun cheklov buzilmaydi; tarjima pullik IELTS kurslariga
 kiritilsa, model tijorat ruxsatli muqobil bilan almashtirilishi shart.
+
+## 22.12.2026 (davomi) — «Suhbat tarjimoni» brauzerda ishga tushdi
+
+**Sinov usuli.** Chromium soxta mikrofoni haqiqiy fayl bilan: `--use-fake-device-for-media-stream`
+va `--use-file-for-fake-audio-capture=<48 kHz mono 16-bit wav>`. Shu bilan butun zanjir —
+mikrofon → yozuv → server → tarjima → ovoz — odam ishtirokisiz tekshiriladi.
+
+**TOPILGAN XATO (ext81).** Telefonda Vosk/Android yakuniy natijani `N.stop()` dan OLDIN beradi,
+brauzerda esa nutq serverda tanilgani uchun natija `N.stop()` dan KEYIN keladi. `stop()` esa
+`C.buf` ni oʻsha zahoti oʻqirdi — brauzerda u boʻsh boʻlgani uchun **hech narsa chiqmasdi**, va
+kechikkan natija `C.mute` tufayli yutib yuborilardi. Tuzatildi: buf boʻsh boʻlsa 10 soniyagacha
+kechikkan natija kutiladi (`C.wait`), tugma «Tarjima qilinmoqda…» ga oʻtadi. Telefonga zarari
+yoʻq: u yerda buf toʻla boʻladi va eski yoʻl ishlaydi.
+
+**Kompyuter koʻrinishi.** Telefonda ekranning yuqori yarmi 180° aylantirilgan — stol ustida
+qarshingizda oʻtirgan odam uchun. Monitor qarshisida hech kim oʻtirmaydi, shuning uchun brauzerda
+aylantirilmaydi; uzun matn kesilib qolmasligi uchun har ikkala yarim aylantiriladigan qilindi.
+
+**Oʻlchangan (ovoza.cloud/app/, 13,7 s oʻzbekcha audio):** ASR 200 → oʻzbekcha matn → tarjima 200
+(0,58 s) → ruscha matn qarshi tarafda → TTS 200, ovoz chiqdi. Sahifada 0 xato.

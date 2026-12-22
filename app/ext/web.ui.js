@@ -72,6 +72,15 @@
     /* chiplar qatori: telefonda yon surilardi, kompyuterda keyingi qatorga oʻtsin */
     '  body.ovzweb .chips,body.ovzweb .tabs,body.ovzweb .segs,body.ovzweb .filt,',
     '  body.ovzweb [class*="chip"],body.ovzweb [class*="tabs"]{flex-wrap:wrap!important;overflow-x:visible!important}',
+    /* Suhbat tarjimoni: telefonda yuqori yarmi 180° aylantirilgan — stol ustida qarama-qarshi
+       oʻtirgan odam uchun. Kompyuterda monitor qarshisida hech kim oʻtirmaydi, shuning uchun
+       aylantirmaymiz va suhbatdosh tarafini yuqoriga, oddiy holatda qoldiramiz. */
+    '  body.ovzweb #cv81 .cvb{transform:none}',
+    /* matn uzun boʻlsa yarim ekranga sigʻmay kesilib qolardi — aylantiriladigan qilamiz */
+    '  body.ovzweb #cv81 .cvh{overflow-y:auto;min-height:0}',
+    '  body.ovzweb #cv81{left:calc(var(--ovz-rail) + max(0px,(100vw - var(--ovz-rail) - var(--ovz-wrap))/2));',
+    '    right:auto;width:min(100%,var(--ovz-wrap));',
+    '    border-left:1px solid var(--line,#E1E4EF);border-right:1px solid var(--line,#E1E4EF)}',
     /* kirish oynasi: markazda, kartaga oʻxshab */
     '  body.ovzweb #gate{background:var(--md-surface-2,#eceff9)}',
     '  body.ovzweb #gate .gtw{min-height:auto;margin:48px auto;background:var(--surface,#fff);',

@@ -33,8 +33,9 @@ function save(){LS.set('cv81a',C.a);LS.set('cv81b',C.b)}
 function lang(w){return w==='a'?C.a:C.b}
 function paint(){const s=el('cv81');if(!s)return;['a','b'].forEach(w=>{const h=s.querySelector('.cvh[data-w="'+w+'"]'),L=lang(w);
     h.querySelector('.cvl').textContent=LN[L]+' ▾';h.querySelector('.cvl').classList.add('noi18n');
-    const m=h.querySelector('.cvm'),on=C.on&&C.who===w;m.classList.toggle('rec',on);m.disabled=C.busy||(C.on&&C.who!==w);
-    m.querySelector('.cvml').textContent=on?tIn(L,'Tinglayapman…'):tIn(L,'Gapirish uchun bosing');m.classList.add('noi18n');
+    const m=h.querySelector('.cvm'),on=C.on&&C.who===w;m.classList.toggle('rec',on);m.disabled=C.busy||!!C.wait||(C.on&&C.who!==w);
+    const wt=!!(C.wait&&C.wait.who===w);
+    m.querySelector('.cvml').textContent=on?tIn(L,'Tinglayapman…'):(wt?tIn(L,'Tarjima qilinmoqda…'):tIn(L,'Gapirish uchun bosing'));m.classList.add('noi18n');
     m.querySelector('.cvmi').innerHTML=svg(on?'stop':'mic')})}
 /* har yarmidagi yozuvlar oʻsha tomonning tilida */
 const TL={'Gapirish uchun bosing':{uz:'Gapirish uchun bosing',ru:'Нажмите, чтобы говорить',en:'Tap to speak'},'Tinglayapman…':{uz:'Tinglayapman…',ru:'Слушаю…',en:'Listening…'},'Tarjima qilinmoqda…':{uz:'Tarjima qilinmoqda…',ru:'Перевожу…',en:'Translating…'}};
@@ -50,7 +51,12 @@ function tap(w){if(C.busy)return;if(C.on){if(C.who===w)stop();return}
   try{N.stopSpeak()}catch(e){}C.on=true;C.who=w;C.buf='';paint();safe(()=>vib(15));
   const h=el('cv81').querySelector('.cvh[data-w="'+w+'"]');h.querySelector('.cvs').textContent='';
   try{N.start(L,!onl)}catch(e){C.on=false;paint();toast(T('Mikrofonni ishga tushirib boʻlmadi'))}}
-function stop(){if(!C.on)return;const w=C.who,t=C.buf.trim();C.on=false;C.mute=Date.now()+1500;try{N.stop()}catch(e){}paint();if(t)deliver(w,t)}
+/* 11.17: brauzerda nutq serverda tanilgani uchun natija N.stop() dan KEYIN keladi (telefonda
+   esa oldin). Shuning uchun buf boʻsh boʻlsa kechikkan natijani kutamiz — 10 soniyagacha. */
+function stop(){if(!C.on)return;const w=C.who,t=C.buf.trim();C.on=false;C.mute=Date.now()+1500;try{N.stop()}catch(e){}
+  if(t){C.wait=null;paint();deliver(w,t);return}
+  C.wait={who:w,until:Date.now()+10000};paint();
+  clearTimeout(C.wt);C.wt=setTimeout(()=>{if(C.wait){C.wait=null;paint()}},10200)}
 function deliver(w,t,retry){const o=other(w),src=lang(w),dst=lang(o),S=el('cv81');
   S.querySelector('.cvh[data-w="'+w+'"] .cvs').textContent=t;
   /* Artemis 10.5.0 (D4): yozuv tarjimadan OLDIN jurnalga qoʻshiladi — tarjima kechiksa yoki xato boʻlsa ham suhbat saqlanadi */
@@ -73,7 +79,13 @@ function saveNote(){if(!C.log.length){toast(T('Hali hech narsa aytilmadi'));retu
 /* nutq hodisalari: suhbat rejimi faol boʻlsa Daftarga emas, shu yerga */
 setTimeout(()=>{const A=window.App;if(!A)return;const oP=A.onPartial,oR=A.onResult,oS=A.onState;
   A.onPartial=function(j){if(!C.on&&C.mute>Date.now())return;if(C.on){const p=parse(j,'partial');const h=el('cv81').querySelector('.cvh[data-w="'+C.who+'"] .cvs');if(h)h.textContent=(C.buf+' '+p).trim();return}return oP&&oP.apply(this,arguments)};
-  A.onResult=function(j){if(!C.on&&C.mute>Date.now())return;if(C.on){const t=parse(j,'text').trim();if(t){C.buf=(C.buf+' '+t).trim();stop()}return}return oR&&oR.apply(this,arguments)};
+  A.onResult=function(j){
+    if(!C.on&&C.wait&&Date.now()<C.wait.until){            /* 11.17: toʻxtatgandan keyin kelgan natija */
+      const w=C.wait.who,t=parse(j,'text').trim();C.wait=null;clearTimeout(C.wt);paint();
+      if(t)deliver(w,t);else toast(T('Hech narsa eshitilmadi'));return}
+    if(!C.on&&C.mute>Date.now())return;
+    if(C.on){const t=parse(j,'text').trim();if(t){C.buf=(C.buf+' '+t).trim();stop()}return}
+    return oR&&oR.apply(this,arguments)};
   A.onState=function(s,msg){const S=el('cv81');if(S&&S.classList.contains('on')&&(C.on||C.who)){
       if(s==='denied'){C.on=false;toast(T('Mikrofonga ruxsat berilmadi'))}else if(s==='error'&&C.on){C.on=false;toast(msg||T('Nutqni tanishda xato'))}
       else if(s==='idle'&&C.on){stop()}paint();return}
