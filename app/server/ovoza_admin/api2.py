@@ -832,6 +832,13 @@ async def web_tts(req: Request):
         speed = 1.0
     fmt = "wav" if (body.get("fmt") == "wav") else "mp3"
     voice = (body.get("voice") or "").strip() or ttsweb.DEF_VOICE
+    # 11.17 — «lang» berilsa, shu til uchun mos ovoz tanlanadi (ru/en → Piper, uz → oʻzimizniki)
+    lang = (body.get("lang") or "").strip()[:5]
+    if lang:
+        v2 = ttsweb.voice_for(lang, voice if voice in ttsweb.VOICES else None)
+        if not v2:
+            raise HTTPException(501, "bu til uchun server ovozi yoʻq")
+        voice = v2
     if voice not in ttsweb.VOICES:
         voice = ttsweb.DEF_VOICE
     try:

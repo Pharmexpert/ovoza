@@ -32,7 +32,18 @@ SR = 24000                      # uz_dec_hq.onnx metamaʼlumoti
 MAX_CHARS = 4000                # bitta soʻrovdagi eng uzun matn
 # 11.15: uchta ovoz — «base» (ikki bosqichli: uz_text + uz_dec_hq), «fem» va «male» (bitta model, APK dagi bilan bir xil)
 LUMO_VOICES = ("nilufar", "madina", "jasur", "bekzod")   # Lumo (Apache-2.0) — protsessorda tez
-VOICES = ("base", "fem", "male") + LUMO_VOICES
+# 11.17 — rus va ingliz nutqi serverda (Piper VITS). Avval brauzerning oʻz ovozi ishlatilardi,
+# uning sifati har qurilmada boshqacha edi. Litsenziyalar: natasha CC BY 4.0 (manba koʻrsatiladi),
+# denis CC0, mike CC0, linda (LJSpeech) — public domain. Hammasi tijoratga ruxsat etilgan.
+PIPER = {
+    "ru_natasha": ("ru_RU-natasha-medium", "ru"),
+    "ru_denis":   ("ru_RU-denis-medium",   "ru"),
+    "en_linda":   ("en_US-ljspeech-medium", "en"),
+    "en_mike":    ("en_US-mike-medium",    "en"),
+}
+PIPER_DIR = Path(os.environ.get("OVOZA_PIPER", str(DATA / "piper")))
+LANG_DEF = {"ru": "ru_natasha", "en": "en_linda"}      # til boʻyicha odatiy ovoz
+VOICES = ("base", "fem", "male") + LUMO_VOICES + tuple(PIPER)
 DEF_VOICE = os.environ.get("OVOZA_TTS_VOICE", "base")
 LUMO_DIR = Path(os.environ.get("OVOZA_LUMO", DATA / "lumo"))
 
@@ -234,6 +245,10 @@ def files_of(voice):
     Lumo ovozlari — bitta `lumo.pt` va kod papkasi. Yoʻq boʻlsa None."""
     if voice in LUMO_VOICES:
         return lumo_files()
+    if voice in PIPER:
+        base = PIPER_DIR / PIPER[voice][0]
+        m, c = base.with_suffix(".onnx"), Path(str(base) + ".onnx.json")
+        return (m, c) if m.is_file() and c.is_file() else None
     if voice == "base":
         t, d = MODELS / "uz_text.onnx", MODELS / "uz_dec_hq.onnx"
         return (t, d) if t.is_file() and d.is_file() else None
@@ -344,12 +359,41 @@ class Engine:
             peak = float(np.max(np.abs(y)) or 1.0)
             return (y / peak * 0.95).astype("float32"), sr
 
+    def wave_piper(self, text, speed=1.0, voice="ru_natasha"):
+        """Rus/ingliz nutqi — Piper VITS (22 050 Hz). Model bir marta ochiladi va ochiq qoladi."""
+        import numpy as np
+        f = files_of(voice)
+        if not f:
+            raise RuntimeError("ovoz modeli yoʻq: " + voice)
+        with self.lock:
+            key = "piper:" + voice
+            v = self.ses.get(key)
+            if v is None:
+                from piper import PiperVoice, SynthesisConfig
+                v = (PiperVoice.load(str(f[0]), config_path=str(f[1])), SynthesisConfig)
+                self.ses[key] = v
+            pv, SC = v
+            # Piper tezligi: length_scale — kichrayganda tezlashadi
+            cfg = SC(length_scale=max(0.5, min(2.0, 1.0 / max(0.25, float(speed)))))
+            outs, sr = [], 22050
+            for ch in pv.synthesize(text, syn_config=cfg):
+                sr = ch.sample_rate
+                a = np.frombuffer(ch.audio_int16_bytes, dtype="int16").astype("float32") / 32768.0
+                outs.append(a)
+            if not outs:
+                raise RuntimeError("oʻqiladigan matn yoʻq")
+            y = np.concatenate(outs)
+            peak = float(np.max(np.abs(y)) or 1.0)
+            return (y / peak * 0.95).astype("float32"), sr
+
     def wave(self, text, speed=1.0, voice=DEF_VOICE):
         """Matn → float32 toʻlqin (numpy massiv) va uning chastotasi: (y, sr)."""
         import numpy as np
         voice = voice if voice in VOICES else DEF_VOICE
         if voice in LUMO_VOICES:
             return self.wave_lumo(text, speed, voice)
+        if voice in PIPER:
+            return self.wave_piper(text, speed, voice)
         with self.lock:
             s0, dec, sr = self._open(voice)
             names = {i.name: i for i in s0.get_inputs()}
@@ -414,14 +458,33 @@ def synth(text, speed=1.0, fmt="mp3", voice=DEF_VOICE):
 
 NAMES = {"base": "Ovoza bazaviy ovozi", "fem": "Ovoza ayol ovozi", "male": "Ovoza erkak ovozi",
          "nilufar": "Nilufar (ayol)", "madina": "Madina (ayol)",
-         "jasur": "Jasur (erkak)", "bekzod": "Bekzod (erkak)"}
-TEZ = set(LUMO_VOICES)   # jonli oʻqishga yetadigan ovozlar
+         "jasur": "Jasur (erkak)", "bekzod": "Bekzod (erkak)",
+         "ru_natasha": "Natasha (ruscha, ayol)", "ru_denis": "Denis (ruscha, erkak)",
+         "en_linda": "Linda (inglizcha, ayol)", "en_mike": "Mike (inglizcha, erkak)"}
+TEZ = set(LUMO_VOICES) | set(PIPER)   # jonli oʻqishga yetadigan ovozlar
+
+
+def voice_for(lang, voice=None):
+    """Til (uz/ru/en) va ixtiyoriy ovoz boʻyicha mos ovozni tanlaydi."""
+    lang = (lang or "uz")[:2]
+    if voice in PIPER and PIPER[voice][1] == lang:
+        return voice
+    if lang in LANG_DEF:
+        av = ENG.voices()
+        for v in ([voice] if voice in PIPER else []) + [LANG_DEF[lang]] + list(PIPER):
+            if v and v in av and PIPER.get(v, ("", ""))[1] == lang:
+                return v
+        return None
+    return voice if voice in VOICES else DEF_VOICE
 
 
 def status():
     av = ENG.voices()
     return {"tayyor": bool(av), "modellar": str(MODELS), "sr": SR,
-            "ovozlar": [{"id": v, "nom": NAMES.get(v, v), "tez": v in TEZ} for v in av],
+            "ovozlar": [{"id": v, "nom": NAMES.get(v, v), "tez": v in TEZ,
+                         "til": PIPER[v][1] if v in PIPER else "uz"} for v in av],
             "odatiy": DEF_VOICE if DEF_VOICE in av else (av[0] if av else None),
             "kesh": len(list(CACHE.glob("*"))) if CACHE.exists() else 0,
-            "litsenziya": "base — CC-BY-NC (faqat bepul rejim); fem/male — tijorat ruxsatli"}
+            "litsenziya": ("base — CC-BY-NC (faqat bepul rejim); fem/male — tijorat ruxsatli; "
+                           "Lumo — Apache-2.0; Piper: natasha CC BY 4.0, denis/mike CC0, "
+                           "linda (LJSpeech) public domain")}

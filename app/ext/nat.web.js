@@ -115,13 +115,18 @@
     }).catch(function () {});
   } catch (e) {}
 
-  function uzSpeak(text) {
+  /* 11.17 — uchala til ham serverda oʻqiladi. Rus/ingliz uchun Piper ovozlari (til «lang»
+     orqali tanlanadi); server javob bermasa brauzerning oʻz ovoziga qaytamiz. */
+  function srvSpeak(text, lang) {
     if (!text) return;
+    var L = String(lang || 'uz').slice(0, 2);
     var g = ++TTS.gen;
     try { if (TTS.au) { TTS.au.pause(); TTS.au = null; } } catch (e) {}
+    var body = { text: text, speed: TTS.rate || 1, fmt: 'mp3' };
+    if (L === 'uz') body.voice = TTS.voice; else body.lang = L;
     fetch('/api/web/tts', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ text: text, speed: TTS.rate || 1, voice: TTS.voice, fmt: 'mp3' })
+      method: 'POST', credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body)
     }).then(function (r) {
       if (!r.ok) throw new Error('tts ' + r.status);
       return r.blob();
@@ -133,8 +138,19 @@
       au.play().catch(function () {});
     }).catch(function (e) {
       if (g !== TTS.gen) return;
+      if (L !== 'uz' && browserSpeak(text, L)) return;
       toast('Ovoz xizmati javob bermadi');
     });
+  }
+  function uzSpeak(text) { srvSpeak(text, 'uz'); }
+  function browserSpeak(text, L) {
+    try {
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = L === 'ru' ? 'ru-RU' : 'en-US';
+      u.rate = Math.max(0.5, Math.min(2, TTS.rate || 1));
+      speechSynthesis.cancel(); speechSynthesis.speak(u);
+      return true;
+    } catch (e) { return false; }
   }
 
   /* ——— o'qish rejimi: gap ketidan gap, keyingisi oldindan tayyorlanadi ————— */
@@ -249,14 +265,8 @@
     openTtsSettings: function () { miss('openTtsSettings'); },
     /* TTS: o'zbekcha — serverdagi Ovoza ovozlari (base/fem/male); rus va ingliz — brauzer ovozi */
     speak: function (text, lang) {
-      var L = String(lang || 'uz'), t = String(text == null ? '' : text);
-      if (L.indexOf('uz') === 0) { uzSpeak(t); return; }
-      try {
-        var u = new SpeechSynthesisUtterance(t);
-        u.lang = L.indexOf('ru') === 0 ? 'ru-RU' : 'en-US';
-        u.rate = Math.max(0.5, Math.min(2, TTS.rate || 1));
-        speechSynthesis.cancel(); speechSynthesis.speak(u);
-      } catch (e) { miss('speak'); }
+      var L = String(lang || 'uz').slice(0, 2), t = String(text == null ? '' : text);
+      srvSpeak(t, (L === 'ru' || L === 'en') ? L : 'uz');
     },
     speakNow: function (t, l, r) { if (r) W.setRate(r); W.speak(t, l); },
     stopSpeak: function () {

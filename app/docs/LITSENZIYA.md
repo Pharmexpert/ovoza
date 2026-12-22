@@ -197,3 +197,32 @@ Akmal tasdigʻi (21.11.2026): 148000 checkpoint Akmal oʻzi ishlab chiqqan boshl
 MMS ning CC-BY-NC cheklovi bu dekoderga oʻtmaydi. Dekoder fp32 holida qoladi (siqilmaydi — Akmal qarori).
 Eslatma: u bilan ishlaydigan `uz_text.onnx` (matn → latent) hali Ovozxat UZ v2 qatoridagi holatda — tijorat rejimida ishlatishdan oldin uning kelib chiqishi alohida tasdiqlanadi.
 
+
+## 22.12.2026 — platformaga qoʻshilgan modellar
+
+### Tarjima: NLLB-200-distilled-600M
+| Komponent | Manba | Litsenziya | Tijorat |
+|---|---|---|---|
+| Model ogʻirliklari | facebook/nllb-200-distilled-600M | **CC-BY-NC 4.0** | **yoʻq** — faqat bepul rejim |
+| CTranslate2 (ishlatuvchi kod) | github.com/OpenNMT/CTranslate2 | MIT | ha |
+| sentencepiece | github.com/google/sentencepiece | Apache-2.0 | ha |
+
+**Muhim:** NLLB CC-BY-NC, shuning uchun tarjima xizmati **faqat bepul rejimda** ishlatiladi.
+Ovoza hozir butunlay bepul, shuning uchun cheklov buzilmaydi. Agar kelajakda tarjima pullik
+IELTS kurslariga kiritilsa, model tijorat ruxsatli muqobil bilan almashtirilishi shart.
+
+### Rus va ingliz nutqi: Piper VITS
+| Ovoz | Maʼlumot manbasi | Litsenziya | Tijorat |
+|---|---|---|---|
+| `ru_natasha` — Natasha (ruscha, ayol) | rhasspy/piper-voices · ru_RU-natasha-medium | **CC BY 4.0** — manba koʻrsatilishi shart | ha |
+| `ru_denis` — Denis (ruscha, erkak) | rhasspy/piper-voices · ru_RU-denis-medium (OHF-Voice) | **CC0** | ha |
+| `en_linda` — Linda (inglizcha, ayol) | rhasspy/piper-voices · en_US-ljspeech-medium (LJSpeech) | **public domain** | ha |
+| `en_mike` — Mike (inglizcha, erkak) | rhasspy/piper-voices · en_US-mike-medium | **CC0** | ha |
+| Piper (kod) | github.com/OHF-Voice/piper1-gpl | MIT | ha |
+
+**Manba koʻrsatish majburiyati:** `ru_natasha` CC BY 4.0 — ilovaning «Ilova haqida» boʻlimida
+va shu hujjatda manba koʻrsatiladi: *ru_RU-natasha-medium, rhasspy/piper-voices, CC BY 4.0*.
+
+**Rad etilgan ovozlar** (litsenziya mos kelmagani uchun): `ru_RU-irina` (noaniq),
+`ru_RU-ruslan`, `en_US-ryan`, `en_US-hfc_female` (CC BY-NC-SA — tijoratga ruxsat yoʻq),
+`en_US-amy`, `en_US-kusal` (noaniq), `en_US-lessac` (Blizzard 2013 cheklovlari).

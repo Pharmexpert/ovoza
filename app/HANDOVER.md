@@ -1123,3 +1123,28 @@ to seek advice from governments other than your own».
 **Hali yoʻq:** rus va ingliz NUTQI brauzerning oʻz ovozida chiqadi (sifati qurilmaga qarab
 oʻzgaradi). Serverda faqat oʻzbekcha ovozlar bor. Keyingi qadam — sherpa-onnx + Piper (MIT)
 ovozlarini qoʻshish.
+
+## 22.12.2026 (davomi) — rus va ingliz nutqi serverda (Piper)
+
+Avval rus/ingliz nutqi brauzerning oʻz ovozida chiqardi — sifati har qurilmada boshqacha edi.
+Endi uchala til ham serverda oʻqiladi.
+
+**Ovozlar** (hammasi tijoratga ruxsat etilgan, tanlovdan oldin har birining MODEL_CARD'i
+tekshirildi): `ru_natasha` CC BY 4.0, `ru_denis` CC0, `en_linda` (LJSpeech) public domain,
+`en_mike` CC0. **Rad etilgan:** irina (noaniq), ruslan/ryan/hfc_female (CC BY-NC-SA),
+amy/kusal (noaniq), lessac (Blizzard 2013 cheklovlari). Tafsilot: `app/docs/LITSENZIYA.md`.
+
+**Serverda:** `ttsweb.py` ga `PIPER` roʻyxati, `wave_piper()` va `voice_for(lang, voice)`
+qoʻshildi; modellar `/var/lib/ovoza/piper` (4 × 63 MB, sha256 tekshirilgan); `pip install piper-tts`.
+`/api/web/tts` endi `lang` ni ham qabul qiladi — shu til uchun mos ovoz oʻzi tanlanadi.
+
+**Brauzerda:** `uzSpeak()` oʻrniga `srvSpeak(text, lang)`. Server javob bermasa rus/ingliz uchun
+brauzer ovoziga qaytiladi (zaxira yoʻl saqlandi).
+
+**Oʻlchangan (ovoza.cloud/app/, brauzerdan):** bitta jumla uch tilga tarjima + uchala tilda ovoz —
+oʻzbekcha 1,88 s, ruscha 0,79 s, inglizcha 0,76 s; sahifada 0 xato. Serverda RTF ≈ 0,1
+(real vaqtdan 10 barobar tez). Xotira: 1 238 MB band, 3 985 MB boʻsh.
+
+**Litsenziya eslatmasi:** NLLB-200 — **CC-BY-NC**, yaʼni tarjima faqat bepul rejimda. Ovoza
+hozir butunlay bepul, shuning uchun cheklov buzilmaydi; tarjima pullik IELTS kurslariga
+kiritilsa, model tijorat ruxsatli muqobil bilan almashtirilishi shart.
