@@ -1016,3 +1016,12 @@ Akmal: «Tasdiqlayman, barcha vakolatni berdim, bilib-bilib bajar» + «Ovoza da
 - Saqlandi: `b_last.pt.*` va `d_last.pt.*` (oʻqitishni davom ettirish nuqtasi), barcha `.json/.py/.sh/.txt`, ishlatilayotgan modellar. Qayta yaratish yoʻli: `training/navoiy/gen_nav.py` + `nav_texts.json` (Kaggle) va `training/base/*` — hammasi git da.
 - Tekshirildi: tozalashdan keyin `ovoza` va `apache2` faol, `/app/` 200, ASR `ok:true`, TTS 200.
 - **`static/home.html`**: ikkita yangi havola — sarlavhada «Ovozani ochish» (yashil, asosiy) va hero'da katta sariq «Brauzerda ochish — oʻrnatmasdan». Ikkalasi ham `/app/` ga. Tarjimalari (`webapp`, `webapp2`) ru va en uchun qoʻshildi. Brauzerda tekshirildi: kompyuter va telefon oʻlchamida ikkalasi ham koʻrinadi.
+
+### 22.12.2026 — platformaning kompyuter koʻrinishi (1-bosqich dizayn)
+- Akmal: «dizayn ancha sifatsiz, oʻta yaxshilash talab qiladi». Shu sababli **`ext/web.ui.js`** yozildi — faqat brauzerda ishlaydi (`if (window.Native) return`), interfeysning oʻz kodiga tegilmaydi.
+- Qiladigan ishi: (1) `body.ovzweb` — markazlashtirilgan 880px ustun, atrofida sahifa foni, ustunning oʻzi oq (`body::before` bilan); (2) ≥1080px da chapda doimiy menyu (`#ovzrail`, 268px) — ilovaning **oʻz** tugmalarini bosadi va **oʻz belgilarini** (svg) koʻchirib oladi; (3) oʻsha kenglikda pastki panel yashiriladi (`:has(>[data-t="hub"])` va `.ovzbar`), ekranlar `left:268px;height:100vh`; (4) sichqoncha uchun hover va `:focus-visible` holatlari.
+- Menyu tarkibi: Ovozli daftar, Bosh menyu, Kutubxona, Lugʻat, Qaydlar, Profil (`[data-t=...]` tugmalari) + «Tezkor» boʻlimi (`#q80read`, `#q80conv`, `#q80cap`) + Sozlamalar.
+- `#onb` (ochilish ekrani) tegilmaydi — oʻzi 560px kartani markazlaydi; dastlab uni ham cheklaganda matn 148px ga siqilib qolgan edi.
+- `ext/build.py`: `web.ui.js` oxirgi `</body>` dan oldin qoʻshiladi (`rindex` — yigʻilgan faylda `</body>` ikki marta uchraydi).
+- Brauzerda tekshirildi (1440, 1180 va 390 px): menyu 268px, ustun 880px, telefonda hech narsa oʻzgarmaydi (panel joyida, menyu yoʻq).
+- **Keyingisi:** ekranlar ichini (kutubxona, lugʻat, sozlamalar) kompyuterga moslash; soʻng audio → matn → uch tilga tarjima → ovoz.

@@ -39,6 +39,13 @@ if js:
     END = '\nObject.assign(window.App,App2);prHook();\n})();\n</script>\n</body>'
     assert out.count(END) == 1, out.count(END)
     out = out.replace(END, '\n' + js + END)
+# 11.17: veb koʻrinishi (chap menyu, markazlashtirilgan ustun) — interfeys tuzilgandan keyin ishlaydi
+webp = os.path.join(here, 'web.ui.js')
+if os.path.exists(webp):
+    i = out.rindex('</body>')          # oxirgi </body> — chinakamisi
+    out = out[:i] + '<script>' + open(webp, encoding='utf-8').read() + '</script>\n' + out[i:]
+    print('web.ui.js qoʻshildi:', os.path.getsize(webp), 'bayt')
+
 OUTP = os.environ.get('OUT_HTML') or os.path.join(here, '..', 'assets', 'index.html')
 open(OUTP, 'w', encoding='utf-8').write(out)
 print('index.html', len(out), 'bytes; js files:', len(glob.glob(os.path.join(here, 'ext*.js'))))
