@@ -934,3 +934,11 @@ Akmal: «Tasdiqlayman, barcha vakolatni berdim, bilib-bilib bajar» + «Ovoza da
 - DNS `ahost.uz` da (NS: rdns1–3.ahost.uz). Qoʻshiladigan yozuvlar: `app/server/mail/DNS-yozuvlari.txt` — DKIM TXT (`ovz1._domainkey`), SPF yangilash, DMARC. Akmalga berildi, u qoʻshadi.
 - **Xat dizayni:** `app/server/mail/mk_mail.py` — Ovoza uslubidagi HTML xat (uz/ru/en), leaflet rasmi, xato jadvali, 3 ilova, qadamlar, CTA tugma; `text/plain` muqobili bilan. Rasm: `https://ovoza.cloud/demo/lf/5_taklif.jpg`.
 - **Tarqatish DNS yozuvlari qoʻshilgandan keyin** — avval qayta namuna, spamga tushmasligi tasdiqlangach 30 ta foydalanuvchiga.
+
+### 22.12.2026 — veb platforma rejasi
+- Akmal soʻradi: APK imkoniyatlarini ovoza.cloud'ga koʻchirish, foydalanuvchi paneli va rollar. Reja hujjati: https://claude.ai/artifact/LVhwmsdHGtcyjj4xWoFXYE
+- **Asosiy topilma:** interfeys allaqachon veb sahifa (`assets/index.html`, 162 modul). Telefonga bogʻlanish bitta joyda — `index.base.html` 768-qator, `const N = window.Native || {…}`. Oʻlchandi: `MainActivity.java` da **199** `@JavascriptInterface` metodi, interfeysda ulardan **174 tasi**, **777 chaqiruv joyi**. Koʻchirish = `N` ning veb muqobilini yozish, interfeys oʻzgarmaydi.
+- Chaqiruvlar boʻlimlar boʻyicha: kutubxona/fayl 29/191, tizim 22/132, TTS 27/124, diktovka 27/113, kalendar 17/56, audio 18/54, Google/sinxron 7/31, tarjima 3/19, pro 11/20, OCR 4/13, AI 5/13, boshqa 4/11.
+- Taklif: 6 ta rol (bosh admin, admin, moderator, muallif, foydalanuvchi, mehmon), `accounts` ga `role/quota_mb/daily_sec/blocked` ustunlari, 7 ta yangi jadval, `/kabinet` paneli, 5 bosqich ~12 hafta.
+- **Hal qilinmagan savollar Akmalda:** fayllar serverda saqlansinmi; mehmon rejimi kerakmi; qaysi manzil (`ovoza.cloud` yoki `app.ovoza.cloud`); birinchi qaysi mahsulot.
+- **Eng jiddiy ogohlantirish:** veb'da ovoz serverga boradi — APK'dagi «hammasi telefon ichida» va'dasi bajarilmaydi, buni ochiq yozish shart.
