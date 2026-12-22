@@ -2139,6 +2139,14 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public void setTtsUzEngine(String v) { OnlineTts.setUzEngine(MainActivity.this, v); }
 
+        /** 11.16: ovoza.cloud ovozlari — roʻyxat, tanlangan ovoz va uni oʻzgartirish. */
+        @JavascriptInterface
+        public String ovozaVoices() { return OvozaTts.voicesJson(); }
+        @JavascriptInterface
+        public String ovozaVoice() { return OvozaTts.voice(MainActivity.this); }
+        @JavascriptInterface
+        public void setOvozaVoice(String v) { OvozaTts.setVoice(MainActivity.this, v); }
+
         @JavascriptInterface
         public boolean ttsHas(String str) {
             return MainActivity.this.sysHas(str);

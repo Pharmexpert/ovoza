@@ -4,6 +4,15 @@ const has=()=>typeof N.ttsMode==='function';
 const mode=()=>{try{return has()?N.ttsMode():'offline'}catch(e){return 'offline'}};
 const uzEng=()=>{try{return N.ttsUzEngine?N.ttsUzEngine():'lex'}catch(e){return 'lex'}};
 const voice=()=>{try{return N.ttsVoice?N.ttsVoice():'f'}catch(e){return 'f'}};
+/* 11.16: ovoza.cloud ovozlari — Nilufar, Madina, Jasur, Bekzod (serverda sintez) */
+const ovzList=()=>{try{return JSON.parse(N.ovozaVoices?N.ovozaVoices():'[]')||[]}catch(e){return []}};
+const ovzSel=()=>{try{return N.ovozaVoice?N.ovozaVoice():''}catch(e){return ''}};
+const ovzName=id=>{const v=ovzList().filter(o=>o.id===id)[0];return v?v.nom:id};
+function ovzSheet(){const vs=ovzList();if(!vs.length){toast('Bu funksiya ilovaning yangi versiyasida ishlaydi');return}
+  const sel=ovzSel();
+  pickSheet('Ovoza ovozi',vs.map(o=>[o.id,o.nom+(o.id===sel?' ✓':''),'Serverda sintez qilinadi — model telefonga yuklanmaydi']),sel,k=>{
+    try{if(N.setOvozaVoice)N.setOvozaVoice(k);if(N.setTtsUzEngine)N.setTtsUzEngine('ovoza')}catch(e){}
+    toast(ovzName(k)+' tanlandi');row()})}
 const onlineNow=()=>{try{return !!(N.ttsOnlineNow&&N.ttsOnlineNow())}catch(e){return false}};
 const VN={f:{uz:'Madina',ru:'Svetlana',en:'Ava'},m:{uz:'Sardor',ru:'Dmitriy',en:'Andrew'}};
 function cacheMb(){try{return (JSON.parse(N.ttsCacheInfo()).bytes/1048576).toFixed(1)}catch(e){return '0'}}
@@ -16,6 +25,7 @@ function sheet(){if(!has()){toast('Bu funksiya ilovaning yangi versiyasida ishla
     ['offline','Oflayn (internetsiz)','Oʻzbekcha: yuklab olinadigan ovoz modeli (114 MB); ruscha va inglizcha: telefonning ovozi.'],
     ['lex','Oʻzbekcha: Lex.uz ovozi'+(ue==='lex'?' ✓':''),'Lex.uz saytidagi dvijok (odatiy)'],
     ['ms','Oʻzbekcha: Microsoft ovozi'+(ue==='ms'?' ✓':''),'Madina yoki Sardor'],
+    ['ovoza','Oʻzbekcha: Ovoza ovozlari'+(ue==='ovoza'?' ✓':''),'Nilufar, Madina, Jasur, Bekzod — ovoza.cloud serverida sintez qilinadi, telefonga model yuklanmaydi'+(ue==='ovoza'?' · hozir: '+ovzName(ovzSel()):'')],
     ['f','Ayol ovozi'+(v==='f'?' ✓':''),VN.f.uz+' · '+VN.f.ru+' · '+VN.f.en+' (onlayn)'],
     ['m','Erkak ovozi'+(v==='m'?' ✓':''),VN.m.uz+' · '+VN.m.ru+' · '+VN.m.en+' (onlayn)'],
     ['pre','Daftardagi matnni internetsiz oʻqishga saqlash','Matn hozir lex.uz ovozida yuklab olinadi; keyin internet boʻlmasa ham shu ovozda oʻqiladi'],
@@ -23,6 +33,7 @@ function sheet(){if(!has()){toast('Bu funksiya ilovaning yangi versiyasida ishla
     ['test','Sinab koʻrish','«Assalomu alaykum! Ovoza oʻzbekcha gapiradi.»']].map(o=>[o[0],t18(o[1]),o[2]]),m,k=>{
     if(k==='online'||k==='offline'){N.setTtsMode(k);toast(k==='online'?t18('Onlayn ovoz yoqildi')+(window.__pro&&__pro.payOn()&&!__pro.isPro()?' · '+t18('ruscha va inglizcha onlayn ovoz — Premium'):''):'Oflayn ovoz yoqildi');}
     else if(k==='ms'&&window.__pro&&!__pro.gate('onlinetts')){}
+    else if(k==='ovoza'){ovzSheet();return}
     else if(k==='lex'||k==='ms'){if(N.setTtsUzEngine)N.setTtsUzEngine(k);toast(k==='lex'?'Oʻzbekcha: Lex.uz ovozi':'Oʻzbekcha: Microsoft ovozi');}
     else if(k==='f'||k==='m'){N.setTtsVoice(k);toast((k==='f'?'Ayol':'Erkak')+' ovozi tanlandi');}
     else if(k==='pre'){const t=($('text')&&$('text').value||'').trim();if(!t){toast('Daftarda matn yoʻq');return}

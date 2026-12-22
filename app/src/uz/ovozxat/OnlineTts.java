@@ -36,13 +36,25 @@ final class OnlineTts {
     static void setVoice(Context c, String v) { c.getSharedPreferences(PREF, 0).edit().putString("voice", "m".equals(v) ? "m" : "f").apply(); }
     /** Oʻzbekcha onlayn dvijok: «lex» — lex.uz xizmati (odatiy), «ms» — Microsoft Madina/Sardor */
     static String uzEngine(Context c) { return c.getSharedPreferences(PREF, 0).getString("uz", "lex"); }
-    static void setUzEngine(Context c, String v) { c.getSharedPreferences(PREF, 0).edit().putString("uz", "ms".equals(v) ? "ms" : "lex").apply(); }
-    static boolean lex(Context c, String lang) { return "uz".equals(lang) && !"ms".equals(uzEngine(c)) && LexTts.avail(); }
+    static void setUzEngine(Context c, String v) {
+        String w = "ms".equals(v) ? "ms" : "ovoza".equals(v) ? "ovoza" : "lex";
+        c.getSharedPreferences(PREF, 0).edit().putString("uz", w).apply();
+    }
+    static boolean lex(Context c, String lang) { return "uz".equals(lang) && "lex".equals(uzEngine(c)) && LexTts.avail(); }
+    /** 11.16: ovoza.cloud ovozlari (Nilufar/Madina/Jasur/Bekzod) — serverda sintez qilinadi. */
+    static boolean ovoza(Context c, String lang) { return "uz".equals(lang) && "ovoza".equals(uzEngine(c)) && OvozaTts.avail(); }
 
     /** Bitta boʻlak: avval keshdan; boʻlmasa (internet ruxsat etilgan boʻlsa) lex.uz yoki Microsoft dan olinib keshga yoziladi.
      *  lex.uz javob bermasa — shu boʻlak Microsoft ovozi bilan (u lex kaliti ostida saqlanmaydi). */
     static byte[] chunk(Context c, boolean useLex, String part, String lang, boolean male, float rate, boolean netOk) throws java.io.IOException {
         AzureTts.init(c);
+        if (ovoza(c, lang)) {
+            String ov = OvozaTts.voice(c);
+            String k = TtsCache.key("ovz|" + ov + "|" + Math.round(rate * 100), part);
+            byte[] hit = TtsCache.get(c, k); if (hit != null) return hit;
+            if (!netOk) throw new java.io.IOException("keshda yoʻq");
+            byte[] m = OvozaTts.synth(c, part, ov, rate, 30000); TtsCache.put(c, k, m); return m;
+        }
         String voice = AzureTts.voice(lang, male);
         if (useLex) {
             String k = TtsCache.key("lex", part);
@@ -61,14 +73,21 @@ final class OnlineTts {
     }
 
     static List<String> parts(Context c, String text, String lang) {
-        return lex(c, lang) ? LexTts.split(LexTts.prepare(text)) : TtsText.split(TtsText.forOnline(TtsText.normalize(text, lang), lang));
+        if (lex(c, lang)) return LexTts.split(LexTts.prepare(text));
+        return TtsText.split(TtsText.forOnline(TtsText.normalize(text, lang), lang));
     }
 
     /** Matnning barcha boʻlaklari keshda bormi (internetsiz shu ovoz bilan oʻqish mumkinmi). */
     static boolean cachedAll(Context c, String text, String lang, boolean male, float rate) {
-        boolean useLex = lex(c, lang); String voice = AzureTts.voice(lang, male);
+        boolean useLex = lex(c, lang), useOvz = ovoza(c, lang);
+        String voice = AzureTts.voice(lang, male), ov = OvozaTts.voice(c);
         List<String> ps = parts(c, text, lang); if (ps.isEmpty()) return false;
-        for (String p : ps) if (!TtsCache.has(c, useLex ? TtsCache.key("lex", p) : TtsCache.key("ms|" + voice + "|" + Math.round(rate * 100), p))) return false;
+        for (String p : ps) {
+            String k = useLex ? TtsCache.key("lex", p)
+                    : useOvz ? TtsCache.key("ovz|" + ov + "|" + Math.round(rate * 100), p)
+                    : TtsCache.key("ms|" + voice + "|" + Math.round(rate * 100), p);
+            if (!TtsCache.has(c, k)) return false;
+        }
         return true;
     }
 
@@ -83,7 +102,7 @@ final class OnlineTts {
     /** Onlayn ovoz ishlatiladimi: sozlamada «Onlayn» (odatiy) va internet bor. */
     static boolean use(Context c) { return !"offline".equals(mode(c)) && net(c); }
     /** 10.1.5: shu til uchun onlayn ovoz hozir mavjudmi (oʻzbekcha — lex.uz; ruscha/inglizcha — Azure tokeni berilsa). */
-    static boolean use(Context c, String lang) { return use(c) && (lex(c, lang) || AzureTts.avail()); }
+    static boolean use(Context c, String lang) { return use(c) && (lex(c, lang) || ovoza(c, lang) || AzureTts.avail()); }
     /** Server tomonidagi rad (kalit yoʻq / Premium emas / limit) — foydalanuvchiga «ulanib boʻlmadi» deb koʻrsatilmaydi. */
     static boolean quiet(String why) { return why != null && why.startsWith("token: ") && !why.equals("token: net") && !why.equals("token: bad"); }
     private static volatile long noteAt;

@@ -141,8 +141,20 @@ def set_role(email, role):
 
 
 def who(req):
-    """(rol, kalit, email) — kirgan foydalanuvchi yoki mehmon. Kalit kunlik sarfni hisoblash uchun."""
+    """(rol, kalit, email) — kirgan foydalanuvchi yoki mehmon. Kalit kunlik sarfni hisoblash uchun.
+
+    Ilova (APK) kuki ishlatmaydi: u `X-Ovoza-Acct` (hisob tokeni) va `X-Ovoza-Dev` (qurilma)
+    sarlavhalarini yuboradi — shunda ham foydalanuvchi sifatida tanilaveradi."""
     email = read(req.cookies.get(COOKIE))
+    if not email:
+        tok = (req.headers.get("x-ovoza-acct") or "").strip()
+        dev = (req.headers.get("x-ovoza-dev") or "").strip()
+        if tok and dev:
+            try:
+                from .control import acct_of
+                email = (acct_of(tok, dev) or "").strip().lower() or None
+            except Exception:
+                email = None
     if email:
         r = row_of(email)
         try:

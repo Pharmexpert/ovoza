@@ -50,11 +50,12 @@
     RECstream = null; RECmr = null;
   }
   /* ——— o'zbekcha ovoz: /api/web/tts ——————————————————————————————————— */
-  var TTS = { voice: 'base', have: ['base', 'fem', 'male'], rate: 1, au: null, gen: 0 };
+  var TTS = { voice: 'base', have: ['base', 'fem', 'male'], list: [], rate: 1, au: null, gen: 0 };
   try { var sv = localStorage.getItem('ovz:uzvoice'); if (sv) TTS.voice = sv; } catch (e) {}
   try {
     fetch('/api/web/tts').then(function (r) { return r.json(); }).then(function (j) {
       if (j && j.ovozlar && j.ovozlar.length) {
+        TTS.list = j.ovozlar;
         TTS.have = j.ovozlar.map(function (o) { return o.id; });
         if (TTS.have.indexOf(TTS.voice) < 0) TTS.voice = j.odatiy || TTS.have[0];
       }
@@ -228,6 +229,18 @@
       if (TTS.have.indexOf(v) >= 0) { TTS.voice = v; try { localStorage.setItem('ovz:uzvoice', v); } catch (e) {} }
     },
     uzVoiceReady: function (v) { return TTS.have.indexOf(String(v || '')) >= 0; },
+    /* ovoz tanlash: ilovadagi «Ovoza ovozlari» oynasi veb'da ham shu orqali ishlaydi */
+    ovozaVoices: function () {
+      var l = TTS.list.length ? TTS.list : TTS.have.map(function (id) { return { id: id, nom: id }; });
+      return JSON.stringify(l.map(function (o) { return { id: o.id, nom: o.nom || o.id }; }));
+    },
+    ovozaVoice: function () { return TTS.voice; },
+    setOvozaVoice: function (v) { W.setUzOfflineModel(v); },
+    ttsUzEngine: function () { return 'ovoza'; },
+    setTtsUzEngine: function () {},
+    ttsMode: function () { return 'online'; },
+    setTtsMode: function () {},
+    ttsOnlineNow: function () { try { return navigator.onLine !== false; } catch (e) { return true; } },
     uzVoiceInfo: function () { return '0'; },               /* serverda turadi — yuklab olinmaydi */
     uzVoiceDownload: function (v) { fire('onUzVoice', String(v || ''), 'done'); },
     uzVoiceDelete: function () {},
@@ -364,8 +377,6 @@
   setPauseScale: function(){ miss('setPauseScale'); },
   setReminder: function(){ miss('setReminder'); },
   setReminderText: function(){ miss('setReminderText'); },
-  setTtsMode: function(){ miss('setTtsMode'); },
-  setTtsUzEngine: function(){ miss('setTtsUzEngine'); },
   setTtsVoice: function(){ miss('setTtsVoice'); },
   setWidget: function(){ miss('setWidget'); },
   shareToApp: function(){ miss('shareToApp'); return false; },
@@ -385,11 +396,8 @@
   ttsCacheClear: function(){ miss('ttsCacheClear'); },
   ttsCacheInfo: function(){ miss('ttsCacheInfo'); return '{}'; },
   ttsHas: function(){ miss('ttsHas'); return false; },
-  ttsMode: function(){ miss('ttsMode'); return ''; },
-  ttsOnlineNow: function(){ miss('ttsOnlineNow'); return false; },
   ttsPrefetch: function(){ miss('ttsPrefetch'); },
   ttsPrefetchBg: function(){ miss('ttsPrefetchBg'); },
-  ttsUzEngine: function(){ miss('ttsUzEngine'); return ''; },
   ttsVoice: function(){ miss('ttsVoice'); return ''; },
   uzBaseDownload: function(){ miss('uzBaseDownload'); },
   uzBaseReady: function(){ miss('uzBaseReady'); return false; },

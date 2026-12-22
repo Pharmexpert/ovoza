@@ -988,3 +988,13 @@ Akmal: «Tasdiqlayman, barcha vakolatni berdim, bilib-bilib bajar» + «Ovoza da
 - **Oʻlchov (internet orqali, ovoza.cloud):** 8 s nutq 1,7–2,3 s da tayyor — RTF ≈ 0,25. Bizning VITS ovozimiz oʻsha serverda RTF 1,5–2,1 edi, ya’ni **7–8 barobar tezlashdi** va jonli oʻqish uzilmaydi.
 - Litsenziya: `app/docs/LITSENZIYA.md` ga Lumo qatori qoʻshildi (Apache-2.0, NOTICE serverda `$OVOZA_DATA/lumo/NOTICE`).
 - **APK uchun ONNX eksporti — hozircha boʻlmadi.** Uch toʻsiq ketma-ket chiqdi va ikkitasi tuzatildi (`expm1` → `exp(x)-1`, `searchsorted` → taqqoslash, urugʻli shovqin → grafik ichida), lekin vokoderdagi `fft_rfft`/`istft` klassik eksportyorda yoʻq, `dynamo=True` esa `TorchExportError` beradi (maʼlumotga bogʻliq shakllar). Variantlar: (a) vokoderning FFT qismini conv/matmul ga aylantirish (yarim kunlik ish), (b) ExecuTorch (APK hajmi oshadi), (c) APK onlayn boʻlsa serverdan Lumo bilan oʻqitish.
+
+### 22.12.2026 — APK: Ovoza ovozlari (onlayn), 11.16.0 (166)
+- **`OvozaTts.java`** (yangi): `https://ovoza.cloud/api/web/tts` ga POST, 4 ta Lumo ovozi (`nilufar`/`madina`/`jasur`/`bekzod`), javob MP3. Hisob tokeni `store/acct` faylidan oʻqilib `X-Ovoza-Acct` + `X-Ovoza-Dev` sarlavhalarida yuboriladi — shunda server kengroq chegara beradi. 401/403 kelsa bir soat urinmaydi.
+- **`webauth.py`**: `who()` endi shu ikki sarlavhani ham tekshiradi (`control.acct_of`), ya’ni ilova kuki ishlatmasdan ham foydalanuvchi sifatida tanilaveradi.
+- **`OnlineTts.java`**: uchinchi dvijok — `uzEngine` endi `lex` | `ms` | `ovoza`. `chunk()` ovoza tarmogʻini birinchi tekshiradi, javob `TtsCache` ga `ovz|<ovoz>|<tezlik>` kaliti bilan yoziladi — bir marta oʻqilgan matn keyin **internetsiz** ham eshitiladi. `cachedAll`, `use(c,lang)` ham yangilandi.
+- **`MainActivity`**: `ovozaVoices()`, `ovozaVoice()`, `setOvozaVoice(v)` JS metodlari.
+- **`ext/ext33.js`**: «Ovozli oʻqish» oynasiga «Oʻzbekcha: Ovoza ovozlari» qatori va ovoz tanlash oynachasi qoʻshildi.
+- **`ext/nat.web.js`**: oʻsha oynani veb platformada ham ishlatish uchun `ovozaVoices/ovozaVoice/setOvozaVoice`, `ttsUzEngine`, `ttsMode`, `ttsOnlineNow` qoʻshildi — platformada alohida UI yozilmadi.
+- **Yigʻildi:** `Ovoza-11.16.0.apk` (166), arm64-v8a + armeabi-v7a, R8 OK.
+- Oflayn Lumo (ONNX) — keyingi bosqich; hozircha ilovada internet kerak, lekin kesh tufayli bir marta eshitilgan matn qayta internetsiz oʻqiladi.
