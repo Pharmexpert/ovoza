@@ -31,8 +31,10 @@ CACHE = Path(os.environ.get("OVOZA_TTS_CACHE", DATA / "ttscache"))
 SR = 24000                      # uz_dec_hq.onnx metamaʼlumoti
 MAX_CHARS = 4000                # bitta soʻrovdagi eng uzun matn
 # 11.15: uchta ovoz — «base» (ikki bosqichli: uz_text + uz_dec_hq), «fem» va «male» (bitta model, APK dagi bilan bir xil)
-VOICES = ("base", "fem", "male")
+LUMO_VOICES = ("nilufar", "madina", "jasur", "bekzod")   # Lumo (Apache-2.0) — protsessorda tez
+VOICES = ("base", "fem", "male") + LUMO_VOICES
 DEF_VOICE = os.environ.get("OVOZA_TTS_VOICE", "base")
+LUMO_DIR = Path(os.environ.get("OVOZA_LUMO", DATA / "lumo"))
 
 # UzTts.java dagi jadval — belgi → model id
 _KV = (" 44", "0 36", "1 37", "2 38", "3 42", "4 39", "5 43", "6 40", "а 1", "б 9", "в 24", "г 8",
@@ -100,6 +102,36 @@ def to_cyr(s):
         elif c == "\u00f1": q.append("\u043d")
         else: q.append(c)
     return "".join(q)
+
+
+_C2L = [("ш", "sh"), ("ч", "ch"), ("нг", "ng"), ("ў", "o'"), ("ғ", "g'"), ("я", "ya"), ("ю", "yu"),
+        ("ё", "yo"), ("ъ", "'"), ("ь", ""), ("ц", "s"), ("щ", "sh"), ("э", "e"), ("ж", "j"),
+        ("а", "a"), ("б", "b"), ("в", "v"), ("г", "g"), ("д", "d"), ("е", "e"), ("з", "z"),
+        ("и", "i"), ("й", "y"), ("к", "k"), ("л", "l"), ("м", "m"), ("н", "n"), ("о", "o"),
+        ("п", "p"), ("р", "r"), ("с", "s"), ("т", "t"), ("у", "u"), ("ф", "f"), ("х", "x"),
+        ("қ", "q"), ("ҳ", "h"), ("ы", "i")]
+
+
+def to_lat(s):
+    """Kirilldan lotinga (Lumo faqat lotin yozuvini biladi). Lotin matn oʻzgarmaydi."""
+    s = (s or "")
+    if not any("\u0400" <= ch <= "\u04ff" for ch in s):
+        return s
+    out = []
+    for ch in s:
+        low = ch.lower()
+        rep = None
+        for a, b in _C2L:
+            if low == a:
+                rep = b
+                break
+        if rep is None:
+            out.append(ch)
+        elif ch.isupper() and rep:
+            out.append(rep[0].upper() + rep[1:])
+        else:
+            out.append(rep)
+    return "".join(out)
 
 
 def ids_of(text):
@@ -188,8 +220,20 @@ def _pick(pat):
     return best
 
 
+def lumo_files():
+    """(model.pt, kod papkasi) yoki None — Lumo oʻrnatilganmi."""
+    m = MODELS / "lumo.pt"
+    code = LUMO_DIR / "code"
+    if m.is_file() and (code / "infer.py").is_file():
+        return m, code
+    return None
+
+
 def files_of(voice):
-    """Ovoz uchun model fayllari: «base» — ikki bosqichli, «fem»/«male» — bitta model. Yoʻq boʻlsa None."""
+    """Ovoz uchun model fayllari: «base» — ikki bosqichli, «fem»/«male» — bitta model,
+    Lumo ovozlari — bitta `lumo.pt` va kod papkasi. Yoʻq boʻlsa None."""
+    if voice in LUMO_VOICES:
+        return lumo_files()
     if voice == "base":
         t, d = MODELS / "uz_text.onnx", MODELS / "uz_dec_hq.onnx"
         return (t, d) if t.is_file() and d.is_file() else None
@@ -236,10 +280,76 @@ class Engine:
         self.ses[voice] = got
         return got
 
+    def _lumo(self):
+        """Lumo modelini bir marta yuklaydi (tiny-voca, Apache-2.0)."""
+        if "lumo" in self.ses:
+            return self.ses["lumo"]
+        fs = lumo_files()
+        if not fs:
+            raise RuntimeError("Lumo modeli topilmadi")
+        model, code = fs
+        import sys
+        if str(code) not in sys.path:
+            sys.path.insert(0, str(code))
+        import torch
+        torch.set_num_threads(int(os.environ.get("OVOZA_TTS_THREADS", "2")))
+        # Ayrim VPS protsessorlarida oneDNN ishlamaydi («could not create a primitive») —
+        # bunda torch oʻzining oddiy amallariga oʻtadi: sekinroq, lekin ishlaydi.
+        if os.environ.get("OVOZA_LUMO_NOMKL") == "1":
+            try:
+                torch.backends.mkldnn.enabled = False
+            except Exception:
+                pass
+        import infer as lumo_infer
+        got = (lumo_infer, lumo_infer.load(str(model)))
+        self.ses["lumo"] = got
+        return got
+
+    def _lumo_nomkl(self):
+        """oneDNN ni oʻchirib, modelni qaytadan yuklaydi."""
+        import torch
+        try:
+            torch.backends.mkldnn.enabled = False
+        except Exception:
+            return False
+        self.ses.pop("lumo", None)
+        os.environ["OVOZA_LUMO_NOMKL"] = "1"
+        return True
+
+    def wave_lumo(self, text, speed=1.0, voice="nilufar"):
+        """Lumo ovozi: matn → 24 kHz float32 toʻlqin."""
+        import numpy as np
+        with self.lock:
+            mod, m = self._lumo()
+            sr = int(m.config.sample_rate)
+            outs, pause = [], np.zeros(int(sr * 0.14), dtype="float32")
+            for part in clauses(to_lat(text)) or [""]:
+                if not part.strip():
+                    continue
+                sp = max(0.5, min(2.0, float(speed)))
+                try:
+                    w = np.asarray(mod.synthesize(m, part, voice, speed=sp), dtype="float32")
+                except Exception as e:
+                    if "primitive" in str(e) and self._lumo_nomkl():
+                        mod, m = self._lumo()
+                        w = np.asarray(mod.synthesize(m, part, voice, speed=sp), dtype="float32")
+                    else:
+                        raise RuntimeError("Lumo xatosi: " + str(e)[:120])
+                if w.size:
+                    outs.append(w)
+                    outs.append(pause)
+            if not outs:
+                raise RuntimeError("oʻqiladigan matn yoʻq")
+            y = np.concatenate(outs)
+            peak = float(np.max(np.abs(y)) or 1.0)
+            return (y / peak * 0.95).astype("float32"), sr
+
     def wave(self, text, speed=1.0, voice=DEF_VOICE):
         """Matn → float32 toʻlqin (numpy massiv) va uning chastotasi: (y, sr)."""
         import numpy as np
         voice = voice if voice in VOICES else DEF_VOICE
+        if voice in LUMO_VOICES:
+            return self.wave_lumo(text, speed, voice)
         with self.lock:
             s0, dec, sr = self._open(voice)
             names = {i.name: i for i in s0.get_inputs()}
@@ -302,13 +412,16 @@ def synth(text, speed=1.0, fmt="mp3", voice=DEF_VOICE):
     return f.read_bytes(), mime
 
 
-NAMES = {"base": "Ovoza bazaviy ovozi", "fem": "Ovoza ayol ovozi", "male": "Ovoza erkak ovozi"}
+NAMES = {"base": "Ovoza bazaviy ovozi", "fem": "Ovoza ayol ovozi", "male": "Ovoza erkak ovozi",
+         "nilufar": "Nilufar (ayol)", "madina": "Madina (ayol)",
+         "jasur": "Jasur (erkak)", "bekzod": "Bekzod (erkak)"}
+TEZ = set(LUMO_VOICES)   # jonli oʻqishga yetadigan ovozlar
 
 
 def status():
     av = ENG.voices()
     return {"tayyor": bool(av), "modellar": str(MODELS), "sr": SR,
-            "ovozlar": [{"id": v, "nom": NAMES.get(v, v)} for v in av],
+            "ovozlar": [{"id": v, "nom": NAMES.get(v, v), "tez": v in TEZ} for v in av],
             "odatiy": DEF_VOICE if DEF_VOICE in av else (av[0] if av else None),
             "kesh": len(list(CACHE.glob("*"))) if CACHE.exists() else 0,
             "litsenziya": "base — CC-BY-NC (faqat bepul rejim); fem/male — tijorat ruxsatli"}

@@ -22,6 +22,7 @@ Qaror (docs/REJA_10.md): notijorat (CC-BY-NC) modellar **faqat bepul qismda** is
 | pdf.js, pdf-lib, fontkit, html2canvas | — | Apache 2.0 / MIT | ha | assets/pdf, assets/js | — |
 
 | **Navoiy TTS** (oʻqituvchi model, faqat serverda/Kaggle'da; ilovaga kirmaydi) | Aisha AI, HF `aisha-org/navoiy-tts` (CosyVoice2-0.5B asosida) | Apache-2.0 (+ NOTICE) | **ha** — chiqargan nutqi bilan «Ovoza ayol ovozi» oʻqitiladi; 24.10.2026: Akmal Zaynidinov maʼlum qilishicha, barcha ruxsatlar olingan (hujjat nusxasini docs/ruxsatlar/ ga qoʻyish tavsiya etiladi) | — | — |
+| **Lumo** (platformadagi 4 ta tez ovoz: Nilufar, Madina, Jasur, Bekzod) | HF `repli-ai/lumo-uzbek-tts` (tiny-voca asosida, Copyright 2026 Basyra Agent; tiny-voca — Copyright Muhammed Nazeem) | **Apache-2.0** (+ NOTICE) | **ha** — tijoratda ham erkin; NOTICE fayli serverda `$OVOZA_DATA/lumo/NOTICE` da saqlanadi va shu yerda keltirilgan | `ttsweb.py` (server) | 22.12.2026 |
 | **Ovoza ayol ovozi** (rejada, uz_base dan fine-tune) | Navoiy TTS nutqi (referens: lex.uz diktori) + oʻz uz_base modeli (noldan; lex.uz + ISSAI USC) | mulkiy (Ovoza) | **ha** | `UzTts` | — |
 | ~~SeamlessM4T v2~~ | Meta | Seamless Licensing Agreement — faqat notijorat tadqiqot; chiqishlari ham | 24.10.2026: Akmal Zaynidinov maʼlum qilishicha, tijorat foydalanishga ruxsat olingan (Meta bilan yozma kelishuv nusxasi docs/ruxsatlar/ ga qoʻyilishi shart) → Seamless 180 tembri «Ovoza erkak ovozi» referensi sifatida ishlatiladi | — | — |
 
