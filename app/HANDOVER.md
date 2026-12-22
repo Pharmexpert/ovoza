@@ -1168,3 +1168,22 @@ aylantirilmaydi; uzun matn kesilib qolmasligi uchun har ikkala yarim aylantirila
 
 **Oʻlchangan (ovoza.cloud/app/, 13,7 s oʻzbekcha audio):** ASR 200 → oʻzbekcha matn → tarjima 200
 (0,58 s) → ruscha matn qarshi tarafda → TTS 200, ovoz chiqdi. Sahifada 0 xato.
+
+## 22.12.2026 (davomi) — QA tuzatildi
+
+To‘liq QA ikkita kamchilik koʻrsatdi, ikkalasi ham oʻz oʻzgarishlarimizdan:
+
+1. **`ti18n_leaks`** — 11.16/11.14 da qoʻshilgan ikkita satr lugʻatga kiritilmagan edi, yaʼni
+   rus va ingliz tilida oʻzbekcha matn chiqib qolardi: «Nilufar, Madina, Jasur, Bekzod —
+   ovoza.cloud serverida sintez qilinadi…» (`ext33.js`) va «Har doim internetsiz; telefon ichida
+   ishlaydi» (`ext111.js`). Tarjimalari qoʻshildi, shu bilan birga «Oʻzbekcha: Ovoza ovozlari»
+   va «Oflayn model (Ovoza)» ham.
+2. **`t117`** — test hamon «Ovoza modeli (Vosk)» yorligʻini kutardi, 11.14 da esa Vosk olib
+   tashlanib yorliq «Ovoza modeli» boʻlgan. **Kod toʻgʻri, test eskirgan** — test moslandi.
+   (Bu ikkinchi marta: 21.11 da `t126_testers` ham shunday eskirgan edi. Yorliq yoki matn
+   oʻzgartirilganda `qa/` ni ham qarab chiqish kerak.)
+
+**Kuzatuv (hal qilinmagan):** `ti18n_leaks` ning maʼlumot darajasidagi jurnali 91 ta ekranni
+aylanib chiqqanda 2 ta «Cannot set properties of null (setting textContent)» xatosini qayd etdi.
+Test oʻtadi, qaysi ekran ekani aniqlanmadi — cv81 va TTS tanlash oynasida qayta chiqarib
+boʻlmadi. Kuzatuvda qoldi.

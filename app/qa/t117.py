@@ -1,6 +1,7 @@
 """11.13 · ext117: diktovka ekranida bir bosishli «Onlayn | Internetsiz» va faol dvigatel belgisi (N.asrInfo).
 Yozish paytida almashtirilsa — toʻxtab, yangi rejimda qayta boshlanadi; internet yoʻq / model yuklanmagan holatlar ochiq aytiladi.
 Ishga tushirish: python3 qa/t117.py"""
+# 22.12.2026: 11.14 da Vosk olib tashlandi, yorliq «Ovoza modeli» boʻldi — test shunga moslandi.
 import os, sys, json, subprocess, threading, http.server, socketserver
 from playwright.sync_api import sync_playwright
 
@@ -49,7 +50,7 @@ try:
         ok(pg.evaluate(CHIP) == 'Google — telefon ichida', f'internetsiz + telefon ichidagi Google: «{pg.evaluate(CHIP)}»')
         ok('ovoz telefondan chiqmaydi' in pg.inner_text('#toast'), 'xabar: ovoz telefondan chiqmaydi')
         pg.evaluate("window.__asr.device=false;__o117.render()"); pg.wait_for_timeout(100)
-        ok(pg.evaluate(CHIP) == 'Ovoza modeli (Vosk)', 'telefon ichida tanish yoʻq → Vosk')
+        ok(pg.evaluate(CHIP) == 'Ovoza modeli', 'telefon ichida tanish yoʻq → Ovoza modeli')
         pg.evaluate("window.__mdl=false;__o117.render()"); pg.wait_for_timeout(100)
         ok('model yuklanmagan' in pg.evaluate(CHIP) and pg.evaluate("document.getElementById('chip117').classList.contains('warn')"), 'model yuklanmagan — ochiq aytiladi')
         pg.evaluate("window.__mdl=true;window.__asr.device=true")
@@ -60,13 +61,13 @@ try:
         calls = pg.evaluate('__calls')
         ok(['stop'] in calls and calls[-1][:3] == ['start', 'uz', False] or ['start', 'uz', False] in calls, 'yozish paytida «Onlayn» → toʻxtab, onlayn qayta boshlandi')
         pg.evaluate("()=>{window.__rec=false;clearInterval(window.__recT);App.onState('listening','offline')}"); pg.wait_for_timeout(100)
-        ok(pg.evaluate(CHIP) == 'Ovoza modeli (Vosk)', 'tinglash paytida haqiqiy dvigatel (onState offline → Vosk) koʻrsatiladi')
+        ok(pg.evaluate(CHIP) == 'Ovoza modeli', 'tinglash paytida haqiqiy dvigatel (onState offline → Vosk) koʻrsatiladi')
         pg.evaluate("App.onState('idle','')"); pg.wait_for_timeout(100)
         # internet yoʻq — onlayn tanlangan boʻlsa ham ochiq aytiladi
         pg.evaluate("window.__net=false;window.dispatchEvent(new Event('offline'))"); pg.wait_for_timeout(150)
         ok(pg.evaluate(CHIP).startswith('Internet yoʻq') and 'telefon ichida' in pg.evaluate(CHIP), f'internet yoʻq: «{pg.evaluate(CHIP)}»')
         pg.evaluate("window.__net=true;window.__asr.engine='vosk';__o117.render()"); pg.wait_for_timeout(100)
-        ok(pg.evaluate(CHIP) == 'Ovoza modeli (Vosk)', 'Sozlamalarda «Oflayn model» tanlangan → Vosk')
+        ok(pg.evaluate(CHIP) == 'Ovoza modeli', 'Sozlamalarda «Oflayn model» tanlangan → Ovoza modeli')
         pg.evaluate("window.__asr.engine='auto';__o117.render()")
         # Sozlamalar → Diktovka «Faqat oflayn tanish» bilan bir xil holat
         ok(pg.evaluate("JSON.parse(localStorage.offOnly)") is False, 'bir xil sozlama (offOnly)')
