@@ -39,4 +39,5 @@ srv.shutdown()
 for lang,v in res.items():
     print(f'== {lang}: {len(v)} untranslated Uzbek strings')
     for x in v[:60]: print('   ',x)
-json.dump(res,open('/home/claude/qa/i18n_missing.json','w'),ensure_ascii=False,indent=0)
+import os as _os
+json.dump(res,open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)),'i18n_missing.json'),'w'),ensure_ascii=False,indent=0)

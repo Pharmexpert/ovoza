@@ -19,3 +19,4 @@ app/assets/_*.html
 # Maxfiy: shifrlangan kalit toʻplamlari hech qachon repozitoriyga tushmasin
 *.tar.gz.enc
 *.enc
+app/qa/i18n_missing.json

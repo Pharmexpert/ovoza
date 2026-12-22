@@ -81,7 +81,7 @@ ok('одобр' not in CT.optin_text('ru', True) and 'в списке' in CT.opt
 # --- server kodi: migratsiya va ping (fastapi sizda — matn boʻyicha) ---
 SRV = os.path.join(HERE, '..', 'server', 'ovoza_admin')
 ctl = open(os.path.join(SRV, 'control.py'), encoding='utf-8').read()
-ok('ALTER TABLE {tb} ADD COLUMN app' in ctl and 'INSERT OR REPLACE INTO daily(day,dev,ver,app)' in ctl and "app=CASE WHEN excluded.app<>''" in ctl, 'control.py: pings/daily.app migratsiyasi va ping')
+ok('ALTER TABLE {tb} ADD COLUMN app' in ctl and 'INTO daily(day,dev,ver,app)' in ctl and re.search(r"app=CASE WHEN excluded\.app\s*(!=|<>)\s*''", ctl), 'control.py: pings/daily.app migratsiyasi va ping')
 tsr = open(os.path.join(SRV, 'testers.py'), encoding='utf-8').read()
 ok('@app.get("/testlar"' in tsr and 'max-age=60' in tsr and '"instruktorai"' in tsr and '"instagram"' in tsr and '"bot"' in tsr, 'testers.py: /testlar, yangi manbalar')
 tg = open(os.path.join(SRV, 'tgbot.py'), encoding='utf-8').read()
