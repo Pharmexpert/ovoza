@@ -12,6 +12,7 @@ from starlette.background import BackgroundTask
 
 from .app import CONFIG_EXTRA, DATA, _secret, app, audit, db, get_cfg, ip, limited
 from .control import DEV_RE, acct_of, now
+from . import webauth
 
 PACKS = DATA / "packs"; PACKS.mkdir(exist_ok=True)
 TESS = Path(os.environ.get("OVOZA_TESSDATA", DATA / "tessdata")); TESS.mkdir(exist_ok=True)
@@ -732,15 +733,20 @@ WEB_ASR_MAX = 25 * 1024 * 1024  # bitta soʻrovdagi eng katta audio
 
 
 def _web_who(req: Request):
-    """(rol, kim) — kirgan foydalanuvchi yoki mehmon (cookie bilan)."""
-    try:
-        em = (req.session.get("acct") or "").strip().lower()
-    except Exception:
-        em = ""
-    if em:
-        return "user", em
-    g = (req.cookies.get("ovz_g") or "").strip()
-    return "guest", ("g:" + g if g else "ip:" + ip(req))
+    """(rol, kim) — veb sessiyasidan: kirgan foydalanuvchi (roli bilan) yoki mehmon."""
+    role, key, _email = webauth.who(req)
+    return role, key
+
+
+def _web_lim(req):
+    """(rol, kalit, limitlar) — rol va hisobga qoʻyilgan kvotalar."""
+    role, key, email = webauth.who(req)
+    return role, key, webauth.limits_of(role, webauth.row_of(email) if email else None)
+
+
+def _cap(v, dflt):
+    """0 — cheksiz: katta songa aylantiriladi."""
+    return float(v) if v else float(dflt)
 
 
 def _web_usage(who, day=None, add_sec=0.0):
@@ -759,19 +765,19 @@ def _web_usage(who, day=None, add_sec=0.0):
 @app.get("/api/web/asr")
 def web_asr_info(req: Request):
     """Brauzer uchun: xizmat tayyormi, qancha limit qoldi."""
-    role, who = _web_who(req)
+    role, who, lim = _web_lim(req)
     used = _web_usage(who)
     st = asrweb.POOL.status()
     return {"ok": bool(st["bin_bor"] and st["modellar"] and st["vad"]),
-            "rol": role, "max_sec": asrweb.MAX_SEC[role],
-            "kun_sec": asrweb.DAY_SEC[role], "sarflangan": round(used, 1),
-            "tillar": sorted(asrweb.LANGS)}
+            "rol": role, "rol_nomi": webauth.NAMES.get(role, role),
+            "max_sec": _cap(lim["asr_sec"], 36000), "kun_sec": _cap(lim["asr_day"], 86400),
+            "sarflangan": round(used, 1), "tillar": sorted(asrweb.LANGS)}
 
 
 @app.post("/api/web/asr")
 async def web_asr(req: Request):
     """Audio → matn. Brauzer MediaRecorder bilan yozib, shu yerga yuboradi."""
-    role, who = _web_who(req)
+    role, who, lim = _web_lim(req)
     if limited("wasr:" + who, 30, 60):
         raise HTTPException(429, "juda koʻp soʻrov")
     raw = await req.body()
@@ -783,7 +789,8 @@ async def web_asr(req: Request):
     if lang not in asrweb.LANGS:
         lang = "uz"
     used = _web_usage(who)
-    if used >= asrweb.DAY_SEC[role]:
+    day_max = _cap(lim["asr_day"], 86400)
+    if used >= day_max:
         raise HTTPException(429, "kunlik chegara tugadi")
     try:
         r = asrweb.recognise(raw, lang=lang, role=role)
@@ -791,7 +798,7 @@ async def web_asr(req: Request):
         audit("web-asr", "xato: " + str(e)[:160])
         raise HTTPException(503, "tanish xizmati javob bermadi")
     _web_usage(who, add_sec=r.get("audio_sec", 0))
-    r["qolgan"] = max(0, round(asrweb.DAY_SEC[role] - used - r.get("audio_sec", 0), 1))
+    r["qolgan"] = max(0, round(day_max - used - r.get("audio_sec", 0), 1))
     return r
 
 # ——— 11.15 veb platforma: ovoz chiqarish (TTS) ———————————————————————————————
@@ -816,7 +823,7 @@ async def web_tts(req: Request):
     text = (body.get("text") or "").strip()
     if not text:
         raise HTTPException(400, "matn yoʻq")
-    lim = 1200 if role == "guest" else ttsweb.MAX_CHARS
+    lim = int(_cap(_web_lim(req)[2]["tts_chars"], ttsweb.MAX_CHARS))
     if len(text) > lim:
         text = text[:lim]
     try:
@@ -835,3 +842,94 @@ async def web_tts(req: Request):
     from fastapi.responses import Response
     return Response(content=data, media_type=mime,
                     headers={"Cache-Control": "public, max-age=86400"})
+
+
+# ——— 11.15 veb platforma: kirish, rol va kvota ————————————————————————————————
+from .control import acct_blocked, otp_check, otp_start  # noqa: E402
+
+_WEB_SECURE = os.environ.get("OVOZA_HTTPS", "1") != "0"
+
+
+@app.get("/api/web/me")
+def web_me(req: Request):
+    """Kim kirgan: rol, kvotalar va bugungi sarf."""
+    out = webauth.info(req)
+    _role, key, _em = webauth.who(req)
+    out["bugun_sec"] = round(_web_usage(key), 1)
+    return out
+
+
+@app.post("/api/web/auth/email/start")
+async def web_auth_email_start(req: Request):
+    """Pochtaga 6 xonali kod yuboradi (ilovadagi bilan bir xil mexanizm, maqsadi «web»)."""
+    try:
+        j = await req.json()
+    except Exception:
+        j = {}
+    if limited("wae:" + ip(req), 10, 900):
+        return {"ok": False, "err": "rate"}
+    return otp_start(j.get("email"), "web", str(j.get("lang", "uz")), ip(req))
+
+
+@app.post("/api/web/auth/email/verify")
+async def web_auth_email_verify(req: Request):
+    """Kod toʻgʻri boʻlsa — veb sessiyasi ochiladi."""
+    try:
+        j = await req.json()
+    except Exception:
+        j = {}
+    email = str(j.get("email", "")).strip().lower()
+    if limited("wav:" + ip(req), 20, 900) or not webauth.EMAIL_RE.match(email):
+        return {"ok": False, "err": "bad"}
+    if not otp_check(email, str(j.get("code", "")), "web"):
+        return {"ok": False, "err": "code"}
+    if acct_blocked(email):
+        return {"ok": False, "err": "blocked"}
+    webauth.web_upsert(email, "email")
+    audit("web-kirish", email + " (pochta kodi)")
+    r = JSONResponse({"ok": True, "email": email, "rol": webauth.role_of(email)})
+    return webauth.set_cookie(r, email, secure=_WEB_SECURE)
+
+
+@app.post("/api/web/auth/google")
+async def web_auth_google(req: Request):
+    """Google hisobi bilan kirish: brauzer `id_token` beradi, uni Google serverida tekshiramiz."""
+    try:
+        j = await req.json()
+    except Exception:
+        j = {}
+    if limited("wag:" + ip(req), 20, 900):
+        return {"ok": False, "err": "rate"}
+    email = webauth.google_email(str(j.get("id_token", "") or j.get("idToken", "")))
+    if not email:
+        return {"ok": False, "err": "google"}
+    if acct_blocked(email):
+        return {"ok": False, "err": "blocked"}
+    webauth.web_upsert(email, "google")
+    audit("web-kirish", email + " (google)")
+    r = JSONResponse({"ok": True, "email": email, "rol": webauth.role_of(email)})
+    return webauth.set_cookie(r, email, secure=_WEB_SECURE)
+
+
+@app.post("/api/web/auth/logout")
+def web_auth_logout():
+    return webauth.clear(JSONResponse({"ok": True}))
+
+
+@app.post("/api/web/role")
+async def web_role(req: Request):
+    """Rol tayinlash — faqat ega yoki administrator. Oʻzidan yuqori rol berib boʻlmaydi."""
+    role, _key, _em = webauth.who(req)
+    if role not in ("owner", "admin"):
+        raise HTTPException(403, "ruxsat yoʻq")
+    try:
+        j = await req.json()
+    except Exception:
+        j = {}
+    want = str(j.get("rol", "")).strip().lower()
+    if role == "admin" and want in ("admin", "owner"):
+        raise HTTPException(403, "bu rolni faqat ega beradi")
+    if not webauth.set_role(str(j.get("email", "")), want):
+        raise HTTPException(400, "rol yoki hisob notoʻgʻri")
+    audit("web-rol", "%s → %s" % (str(j.get("email", ""))[:64], want))
+    return {"ok": True}
