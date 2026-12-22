@@ -55,7 +55,11 @@
       RECtick = 0, REClvl = 0, REClang = 'uz', RECbusy = false;
   function app() { return window.App || null; }
   function state(s, m) { var A = app(); if (A && A.onState) try { A.onState(s, m || ''); } catch (e) {} }
-  function fire(n, a, b) { var A = app(); if (A && A[n]) try { A[n](a, b); } catch (e) {} }
+  /* 11.17: uchta argumentli hodisalar ham bor (onTr(id, ok, matn)) — hammasini uzatamiz */
+  function fire(n) {
+    var A = app(), x = [].slice.call(arguments, 1);
+    if (A && A[n]) try { A[n].apply(A, x); } catch (e) {}
+  }
   function toast(m) { var A = app(); if (A && A.onToast) try { A.onToast(m); } catch (e) {} else if (window.console) console.warn(m); }
   function level() {
     if (!RECan) return;
@@ -72,6 +76,7 @@
     RECstream = null; RECmr = null;
   }
   /* ——— server API va Google bilan kirish ———————————————————————————————— */
+  var MT = { ok: undefined, said: 0 };            /* tarjima modeli holati (server) */
   var GCL = '';                                   /* Google client ID (ilova sozlamasidan) */
   /* 11.17: ilova hali /config ni oʻqimagan boʻlsa ham kirish ishlashi uchun — serverdan oʻzimiz olamiz */
   var cfgP = null;
@@ -468,7 +473,7 @@
   crashLog: function(){ miss('crashLog'); return '[]'; },
   deleteModel: function(){ miss('deleteModel'); return false; },
   diag: function(){ miss('diag'); return '{}'; },
-  hasMt: function(){ miss('hasMt'); return false; },
+  hasMt: function () { return MT.ok !== false; },
   importFile: function(){ miss('importFile'); },
   libConvert: function(){ miss('libConvert'); },
   libDownload: function(){ miss('libDownload'); },
@@ -522,7 +527,44 @@
   syncRead: function(){ miss('syncRead'); },
   syncWrite: function(){ miss('syncWrite'); },
   testReminder: function(){ miss('testReminder'); },
-  translate: function(){ miss('translate'); },
+  /* 11.17 — tarjima serverda (NLLB-200, CTranslate2). Ilovadagi interfeys bilan bir xil:
+     N.translate(id, matn, src, dst) → App.onTr(id, 'ok'|'fail'|'skip', natija) */
+  translate: function (id, text, src, dst) {
+    var sid = String(id);
+    if (!MT.said) { MT.said = 1; fire('onMt', 'loading'); }
+    fetch('/api/web/tr', {
+      method: 'POST', credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text: String(text || ''), src: src || 'uz', dst: dst || 'en' })
+    })
+      .then(function (r) {
+        if (r.status === 503) { MT.ok = false; throw new Error('model'); }
+        if (r.status === 429) throw new Error('chegara');
+        if (!r.ok) throw new Error(String(r.status));
+        return r.json();
+      })
+      .then(function (j) {
+        MT.ok = true; fire('onMt', 'ready');
+        var o = (j && j.out) || {};
+        fire('onTr', sid, 'ok', o[dst] || o[Object.keys(o)[0]] || '');
+      })
+      .catch(function (e) {
+        fire('onMt', 'ready');
+        fire('onTr', sid, 'fail', String(e && e.message || e));
+      });
+  },
+  /* bir matnni darhol uchala tilga: {uz, ru, en} */
+  translateAll: function (id, text, src) {
+    var sid = String(id);
+    fetch('/api/web/tr', {
+      method: 'POST', credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text: String(text || ''), src: src || 'uz', all: true })
+    })
+      .then(function (r) { return r.ok ? r.json() : r.text().then(function (t) { throw new Error(t || r.status); }); })
+      .then(function (j) { fire('onTrAll', sid, 'ok', JSON.stringify((j && j.out) || {})); })
+      .catch(function (e) { fire('onTrAll', sid, 'fail', String(e && e.message || e)); });
+  },
   ttsCacheClear: function(){ miss('ttsCacheClear'); },
   ttsCacheInfo: function(){ miss('ttsCacheInfo'); return '{}'; },
   ttsHas: function(){ miss('ttsHas'); return false; },

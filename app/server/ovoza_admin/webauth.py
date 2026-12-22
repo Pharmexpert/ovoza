@@ -26,14 +26,14 @@ NAMES = {"guest": "Mehmon", "user": "Foydalanuvchi", "author": "Muallif",
          "moderator": "Moderator", "admin": "Administrator", "owner": "Ega"}
 
 # asr_sec — bitta soʻrovdagi eng uzun audio; asr_day — kunlik diktovka; tts_chars — bitta soʻrovdagi belgi;
-# tts_day — kunlik belgi; quota_mb — serverdagi fayllar uchun joy. 0 = cheksiz.
+# tts_day — kunlik belgi; tr_chars/tr_day — tarjima (11.17); quota_mb — serverdagi fayllar uchun joy. 0 = cheksiz.
 LIMITS = {
-    "guest":     {"asr_sec": 120,  "asr_day": 600,    "tts_chars": 1200, "tts_day": 20000,   "quota_mb": 0},
-    "user":      {"asr_sec": 600,  "asr_day": 3600,   "tts_chars": 4000, "tts_day": 200000,  "quota_mb": 500},
-    "author":    {"asr_sec": 1800, "asr_day": 10800,  "tts_chars": 8000, "tts_day": 600000,  "quota_mb": 2000},
-    "moderator": {"asr_sec": 1800, "asr_day": 14400,  "tts_chars": 8000, "tts_day": 800000,  "quota_mb": 4000},
-    "admin":     {"asr_sec": 3600, "asr_day": 0,      "tts_chars": 20000, "tts_day": 0,      "quota_mb": 10000},
-    "owner":     {"asr_sec": 0,    "asr_day": 0,      "tts_chars": 20000, "tts_day": 0,      "quota_mb": 0},
+    "guest":     {"asr_sec": 120,  "asr_day": 600,    "tts_chars": 1200, "tts_day": 20000,   "tr_chars": 1500,  "tr_day": 20000,   "quota_mb": 0},
+    "user":      {"asr_sec": 600,  "asr_day": 3600,   "tts_chars": 4000, "tts_day": 200000,  "tr_chars": 6000,  "tr_day": 200000,  "quota_mb": 500},
+    "author":    {"asr_sec": 1800, "asr_day": 10800,  "tts_chars": 8000, "tts_day": 600000,  "tr_chars": 8000,  "tr_day": 600000,  "quota_mb": 2000},
+    "moderator": {"asr_sec": 1800, "asr_day": 14400,  "tts_chars": 8000, "tts_day": 800000,  "tr_chars": 8000,  "tr_day": 800000,  "quota_mb": 4000},
+    "admin":     {"asr_sec": 3600, "asr_day": 0,      "tts_chars": 20000, "tts_day": 0,      "tr_chars": 20000, "tr_day": 0,       "quota_mb": 10000},
+    "owner":     {"asr_sec": 0,    "asr_day": 0,      "tts_chars": 20000, "tts_day": 0,      "tr_chars": 20000, "tr_day": 0,       "quota_mb": 0},
 }
 
 _COLS = ("role TEXT DEFAULT 'user'", "quota_mb INTEGER DEFAULT 0",

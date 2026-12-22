@@ -844,6 +844,70 @@ async def web_tts(req: Request):
                     headers={"Cache-Control": "public, max-age=86400"})
 
 
+# ——— 11.17 veb platforma: tarjima (uz · ru · en) ————————————————————————————————
+from . import trweb  # noqa: E402
+
+
+@app.get("/api/web/tr")
+def web_tr_info(req: Request):
+    role, who, lim = _web_lim(req)
+    st = trweb.state()
+    st.update({"rol": role, "max_belgi": _cap(lim.get("tr_chars"), trweb.MAX_CHARS),
+               "kun_belgi": _cap(lim.get("tr_day"), 10 ** 9)})
+    return st
+
+
+@app.post("/api/web/tr")
+async def web_tr(req: Request):
+    """Matnni tarjima qiladi. {text, src, dst} yoki {text, src, all:true} → uchala til."""
+    role, who, lim = _web_lim(req)
+    if limited("wtr:" + who, 30, 60):
+        raise HTTPException(429, "juda koʻp soʻrov")
+    if not trweb.ready():
+        raise HTTPException(503, "tarjima modeli serverga oʻrnatilmagan")
+    try:
+        body = await req.json()
+    except Exception:
+        body = {}
+    text = (body.get("text") or "").strip()
+    if not text:
+        raise HTTPException(400, "matn yoʻq")
+    one = int(_cap(lim.get("tr_chars"), trweb.MAX_CHARS))
+    if len(text) > one:
+        raise HTTPException(413, "matn juda uzun")
+    src = (body.get("src") or "uz").strip()[:8]
+    dst = (body.get("dst") or "").strip()[:8]
+    allp = bool(body.get("all")) or not dst
+    n_lang = (len(trweb.LANG) - 1) if allp else 1
+    day_cap = _cap(lim.get("tr_day"), 10 ** 9)
+    used = _web_tr_usage(who)
+    if used + len(text) * n_lang > day_cap:
+        raise HTTPException(429, "kunlik tarjima chegarasi tugadi")
+    t0 = time.time()
+    try:
+        out = trweb.translate_all(text, src) if allp else {dst: trweb.translate(text, src, dst)}
+    except ValueError as e:
+        raise HTTPException(400, str(e))
+    except Exception as e:
+        audit("web-tr", "xato: " + str(e)[:160])
+        raise HTTPException(503, "tarjima xizmati javob bermadi")
+    _web_tr_usage(who, add=len(text) * n_lang)
+    return {"ok": True, "src": src, "out": out, "sec": round(time.time() - t0, 2)}
+
+
+def _web_tr_usage(who, day=None, add=0):
+    """Kunlik tarjima belgilari: oʻqiydi va (add bilan) qoʻshadi."""
+    day = day or time.strftime("%Y-%m-%d")
+    with db() as c:
+        c.execute("""CREATE TABLE IF NOT EXISTS web_tr(day TEXT, who TEXT, ch INTEGER DEFAULT 0,
+                     n INTEGER DEFAULT 0, PRIMARY KEY(day, who))""")
+        if add:
+            c.execute("INSERT INTO web_tr(day,who,ch,n) VALUES(?,?,?,1) "
+                      "ON CONFLICT(day,who) DO UPDATE SET ch=ch+?, n=n+1", (day, who, add, add))
+        r = c.execute("SELECT ch FROM web_tr WHERE day=? AND who=?", (day, who)).fetchone()
+    return float(r[0]) if r else 0.0
+
+
 # ——— 11.15 veb platforma: kirish, rol va kvota ————————————————————————————————
 from .control import acct_blocked, otp_check, otp_start  # noqa: E402
 

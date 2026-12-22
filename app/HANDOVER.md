@@ -1087,3 +1087,39 @@ kirish oynasi kartaga oʻxshab markazlashtirildi.
 
 **Tekshirildi:** 1440 px (ustun koʻrinadi, Sozlamalar/Lugʻat/Kutubxona toʻgʻri), 1024 px va 390 px
 (telefon tartibi oʻzgarmagan, chap menyu chiqmaydi), har uchalasida 0 ta sahifa xatosi.
+
+## 22.12.2026 (davomi) — tarjima zanjiri: ovoz → matn → uch til → ovoz
+
+**Model.** NLLB-200-distilled-600M `ct2-transformers-converter` bilan **CTranslate2 int8** ga
+oʻgirildi (635 MB). Sabab: ONNX Runtime bilan oʻsha model 1 755 MB operativ xotira olgan va sekin
+ishlagan; CT2 da xotira ~1 030 MB va protsessorda bir necha barobar tez.
+
+**Tokenizator — `transformers` EMAS.** `sentencepiece` toʻgʻridan-toʻgʻri ishlatiladi
+(`[src_lang] + boʻlaklar + </s>`, chiqish prefiksi `[dst_lang]`). Natija bir xil, lekin xotira
+1 511 MB oʻrniga 1 032 MB va serverda `transformers` oʻrnatish shart emas.
+
+**Serverda:** `trweb.py` + `/api/web/tr` (GET — holat, POST — tarjima). Rol boʻyicha kvota
+`webauth.py` LIMITS ga `tr_chars`/`tr_day` sifatida qoʻshildi (mehmon 1 500 / 20 000 belgi),
+kunlik sarf `web_tr` jadvalida. Model: `/var/lib/ovoza/nllb` (sha256 tekshirilgan).
+
+**Brauzerda:** `nat.web.js` da `translate(id,text,src,dst)` va `hasMt()` — ilovadagi
+`Translator.java` bilan bir xil interfeys, shuning uchun «Suhbat tarjimoni» va qolgan ekranlar
+kodiga tegilmadi. Qoʻshimcha `translateAll(id,text,src)` → `App.onTrAll` (uchala til birdan).
+
+**TUZATILGAN XATO:** `fire(n,a,b)` faqat IKKITA argument uzatardi, `onTr(id, ok, matn)` esa
+uchta kutadi — natijada tarjima «undefined» boʻlib qaytardi. Endi `apply` bilan hammasi uzatiladi.
+
+**Oʻlchangan (ovoza.cloud, haqiqiy FLEURS audiosi):**
+| Qadam | Vaqt |
+|---|---|
+| 13,7 s audio → matn | 4,6 s (serverda tanish 0,53 s) |
+| matn → rus + ingliz | 2,4 s (serverda 1,25 s) |
+| matn → ovoz (Nilufar, 5,7 s nutq) | 2,8 s |
+
+Namuna: «Siz shuningdek oʻzingiznikidan boshqa hukumatlar maslahatini olishni xohlashingiz
+mumkin» → «Вы также можете обратиться за советом к другим правительствам» / «You may also want
+to seek advice from governments other than your own».
+
+**Hali yoʻq:** rus va ingliz NUTQI brauzerning oʻz ovozida chiqadi (sifati qurilmaga qarab
+oʻzgaradi). Serverda faqat oʻzbekcha ovozlar bor. Keyingi qadam — sherpa-onnx + Piper (MIT)
+ovozlarini qoʻshish.
