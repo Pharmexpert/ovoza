@@ -35,3 +35,7 @@ if [ -n "${OVOZA_SECRETS_PASS:-}" ]; then
   echo "kalitlar: app/keys/, server tokeni: ~/.ovoza_train_token"
 fi
 echo "TAYYOR: cd $H/app && python3 ext/build.py && ./build_all.sh <versiya> <kod>"
+
+# 11.15: veb platforma — TTS/ASR uchun Python kutubxonalari (qa/tdec148 ham onnx talab qiladi)
+pip install -q --break-system-packages onnx onnxruntime "sherpa-onnx==1.13.8" 2>/dev/null || \
+  pip install -q onnx onnxruntime "sherpa-onnx==1.13.8" || echo "ogohlantirish: onnx/sherpa-onnx oʻrnatilmadi"

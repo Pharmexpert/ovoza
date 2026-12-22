@@ -793,3 +793,42 @@ async def web_asr(req: Request):
     _web_usage(who, add_sec=r.get("audio_sec", 0))
     r["qolgan"] = max(0, round(asrweb.DAY_SEC[role] - used - r.get("audio_sec", 0), 1))
     return r
+
+# ——— 11.15 veb platforma: ovoz chiqarish (TTS) ———————————————————————————————
+from . import ttsweb  # noqa: E402
+
+
+@app.get("/api/web/tts")
+def web_tts_info(req: Request):
+    return ttsweb.status()
+
+
+@app.post("/api/web/tts")
+async def web_tts(req: Request):
+    """Matn → ovoz. Natija keshlanadi, shuning uchun bir xil matn ikki marta sintez qilinmaydi."""
+    role, who = _web_who(req)
+    if limited("wtts:" + who, 40, 60):
+        raise HTTPException(429, "juda koʻp soʻrov")
+    try:
+        body = await req.json()
+    except Exception:
+        body = {}
+    text = (body.get("text") or "").strip()
+    if not text:
+        raise HTTPException(400, "matn yoʻq")
+    lim = 1200 if role == "guest" else ttsweb.MAX_CHARS
+    if len(text) > lim:
+        text = text[:lim]
+    try:
+        speed = float(body.get("speed") or 1.0)
+    except Exception:
+        speed = 1.0
+    fmt = "wav" if (body.get("fmt") == "wav") else "mp3"
+    try:
+        data, mime = ttsweb.synth(text, speed=speed, fmt=fmt)
+    except Exception as e:
+        audit("web-tts", "xato: " + str(e)[:160])
+        raise HTTPException(503, "ovoz xizmati javob bermadi")
+    from fastapi.responses import Response
+    return Response(content=data, media_type=mime,
+                    headers={"Cache-Control": "public, max-age=86400"})
