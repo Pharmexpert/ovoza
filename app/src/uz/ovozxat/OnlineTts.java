@@ -1,6 +1,7 @@
 package uz.ovozxat;
 
 import android.content.Context;
+import android.util.Log;
 import android.media.AudioAttributes;
 import android.media.MediaPlayer;
 import android.os.Handler;
@@ -52,6 +53,13 @@ final class OnlineTts {
             String ov = OvozaTts.voice(c);
             String k = TtsCache.key("ovz|" + ov + "|" + Math.round(rate * 100), part);
             byte[] hit = TtsCache.get(c, k); if (hit != null) return hit;
+            // 11.17: model telefonga yuklangan boʻlsa — internetsiz, shu yerda sintez qilinadi
+            if (LumoTts.ready(c)) {
+                try {
+                    float[] w = LumoTts.synth(c, part, ov, rate);
+                    if (w != null && w.length > 0) { byte[] m = LumoTts.wav(w); TtsCache.put(c, k, m); return m; }
+                } catch (Throwable e) { Log.w("LumoTts", "oflayn sintez boʻlmadi: " + e); }
+            }
             if (!netOk) throw new java.io.IOException("keshda yoʻq");
             byte[] m = OvozaTts.synth(c, part, ov, rate, 30000); TtsCache.put(c, k, m); return m;
         }

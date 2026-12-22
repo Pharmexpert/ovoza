@@ -62,3 +62,28 @@ Skript eksport qiladi, ONNX natijasini PyTorch bilan solishtiradi va ikkita namu
    Ruscha o'zlashmalar ro'yxati — `loan_o.json` (shu papkada nusxasi bor).
 2. **Kengaytirish** — `expand_py()` ning Java varianti (export_lumo.py ichida namuna bor).
 3. **Shovqin** — takrorlanadigan RNG (seed bo'yicha).
+
+## 22.12.2026 (kechqurun) — telefon tomoni
+
+**`app/src/uz/ovozxat/LumoText.java`** — `tiny_voca/text.py` ning Java varianti. Belgilar
+ro'yxati va TARTIBI modeldagi lug'at bilan bitta-bitta mos (vocab_size = 48); tartib o'zgarsa
+model boshqa tovushni o'qiydi. Ruscha o'zlashmalar `assets/lumo/loan_o.json` dan o'qiladi.
+
+**Tekshirildi:** Python bilan **406 ta holatda** bir xil natija — oddiy gaplar, o'zlashmalar,
+`sh/ch/ng/o'/g'` birikmalari, tinish belgilari, chiziqcha, apostrof chetki holatlari
+(`o'`, `g'`, `'`, `a'b`, `--`, `o''o`), kirill matn va raqamlar. Sinov: `app/qa/LumoTextCheck.java`.
+
+**`app/src/uz/ovozxat/LumoTts.java`** — ikkita ONNX grafini chaqiradi, oradagi kengaytirishni
+o'zi bajaradi, shovqinni qat'iy urug' bilan yaratadi (bir xil matn har safar bir xil eshitiladi)
+va WAV qaytaradi. `OnlineTts.chunk()` endi avval shu yo'lni sinaydi, model yo'q bo'lsagina
+serverga boradi.
+
+**TUZATILGAN TO'SIQ.** `pulse_train` fazani float64 da hisoblardi va ONNX grafiga `Cos`/`Sin`
+ning double varianti tushardi — ORT 1.20 da ularning amalga oshirilishi **yo'q**
+(«Could not find an implementation for Cos»). Faza `remainder` bilan [0, 2π) ga o'ralgandan
+KEYIN float32 ga o'tkazildi: yig'indi aniqligi saqlanadi, graf esa hamma versiyada ishlaydi.
+
+**Haqiqiy Java kodi ishga tushirilib tekshirildi** (desktop ORT 1.20):
+- 4,07 s nutq → 0,58 s hisob, **RTF 0,143**; namunalar soni Python bilan bir xil (97 792).
+- Java va Python spektri farqi **1,33 dB**; ikki xil shovqin urug'i orasidagi farq esa
+  **1,28 dB** — ya'ni farq faqat tasodifiy shovqindan, hisob aynan bir xil.

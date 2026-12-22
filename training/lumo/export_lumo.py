@@ -107,6 +107,36 @@ def patched_source_filter(sf, vfft, hidden, f0, lengths, noise, pulse_train, len
     return wave * audible
 
 
+
+def pulse_train_f32(f0, sample_rate, hop, limit=0.47, phase=None):
+    """`tiny_voca.model.pulse_train` ning aynan o'zi, faqat burchak o'ralgandan KEYIN float32.
+
+    Nega: faza yig'indisi (cumsum) uzun audio uchun float64 da bo'lishi shart, lekin
+    `remainder` dan keyin burchak [0, 2π) ga tushadi va u yerda float32 yetarli. Shu bilan
+    grafdan double sin/cos chiqib ketadi — ularning ONNX Runtime'da hamma versiyada
+    amalga oshirilishi yo'q (ORT 1.20: «Could not find an implementation for Cos»).
+    """
+    frames = f0.shape[1]
+    knots = torch.log(f0.double().clamp_min(1.0))
+    knots = torch.cat((knots, knots[:, -1:]), dim=1)
+    position = torch.arange(frames * hop, device=f0.device, dtype=torch.float64) / hop
+    low = position.floor().long()
+    weight = position - low
+    frequency = torch.exp(knots[:, low] * (1 - weight) + knots[:, low + 1] * weight)
+    theta = 2 * math.pi * torch.cumsum(frequency / sample_rate, dim=1)
+    if phase is not None:
+        theta = theta + phase.double()[:, None]
+    theta = torch.remainder(theta, 2 * math.pi).float()          # <<< shu yerdan keyin float32
+    harmonics = (limit * sample_rate / frequency).clamp_min(1.0).float()
+    whole = torch.floor(harmonics)
+    denominator = 2 * torch.sin(theta / 2)
+    tiny = denominator.abs() < 1e-7
+    core = torch.where(tiny, whole,
+                       torch.sin((whole + 0.5) * theta) / torch.where(tiny, torch.ones_like(denominator), denominator) - 0.5)
+    wave = core + (harmonics - whole) * torch.cos((whole + 1) * theta)
+    return wave * torch.sqrt(2.0 / harmonics)
+
+
 # ———————————————————————————————————————————————————————————————————————————————
 # Eksport uchun o'ramlar
 # ———————————————————————————————————————————————————————————————————————————————
@@ -146,7 +176,8 @@ class DecGraph(nn.Module):
     def forward(self, hidden, index, feat, speaker, vowel, noise, pitch_shift):
         m = self.m
         c = m.config
-        from tiny_voca.model import length_mask, pulse_train
+        from tiny_voca.model import length_mask
+        pulse_train = pulse_train_f32
         F_ = index.shape[1]
         mask = torch.ones(1, F_, dtype=torch.bool, device=hidden.device)
         exp = hidden.gather(1, index[..., None].expand(-1, -1, hidden.shape[-1]))
