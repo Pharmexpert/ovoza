@@ -101,6 +101,9 @@ echo "R8 OK: $(ls $B/apk/*.dex | wc -l) dex, mapping $(wc -l < $B/mapping.txt) q
 cp $B/mapping.txt $OUT/$NAME-mapping.txt
 
 cp -r assets $B/apk/assets
+# QA vaqtinchalik fayllari (assets/_t101_*.html va h.k.) hech qachon paketga tushmasligi kerak —
+# 11.17.0 (167) relizida ular 6 MB boʻlib Play'ga chiqib ketgan edi
+rm -f $B/apk/assets/_*
 # mahsulot: oʻz interfeysi (OVZ_PRODUCT) bilan index.html qayta yigʻiladi; keraksiz katta fayllar olib tashlanadi
 if [ "$PRODUCT" != "ovoza" ]; then
   PRODUCT=$PRODUCT OUT_HTML=$B/apk/assets/index.html python3 ext/build.py
