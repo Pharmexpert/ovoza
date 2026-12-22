@@ -1010,3 +1010,9 @@ Akmal: «Tasdiqlayman, barcha vakolatni berdim, bilib-bilib bajar» + «Ovoza da
 - Eskirgan yozuv tuzatildi: «Ovoza modeli (Vosk)» → «Ovoza modeli» (11.14 da Vosk olib tashlangan edi).
 - **Disk tahlili:** `train/` 21 GB. 30 kundan eski 525 fayl = **17 GB** oʻchirilishi mumkin (`buzz_*` ~3 GB, `nav_*` 7,7 GB, oraliq `*_g*.pt` ~5 GB, `p_data`/`seam` ~1,3 GB); `b_last.pt.*` va sozlamalar saqlanadi. Roʻyxat: `deploy/skom/U2-tozalash-royxat.sh`. **Akmalning ruxsati kutilmoqda.**
 - Jurnal fayllarini (fail2ban, btmp, systemd) tozalash skriptini avtomatik xavfsizlik tekshiruvi bloklab qoʻydi — bu toʻgʻri, ular xavfsizlik jurnallari. Oʻrniga `logrotate` sozlanadi.
+
+### 22.12.2026 — disk tozalandi va bosh sahifaga «Ovozani ochish» tugmasi
+- Akmal ruxsati bilan (shart: Kaggle'da qayta yaratish mumkin boʻlsin) `train/` dan **525 fayl, 16,2 GB** oʻchirildi. Disk **82 % → 53 %**, `train/` 21 GB → 4,6 GB. Roʻyxat: `app/server/deploy/train-tozalash-20261222.txt` (serverda ham: `train/_ochirilgan-20261222.txt`).
+- Saqlandi: `b_last.pt.*` va `d_last.pt.*` (oʻqitishni davom ettirish nuqtasi), barcha `.json/.py/.sh/.txt`, ishlatilayotgan modellar. Qayta yaratish yoʻli: `training/navoiy/gen_nav.py` + `nav_texts.json` (Kaggle) va `training/base/*` — hammasi git da.
+- Tekshirildi: tozalashdan keyin `ovoza` va `apache2` faol, `/app/` 200, ASR `ok:true`, TTS 200.
+- **`static/home.html`**: ikkita yangi havola — sarlavhada «Ovozani ochish» (yashil, asosiy) va hero'da katta sariq «Brauzerda ochish — oʻrnatmasdan». Ikkalasi ham `/app/` ga. Tarjimalari (`webapp`, `webapp2`) ru va en uchun qoʻshildi. Brauzerda tekshirildi: kompyuter va telefon oʻlchamida ikkalasi ham koʻrinadi.
