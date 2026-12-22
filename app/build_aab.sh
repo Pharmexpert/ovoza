@@ -3,8 +3,12 @@
 # 10.0: ikki ABI (arm64-v8a + armeabi-v7a) — Play ABI boʻyicha boʻlib (config split) tarqatadi; mapping.txt ham chiqish papkasida
 set -e
 VER=${1:?versionName}
-# AAB_NAME=Ovoza-Reader — oila ilovalari uchun fayl nomi (odatiy: Ovoza)
-NAME=${AAB_NAME:-Ovoza}
+# AAB_NAME=Ovoza-Reader — oila ilovalari uchun fayl nomi. Berilmasa PRODUCT dan olinadi
+# (PRODUCT=reader → Ovoza-Reader), chunki aks holda oila ilovalari bir-birining faylini bosib ketadi.
+if [ -n "${AAB_NAME:-}" ]; then NAME=$AAB_NAME
+elif [ -n "${PRODUCT:-}" ] && [ "$PRODUCT" != "ovoza" ]; then
+  NAME="Ovoza-$(printf '%s' "$PRODUCT" | sed 's/^./\U&/')"
+else NAME=Ovoza; fi
 cd "$(dirname "$0")"; ROOT=$(pwd)
 SDK=/home/claude/sdk; BT=$SDK/build-tools/36.0.0; AJ=$SDK/platforms/android-36/android.jar
 BTOOL=/home/claude/dl/bundletool.jar; OUT=/mnt/user-data/outputs; B=build; M=$B/aab
