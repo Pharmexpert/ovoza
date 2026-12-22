@@ -1,0 +1,13 @@
+[package]
+name = "tinyasrd"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+tinyasr = { path = "../tinyasr" }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+panic = "abort"

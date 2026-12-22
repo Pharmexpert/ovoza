@@ -724,3 +724,72 @@ def api_stt_refine_get(jid: str, dev: str = ""):
     if j.get("st") == "queued":
         pos = 1 + sum(1 for x in _stt_jobs() if x.get("st") in ("queued", "run") and x.get("at", 0) < j.get("at", 0))
     return {"ok": True, "st": j.get("st"), "text": j.get("text", ""), "pos": pos, "err": j.get("err", ""), "sec": j.get("sec")}
+
+# ——— 11.15 veb platforma: diktovka (2-bosqich) ———————————————————————————————
+from . import asrweb  # noqa: E402
+
+WEB_ASR_MAX = 25 * 1024 * 1024  # bitta soʻrovdagi eng katta audio
+
+
+def _web_who(req: Request):
+    """(rol, kim) — kirgan foydalanuvchi yoki mehmon (cookie bilan)."""
+    try:
+        em = (req.session.get("acct") or "").strip().lower()
+    except Exception:
+        em = ""
+    if em:
+        return "user", em
+    g = (req.cookies.get("ovz_g") or "").strip()
+    return "guest", ("g:" + g if g else "ip:" + ip(req))
+
+
+def _web_usage(who, day=None, add_sec=0.0):
+    """Kunlik sarfni oʻqiydi va (add_sec bilan) qoʻshadi; qaytadi: shu kungi soniyalar."""
+    day = day or time.strftime("%Y-%m-%d")
+    with db() as c:
+        c.execute("""CREATE TABLE IF NOT EXISTS web_usage(day TEXT, who TEXT, sec REAL DEFAULT 0,
+                     n INTEGER DEFAULT 0, PRIMARY KEY(day, who))""")
+        if add_sec:
+            c.execute("INSERT INTO web_usage(day,who,sec,n) VALUES(?,?,?,1) "
+                      "ON CONFLICT(day,who) DO UPDATE SET sec=sec+?, n=n+1", (day, who, add_sec, add_sec))
+        r = c.execute("SELECT COALESCE(sec,0) s FROM web_usage WHERE day=? AND who=?", (day, who)).fetchone()
+    return float(r["s"]) if r else 0.0
+
+
+@app.get("/api/web/asr")
+def web_asr_info(req: Request):
+    """Brauzer uchun: xizmat tayyormi, qancha limit qoldi."""
+    role, who = _web_who(req)
+    used = _web_usage(who)
+    st = asrweb.POOL.status()
+    return {"ok": bool(st["bin_bor"] and st["modellar"] and st["vad"]),
+            "rol": role, "max_sec": asrweb.MAX_SEC[role],
+            "kun_sec": asrweb.DAY_SEC[role], "sarflangan": round(used, 1),
+            "tillar": sorted(asrweb.LANGS)}
+
+
+@app.post("/api/web/asr")
+async def web_asr(req: Request):
+    """Audio → matn. Brauzer MediaRecorder bilan yozib, shu yerga yuboradi."""
+    role, who = _web_who(req)
+    if limited("wasr:" + who, 30, 60):
+        raise HTTPException(429, "juda koʻp soʻrov")
+    raw = await req.body()
+    if not raw:
+        raise HTTPException(400, "audio yoʻq")
+    if len(raw) > WEB_ASR_MAX:
+        raise HTTPException(413, "audio juda katta")
+    lang = (req.query_params.get("lang") or "uz").lower()[:2]
+    if lang not in asrweb.LANGS:
+        lang = "uz"
+    used = _web_usage(who)
+    if used >= asrweb.DAY_SEC[role]:
+        raise HTTPException(429, "kunlik chegara tugadi")
+    try:
+        r = asrweb.recognise(raw, lang=lang, role=role)
+    except Exception as e:
+        audit("web-asr", "xato: " + str(e)[:160])
+        raise HTTPException(503, "tanish xizmati javob bermadi")
+    _web_usage(who, add_sec=r.get("audio_sec", 0))
+    r["qolgan"] = max(0, round(asrweb.DAY_SEC[role] - used - r.get("audio_sec", 0), 1))
+    return r

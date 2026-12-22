@@ -28,6 +28,49 @@
   }
   function ls(k) { try { return localStorage.getItem('ovz:' + k); } catch (e) { return null; } }
 
+  /* diktovka holati */
+  var RECon = false, RECmr = null, RECbuf = [], RECstream = null, RECctx = null, RECan = null,
+      RECtick = 0, REClvl = 0, REClang = 'uz', RECbusy = false;
+  function app() { return window.App || null; }
+  function state(s, m) { var A = app(); if (A && A.onState) try { A.onState(s, m || ''); } catch (e) {} }
+  function toast(m) { var A = app(); if (A && A.onToast) try { A.onToast(m); } catch (e) {} else if (window.console) console.warn(m); }
+  function level() {
+    if (!RECan) return;
+    var b = new Uint8Array(RECan.frequencyBinCount); RECan.getByteTimeDomainData(b);
+    var s = 0; for (var i = 0; i < b.length; i++) { var v = (b[i] - 128) / 128; s += v * v; }
+    REClvl = Math.min(1, Math.sqrt(s / b.length) * 4);
+  }
+  function freeMic() {
+    try { if (RECtick) clearInterval(RECtick); } catch (e) {}
+    RECtick = 0; REClvl = 0; RECan = null;
+    try { if (RECctx) RECctx.close(); } catch (e) {}
+    RECctx = null;
+    try { if (RECstream) RECstream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {}
+    RECstream = null; RECmr = null;
+  }
+  function send() {
+    var parts = RECbuf.slice(); RECbuf = []; freeMic();
+    if (!parts.length || RECbusy) { state('idle'); return; }
+    RECbusy = true;
+    var blob = new Blob(parts, { type: (parts[0] && parts[0].type) || 'audio/webm' });
+    fetch('/api/web/asr?lang=' + encodeURIComponent(REClang), {
+      method: 'POST', body: blob, credentials: 'same-origin',
+      headers: { 'Content-Type': blob.type || 'application/octet-stream' }
+    })
+      .then(function (r) { return r.ok ? r.json() : r.text().then(function (t) { throw new Error(t || r.status); }); })
+      .then(function (j) {
+        var A = app(), t = (j && j.text) || '';
+        if (t && A && A.onResult) A.onResult(JSON.stringify({ text: t }));
+        else if (!t) toast('Hech narsa eshitilmadi');
+      })
+      .catch(function (e) {
+        var m = String(e && e.message || e);
+        toast(m.indexOf('429') >= 0 ? 'Kunlik chegara tugadi' : 'Tanish xizmati javob bermadi');
+      })
+      .then(function () { RECbusy = false; state('idle'); });
+  }
+
+
   var W = {
     /* ——— ishlaydi ——— */
     isOnline: function () { return navigator.onLine !== false; },
@@ -71,6 +114,48 @@
     speakNow: function (t, l) { W.speak(t, l); },
     stopSpeak: function () { try { speechSynthesis.cancel(); } catch (e) {} },
 
+    /* ——— diktovka: mikrofon → server (2-bosqich) ——————————————————————————— */
+    hasModel: function () { return true; },          /* server tanlaydi, qurilmaga model kerak emas */
+    asrInfo: function () { return JSON.stringify({ engine: 'tinyasr-server', web: true }); },
+    noiseSup: function () { return true; },
+    setNoiseSup: function () {},
+    dictBg: function () { return false; },
+    setDictBg: function () {},
+    setDictRec: function () {},
+    micLevel: function () { return REClvl; },
+    start: function (lang, offline) {
+      if (RECon) return;
+      RECon = true; REClang = String(lang || 'uz').slice(0, 2);
+      state('listening');
+      navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, noiseSuppression: true, echoCancellation: true } })
+        .then(function (st) {
+          RECstream = st;
+          try {
+            var AC = window.AudioContext || window.webkitAudioContext;
+            RECctx = new AC(); var src = RECctx.createMediaStreamSource(st);
+            RECan = RECctx.createAnalyser(); RECan.fftSize = 512; src.connect(RECan);
+            RECtick = setInterval(level, 100);
+          } catch (e) {}
+          var mime = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus']
+            .filter(function (m) { try { return MediaRecorder.isTypeSupported(m); } catch (e) { return false; } })[0];
+          RECmr = mime ? new MediaRecorder(st, { mimeType: mime, audioBitsPerSecond: 32000 }) : new MediaRecorder(st);
+          RECbuf = [];
+          RECmr.ondataavailable = function (e) { if (e.data && e.data.size) RECbuf.push(e.data); };
+          RECmr.onstop = send;
+          RECmr.start(1000);
+        })
+        .catch(function (e) {
+          RECon = false; state('idle');
+          toast(e && e.name === 'NotAllowedError' ? 'Mikrofonga ruxsat berilmadi' : 'Mikrofon ochilmadi');
+        });
+    },
+    stop: function () {
+      if (!RECon) return;
+      RECon = false; state('thinking');
+      try { if (RECmr && RECmr.state !== 'inactive') RECmr.stop(); else send(); } catch (e) { send(); }
+    },
+
+
     /* ——— hali ko'chirilmagan ——— */
   aiAsk: function(){ miss('aiAsk'); },
   aiKeyInfo: function(){ miss('aiKeyInfo'); return '{}'; },
@@ -80,7 +165,6 @@
   api: function(){ miss('api'); },
   apiDevice: function(){ miss('apiDevice'); return ''; },
   asrDeviceDownload: function(){ miss('asrDeviceDownload'); return false; },
-  asrInfo: function(){ miss('asrInfo'); return '{}'; },
   asrSet: function(){ miss('asrSet'); },
   assetB64: function(){ miss('assetB64'); return ''; },
   auDelete: function(){ miss('auDelete'); return false; },
@@ -118,10 +202,8 @@
   crashLog: function(){ miss('crashLog'); return '[]'; },
   deleteModel: function(){ miss('deleteModel'); return false; },
   diag: function(){ miss('diag'); return '{}'; },
-  dictBg: function(){ miss('dictBg'); return false; },
   googleClient: function(){ miss('googleClient'); },
   googleSignIn: function(){ miss('googleSignIn'); },
-  hasModel: function(){ miss('hasModel'); return false; },
   hasMt: function(){ miss('hasMt'); return false; },
   importFile: function(){ miss('importFile'); },
   libConvert: function(){ miss('libConvert'); },
@@ -134,8 +216,6 @@
   libRange: function(){ miss('libRange'); return ''; },
   libRescan: function(){ miss('libRescan'); },
   libSize: function(){ miss('libSize'); return 0; },
-  micLevel: function(){ miss('micLevel'); return 0; },
-  noiseSup: function(){ miss('noiseSup'); return false; },
   noteRemind: function(){ miss('noteRemind'); },
   noteReminders: function(){ miss('noteReminders'); return '[]'; },
   noticesSeen: function(){ miss('noticesSeen'); },
@@ -161,9 +241,6 @@
   secAvail: function(){ miss('secAvail'); return 0; },
   secHas: function(){ miss('secHas'); return false; },
   secStore: function(){ miss('secStore'); },
-  setDictBg: function(){ miss('setDictBg'); },
-  setDictRec: function(){ miss('setDictRec'); },
-  setNoiseSup: function(){ miss('setNoiseSup'); },
   setNotifChannel: function(){ miss('setNotifChannel'); },
   setPauseScale: function(){ miss('setPauseScale'); },
   setRate: function(){ miss('setRate'); },
@@ -180,9 +257,7 @@
   shareUri: function(){ miss('shareUri'); },
   sleepLeft: function(){ miss('sleepLeft'); return 0; },
   sleepTimer: function(){ miss('sleepTimer'); },
-  start: function(){ miss('start'); },
   startScreen: function(){ miss('startScreen'); return ''; },
-  stop: function(){ miss('stop'); },
   storageInfo: function(){ miss('storageInfo'); return '{}'; },
   sttRefine: function(){ miss('sttRefine'); },
   syncName: function(){ miss('syncName'); return ''; },
@@ -219,6 +294,8 @@
   uzVoiceDownload: function(){ miss('uzVoiceDownload'); },
   uzVoiceInfo: function(){ miss('uzVoiceInfo'); return '{}'; },
   uzVoiceReady: function(){ miss('uzVoiceReady'); return false; },
+    /* tashxis uchun: tayyor audio blobini xuddi diktovka kabi yuboradi */
+    __send: function (blob, lang) { RECbuf = [blob]; REClang = String(lang || 'uz').slice(0, 2); send(); },
     __missing: function () { return JSON.parse(JSON.stringify(MISS)); }
   };
   window.OVZ_NAT_WEB = W;
