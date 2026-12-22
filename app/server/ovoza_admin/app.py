@@ -155,6 +155,15 @@ class _SecHeaders:
     """Xavfsizlik sarlavhalari: HSTS, X-Frame-Options, nosniff, Referrer-Policy, Permissions-Policy;
     CSP faqat panel sahifalariga (API javoblariga kerak emas). Shablonlarda inline style/script bor — 'unsafe-inline'."""
     CSP = "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+    # 11.17: /app — platforma sahifasi. Diktovka uchun mikrofon, Google bilan kirish uchun uning
+    # kirish skripti, ovozni ijro etish uchun blob: manbalar kerak — shuning uchun kengroq sarlavhalar.
+    GSI = "https://" + "accounts" + ".google.com"
+    CSP_APP = ("default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob: data:; "
+               "style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' " + GSI + "; "
+               "connect-src 'self' " + GSI + "; frame-src " + GSI + "; "
+               "worker-src 'self' blob:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'")
+    PERM = b"camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+    PERM_APP = b"camera=(), microphone=(self), geolocation=(), payment=(), usb=()"
 
     def __init__(self, inner):
         self.inner = inner
@@ -169,10 +178,11 @@ class _SecHeaders:
                 h = [(k, v) for k, v in msg.get("headers", []) if k.lower() not in
                      (b"strict-transport-security", b"x-frame-options", b"x-content-type-options", b"referrer-policy", b"permissions-policy", b"content-security-policy")]
                 h += [(b"strict-transport-security", b"max-age=31536000; includeSubDomains"), (b"x-frame-options", b"DENY"),
-                      (b"x-content-type-options", b"nosniff"), (b"referrer-policy", b"strict-origin-when-cross-origin"),
-                      (b"permissions-policy", b"camera=(), microphone=(), geolocation=(), payment=(), usb=()")]
+                      (b"x-content-type-options", b"nosniff"), (b"referrer-policy", b"strict-origin-when-cross-origin")]
+                app_page = path == "/app" or path.startswith("/app/")
+                h.append((b"permissions-policy", self.PERM_APP if app_page else self.PERM))
                 if not path.startswith("/api/"):
-                    h.append((b"content-security-policy", self.CSP.encode()))
+                    h.append((b"content-security-policy", (self.CSP_APP if app_page else self.CSP).encode()))
                 msg = dict(msg, headers=h)
             await send(msg)
         await self.inner(scope, receive, _send)
