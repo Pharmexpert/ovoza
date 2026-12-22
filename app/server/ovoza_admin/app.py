@@ -179,9 +179,13 @@ class _SecHeaders:
                      (b"strict-transport-security", b"x-frame-options", b"x-content-type-options", b"referrer-policy", b"permissions-policy", b"content-security-policy")]
                 h += [(b"strict-transport-security", b"max-age=31536000; includeSubDomains"), (b"x-frame-options", b"DENY"),
                       (b"x-content-type-options", b"nosniff"), (b"referrer-policy", b"strict-origin-when-cross-origin")]
-                app_page = path == "/app" or path.startswith("/app/")
+                # root_path ("/ovoza") tufayli yoʻl "/ovoza/app/" boʻlib kelishi mumkin — ikkala shaklni ham qabul qilamiz
+                seg = [x for x in path.split("/") if x]
+                if seg and seg[0] == "ovoza":
+                    seg = seg[1:]
+                app_page = bool(seg) and seg[0] == "app"
                 h.append((b"permissions-policy", self.PERM_APP if app_page else self.PERM))
-                if not path.startswith("/api/"):
+                if not (seg and seg[0] == "api"):
                     h.append((b"content-security-policy", (self.CSP_APP if app_page else self.CSP).encode()))
                 msg = dict(msg, headers=h)
             await send(msg)

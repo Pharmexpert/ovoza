@@ -54,6 +54,17 @@
   }
   /* ——— server API va Google bilan kirish ———————————————————————————————— */
   var GCL = '';                                   /* Google client ID (ilova sozlamasidan) */
+  /* 11.17: ilova hali /config ni oʻqimagan boʻlsa ham kirish ishlashi uchun — serverdan oʻzimiz olamiz */
+  var cfgP = null;
+  function clientId() {
+    if (GCL) return Promise.resolve(GCL);
+    if (!cfgP) cfgP = fetch('/api/config', { credentials: 'same-origin' })
+      .then(function (r) { return r.json(); })
+      .then(function (c) { if (!GCL && c && c.googleClientId) GCL = String(c.googleClientId); return GCL; })
+      .catch(function () { return GCL; });
+    return cfgP;
+  }
+  try { clientId(); } catch (e) {}
   var gisP = null;
   function gisLoad() {
     if (gisP) return gisP;
@@ -277,7 +288,32 @@
     /* Google bilan kirish: brauzerda Google Identity Services, natija App.onApi(id, …) ga */
     googleSignIn: function (id) {
       var sent = false;
-      var done = function (res) { if (sent) return; sent = true; fire('onApi', String(id), JSON.stringify(res)); };
+      var done = function (res) { if (sent) return; sent = true; closeBtn(); fire('onApi', String(id), JSON.stringify(res)); };
+      /* One Tap chiqmasa — haqiqiy Google tugmasi ko'rsatiladi (brauzerda ishonchliroq yo'l) */
+      var box = null;
+      function closeBtn() { try { if (box && box.parentNode) box.parentNode.removeChild(box); } catch (e) {} box = null; }
+      function showBtn() {
+        if (box) return;
+        box = document.createElement('div');
+        box.setAttribute('style', 'position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;' +
+          'justify-content:center;background:rgba(0,0,0,.55)');
+        var card = document.createElement('div');
+        card.setAttribute('style', 'background:#fff;color:#111;border-radius:16px;padding:22px 20px;max-width:320px;' +
+          'text-align:center;font:15px/1.45 system-ui,sans-serif;box-shadow:0 12px 40px rgba(0,0,0,.35)');
+        var h = document.createElement('div');
+        h.textContent = 'Google hisobi bilan kirish';
+        h.setAttribute('style', 'font-weight:600;margin-bottom:14px');
+        var slot = document.createElement('div');
+        slot.setAttribute('style', 'display:flex;justify-content:center');
+        var no = document.createElement('button');
+        no.type = 'button'; no.textContent = 'Bekor qilish';
+        no.setAttribute('style', 'margin-top:14px;border:0;background:none;color:#555;font:inherit;cursor:pointer');
+        no.onclick = function () { done({ ok: false, err: 'cancel' }); };
+        card.appendChild(h); card.appendChild(slot); card.appendChild(no);
+        box.appendChild(card); document.body.appendChild(box);
+        try { google.accounts.id.renderButton(slot, { type: 'standard', theme: 'outline', size: 'large', text: 'signin_with' }); } catch (e) {}
+      }
+      clientId().then(function () {
       if (!GCL) { done({ ok: false, err: 'na' }); return; }
       gisLoad().then(function () {
         try {
@@ -299,11 +335,12 @@
           google.accounts.id.prompt(function (n) {
             try {
               if (n && ((n.isNotDisplayed && n.isNotDisplayed()) || (n.isSkippedMoment && n.isSkippedMoment())))
-                done({ ok: false, err: 'cancel' });
+                showBtn();
             } catch (e) {}
           });
         } catch (e) { done({ ok: false, err: 'gx' }); }
       }).catch(function () { done({ ok: false, err: 'na' }); });
+      });
     },
 
     uzVoiceReady: function (v) { return TTS.have.indexOf(String(v || '')) >= 0; },

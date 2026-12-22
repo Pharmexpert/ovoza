@@ -1036,3 +1036,29 @@ Akmal: «Tasdiqlayman, barcha vakolatni berdim, bilib-bilib bajar» + «Ovoza da
   2. `script-src 'self'` — Google kirish skripti yuklanmaydi (konsolda CSP xatosi).
   Yechim `/app` yoʻli uchun alohida sarlavhalar boʻlardi. Oʻzgarish **joylanmadi**: avtomatik rejim xavfsizlik sarlavhasini oʻzgartirishni bloklab qoʻydi — bu toʻgʻri qaror, Akmalning ruxsati kerak. Mahalliy fayl tahrirlangan, lekin commit qilinmagan.
 - Google Cloud konsolida `https://ovoza.cloud` ham **Authorized JavaScript origins** roʻyxatiga qoʻshilishi kerak.
+
+## 22.12.2026 — /app uchun xavfsizlik sarlavhalari va Google bilan kirish
+
+**Google Cloud.** `ovoza-511710` → «Ovoza server (web)» OAuth mijozining **Authorised JavaScript
+origins** roʻyxatiga `https://ovoza.cloud` qoʻshildi (avval boʻsh edi). Redirect URI
+`https://ovoza.cloud/ovoza/auth/callback` oʻzgarmadi.
+
+**Server sarlavhalari.** `_SecHeaders` da `/app` uchun alohida CSP va Permissions-Policy:
+mikrofon (`microphone=(self)`), `accounts.google.com` skripti, `blob:` manbalar. Panel va bosh
+sahifa oldingidek qattiq qoladi.
+- **Tuzoq 1:** ASGI yoʻli `root_path` tufayli `/ovoza/app/` boʻlib kelishi mumkin. Shuning uchun
+  tekshiruv yoʻl boʻlaklari boʻyicha: birinchi boʻlak `ovoza` boʻlsa tashlab yuboriladi.
+- **Tuzoq 2:** Apache vhost ham `Permissions-Policy` qoʻyadi — ikkita sarlavha boʻlganda brauzer
+  eng qattiqini oladi, yaʼni mikrofon baribir yopiq qoladi. Yechim: `app/server/deploy/apache-app-perm.conf`.
+- **Tuzoq 3:** `/etc/apache2/sites-enabled/ovoza.cloud-le-ssl.conf` — simvolik havola EMAS, alohida
+  nusxa. `sites-available` dagini tahrirlash hech narsani oʻzgartirmaydi.
+- Zaxiralar serverda: `/root/app.bak.csp`, `/root/app.bak.csp2`, `/root/apache-enabled.bak.perm`.
+
+**`nat.web.js`.** `googleSignIn` endi client ID ni `/api/config` dan oʻzi oladi (ilova `googleClient()`
+ni chaqirmagan boʻlsa ham ishlaydi), va One Tap koʻrinmasa haqiqiy «Sign in with Google» tugmasi
+chiqadi — brauzerda ishonchliroq yoʻl.
+
+**Tekshirildi (Playwright, ovoza.cloud/app/):** `featurePolicy.allowsFeature('microphone')` = true;
+GIS skripti CSP tufayli bloklanmaydi; sahifada 0 xato; mikrofondan yozuv → `POST /api/web/asr` → 200;
+`/api/auth/email/login` serverdan haqiqiy javob qaytaradi (avval `N.api` stub boʻlgani uchun
+«Server bilan aloqa yoʻq» chiqardi).
