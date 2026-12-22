@@ -1208,3 +1208,58 @@ ishga tushirmaydi). Kutubxona versiyasini koʻtarish alohida ish, hozircha ogohl
 **DIQQAT — sinovdan oʻtmagan joy:** oflayn sintez haqiqiy Android telefonda hali ishlamagan.
 Kompyuterda ORT bilan tekshirilgan (Java kodining oʻzi, RTF 0,143), lekin ARM protsessorda
 tezlik va xotira boshqacha boʻlishi mumkin. Shuning uchun avval Alpha tavsiya etiladi.
+
+---
+
+## 23.12.2026 — CHALA, BAJARILMAGAN VA SIFATSIZ ISHLAR ROʻYXATI
+
+Akmal soʻrovi boʻyicha tuzilgan umumiy reestr. Har bir qadam bajarilgach shu yerda belgilanadi.
+
+### A. Chala qolgan (boshlangan, tugamagan)
+| № | Ish | Holat |
+| --- | --- | --- |
+| A1 | Reader / English / Diary 11.17.0 (167) | Diary yigʻilmoqda; Reader va English AAB fayllari nom xatosi tufayli bir-birini bosib ketgan — qayta yigʻish kerak. Play'ga yuklanmagan |
+| A2 | 167 uchun mapping (deobfuskatsiya) fayli | Yuklanmagan. Qayta yigʻib, AAB sha256 `471ff7c3…` bilan mos kelishini tekshirish kerak |
+| A3 | Serverdagi vaqtinchalik `/demo/aab` + CORS sarlavhasi | Oʻchirilmagan (zaxira `/root/vhost.bak.cors`) |
+| A4 | Platforma dizayni (ovoza.cloud/app) | Ichki ekranlar (kutubxona, lugʻat, sozlamalar) qisman tuzatildi; toʻliq kompyuter tartibi yoʻq |
+| A5 | Foydalanuvchi fayllarini serverda saqlash, kvota, zaxira | Qaror qabul qilingan, kod yozilmagan |
+| A6 | Admin paneli va rol tayinlash interfeysi | API tayyor, interfeys yoʻq |
+| A7 | Mehmon ishini kirgandan keyin hisobga koʻchirish | Rejada, bajarilmagan |
+| A8 | NLLB tarjima modeli CC-BY-NC | IELTS pullik boʻlsa, tijorat ruxsatli modelga almashtirish shart |
+| A9 | Oflayn Lumo haqiqiy Android telefonda | Hech sinalmagan — faqat kompyuterda ORT bilan |
+| A10 | Lumo int8/fp16 (46 MB → 17–23 MB) | Ikkalasi ham ovozni buzdi / grafni sindirdi; README da qoldirildi |
+
+### B. Umuman bajarilmagan yoki toʻsiqda
+| № | Ish | Toʻsiq |
+| --- | --- | --- |
+| B1 | DKIM yozuvi `ovz1._domainkey` | Akmal DNS'ga qoʻshmagan → 30 foydalanuvchiga pochta tarqatish toʻxtab turibdi |
+| B2 | Google Cloud qarzi 33,75 $ | Hisob toʻxtatilgan |
+| B3 | TEHNIKUM.FAMILY posti | Bot guruhda aʼzo emas |
+| B4 | Botdagi spam akkaunt (ID 5392071899) | Oʻchirishga ruxsat soʻralgan, javob yoʻq |
+| B5 | Mamurov Kamol ⭐⭐⭐⭐⭐ sharhi | Javob berilmagan |
+| B6 | Android 15: BOOT_COMPLETED va edge-to-edge | androidx.lifecycle kutubxonasida; versiya koʻtarish kerak |
+| B7 | Nativ debug-belgilar (symbols) | Hech bir relizga yuklanmagan |
+| B8 | `tdec148` testi uchun onnx | setup_env.sh ga qoʻshilmagan |
+| B9 | logrotate | Sozlanmagan (~1,4 GB jurnal) |
+| B10 | Testerlar: Reader 0/12, English 0/12, Diary 1/12 | Production yopiq; Ovoza 13/12 lekin 0/14 kun |
+| B11 | IELTS paywall va daromad | Yoqilmagan; 0 obuna, 0 daromad |
+| B12 | sherpa-onnx (boshqa tillar uchun) | Oʻrganildi, joriy qilinmadi |
+| B13 | Oʻz oʻzbek ASR modelini oʻqitish (GigaAM SSL asosida) | Taklif qilindi, boshlanmadi |
+| B14 | Navoiy oʻquv toʻplami (`nav_*`, 7,7 GB) | Serverdan oʻchirildi; ovozlar qayta oʻqitilsa Kaggle'da qayta yaratish shart |
+
+### C. Sifatsiz bajarilgan ishlar (xatolar reestri)
+| № | Xato | Oqibat / holat |
+| --- | --- | --- |
+| C1 | `build_aab.sh` nomni `AAB_NAME` dan oladi, `PRODUCT` dan emas | Oila AAB fayllari bir-birini bosib ketdi (5.12 da ham, 22.12 da ham). 23.12: skript tuzatildi |
+| C2 | `fire()` faqat 2 argument uzatardi | Tarjima javobi `undefined` qaytdi |
+| C3 | `shareB64` stub haqiqiy metodni bosib ketdi | Ulashish ishlamay qoldi |
+| C4 | ext33 da `T()` chaqirilgan (toʻgʻrisi `t18()`) | Rus/ingliz tilida sozlamalar oynasi ochilmasdi |
+| C5 | Ikkita satr lugʻatga kiritilmadi (11.14, 11.16) | Rus/ingliz interfeysida oʻzbekcha matn |
+| C6 | QA testlari ikki marta eskirib qoldi (`t126_testers`, `t117`) | Bir oy sezilmay yiqilib turdi |
+| C7 | Veb adapterda `N.api` umuman yozilmagan edi | Kirish ishlamadi; xatoni Akmal topdi |
+| C8 | Tarqatmada `WHERE admin=0` | Akmal oʻz eʼlonlarini hech qachon koʻrmagan; xatoni Akmal topdi |
+| C9 | 164 AAB'lari notoʻgʻri paket bilan yigʻildi | Play rad etdi, qayta yigʻildi |
+| C10 | Fon vazifasi `nohup &` bilan ajratib yuborildi | Ovoza'ning mapping fayli oʻchib ketdi, qayta ishga tushirildi |
+| C11 | i18n tekshiruvidagi 2 ta `null.textContent` | Manbasi topilmadi, kuzatuvda |
+| C12 | Haqiqiy mikrofon bilan jonli sinov | Faqat soxta mikrofon (fayl) bilan sinaldi |
+| C13 | 19.12 eʼloni, leafletlar, IG/TG postlari | 48 soatda atigi 1 yangi bot foydalanuvchisi, 0 yangi ariza — natija bermadi |
