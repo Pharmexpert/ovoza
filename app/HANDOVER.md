@@ -1839,3 +1839,27 @@ Zaxira: `/root/api2.bak.gzip`. **Yangi APK kerak emas** — oʻzgarish faqat ser
 
 **Diqqat:** modelni almashtirganda `.gz` nusxasini ham yangilash kerak
 (`gzip -9 -k -f <fayl>`), aks holda eski nusxa berilaveradi.
+
+### 23.12 (oʻn birinchi aylanish) — mehmon ishi hisobga koʻchishi tekshirildi
+
+**Natija: ishlaydi.** Mehmon sifatida qayd yozilib, soʻng hisobga kirilganda
+qayd ham, oʻqilgan joy ham serverga koʻchdi (`nMEHMON1`, `prog.sinovkitob`).
+Sabab: `SYNC.boot()` kirgan foydalanuvchida `kpull` dan keyin 2 soniyada
+`kpush` qiladi, u esa `localStorage` dan oʻqiydi — mehmon vaqtida yozilgani
+oʻsha yerda turadi. Kirish oldidan hech narsa yoʻqolmaydi.
+
+**Sinov yozishda tuzoq (men uch marta shunga tushdim):**
+1. Qaydlar `localStorage.lbNotes` da **massiv**, `lbState.notes` da emas.
+   `lbState` da faqat `prog`, `fav`, `tags`, `open`, `recent` boʻladi.
+2. `GET /api/web/sync/<nom>` javobida **`data` — matn**, obyekt emas:
+   `JSON.parse(j.data)` qilish shart. Busiz tekshiruv «boʻsh» deb koʻrinadi.
+3. Mehmon rejimiga oʻtish uchun tugma **yoʻq** — kirish ixtiyoriy, ilova
+   darhol asosiy ekranni ochadi. «Keyinroq» tugmasini qidirgan sinov yiqiladi.
+4. Serverda `control` ni toʻgʻridan-toʻgʻri import qilish aylanma importga
+   olib keladi: avval `from ovoza_admin import webauth`, keyin `control`.
+
+**Tozalandi:** `sinov.%` hisoblari ham, ularning `web_state` toʻplamlari ham
+oʻchirildi (eski sinovlardan 2 ta qoldiq qolgan ekan — SQL bilan oʻchirganimda
+`web_state` qolib ketgan; ilovaning oʻz `/api/account/delete` yoʻli ikkalasini
+ham oʻchiradi: `filesweb.remove_all` + `syncweb.remove_all`). Bazada 50 hisob,
+sinov qoldigʻi 0.
