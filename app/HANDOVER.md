@@ -1818,3 +1818,24 @@ joylanmadi** — faqat tajriba uchun edi, repozitoriyda yoʻq.
 bekzod — **yettitasi ham HTTP 200**, nutq 2,6–3,4 s. Yangi sintez 1,5–2,0 s,
 keshdan 0,2 s. `lumo.pt` (40,6 MB) joyida. Xotira 5,9 GB boʻsh.
 Tarjima ham ishlayapti: «Salom dunyo» → «Здравствуйте» (0,94 s).
+
+**3. Lumo modeli gzip bilan uzatiladi (yoʻqotishsiz).** Kvantlash ovozni
+buzgani uchun model oʻzgarmadi, lekin `/api/model/{name}` endi oldindan siqilgan
+`.gz` nusxani beradi — faqat mijoz `Accept-Encoding: gzip` yuborsa va `Range`
+soʻramasa. Protsessor band boʻlmaydi: siqish bir marta, qoʻlda bajarilgan.
+
+| Fayl | Diskda | Simda | Tejaldi |
+| --- | --- | --- | --- |
+| lumo_enc.onnx | 14,8 MB | 13,6 MB | 8 % |
+| lumo_dec.onnx | 29,2 MB | 24,0 MB | 18 % |
+| **Jami** | **44,0 MB** | **37,6 MB** | **14,5 %** |
+
+Tekshirildi: gzip ochilgandan keyin sha256 **aynan bir xil**
+(`2152cf76a4241abf…`), `Range` hamon 206 qaytaradi, `/app/`, `/api/web/me`,
+`/api/models.json` — 200. `LumoTts.download` oqimni toʻliq oʻqiydi va
+`Range` ishlatmaydi, shuning uchun HttpURLConnection gzip'ni shaffof ochadi:
+saqlangan faylning hajmi ham, sha256 ham oʻzgarmaydi, foiz hisobi ham toʻgʻri.
+Zaxira: `/root/api2.bak.gzip`. **Yangi APK kerak emas** — oʻzgarish faqat serverda.
+
+**Diqqat:** modelni almashtirganda `.gz` nusxasini ham yangilash kerak
+(`gzip -9 -k -f <fayl>`), aks holda eski nusxa berilaveradi.

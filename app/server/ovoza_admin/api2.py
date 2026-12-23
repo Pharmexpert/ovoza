@@ -493,7 +493,7 @@ _MODEL_NAMES = {"uz_text.onnx", "uz_dec_hq.onnx", "uz_dec_hq3.onnx", "uz_dec_fas
 
 
 @app.get("/api/model/{name}")
-def model_file(name: str):
+def model_file(name: str, req: Request):
     if (name not in _MODEL_NAMES and not re.match(r"^uz_(base|fem|male)\d{1,4}\.onnx$", name)
             and not re.match(r"^tiny_[a-z]{2,8}\.tzf\.gz$", name)
             and not re.match(r"^lumo_(enc|dec)\.onnx$", name)):   # 11.17: oflayn Ovoza ovozlari  # 10.3: «Yangi ovoz (sinov)», ayol va erkak ovozlari versiyalari
@@ -501,7 +501,19 @@ def model_file(name: str):
     for d in (DATA / "models", DATA / "lumo_dl", DATA / "train"):
         f = d / name
         if f.is_file():
-            return FileResponse(f, media_type="application/octet-stream", filename=name, headers={"Cache-Control": "public, max-age=86400"})
+            # 11.18: oldindan siqilgan nusxa (.gz) boʻlsa — yoʻqotishsiz, ≈15 % kam trafik.
+            # Faqat mijoz gzip qabul qilsa va Range soʻramasa. HttpURLConnection ham,
+            # brauzer ham uni shaffof ochadi: saqlangan faylning hajmi va sha256 oʻzgarmaydi,
+            # protsessor esa band boʻlmaydi — siqish oldindan bir marta bajarilgan.
+            gz = f.parent / (f.name + ".gz")
+            ae = (req.headers.get("accept-encoding") or "").lower()
+            if (not name.endswith(".gz") and "gzip" in ae
+                    and not req.headers.get("range") and gz.is_file()):
+                return FileResponse(gz, media_type="application/octet-stream", filename=name,
+                                    headers={"Cache-Control": "public, max-age=86400",
+                                             "Content-Encoding": "gzip",
+                                             "Vary": "Accept-Encoding"})
+            return FileResponse(f, media_type="application/octet-stream", filename=name, headers={"Cache-Control": "public, max-age=86400", "Vary": "Accept-Encoding"})
     raise HTTPException(404, "topilmadi")
 
 
