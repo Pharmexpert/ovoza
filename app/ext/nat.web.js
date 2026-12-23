@@ -305,6 +305,124 @@
       self.tmr = setTimeout(function () { self.push(); }, 3000);
     },
 
+    /* ——— Kutubxona holati: oʻqilgan sahifa, xatchoʻplar, saralanganlar ———
+       Bu maʼlumot `lbState` va `lbNotes` kalitlarida (localStorage'da) yotadi va
+       `N.save` orqali oʻtmaydi, shuning uchun `backupChanged` chaqirilmaydi.
+       Oʻzgarishni oʻzimiz kuzatamiz: har 8 soniyada nusxasini solishtiramiz. */
+    KNOM: 'kutubxona',
+    koxirgi: '',
+    kbusy: false,
+
+    kpack: function () {
+      var st = {}, nt = [];
+      try { st = JSON.parse(localStorage.getItem('lbState') || '{}') || {}; } catch (e) {}
+      try { nt = JSON.parse(localStorage.getItem('lbNotes') || '[]') || []; } catch (e) {}
+      if (!st.prog && !nt.length && !st.fav) return null;
+      return {
+        prog: st.prog || {}, fav: st.fav || {}, tags: st.tags || {},
+        open: st.open || {}, recent: (st.recent || []).slice(0, 300), notes: nt
+      };
+    },
+
+    /* serverdagi nusxani mahalliysi bilan birlashtiradi */
+    kmerge: function (R) {
+      if (!R) return false;
+      var st = {}, nt = [];
+      try { st = JSON.parse(localStorage.getItem('lbState') || '{}') || {}; } catch (e) {}
+      try { nt = JSON.parse(localStorage.getItem('lbNotes') || '[]') || []; } catch (e) {}
+      st.prog = st.prog || {}; st.fav = st.fav || {}; st.tags = st.tags || {};
+      st.open = st.open || {}; st.recent = st.recent || [];
+      var ozgardi = false, id;
+
+      /* Oʻqilgan joy. Faqat `ts` ni solishtirish yetmaydi: kitob ochilganda ilova
+         `{ts}` yozuvini qoʻyadi, joyning oʻzi esa yoʻq — shunday boʻsh yozuv
+         boshqa qurilmadagi haqiqiy joyni bosib ketardi. Shuning uchun avval
+         «oʻqilganmi» deb qaraymiz, keyingina vaqtni solishtiramiz. */
+      var oqildi = function (x) {
+        return !!x && ((x.pct || 0) > 0 || (x.pg || 0) > 1 || (x.ch || 0) > 0 || (x.y || 0) > 0);
+      };
+      var rp = R.prog || {};
+      for (id in rp) {
+        var a = st.prog[id], b = rp[id];
+        var qa = oqildi(a), qb = oqildi(b);
+        if (!b) continue;
+        if (!qa && qb) { st.prog[id] = b; ozgardi = true; }
+        else if (qa && qb && (b.ts || 0) > (a.ts || 0)) { st.prog[id] = b; ozgardi = true; }
+        else if (!a) { st.prog[id] = b; ozgardi = true; }
+      }
+      /* saralangan, teglar, ochilganlar: yetishmaganini qoʻshamiz */
+      ['fav', 'tags', 'open'].forEach(function (k) {
+        var r = R[k] || {};
+        for (var i in r) if (!(i in st[k])) { st[k][i] = r[i]; ozgardi = true; }
+      });
+      /* yaqinda ochilganlar: ikkisining birlashmasi */
+      var bor = {}, yangi = [];
+      st.recent.concat(R.recent || []).forEach(function (x) {
+        if (x && !bor[x]) { bor[x] = 1; yangi.push(x); }
+      });
+      if (yangi.length !== st.recent.length) { ozgardi = true; }
+      st.recent = yangi.slice(0, 300);
+
+      /* xatchoʻp, belgi va qaydlar: id boʻyicha birlashtiriladi */
+      var ids = {};
+      nt.forEach(function (n) { if (n && n.id) ids[n.id] = 1; });
+      (R.notes || []).forEach(function (n) {
+        if (n && n.id && !ids[n.id]) { nt.push(n); ids[n.id] = 1; ozgardi = true; }
+      });
+      nt.sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); });
+
+      if (!ozgardi) return false;
+      try {
+        localStorage.setItem('lbState', JSON.stringify(st));
+        localStorage.setItem('lbNotes', JSON.stringify(nt));
+      } catch (e) { return false; }
+      /* xotiradagi nusxani ham yangilaymiz — qayta yuklash shart boʻlmasin */
+      try { if (window.__o34 && window.__o34.stReload) window.__o34.stReload(); } catch (e) {}
+      return true;
+    },
+
+    kpull: function () {
+      var self = this;
+      return fetch('/api/web/sync/' + self.KNOM, { credentials: 'same-origin' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (j) {
+          if (!j || !j.bor || !j.data) return false;
+          var R = null;
+          try { R = JSON.parse(j.data); } catch (e) { return false; }
+          return self.kmerge(R);
+        })
+        .catch(function () { return false; });
+    },
+
+    /* Yuborishdan OLDIN serverdagi nusxani olib birlashtiramiz. Busiz oxirgi
+       yozgan qurilma yutardi: kitobni ochgan, lekin oʻqimagan qurilma boshqasining
+       haqiqiy joyini bosib ketishi mumkin edi (11.18). */
+    kpush: function () {
+      var self = this;
+      if (!self.yoqiq || self.kbusy) return;
+      var p0 = self.kpack();
+      if (!p0) return;
+      var t0;
+      try { t0 = JSON.stringify(p0); } catch (e) { return; }
+      if (t0 === self.koxirgi) return;
+      self.kbusy = true;
+      self.kpull().then(function () {
+        var p = self.kpack();
+        var txt;
+        try { txt = JSON.stringify(p); } catch (e) { self.kbusy = false; return; }
+        if (!p || txt === self.koxirgi || txt.length > 8 * 1024 * 1024) {
+          self.kbusy = false; return;
+        }
+        return fetch('/api/web/sync/' + self.KNOM, {
+          method: 'PUT', credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' }, body: txt
+        }).then(function (r) {
+          self.kbusy = false;
+          if (r.ok) self.koxirgi = txt;
+        });
+      }).catch(function () { self.kbusy = false; });
+    },
+
     /* kirgan boʻlsa: avval olib kelamiz, soʻng oʻzimiznikini qoʻyamiz */
     boot: function () {
       var self = this;
@@ -313,6 +431,14 @@
         .then(function (m) {
           if (!m || !m.email) return;            /* mehmon — sinxron yoʻq */
           self.yoqiq = true;
+          self.kpull().then(function () {
+            setTimeout(function () { self.kpush(); }, 2000);
+            /* oʻqilgan sahifa oʻzgarishini kuzatamiz */
+            setInterval(function () { self.kpush(); }, 8000);
+            document.addEventListener('visibilitychange', function () {
+              if (document.visibilityState === 'hidden') self.kpush();
+            });
+          });
           return self.pull().then(function () {
             setTimeout(function () { self.push(); }, 1500);
           });

@@ -1699,3 +1699,37 @@ oʻzi paydo boʻldi, matni aynan bir xil, ekranda koʻrindi. Ikkala tomonda ham
 
 **Qolgan cheklov:** kitoblar (`lib_books.json`) allaqachon serverdan keladi,
 lekin oʻqilgan sahifa va xatcho'plar hali sinxronlanmaydi.
+
+### 23.12 (yettinchi aylanish) — oʻqilgan sahifa va xatchoʻplar sinxroni (A19 ✅)
+
+Kitob holati `lbState` (`prog`, `fav`, `tags`, `recent`, `open`) va `lbNotes`
+(xatchoʻp, belgi, qayd) kalitlarida — **toʻgʻridan-toʻgʻri localStorage'da**,
+`N.save` orqali emas. Shuning uchun `backupChanged` chaqirilmaydi va
+oʻzgarishni oʻzimiz kuzatamiz: har 8 soniyada nusxa solishtiriladi, sahifa
+yashirilganda ham yuboriladi.
+
+- Yangi toʻplam nomi: `kutubxona` (`syncweb.OK_NAMES` ga qoʻshildi)
+- `ext34.js` ga bitta funksiya qoʻshildi — `stReload()`: tashqi sinxron
+  localStorage'ni yangilagach, xotiradagi `ST` va `NOTES` ni qayta oʻqiydi va
+  roʻyxatni qayta chizadi. Busiz boshqa qurilmadagi joy faqat sahifani qayta
+  yuklagandan keyin koʻrinardi.
+
+**Ikkita xato topildi va tuzatildi** (ikkalasi ham sinovda chiqdi):
+
+1. **Boʻsh yozuv haqiqiy joyni bosib ketardi.** Kitob ochilganda ilova
+   `prog[id] = {ts}` yozuvini qoʻyadi — joyning oʻzi yoʻq. Faqat `ts` ni
+   solishtirgan birlashtirish shu boʻsh, lekin yangiroq yozuvni tanlardi.
+   Endi avval «oʻqilganmi» tekshiriladi (`pct>0 || pg>1 || ch>0 || y>0`),
+   keyingina vaqt solishtiriladi.
+2. **Oxirgi yozgan qurilma yutardi.** `kpush` endi yuborishdan OLDIN
+   `kpull` qiladi: serverdagi nusxa olinadi, birlashtiriladi, soʻng natija
+   yuboriladi. Busiz kitobni ochgan, lekin oʻqimagan qurilma boshqasining
+   joyini oʻchirib yuborardi.
+
+**Tekshirildi (ikki brauzer konteksti, toza hisob):** A kitobni oʻqidi
+(`pct 1`) va xatchoʻp qoʻydi → B qurilmada **aynan oʻsha yozuv** paydo boʻldi
+(`ts`, `ch`, `y`, `pct` bir xil) va xatchoʻp ham koʻchdi. 0 xato.
+
+**Sinov haqida saboq:** sinov hisobi qayta ishlatilganda serverda eski
+toʻplam qolib, natijani chalkashtirdi. Sinxron sinovlari **har safar toza
+hisobda** oʻtkazilishi kerak (`BC-toza-hisob.sh` shuni qiladi).

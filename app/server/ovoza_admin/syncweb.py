@@ -20,7 +20,7 @@ from .app import db
 
 MAX_BLOB = 8 * 1024 * 1024         # bitta toʻplam uchun eng koʻpi — 8 MB
 MAX_NAMES = 20                     # bitta hisobda nechta nom boʻlishi mumkin
-OK_NAMES = ("qaydlar", "sozlamalar", "lugat")
+OK_NAMES = ("qaydlar", "kutubxona", "sozlamalar", "lugat")
 
 
 def ensure():
