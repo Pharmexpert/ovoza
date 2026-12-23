@@ -1993,3 +1993,28 @@ ahamiyati yoʻq. Akmalga taklif: oʻchirish yoki uchta sinov ilovasiga qaratish.
 
 **K1 — DNS ahost.uz da** (`rdns1-3.ahost.uz`, kabinet `clients.ahost.uz`). Kirish sahifasi
 ochildi, parol bilan kirishni Akmal bajaradi; soʻng TXT `ovz1._domainkey` qoʻshiladi.
+
+### 23.12 (kech, 23:00–23:40) — DKIM qoʻyildi, 11.19.0 (169) Alpha'ga yuborildi
+
+**DKIM (K1) — bajarildi.** DNS ahost.uz da (`clients.ahost.uz` → Мои домены →
+ovoza.cloud → DNS-хостинг → DNS-менеджер). Akmal oʻzi kirdi, TXT `ovz1._domainkey`
+qoʻshildi (TTL 14440, «Добавить запись» darhol saqlaydi). Tekshiruv:
+dns.google — qiymat 420 belgi, kalit bilan **aynan mos**; serverda
+`opendkim-testkey -d ovoza.cloud -s ovz1` → **key OK** («key not secure» — DNSSEC
+yoʻqligi, odatiy). Postfix: `smtpd_milters` va `non_smtpd_milters` =
+`inet:localhost:8891`, opendkim tinglayapti. **Xat yuborilmagan** — haqiqiy
+DKIM=pass ni koʻrish uchun bitta sinov xati kerak (Akmal ruxsati bilan).
+Zonada ahost shabloni qoldiqlari bor: `default._domainkey` (ahost kaliti) va SPF'dagi
+`ip4:185.196.212.52` (= rdns1.ahost.uz). Zarari yoʻq, tegilmadi.
+
+**11.19.0 (169) — `uz.ovoza` Alpha, tekshiruvga yuborildi** (Production EMAS:
+tozalangan `.so` haqiqiy telefonda sinalmagan; Akmal Alpha'da diktovkani sinagach
+Production'ga oʻtkaziladi). sha256 `ad0e350a503d8476…`, 200 873 597 bayt.
+Play koʻrsatkichi: yuklab olish 30,1 MB (−1,1 MB), yangilanish 980 KB, qurilmalar
+oʻzgarmadi. Ogohlantirish 2 tadan 1 taga tushdi — nativ belgilar AAB ichidan oʻzi
+olindi (3,84 MB); qolgan «mapping yoʻq» ogohlantirishi uchun `mapping.txt` (12,9 MB)
+bundle explorer orqali yuklandi. Izohlar en-US/ru-RU.
+Yuklash usuli avvalgidek (`/demo/aab` + CORS faqat `https://play.google.com` uchun);
+ish tugagach papka va CORS bloki olib tashlandi (`demo/aab` 404, `/app` 200,
+`microphone=(self)` joyida; zaxira `/root/vhost.bak.cors169`).
+Reader/English/Diary uchun 169 yigʻilmagan.
