@@ -1621,3 +1621,27 @@ kutgan odam hech nima koʻrmasdi. Endi 350 ms kechikish bilan oʻzi qidiradi
 **Sinov usuli haqida:** panel `confirm()` ishlatadi, shuning uchun Playwright'da
 `page.on('dialog', d => d.accept())` boʻlmasa bloklash tugmasi sahifani
 qotiradi — bu sinovning sharti, ilovaning kamchiligi emas.
+
+### 23.12 — foydalanuvchilar tahlili: nega eʼlonlar natija bermadi
+
+| Raqam | Qiymat |
+|---|---|
+| Jami hisob | 49 |
+| 30 kunda faol | **33** |
+| Play tester roʻyxatida | 23 |
+| Faol, lekin tester EMAS | **31** |
+| Ulardan Telegram botda bor | **0** |
+
+**Xulosa:** 19.12 dagi eʼlon, leafletlar, IG va kanal postlari botdagi 23 kishiga
+ketdi. Haqiqiy foydalanuvchilar esa — 31 ta faol odam — **botda umuman yoʻq**,
+ular faqat ilova ichidagi pochta hisobi bilan bogʻlangan. Shuning uchun
+tarqatmalar ularga yetmagan: muammo matnda emas, **kanalda** edi.
+
+Ularga yetish yoʻllari: (1) **ilova ichidagi bildirishnoma** (`notices.py`,
+push bilan) — DKIM ga bogʻliq emas, darhol ishlaydi; (2) pochta — DKIM yozuvi
+qoʻshilgandan keyin.
+
+**TUZATISH — oldingi xato maʼlumot:** 22.12 da «47 hisobning koʻpi bot
+koʻrinishida» deb yozgan edim. Tekshirildi: **bu notoʻgʻri**. Naqshga mos
+atigi 4 ta hisob bor, ularning hammasida haqiqiy qurilma bor, birortasi
+toʻda boʻlib yaratilmagan, qurilmasiz hisob umuman yoʻq. 49 tasi ham haqiqiy.
