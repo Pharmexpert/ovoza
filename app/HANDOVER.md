@@ -1542,3 +1542,28 @@ va `$D/web/admin.html` ga ham qoʻyilishi shart.
   `em` tanlandi: foydalanuvchi shrift oʻlchamini oshirsa, ustun ham kengayadi.
 - Oʻqigichning pastki paneli matn ustida turadi — bu ataylab (matnga 140px
   pastki boʻshliq berilgan, oxirgi qatorlar yashirinmaydi).
+
+### 23.12 (ikkinchi aylanish) — yon menyu auditi
+
+Har bir yon-menyu tugmasi bosilib, qaysi ekran ochilgani oʻlchandi. Topilgani:
+
+| Kamchilik | Holat |
+|---|---|
+| Yon menyuda **joriy boʻlim belgilanmasdi** — foydalanuvchi qayerdaligini bilmasdi | ✅ tuzatildi |
+| «Tezkor» tugmalari boshqa ekran ustiga **ekran ustiga ekran** qalardi | ✅ Bosh menyuga qaytib bosadi |
+| Maslahat lentasi `#tipC` butun oyna boʻylab yoyilib, **yon menyuni bosib ketardi** | ✅ ustun ichida |
+
+**`aria-current` nega ishlamasdi:** ilovaning oʻz yorliqlar paneli faol yorliqqa
+hech qanday sinf yoki atribut qoʻymaydi, biz esa oʻshanga tayangan edik. Endi
+yon menyu **ochiq ekranning oʻzidan** aniqlaydi (`section.screen.on` eng ustkisi,
+hech biri boʻlmasa — `main`, ya'ni ovozli daftar), har 700 ms tekshiriladi.
+
+**Tekshirildi:** 6 ta boʻlim ketma-ket — har birida bitta va toʻgʻri tugma
+belgilandi; qorongʻi mavzu (menyu foni L=35, matn L=232); `files.html` va
+`admin.html` telefon kengligida (390px) — chetga chiqish yoʻq.
+
+**DIQQAT — soxta «kamchilik»lar:** sinov skriptim «Ovozli daftar» va «Matnni
+oʻqib ber» oʻlik deb koʻrsatdi. Ikkalasi ham **toʻgʻri ishlayapti**: ovozli
+daftar `section.screen` emas, ilovaning `<main>` elementi; «Matnni oʻqib ber»
+esa `navTo('kt')` + `readSheet()` — varaq ochadi, varaq esa `section` emas.
+Yangi ekran qidirishdan oldin varaq (`.pkb`) va `<main>` ni ham tekshirish kerak.

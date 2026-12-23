@@ -67,6 +67,10 @@
        ajralib ketardi va oʻng yarmi boʻsh qolardi — bitta markazlashgan ustun toʻgʻri keladi */
     /* 11.18: oʻqish ustuni 760px da bir qatorga ~100 belgi sigʻardi — koʻz charchaydi.
        Qulay oʻlcham 45–75 belgi, shuning uchun 34em (foydalanuvchi shrift oʻlchamiga ergashadi). */
+    /* 11.18: maslahat lentasi (#tipC) va shunga oʻxshash pastki xabarlar butun
+       oyna boʻylab yoyilib, yon menyuni ham bosib ketardi — ustun ichida qoladi */
+    '  body.ovzweb #tipC{left:calc(var(--ovz-rail) + max(0px,(100vw - var(--ovz-rail) - var(--ovz-wrap))/2) + 12px)!important;',
+    '    right:auto!important;width:min(calc(var(--ovz-wrap) - 24px),calc(100vw - var(--ovz-rail) - 24px))!important}',
     '  body.ovzweb #krText{max-width:34em;margin-inline:auto}',
     '  body.ovzweb #setBody,body.ovzweb #pfBody{grid-template-columns:minmax(0,1fr)!important;',
     '    max-width:720px!important;margin-inline:auto!important;width:100%}',
@@ -263,12 +267,28 @@
       var sv = src.querySelector('svg');
       b.innerHTML = (sv ? sv.outerHTML : icon(m.ic)) + '<span>' + m.nom + '</span>';
       b.addEventListener('click', function () {
+        /* «Tezkor» tugmalari (#q80read va h.k.) Bosh menyu ichida yashaydi:
+           boshqa ekran ochiq turganda bosilsa, ishlov beruvchi hech narsa qilmaydi
+           (11.18 da «Matnni oʻqib ber» shu sababdan oʻlik edi). Avval Bosh menyuga
+           qaytamiz, keyin bosamiz. */
+        if (!m.tab) {
+          var hb = document.querySelector('[data-t="hub"]');
+          if (hb) hb.click();
+          setTimeout(function () {
+            var q = document.querySelector(m.sel);
+            if (q) q.click();
+            setTimeout(sync, 60);
+          }, 140);
+          return;
+        }
         var t = document.querySelector(m.sel);
         if (t) t.click();
         setTimeout(sync, 60);
       });
       if (m.tab) {
         b.dataset.sel = m.sel;
+        var mm = /data-t="([^"]+)"/.exec(m.sel);
+        if (mm) b.dataset.scr = mm[1];
         tabs.push(b);
         if (tabs.length <= 9) {
           b.dataset.key = String(tabs.length);
@@ -301,11 +321,27 @@
     extraLinks(rail);
     document.body.appendChild(rail);
 
+    /* Qaysi boʻlim ochiq: eng ustki koʻrinadigan ekran, hech biri boʻlmasa — «main»
+       (ovozli daftar). 11.18 gacha ilovaning yorligʻidagi belgiga tayanardik, lekin u
+       hech qanday sinf/atribut qoʻymaydi — shuning uchun yon menyuda hech nima
+       belgilanmasdi va foydalanuvchi qayerdaligini bilmасdi. */
+    function joriy() {
+      var a = [].slice.call(document.querySelectorAll('section.screen.on'));
+      for (var i = a.length - 1; i >= 0; i--) {
+        var r = a[i].getBoundingClientRect();
+        if (r.width > 100 && r.height > 60) return a[i].id;
+      }
+      return 'main';
+    }
     function sync() {
+      var now = joriy();
       tabs.forEach(function (b) {
-        var t = document.querySelector(b.dataset.sel);
-        var on = !!t && (t.getAttribute('aria-selected') === 'true' || t.getAttribute('aria-current') === 'true' ||
-          /\b(on|act|sel|active)\b/.test(t.className || ''));
+        var on = b.dataset.scr ? (b.dataset.scr === now) : false;
+        if (!on && !b.dataset.scr) {
+          var t = document.querySelector(b.dataset.sel);
+          on = !!t && (t.getAttribute('aria-selected') === 'true' ||
+            /\b(on|act|sel|active)\b/.test(t.className || ''));
+        }
         b.setAttribute('aria-current', on ? 'true' : 'false');
       });
     }
@@ -313,10 +349,15 @@
     if (one && one.parentElement) one.parentElement.classList.add('ovzbar');
     window.__ovzRailSync = sync;
     sync();
+    setInterval(sync, 700);
     try {
       var mo = new MutationObserver(function () { sync(); });
       var hub = document.querySelector('#hub');
       if (hub) mo.observe(hub, { attributes: true, subtree: true, attributeFilter: ['class', 'aria-selected', 'aria-current'] });
+      /* ilovaning oʻz yorliqlar paneli ham kuzatilsin — aks holda «Ovozli daftar»
+         ochiq turganda yon menyuda hech nima belgilanmaydi (11.18) */
+      var bar = one && one.parentElement;
+      if (bar) mo.observe(bar, { attributes: true, subtree: true, attributeFilter: ['class', 'aria-selected', 'aria-current'] });
     } catch (e) {}
   }
 
