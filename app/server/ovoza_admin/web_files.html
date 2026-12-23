@@ -71,6 +71,7 @@
     </div>
     <div class="spacer"></div>
     <div class="me" id="me"></div>
+    <a href="/app/admin.html" class="dl" id="toAdmin" hidden><button type="button">Boshqaruv</button></a>
     <a href="/app/" class="dl"><button type="button">Platformaga</button></a>
   </header>
 
@@ -267,6 +268,10 @@
         ? '<b>' + esc(em) + '</b>' + esc(m.rol_nomi || m.rol || '')
         : '<b>Mehmon</b>kirilmagan';
       if (!em) { deny(); return; }
+      /* Boshqaruv havolasi faqat administrator va egaga koʻrinadi */
+      if (m.rol === 'admin' || m.rol === 'owner') {
+        var ta = $('toAdmin'); if (ta) ta.hidden = false;
+      }
       load();
     })
     .catch(function () { deny('Server javob bermadi', 'Keyinroq qayta urinib koʻring.'); });

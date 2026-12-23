@@ -1567,3 +1567,34 @@ oʻqib ber» oʻlik deb koʻrsatdi. Ikkalasi ham **toʻgʻri ishlayapti**: ovozl
 daftar `section.screen` emas, ilovaning `<main>` elementi; «Matnni oʻqib ber»
 esa `navTo('kt')` + `readSheet()` — varaq ochadi, varaq esa `section` emas.
 Yangi ekran qidirishdan oldin varaq (`.pkb`) va `<main>` ni ham tekshirish kerak.
+
+### 23.12 (uchinchi aylanish) — tezkor tugmalar, xato yoʻllari, sahifalararo havolalar
+
+**Yopilgan ikki «kamchilik» aslida ishlayotgan edi:**
+- `Alt+1…6` — oltitasi ham toʻgʻri boʻlimga oʻtadi va belgilanadi (A17 ✅)
+- Tanishtiruvdagi «Keyinroq» — ichkariga kiritadi, yon menyu paydo boʻladi (A11 ✅)
+
+**Xato yoʻllari tekshirildi** (kirgan foydalanuvchi, haqiqiy soʻrovlar):
+
+| Holat | Javob |
+|---|---|
+| 68 MB fayl | 400 · «fayl juda katta (eng koʻpi 64 MB)» |
+| `.bin` (nomaʼlum tur) | yuklanadi (200), `kind` boʻsh |
+| uni tahlil qilish | 400 · «bu turdagi fayl oʻqilmaydi» |
+| tahlil qilinmagan matnni soʻrash | 404 · «matn yoʻq — avval tahlil qiling» |
+| `example.com` havolasi | 400 · «faqat Google Drive yoki OneDrive havolasi» |
+
+Hammasi oʻzbekcha va tushunarli — 500 xatosi yoʻq.
+
+**Sahifalararo havolalar:** `files.html` ga «Boshqaruv» (faqat admin/ega koʻradi),
+`admin.html` ga «Fayllarim» qoʻshildi. Oddiy foydalanuvchida Boshqaruv havolasi
+yashirin ekani tekshirildi.
+
+**TESTDAN OʻTMAGAN:** boshqaruv panelida **rolni oʻzgartirish** brauzerda
+sinalmadi — sinov hisobini administrator qilish uchun bazaga yozish kerak edi,
+avtomatik xavfsizlik tekshiruvi buni bloklab qoʻydi (toʻgʻri qaror).
+API darajasida rad etish yoʻllari tekshirilgan (403, 400), lekin muvaffaqiyatli
+rol oʻzgartirish faqat Akmalning oʻz hisobi bilan sinaladi.
+
+**Sinov skriptim xatolari (4-marta):** `POST /api/web/files` javobi
+`{ok, fayl:{id,…}, holat:{…}}` — id `j.fayl.id` da, `j.id` da emas.
