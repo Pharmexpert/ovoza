@@ -1797,3 +1797,24 @@ Busiz manifest va yangi viewport APK ga ham tushib ketardi.
 **Tekshirildi:** manifest toʻgʻri (standalone, 3 ikonka), xizmat ishchisi
 roʻyxatdan oʻtdi, **internet uzilganda sahifa qayta ochildi**, tegish
 nishonlari ≥40px, yon tomonga burilganda chetga chiqish yoʻq, 0 xato.
+
+### 23.12 (oʻninchi aylanish) — ikki qaror rasmiylashtirildi
+
+**1. Tarjima hamisha bepul (Akmal tasdiqlagan).** NLLB-200 CC-BY-NC boʻlgani
+uchun tarjima pullik mahsulotning bir qismiga aylansa litsenziya buziladi.
+Qaror `app/docs/LITSENZIYA.md` ga yozildi va `/api/web/tr` marshrutining
+hujjat satriga ogohlantirish qoʻyildi — kelgusi sessiyalar bilmay paywall
+orqasiga qoʻymasin. Rol boʻyicha kvota qoladi, lekin u **suiisteʼmolga qarshi
+chora**, sotuv emas.
+
+Tekshirilgan muqobillar: `training/mt/README.md` — sinalgan Apache-2.0
+modellarning hech biri oʻzbek uchun NLLB oʻrnini bosmadi.
+
+**2. Lumo ovozlari toʻliq sifatda qoladi.** Kvantlash ovozni buzgani uchun
+46 MB model oʻzgarmaydi. Kichraytirilgan nusxalar (`onnx_small/`) **hech qayerga
+joylanmadi** — faqat tajriba uchun edi, repozitoriyda yoʻq.
+
+**Pauzadan keyin tekshiruv (7 ovoz):** base, fem, male, nilufar, madina, jasur,
+bekzod — **yettitasi ham HTTP 200**, nutq 2,6–3,4 s. Yangi sintez 1,5–2,0 s,
+keshdan 0,2 s. `lumo.pt` (40,6 MB) joyida. Xotira 5,9 GB boʻsh.
+Tarjima ham ishlayapti: «Salom dunyo» → «Здравствуйте» (0,94 s).

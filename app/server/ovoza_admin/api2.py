@@ -880,7 +880,14 @@ def web_tr_info(req: Request):
 
 @app.post("/api/web/tr")
 async def web_tr(req: Request):
-    """Matnni tarjima qiladi. {text, src, dst} yoki {text, src, all:true} → uchala til."""
+    """Matnni tarjima qiladi. {text, src, dst} yoki {text, src, all:true} → uchala til.
+
+    DIQQAT (23.12.2026, Akmal tasdiqlagan): tarjima **hamisha bepul** qoladi va
+    hech qachon paywall orqasiga qoʻyilmaydi. Sabab: NLLB-200 — CC-BY-NC 4.0,
+    ya'ni notijorat litsenziya; pullik mahsulotning bir qismiga aylansa buziladi.
+    Quyidagi kvota rol boʻyicha berilади — bu suiisteʼmolga qarshi chora, sotuv emas.
+    Batafsil: app/docs/LITSENZIYA.md va training/mt/README.md.
+    """
     role, who, lim = _web_lim(req)
     if limited("wtr:" + who, 30, 60):
         raise HTTPException(429, "juda koʻp soʻrov")

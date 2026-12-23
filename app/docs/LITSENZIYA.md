@@ -2,6 +2,23 @@
 
 Qaror (docs/REJA_10.md): notijorat (CC-BY-NC) modellar **faqat bepul qismda** ishlatiladi; Premium funksiyalar ularga tayanmaydi.
 
+## 23.12.2026 — tarjima haqida qatʼiy qaror (Akmal tasdiqlagan)
+
+**Tarjima hamisha bepul qoladi.** Sabab: NLLB-200 **CC-BY-NC 4.0** — notijorat
+litsenziya. Tarjima bepul boʻlsa, litsenziya buzilmaydi; pullik mahsulotning
+(masalan IELTS kurslarining) bir qismiga aylansa — buziladi.
+
+Shuning uchun **hech qachon**:
+- tarjimani paywall orqasiga qoʻymang (`pro`/obuna talab qilmang);
+- tarjimani pullik tarif tarkibiga kiritmang, reklamada ham sanab oʻtmang;
+- tarjima kvotasini pul toʻlaganga koʻpaytirmang (rol boʻyicha kvota — bu
+  suiisteʼmolga qarshi chora, sotuv emas; shu holicha qoladi).
+
+Agar kelajakda tarjima pullik mahsulotga kerak boʻlsa, avval model almashtiriladi.
+Tekshirilgan muqobillar va oʻlchovlar: [`training/mt/README.md`](../../training/mt/README.md)
+— sinalgan Apache-2.0 modellarning hech biri oʻzbek tili uchun NLLB oʻrnini
+bosa olmadi (MADLAD-3B sifati yaqin, lekin serverda 4–18 s/gap).
+
 ## 1. Modellar va litsenziyalar
 
 | Model / kutubxona | Manba | Litsenziya | Tijorat | Qayerda (Java) | Fayl |
