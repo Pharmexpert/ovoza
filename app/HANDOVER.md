@@ -1766,3 +1766,34 @@ Sahifada 0 xato.
 
 **Eslatma:** bitta sahifa 3–6 soniya oladi, shuning uchun 30 sahifalik skan
 taxminan 2–3 daqiqada tayyor boʻladi.
+
+### 23.12 (toʻqqizinchi aylanish) — mobil tajriba va «Bosh ekranga qoʻshish»
+
+**Topilgani (Pixel 7 emulyatsiyasi):** manifest yoʻq, ikonka yoʻq,
+`theme-color` yoʻq → Chrome «Ilovani oʻrnatish» ni taklif qilmasdi; bitta
+tegish nishoni 36px (barmoq uchun kam); `user-scalable=no` — kitob oʻqiyotgan
+odam kattalashtira olmasdi.
+
+**Qoʻshilgani** (`app/server/webpwa/` → serverda `DATA/web/`):
+- `manifest.webmanifest` — standalone, uchta ikonka (192, 512, maskable),
+  yashil `theme_color`
+- `icon-*.png` — ilova belgisidan chizilgan (yashil kvadrat, oq nurlar, sariq markaz)
+- `sw.js` — xizmat ishchisi: **avval tarmoq, boʻlmasa kesh**. Shunday qilib
+  yangi versiya hamisha koʻrinadi, lekin internet uzilsa ham ilova ochiladi.
+  `/api/` hech qachon keshlanmaydi.
+- `web.ui.js` → `pwa()` ishchini roʻyxatdan oʻtkazadi (faqat https)
+- `build.py` → veb buildga manifest/meta va boshqa viewport qoʻyadi
+
+**Veb viewport APK nikidan farq qiladi:**
+`interactive-widget=resizes-content` — ekran klaviaturasi ochilganda sahifa
+qisqaradi, pastki panel klaviatura ostida qolmaydi; `maximum-scale=5` —
+kitob oʻqiyotganda barmoq bilan kattalashtirish mumkin (APK da eski holicha).
+
+**MUHIM:** `OVZ_VER` endi `build_all.sh` da APK uchun ham beriladi, shuning
+uchun veb-maxsus qoʻshimchalar **`OVZ_WEB=1`** bayrogʻiga bogʻlandi. Veb
+sahifasini yigʻish: `OVZ_WEB=1 OVZ_VER=<versiya> python3 ext/build.py`.
+Busiz manifest va yangi viewport APK ga ham tushib ketardi.
+
+**Tekshirildi:** manifest toʻgʻri (standalone, 3 ikonka), xizmat ishchisi
+roʻyxatdan oʻtdi, **internet uzilganda sahifa qayta ochildi**, tegish
+nishonlari ≥40px, yon tomonga burilganda chetga chiqish yoʻq, 0 xato.

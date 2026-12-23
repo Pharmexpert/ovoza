@@ -30,6 +30,32 @@ for a, b in [("const TABS=[", "const TABS=(window.OVZ_PRODUCT&&OVZ_PRODUCT.tabs)
     assert out.count(a) == 1, ('product patch', a, out.count(a)); out = out.replace(a, b)
 assert out.count('<head>') == 1
 out = out.replace('<head>', '<head>\n<script>window.OVZ_PRODUCT=' + json.dumps(prod, ensure_ascii=False) + ';</script>', 1)
+# 11.18: veb versiyasida «Bosh ekranga qoʻshish» uchun manifest va ikonkalar.
+# Faqat veb buildga qoʻshiladi (OVZ_VER boʻlsa) — APK ga keraksiz.
+# DIQQAT: OVZ_VER endi build_all.sh da APK uchun ham beriladi, shuning uchun
+# veb-maxsus qoʻshimchalar alohida bayroqqa bogʻlandi: OVZ_WEB=1.
+_web = bool(os.environ.get('OVZ_WEB'))
+if _web:
+    # Brauzerda viewport boshqacha: ekran klaviaturasi ochilganda sahifa qisqarsin
+    # (pastki panel klaviatura ostida qolib ketmasin) va kitob oʻqiyotgan odam
+    # barmogʻi bilan kattalashtira olsin (APK da eski holicha qoladi).
+    _vp_eski = ('<meta name="viewport" content="width=device-width, initial-scale=1, '
+                'user-scalable=no">')
+    _vp_yangi = ('<meta name="viewport" content="width=device-width, initial-scale=1, '
+                 'maximum-scale=5, interactive-widget=resizes-content, '
+                 'viewport-fit=cover">')
+    if _vp_eski in out:
+        out = out.replace(_vp_eski, _vp_yangi, 1)
+        print('veb viewport qoʻyildi')
+    out = out.replace('<head>', '<head>\n'
+        '<link rel="manifest" href="manifest.webmanifest">\n'
+        '<meta name="theme-color" content="#0f9d58">\n'
+        '<meta name="apple-mobile-web-app-capable" content="yes">\n'
+        '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">\n'
+        '<meta name="apple-mobile-web-app-title" content="Ovoza">\n'
+        '<link rel="icon" href="icon-192.png" sizes="192x192">\n'
+        '<link rel="apple-touch-icon" href="icon-192.png">', 1)
+
 # 11.15: veb adapteri (ext*.js emas — asosiy skriptdan OLDIN kerak, chunki N shu yerda tuziladi)
 natp = os.path.join(here, 'nat.web.js')
 if os.path.exists(natp):

@@ -24,6 +24,8 @@
     'body.ovzweb section.screen:not(#onb)>.wrap{max-width:var(--ovz-wrap);margin-inline:auto;width:100%}',
     /* ochilish ekrani oʻz holicha qoladi — oʻzi 560px karta qilib markazlaydi */
     /* sichqoncha uchun: holat oʻzgarishi koʻrinadi */
+    /* 11.18: tegish nishoni telefonda kamida 40px (barmoq uchun) — #tipOk 36px edi */
+    'body.ovzweb #tipOk{min-height:40px;padding-top:9px;padding-bottom:9px}',
     '@media (hover:hover){body.ovzweb button:not(:disabled):hover,body.ovzweb .q80:hover,',
     '  body.ovzweb .row1:hover{filter:brightness(.97)}',
     '  body.ovzweb a:hover{text-decoration-thickness:2px}}',
@@ -350,6 +352,7 @@
     window.__ovzRailSync = sync;
     sync();
     setInterval(sync, 700);
+    pwa();
     try {
       var mo = new MutationObserver(function () { sync(); });
       var hub = document.querySelector('#hub');
@@ -374,6 +377,16 @@
   }
 
   /* klaviatura bilan tarkibga oʻtish (ekran oʻquvchi va Tab uchun) */
+  /* 11.18: «Bosh ekranga qoʻshish» uchun xizmat ishchisi. Usuli: avval tarmoq,
+     boʻlmasa kesh — yangi versiya hamisha koʻrinadi, lekin ulanish yoʻq boʻlsa
+     ham ilova ochiladi. */
+  function pwa() {
+    try {
+      if (!('serviceWorker' in navigator) || location.protocol !== 'https:') return;
+      navigator.serviceWorker.register('sw.js', { scope: './' }).catch(function () {});
+    } catch (e) {}
+  }
+
   function skipLink() {
     if (document.getElementById('ovzskip')) return;
     var a = el('<a id="ovzskip" href="#ovzmain">Tarkibga oʻtish</a>');

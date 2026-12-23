@@ -1058,9 +1058,16 @@
   })();
 })();
 </script>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0f9d58">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Ovoza">
+<link rel="icon" href="icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="icon-192.png">
 <script>window.OVZ_PRODUCT={"id": "ovoza", "package": "uz.ovoza", "label": "Ovoza", "brand": "#0B7A5F", "tagline": {"uz": "Yozish, o'qish va o'rganish — hammasi bitta joyda", "ru": "Писать, читать и учиться — всё в одном", "en": "Write, read and learn — all in one place"}, "tabs": null, "start": null, "hub": null, "dropAssets": [], "pad": {"lexpack": {"delivery": "on-demand", "assets": ["lx_*.json", "lxe_*.json", "lf_*.json", "lv_*.json", "lr_*.json", "lz.json", "li_idx.json", "lt_*.json"]}, "voicepack": {"delivery": "fast-follow", "assets": ["uz_text.onnx", "uz_dec_hq.onnx"]}}, "version": "11.17.1-web"};</script>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, interactive-widget=resizes-content, viewport-fit=cover">
 <title>Ovoza</title>
 <style>
 @font-face{font-family:"Golos";src:url("Golos.ttf");font-weight:400 900}
@@ -16141,6 +16148,8 @@ Object.assign(window.App,App2);prHook();
     'body.ovzweb section.screen:not(#onb)>.wrap{max-width:var(--ovz-wrap);margin-inline:auto;width:100%}',
     /* ochilish ekrani oʻz holicha qoladi — oʻzi 560px karta qilib markazlaydi */
     /* sichqoncha uchun: holat oʻzgarishi koʻrinadi */
+    /* 11.18: tegish nishoni telefonda kamida 40px (barmoq uchun) — #tipOk 36px edi */
+    'body.ovzweb #tipOk{min-height:40px;padding-top:9px;padding-bottom:9px}',
     '@media (hover:hover){body.ovzweb button:not(:disabled):hover,body.ovzweb .q80:hover,',
     '  body.ovzweb .row1:hover{filter:brightness(.97)}',
     '  body.ovzweb a:hover{text-decoration-thickness:2px}}',
@@ -16467,6 +16476,7 @@ Object.assign(window.App,App2);prHook();
     window.__ovzRailSync = sync;
     sync();
     setInterval(sync, 700);
+    pwa();
     try {
       var mo = new MutationObserver(function () { sync(); });
       var hub = document.querySelector('#hub');
@@ -16491,6 +16501,16 @@ Object.assign(window.App,App2);prHook();
   }
 
   /* klaviatura bilan tarkibga oʻtish (ekran oʻquvchi va Tab uchun) */
+  /* 11.18: «Bosh ekranga qoʻshish» uchun xizmat ishchisi. Usuli: avval tarmoq,
+     boʻlmasa kesh — yangi versiya hamisha koʻrinadi, lekin ulanish yoʻq boʻlsa
+     ham ilova ochiladi. */
+  function pwa() {
+    try {
+      if (!('serviceWorker' in navigator) || location.protocol !== 'https:') return;
+      navigator.serviceWorker.register('sw.js', { scope: './' }).catch(function () {});
+    } catch (e) {}
+  }
+
   function skipLink() {
     if (document.getElementById('ovzskip')) return;
     var a = el('<a id="ovzskip" href="#ovzmain">Tarkibga oʻtish</a>');
