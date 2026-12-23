@@ -1921,3 +1921,22 @@ DNS holati: SPF **bor** (`v=spf1 +a +mx +ip4:185.196.212.52 ~all` — `+a` bizni
 178.218.207.185 ni qamraydi), DMARC **bor** (`p=none`), MX **bor**, DKIM
 **yoʻq**. Akmalga tayyor yozuv berildi (`ovoza-DKIM-yozuvi.txt`).
 Qoʻyilgandan keyin tekshirish: `opendkim-testkey -d ovoza.cloud -s ovz1 -vvv`.
+
+**Oʻn uchinchi aylanish — tuzatishlar.** Bosh sahifadagi yangi boʻlim telefonda
+tekshirilganda ikkita kamchilik chiqdi va tuzatildi:
+1. «Testga qoʻshilish» havolalari **26 px** balandlikda edi — barmoq uchun kam.
+   Endi `min-height:44px` (nishon oʻlchami standartga mos).
+2. «3 qadamda boshlang» boʻlimi hamon **Ovoza** haqida edi («Ovoza'ni yuklab
+   oling», «Kutubxona → kitob → ▶»). Endi uchta sinov ilovasiga moslandi:
+   «Testga qoʻshiling» → «Ilovani oʻrnating» → «14 kun ishlating» (uch tilda).
+
+Tekshirildi: telefon (390 px, uz va ru) va kompyuter (1280 px, en) — havolalar
+44 px, yon tomonga chiqish yoʻq, 0 ta xato.
+
+`ovoza.cloud/ovoza/testlar` sahifasi tekshirildi — u **allaqachon toʻgʻri**:
+Ovoza uchun «Google Play'da hamma uchun ochiq», qolgan uchtasi uchun hisob va
+test havolasi koʻrsatiladi. Oʻzgartirish kerak emas.
+
+**Mening xatom:** `re.subn` natijasini teskari oʻqidim (u avval **matnni**,
+keyin sonni qaytaradi) — birinchi urinish yiqildi, fayl oʻzgarmadi. Zarar
+boʻlmadi, lekin bir sikl behuda ketdi.
