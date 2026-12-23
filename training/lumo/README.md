@@ -87,3 +87,23 @@ KEYIN float32 ga o'tkazildi: yig'indi aniqligi saqlanadi, graf esa hamma versiya
 - 4,07 s nutq → 0,58 s hisob, **RTF 0,143**; namunalar soni Python bilan bir xil (97 792).
 - Java va Python spektri farqi **1,33 dB**; ikki xil shovqin urug'i orasidagi farq esa
   **1,28 dB** — ya'ni farq faqat tasodifiy shovqindan, hisob aynan bir xil.
+
+## Modelni kichraytirish: toʻrtta urinish, toʻrttasi ham muvaffaqiyatsiz (23.12.2026)
+
+Maqsad edi: 46,2 MB (enc 15,5 + dec 30,7) ni ikki barobar kichraytirish.
+
+| Urinish | Hajm | Natija |
+|---|---|---|
+| Butun model int8 | 17 MB | ovoz buzildi (spektr ~5 dB siljidi) |
+| Butun model fp16 | 23 MB | konvertor grafni buzdi |
+| Dekoder fp16 (nozik amallar fp32 da) | 15,6 MB | **log-spektr farqi 8,4 dB** — ovoz boshqacha |
+| Enkoder int8, dekoder fp32 | 34,8 MB | **log-spektr farqi 8,3 dB** — ovoz boshqacha |
+
+Oʻlchov usuli muhim: oddiy SNR bu yerda yaramaydi, chunki kichik oʻzgarish ham
+toʻlqin fazasini siljitadi. Shuning uchun **ovozli kadrlardagi log-spektr farqi**
+oʻlchandi. Taqqoslash uchun: bir xil model, ikki xil tasodifiy urugʻ — 1,3 dB;
+ONNX va PyTorch — 0,1 dB dan kam. 8 dB esa **eshitiladigan** farq.
+
+Xulosa: bu model kvantlashga sezgir — vokoderning ichki dinamik diapazoni
+fp16/int8 ga sigʻmaydi. Yagona yoʻqotishsiz yoʻl — **siqib uzatish**:
+gzip enc uchun 8 %, dec uchun 18 % beradi (jami 46,2 → 39,5 MB, −15 %).
