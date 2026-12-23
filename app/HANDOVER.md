@@ -1598,3 +1598,26 @@ rol oʻzgartirish faqat Akmalning oʻz hisobi bilan sinaladi.
 
 **Sinov skriptim xatolari (4-marta):** `POST /api/web/files` javobi
 `{ok, fayl:{id,…}, holat:{…}}` — id `j.fayl.id` da, `j.id` da emas.
+
+### 23.12 (toʻrtinchi aylanish) — boshqaruv paneli brauzerda sinaldi
+
+Akmalning ruxsati bilan ikkita vaqtinchalik hisob yaratildi: `sinov.admin.qa@`
+(administrator) va `sinov.nishon.qa@` (nishon). **Ikkalasi ham ish tugagach
+oʻchirildi** — bazada 49 ta haqiqiy hisob qoldi, sinov hisoblari 0.
+
+| Sinov | Natija |
+|---|---|
+| Administrator panelni ochdi | ✅ 50 qator |
+| Rolni `user` → `author` oʻzgartirish | ✅ serverda saqlandi |
+| Bloklash | ✅ `bloklangan: true` |
+| Blokdan chiqarish | ✅ |
+| Rolni qaytarish | ✅ `user` |
+| Oʻzini bloklash | ✅ 400 · «bu hisobni bloklab boʻlmaydi» |
+
+**Tuzatilgan ergonomika:** qidiruv faqat **Enter** bilan ishlardi — yozib turib
+kutgan odam hech nima koʻrmasdi. Endi 350 ms kechikish bilan oʻzi qidiradi
+(Enter ham ishlayveradi). Tekshirildi: 50 → 1 qator, tozalanganda 50 ga qaytadi.
+
+**Sinov usuli haqida:** panel `confirm()` ishlatadi, shuning uchun Playwright'da
+`page.on('dialog', d => d.accept())` boʻlmasa bloklash tugmasi sahifani
+qotiradi — bu sinovning sharti, ilovaning kamchiligi emas.

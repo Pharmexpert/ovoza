@@ -228,6 +228,15 @@
 
   $('find').onclick = function () { off = 0; load(); };
   $('q').addEventListener('keydown', function (e) { if (e.key === 'Enter') { off = 0; load(); } });
+  /* 11.18: qidiruv faqat Enter bilan ishlardi — yozib turib kutgan odam hech nima
+     koʻrmasdi. Endi yozilgandan 350 ms keyin oʻzi qidiradi (Enter ham ishlayveradi). */
+  (function () {
+    var tmr = 0;
+    $('q').addEventListener('input', function () {
+      clearTimeout(tmr);
+      tmr = setTimeout(function () { off = 0; load(); }, 350);
+    });
+  })();
   $('reload').onclick = function () { load(); };
   $('prev').onclick = function () { off = Math.max(0, off - LIM); load(); };
   $('next').onclick = function () { off = off + LIM; load(); };
