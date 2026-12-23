@@ -26,6 +26,14 @@
     /* sichqoncha uchun: holat oʻzgarishi koʻrinadi */
     /* 11.18: tegish nishoni telefonda kamida 40px (barmoq uchun) — #tipOk 36px edi */
     'body.ovzweb #tipOk{min-height:40px;padding-top:9px;padding-bottom:9px}',
+    /* 11.18: qisqa oynada tanishtiruv kartasi oxirgi qatoridan kesilgandek
+       koʻrinadi — pastda yumshoq soya chiziq qoʻyamiz. U faqat yana oʻqiladigan
+       joy qolganda chiqadi va oxirga yetilganda yoʻqoladi. Faqat brauzerda. */
+    'body.ovzweb #onb .onbFoot{position:relative}',
+    'body.ovzweb #onb.ovzmore .onbFoot::before{content:"";position:absolute;left:0;right:0;',
+    'bottom:100%;height:34px;pointer-events:none;z-index:2;',
+    'background:linear-gradient(to top,var(--bg,#fff) 18%,transparent)}',
+    '@media (prefers-reduced-motion:no-preference){body.ovzweb #onb.ovzmore .onbFoot::before{transition:opacity .2s}}',
     '@media (hover:hover){body.ovzweb button:not(:disabled):hover,body.ovzweb .q80:hover,',
     '  body.ovzweb .row1:hover{filter:brightness(.97)}',
     '  body.ovzweb a:hover{text-decoration-thickness:2px}}',
@@ -444,8 +452,22 @@
       if (one && one.parentElement) one.parentElement.classList.add('ovzbar');
       if (window.__ovzRailSync) window.__ovzRailSync();
       unfoldTiles();
+      onbFade();
       if (++n > 40) clearInterval(iv);
     }, 500);
+  }
+
+  /* Tanishtiruv kartasida yana oʻqiladigan joy bormi — soya chizigʻini boshqaradi. */
+  function onbFade() {
+    var onb = document.getElementById('onb'), bd = document.getElementById('onbBody');
+    if (!onb || !bd) return;
+    if (!bd.__ovzFade) {
+      bd.__ovzFade = true;
+      bd.addEventListener('scroll', onbFade, { passive: true });
+      window.addEventListener('resize', onbFade);
+    }
+    var qoldi = bd.scrollHeight - bd.scrollTop - bd.clientHeight;
+    onb.classList.toggle('ovzmore', qoldi > 12);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);

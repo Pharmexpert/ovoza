@@ -1863,3 +1863,31 @@ oʻchirildi (eski sinovlardan 2 ta qoldiq qolgan ekan — SQL bilan oʻchirganim
 `web_state` qolib ketgan; ilovaning oʻz `/api/account/delete` yoʻli ikkalasini
 ham oʻchiradi: `filesweb.remove_all` + `syncweb.remove_all`). Bazada 50 hisob,
 sinov qoldigʻi 0.
+
+### 23.12 (oʻn ikkinchi aylanish) — qisqa oynada tanishtiruv sahifasi
+
+**Shubha:** 1280×620 oynada tanishtiruv kartasi kesilib qoladi, Google tugmasini
+«Boshlash» paneli bosib turadi, email maydoni ekrandan tashqarida — ya'ni
+noutbukda kirish mumkin emasdek koʻrindi.
+
+**Tekshirgach — xato yoʻq ekan.** `#onbBody` (`.scroll.onbBody`, `flex:1`,
+`overflow:auto`) 412 px aylanadi va oxirigacha aylantirilganda Google tugmasi,
+email maydoni va «Emailga kod yuborish» — uchalasi ham toʻliq ochiladi, ustida
+hech narsa turmaydi. Mening sinovim **boshqa** `.scroll` elementini aylantirgan
+edi (sahifada bir nechta bor), shuning uchun «yetib boʻlmaydi» degan xulosa
+chiqdi. Tuzilma soz: `#onb` = flex ustun, `.onbTop` 58 px + `.onbBody` 490 px +
+`.onbFoot` 72 px.
+
+**Shunday boʻlsa ham bitta ergonomika kamchiligi bor edi:** qisqa oynada matn
+oxirgi qatorning oʻrtasidan tekis kesilib, sahifa shu yerda tugagandek
+koʻrinardi — pastda yana oʻqiladigan joy borligi bilinmasdi. Endi
+`#onbBody` da aylantiriladigan joy qolsa, `.onbFoot` ustida yumshoq soya chiziq
+chiqadi va oxirga yetilganda yoʻqoladi (`#onb.ovzmore`, `web.ui.js`).
+
+Tekshirildi: 620 px — boshida `ovzmore` yoqilgan (412 px qolgan), oxirida
+oʻchgan; 900 px — xuddi shunday (132 px); ikkalasida ham 0 ta xato.
+**Faqat brauzerda** (`body.ovzweb`), APK'ga tegmaydi.
+
+**Sinov tuzogʻi (yana bittasi):** sahifada bir nechta `.scroll` bor.
+Tanishtiruv sahifasini aylantirish uchun aynan `#onbBody` ni olish kerak,
+«birinchi aylanadigan `.scroll`» emas.
