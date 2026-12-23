@@ -473,7 +473,7 @@
         name: f.nom || 'kitob',
         /* PDF baytlari xotiraga olingan boʻlsa — ilovaning oʻz PDF oʻquvchisi
            (sahifa koʻrinishi) ishlaydi; aks holda matn rejimi (11.18) */
-        ext: (LIBW.bytes['srv:' + f.id] ? 'pdf' : 'txt'),
+        ext: ((LIBW.bytes['srv:' + f.id] || LIBW.big['srv:' + f.id]) ? 'pdf' : 'txt'),
         author: k ? k + ' · serverda' : 'serverda',
         size: f.hajm || 0,
         mod: (f.sana || 0) * 1000,
@@ -494,7 +494,7 @@
           if (!f) { clearInterval(iv); return; }
           if (f.tahlil === 1 && f.belgilar > 0) {
             clearInterval(iv);
-            fire('onLibNote', (nom || 'Kitob') + ' — matn tayyor (' + f.belgilar + ' belgi)');
+            fire('onLibNote', (nom || 'Kitob') + ' — matn tayyor (' + f.belgilar + ' belgi). Katta kitobning qolgan sahifalari fonda tanilishda davom etadi.');
             self.sync(false);
           } else if (f.tahlil === -1) {
             clearInterval(iv);
@@ -508,8 +508,83 @@
        Ilovaning PDF oʻquvchisi N.libSize va N.libRange ni SINXRON chaqiradi,
        tarmoq esa hamisha asinxron. Shuning uchun kichik PDF fayllar fonda
        butunligicha xotiraga olinadi; shundan keyin ikkala chaqiruv ham
-       xotiradan javob beradi. Katta fayllar matn rejimida qoladi. */
+       xotiradan javob beradi.
+       Katta fayllar (11.19): xotiraga sigʻmaydigan PDF boʻlaklab oʻqiladi —
+       `rng()` serverdan kerakli 512 KB boʻlakni SINXRON soʻrov (Range) bilan oladi
+       va oxirgi bir necha boʻlakni eslab qoladi. Shunda 25 MB dan katta kitob ham
+       sahifa koʻrinishida ochiladi, xotira esa toʻlmaydi. */
     bytes: {},
+    big: {},                     /* uri → hajm: boʻlaklab oʻqiladigan fayllar */
+    blk: {},                     /* 'uri|n' → Uint8Array (512 KB boʻlak) */
+    blkQ: [],                    /* eslab qolingan boʻlaklar navbati */
+    BLK: 512 * 1024,
+    BLKN: 24,                    /* eng koʻpi 24 boʻlak ≈ 12 MB */
+
+    blok: function (uri, n) {
+      var key = uri + '|' + n, b = this.blk[key];
+      if (b) return b;
+      var size = this.big[uri] || 0, a = n * this.BLK, e = Math.min(size, a + this.BLK) - 1;
+      if (e < a) return null;
+      try {
+        var x = new XMLHttpRequest();
+        x.open('GET', '/api/web/files/' + uri.slice(4), false);     /* sinxron */
+        x.setRequestHeader('Range', 'bytes=' + a + '-' + e);
+        x.overrideMimeType('text/plain; charset=x-user-defined');
+        x.send(null);
+        if (x.status !== 206 && x.status !== 200) return null;
+        var t = x.responseText, off = (x.status === 200 ? a : 0);
+        var len = Math.min(t.length - off, e - a + 1);
+        if (len <= 0) return null;
+        b = new Uint8Array(len);
+        for (var i = 0; i < len; i++) b[i] = t.charCodeAt(off + i) & 0xff;
+      } catch (er) { return null; }
+      this.blk[key] = b; this.blkQ.push(key);
+      while (this.blkQ.length > this.BLKN) delete this.blk[this.blkQ.shift()];
+      return b;
+    },
+
+    /* Ochilgan katta kitobni fonda toʻliq olib qoʻyamiz: tayyor boʻlgach sahifalar
+       xotiradan ochiladi va sinxron soʻrov kerak boʻlmaydi. Bir vaqtda faqat bitta
+       katta kitob xotirada turadi; xotirasi kam qurilmada bu qadam oʻtkazib yuboriladi. */
+    filling: '',
+    fill: function (uri) {
+      var self = this;
+      if (self.filling || self.bytes[uri]) return;
+      var dm = navigator.deviceMemory;
+      if (dm && dm < 4) return;
+      self.filling = uri;
+      fetch('/api/web/files/' + uri.slice(4), { credentials: 'same-origin' })
+        .then(function (r) { return r.ok ? r.arrayBuffer() : null; })
+        .then(function (buf) {
+          self.filling = '';
+          if (!buf) return;
+          var k;
+          for (k in self.big) if (k !== uri && self.bytes[k]) delete self.bytes[k];
+          self.bytes[uri] = new Uint8Array(buf);
+          self.blkQ = self.blkQ.filter(function (q) {
+            if (q.indexOf(uri + '|') === 0) { delete self.blk[q]; return false; }
+            return true;
+          });
+        })
+        .catch(function () { self.filling = ''; });
+    },
+
+    /* [a, e) oraligʻi — bir nechta boʻlakdan yigʻiladi */
+    rng: function (uri, a, e) {
+      this.fill(uri);
+      var size = this.big[uri] || 0;
+      a = Math.max(0, a | 0); e = Math.min(size, e | 0);
+      if (e <= a) return '';
+      var out = new Uint8Array(e - a), p = a;
+      while (p < e) {
+        var n = Math.floor(p / this.BLK), b = this.blok(uri, n);
+        if (!b) return '';
+        var o = p - n * this.BLK, k = Math.min(b.length - o, e - p);
+        if (k <= 0) return '';
+        out.set(b.subarray(o, o + k), p - a); p += k;
+      }
+      return this.b64(out);
+    },
     MAXB: 25 * 1024 * 1024,      /* bitta fayl uchun chegara */
     MAXALL: 60 * 1024 * 1024,    /* jami xotira chegarasi */
     busy: false,
@@ -553,6 +628,9 @@
     sync: function (loud) {
       var self = this;
       return this.api('/api/web/lib').then(function (d) {
+        (d.royxat || []).forEach(function (f) {
+          if ((f.kind || '') === 'pdf' && f.hajm > self.MAXB) self.big['srv:' + f.id] = f.hajm;
+        });
         var l = (d.royxat || []).map(function (f) { return self.book(f); });
         if (l.length) fire('onLibAdd', JSON.stringify(l));
         else if (loud) fire('onLibNote', 'Serverda kitob yoʻq');
@@ -930,12 +1008,12 @@
   libPickFolder: function(){ LIBW.pick(); },
   libRange: function (uri, a, e) {
     var b = LIBW.bytes[uri];
-    if (!b) return '';
+    if (!b) return LIBW.big[uri] ? LIBW.rng(uri, a, e) : '';
     a = Math.max(0, a | 0); e = Math.min(b.length, e | 0);
     return e > a ? LIBW.b64(b.subarray(a, e)) : '';
   },
   libRescan: function(){ LIBW.sync(true); },
-  libSize: function (uri) { var b = LIBW.bytes[uri]; return b ? b.length : 0; },
+  libSize: function (uri) { var b = LIBW.bytes[uri]; return b ? b.length : (LIBW.big[uri] || 0); },
   noteRemind: function(){ miss('noteRemind'); },
   noteReminders: function(){ miss('noteReminders'); return '[]'; },
   noticesSeen: function(){ miss('noticesSeen'); },
@@ -16143,6 +16221,14 @@ Object.assign(window.App,App2);prHook();
     /* sichqoncha uchun: holat oʻzgarishi koʻrinadi */
     /* 11.18: tegish nishoni telefonda kamida 40px (barmoq uchun) — #tipOk 36px edi */
     'body.ovzweb #tipOk{min-height:40px;padding-top:9px;padding-bottom:9px}',
+    /* 11.18: qisqa oynada tanishtiruv kartasi oxirgi qatoridan kesilgandek
+       koʻrinadi — pastda yumshoq soya chiziq qoʻyamiz. U faqat yana oʻqiladigan
+       joy qolganda chiqadi va oxirga yetilganda yoʻqoladi. Faqat brauzerda. */
+    'body.ovzweb #onb .onbFoot{position:relative}',
+    'body.ovzweb #onb.ovzmore .onbFoot::before{content:"";position:absolute;left:0;right:0;',
+    'bottom:100%;height:34px;pointer-events:none;z-index:2;',
+    'background:linear-gradient(to top,var(--bg,#fff) 18%,transparent)}',
+    '@media (prefers-reduced-motion:no-preference){body.ovzweb #onb.ovzmore .onbFoot::before{transition:opacity .2s}}',
     '@media (hover:hover){body.ovzweb button:not(:disabled):hover,body.ovzweb .q80:hover,',
     '  body.ovzweb .row1:hover{filter:brightness(.97)}',
     '  body.ovzweb a:hover{text-decoration-thickness:2px}}',
@@ -16361,6 +16447,19 @@ Object.assign(window.App,App2);prHook();
           '<span>' + x[0] + '</span></a>');
         wrap.appendChild(a);
       });
+    /* 11.19: avval yashirin — kim ekani aniqlangach ochiladi. Ilgari «Boshqaruv»
+       har kimga, «Fayllarim» esa mehmonga ham koʻrinardi (sahifaning oʻzi baribir
+       kiritmasdi, lekin boʻlmagan imkoniyatni koʻrsatish chalgʻitadi). */
+    wrap.style.display = 'none';
+    var links = wrap.querySelectorAll('a.rlink');
+    if (links[1]) links[1].style.display = 'none';
+    fetch('/api/web/me', { credentials: 'same-origin' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (m) {
+        if (!m || !m.kirgan) return;                 /* mehmon — boʻlim koʻrinmaydi */
+        wrap.style.display = '';
+        if (links[1] && (m.ega || m.rol === 'admin' || m.rol === 'owner')) links[1].style.display = '';
+      }).catch(function () {});
     /* «Sozlamalar» eng oxirida qolsin — hisob boʻlimini undan oldin qoʻyamiz */
     if (rail.lastElementChild) rail.insertBefore(wrap, rail.lastElementChild);
     else rail.appendChild(wrap);
@@ -16561,8 +16660,22 @@ Object.assign(window.App,App2);prHook();
       if (one && one.parentElement) one.parentElement.classList.add('ovzbar');
       if (window.__ovzRailSync) window.__ovzRailSync();
       unfoldTiles();
+      onbFade();
       if (++n > 40) clearInterval(iv);
     }, 500);
+  }
+
+  /* Tanishtiruv kartasida yana oʻqiladigan joy bormi — soya chizigʻini boshqaradi. */
+  function onbFade() {
+    var onb = document.getElementById('onb'), bd = document.getElementById('onbBody');
+    if (!onb || !bd) return;
+    if (!bd.__ovzFade) {
+      bd.__ovzFade = true;
+      bd.addEventListener('scroll', onbFade, { passive: true });
+      window.addEventListener('resize', onbFade);
+    }
+    var qoldi = bd.scrollHeight - bd.scrollTop - bd.clientHeight;
+    onb.classList.toggle('ovzmore', qoldi > 12);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
