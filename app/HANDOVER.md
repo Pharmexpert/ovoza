@@ -1412,3 +1412,54 @@ Yon menyuga «Hisob» boʻlimi qoʻshildi: **Fayllarim** va **Boshqaruv** havola
 **Hali bogʻlanmagan:** Kutubxona (`libPick/libParse/libRange/libSize`) hamon serverdan
 foydalanmaydi — buning uchun serverda PDF/EPUB tahlil qiluvchi kutubxona kerak
 (`pypdf`, `ebooklib` yoki `pdftotext`). Akmalning qarori kutilmoqda.
+
+---
+
+## 23.12.2026 — Kutubxona serverda: matn ajratish va havoladan olish (11.18)
+
+### Litsenziya qarori — EbookLib ISHLATILMAYDI
+`EbookLib` (EPUB uchun eng mashhur kutubxona) **AGPL-3.0** ekan: tarmoq orqali xizmat
+koʻrsatganda alohida majburiyat yuklaydi va IELTS kurslarini pullik qilish rejasiga
+xalal berishi mumkin. Shuning uchun oʻrnatilgandan keyin **olib tashlandi**. EPUB —
+oddiy ZIP, uni standart `zipfile` + `beautifulsoup4` bilan oʻqiymiz.
+
+Serverga oʻrnatilganlar: **pypdf 6.21** (BSD-3), **python-docx 1.2** (MIT),
+**beautifulsoup4 4.15** (MIT), **lxml 6.2** (BSD-3). venv 1,2 GB, disk 57 %.
+
+### `ovoza_admin/libweb.py`
+- `kind_of()` — pdf, epub, docx, fb2, html, txt
+- `parse(email, fid)` — matnni ajratadi, `<id>.txt` boʻlib yoniga saqlanadi,
+  `web_files` ga `parsed/text_chars/pages/parse_err` ustunlari qoʻshiladi
+- EPUB: `container.xml` → OPF → **spine tartibi** boʻyicha; `<script>/<style>` tashlanadi
+- PDF: pypdf; DOCX: paragraf va jadvallar; eng koʻpi 4 MB matn
+- Buzuq fayl xizmatni toʻxtatmaydi — xato `parse_err` ga yoziladi
+
+**API:** `POST /api/web/lib/parse/{id}`, `GET /api/web/lib/text/{id}?dan=&gacha=`
+(bir soʻrovda eng koʻpi 200 000 belgi), `GET /api/web/lib`.
+
+**Tekshirildi (serverda, haqiqiy fayllar bilan):** PDF — matn aynan chiqdi, 1 sahifa;
+EPUB — ikki bob toʻgʻri tartibda, `<script>` tashlandi, `Oʻ` harfi saqlandi;
+roʻyxatda `tahlil=1`; oʻchirilganda matn ham oʻchdi.
+
+### `ovoza_admin/netget.py` — Google Drive / OneDrive havolasidan olish
+Hisobni toʻliq ulash (OAuth) uchun Google Cloud va Azure da ilova roʻyxatdan oʻtishi
+kerak — hozircha **ulashish havolasi** orqali ishlaydi.
+- Google Drive: havoladan fayl id si olinadi → `drive.usercontent.google.com/download`
+- OneDrive / SharePoint: rasmiy `api.onedrive.com/v1.0/shares/u!<base64>/root/content`
+- **SSRF himoyasi:** faqat ruxsat etilgan xostlar; har bir qayta yoʻnaltirishda xost
+  qayta tekshiriladi; xost IP ga aylantirilib, **ichki tarmoq manzillari rad etiladi**;
+  64 MB va 90 s chegara; HTML qaytsa — «fayl ochiq emas» deb aytiladi
+- `POST /api/web/import {havola}` — saqlaydi va kitob boʻlsa matnini ham ajratadi
+
+**Tekshirildi:** begona xost, ichki manzil va `http://` rad etildi; mavjud boʻlmagan
+Drive fayli uchun Google dan HTTP 404 keldi (ya'ni haqiqiy yoʻl ishlaydi);
+kirmasdan 401.
+
+**Sahifa:** `/app/files.html` ga «Havoladan olish» maydoni qoʻshildi.
+
+### Hali qilinmagan
+- Ilovaning oʻz Kutubxona ekrani (`libPick/libParse/libRange`) hamon serverdan
+  foydalanmaydi — keyingi qadam shu.
+- Google/Microsoft hisobini **toʻliq ulash** (barcha fayllarni koʻrish): Google Cloud
+  da `drive.readonly` ruxsati va tekshiruv, Azure da ilova roʻyxati kerak.
+  Google Cloud hisobi hozir qarz tufayli toʻxtatilgan.

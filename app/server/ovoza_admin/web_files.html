@@ -86,6 +86,19 @@
       <div class="bar"><i id="qbar"></i></div>
     </div>
 
+    <div class="card" style="padding:14px;margin:14px 0">
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+        <input type="url" id="link" placeholder="Google Drive yoki OneDrive havolasi"
+          autocomplete="off" style="flex:1 1 260px;min-width:0;padding:10px 13px;
+          border:1px solid var(--line);border-radius:10px;background:var(--bg);
+          color:var(--ink);font:inherit">
+        <button type="button" id="imp">Havoladan olish</button>
+      </div>
+      <p class="sub" style="margin:9px 0 0;color:var(--muted);font-size:.82rem">
+        Faylni avval «havolasi bor har kim koʻra oladi» qilib ulashing.
+        Kitob boʻlsa matni ham ajratiladi.</p>
+    </div>
+
     <div class="drop" id="drop">
       <button class="pri" type="button" id="pick">Fayl tanlash</button>
       <p>yoki faylni shu yerga sudrab tashlang · bitta fayl eng koʻpi 64 MB</p>
@@ -208,6 +221,28 @@
     }
     next();
   }
+
+  $('imp').onclick = function () {
+    var u = $('link').value.trim();
+    if (!u) { $('link').focus(); return; }
+    var b = $('imp'); b.disabled = true; b.textContent = 'Olinmoqda…';
+    fetch('/api/web/import', {
+      method: 'POST', credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ havola: u })
+    }).then(function (r) {
+      if (r.ok) return r.json();
+      return r.json().catch(function () { return {}; }).then(function (j) {
+        throw new Error(j.detail || ('HTTP ' + r.status));
+      });
+    }).then(function (j) {
+      $('link').value = '';
+      if (j.tahlil && j.tahlil.xato) alert('Fayl saqlandi, lekin matni ajratilmadi: ' + j.tahlil.xato);
+      load();
+    }).catch(function (e) { alert('Boʻlmadi: ' + e.message); })
+      .then(function () { b.disabled = false; b.textContent = 'Havoladan olish'; });
+  };
+  $('link').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('imp').click(); });
 
   $('pick').onclick = function () { $('inp').click(); };
   $('inp').onchange = function () { upload($('inp').files); $('inp').value = ''; };

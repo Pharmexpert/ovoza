@@ -12,7 +12,7 @@ from starlette.background import BackgroundTask
 
 from .app import CONFIG_EXTRA, DATA, _secret, app, audit, db, get_cfg, ip, limited
 from .control import DEV_RE, acct_of, now
-from . import filesweb, webauth
+from . import filesweb, libweb, netget, webauth
 
 PACKS = DATA / "packs"; PACKS.mkdir(exist_ok=True)
 TESS = Path(os.environ.get("OVOZA_TESSDATA", DATA / "tessdata")); TESS.mkdir(exist_ok=True)
@@ -1077,10 +1077,94 @@ def web_files_del(req: Request, fid: str):
     _role, email, row = _web_files_who(req)
     if not email:
         raise HTTPException(401, "kirish kerak")
+    libweb.remove_text(email, fid)
     if not filesweb.remove(email, fid):
         raise HTTPException(404, "fayl yoʻq")
     audit("web-fayl", "%s -%s" % (email[:48], fid))
     return {"ok": True, "holat": filesweb.state(email, _role, row)}
+
+
+# ——— 11.18 Google Drive / OneDrive havolasidan olib kelish ————————————————————
+
+
+@app.post("/api/web/import")
+async def web_import(req: Request):
+    """Ulashish havolasidan faylni olib, hisobga saqlaydi va matnini ajratadi."""
+    role, email, row = _web_files_who(req)
+    if not email:
+        raise HTTPException(401, "kirish kerak")
+    if limited("wim:" + email, 20, 3600):
+        raise HTTPException(429, "juda koʻp urinish")
+    try:
+        j = await req.json()
+    except Exception:
+        j = {}
+    url = str(j.get("havola", "") or j.get("url", ""))
+    err, data, name, ctype = netget.fetch(url)
+    if err:
+        raise HTTPException(400, err)
+    err, info = filesweb.save(email, role, row, data, name, ctype, "havola")
+    if err:
+        raise HTTPException(400, err)
+    audit("web-import", "%s ← %s (%d bayt)" % (email[:40], (name or "")[:40], info["hajm"]))
+    out = {"ok": True, "fayl": info, "holat": filesweb.state(email, role, row)}
+    if libweb.kind_of(info["nom"], info["turi"]) in libweb.SUPPORTED:
+        perr, pinfo = libweb.parse(email, info["id"])
+        out["tahlil"] = pinfo if not perr else {"xato": perr}
+    return out
+
+
+# ——— 11.18 kutubxona: serverda matn ajratish ————————————————————————————————
+
+
+@app.post("/api/web/lib/parse/{fid}")
+def web_lib_parse(req: Request, fid: str):
+    """Yuklangan kitob/hujjat matnini ajratadi (PDF, EPUB, DOCX, FB2, HTML, TXT)."""
+    _role, email, _row = _web_files_who(req)
+    if not email:
+        raise HTTPException(401, "kirish kerak")
+    if limited("wlp:" + email, 40, 3600):
+        raise HTTPException(429, "juda koʻp urinish")
+    err, info = libweb.parse(email, fid)
+    if err:
+        raise HTTPException(400, err)
+    return {"ok": True, "fayl": info}
+
+
+@app.get("/api/web/lib/text/{fid}")
+def web_lib_text(req: Request, fid: str, dan: int = 0, gacha: int = 0):
+    """Ajratilgan matnni boʻlaklab beradi (oʻqish rejimi uchun)."""
+    _role, email, _row = _web_files_who(req)
+    if not email:
+        raise HTTPException(401, "kirish kerak")
+    d = libweb.text(email, fid, dan, gacha or None)
+    if d is None:
+        raise HTTPException(404, "matn yoʻq — avval tahlil qiling")
+    return {"ok": True, **d}
+
+
+@app.get("/api/web/lib")
+def web_lib_list(req: Request):
+    """Kutubxona: faqat matni ajratilgan yoki ajratish mumkin boʻlgan fayllar."""
+    _role, email, _row = _web_files_who(req)
+    if not email:
+        return {"ok": True, "royxat": []}
+    out = []
+    for f in filesweb.listing(email, limit=300):
+        k = libweb.kind_of(f["nom"], f["turi"])
+        if k not in libweb.SUPPORTED:
+            continue
+        r = filesweb.meta(email, f["id"])
+        try:
+            parsed = int(r["parsed"] or 0)
+            chars = int(r["text_chars"] or 0)
+            pages = int(r["pages"] or 0)
+            perr = r["parse_err"] or ""
+        except Exception:
+            parsed, chars, pages, perr = 0, 0, 0, ""
+        out.append({**f, "kind": k, "tahlil": parsed, "belgilar": chars,
+                    "sahifalar": pages, "xato": perr})
+    return {"ok": True, "royxat": out, "turlar": list(libweb.SUPPORTED)}
 
 
 # ——— 11.18 veb boshqaruv paneli: hisoblar va rollar ————————————————————————
