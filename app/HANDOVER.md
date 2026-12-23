@@ -1733,3 +1733,36 @@ yashirilganda ham yuboriladi.
 **Sinov haqida saboq:** sinov hisobi qayta ishlatilganda serverda eski
 toʻplam qolib, natijani chalkashtirdi. Sinxron sinovlari **har safar toza
 hisobda** oʻtkazilishi kerak (`BC-toza-hisob.sh` shuni qiladi).
+
+### 23.12 (sakkizinchi aylanish) — skanerlangan kitoblar uchun OCR (A15 ✅)
+
+Rasm koʻrinishidagi PDF va DjVu dan matn umuman chiqmasdi — na oʻqib, na
+qidirib boʻlardi.
+
+**Serverga oʻrnatildi:** `tesseract-ocr` 4.1.1 (Apache-2.0) + `uzb`, `uzb_cyrl`,
+`rus`, `eng` tillari, `poppler-utils` (`pdftoppm`). `ddjvu` allaqachon bor edi.
+Disk 57 % da qoldi.
+
+**`libweb.py` ga qoʻshilgani:**
+- `ocr_boshla(email, fid, kind)` — fon ishini boshlaydi
+- `_ocr_pdf` — `pdftoppm -r 200 -gray -png` → sahifa rasmlari → `tesseract`
+- `_ocr_djvu` — `ddjvu -format=pgm` bittalab → `tesseract`
+- Chegaralar: 30 sahifa, sahifaga 60 soniya, DPI 200
+- `_OCR_LOCK` — bir vaqtda faqat bitta kitob tanib olinadi (4 yadro toʻlib
+  qolmasin), ishlayotganlari `_OCR_BUSY` da
+
+**Qachon ishga tushadi:** `parse()` matn ajratgandan keyin tekshiradi —
+matn yoʻq yoki sahifasiga 40 belgidan oz boʻlsa, fayl PDF yoki DjVu boʻlsa,
+OCR fonda boshlanadi. HTTP javobi kutdirilmaydi: `{ocr: true}` qaytadi.
+
+**Brauzer tomoni:** `LIBW.ocrKuz()` — «skan aniqlandi, matn tanilmoqda…»
+xabari, soʻng har 10 soniyada holat soʻraladi (6 daqiqagacha). Tayyor boʻlgach
+«matn tayyor (N belgi)» deb aytadi va kutubxonani yangilaydi.
+
+**Tekshirildi:** matn qatlami **butunlay yoʻq** PDF (faqat rasm) yuklandi →
+OCR oʻzi ishga tushdi → **252 belgi tanildi**, matn aynan toʻgʻri chiqdi
+(«Dori vositalari sifati davlat farmakopeyasi talablariga muvofiq…»).
+Sahifada 0 xato.
+
+**Eslatma:** bitta sahifa 3–6 soniya oladi, shuning uchun 30 sahifalik skan
+taxminan 2–3 daqiqada tayyor boʻladi.

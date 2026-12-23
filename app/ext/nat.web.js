@@ -478,6 +478,29 @@
       };
     },
 
+    /* Skanerlangan kitob: server fonda matnni tanib oladi (OCR). Har 10 soniyada
+       holatni soʻraymiz, 6 daqiqagacha. Tayyor boʻlgach kutubxona yangilanadi. */
+    ocrKuz: function (fid, nom) {
+      var self = this, n = 0;
+      fire('onLibNote', (nom || 'Kitob') + ' — skan aniqlandi, matn tanilmoqda…');
+      var iv = setInterval(function () {
+        n++;
+        if (n > 36) { clearInterval(iv); return; }
+        self.api('/api/web/lib').then(function (d) {
+          var f = (d.royxat || []).filter(function (x) { return x.id === fid; })[0];
+          if (!f) { clearInterval(iv); return; }
+          if (f.tahlil === 1 && f.belgilar > 0) {
+            clearInterval(iv);
+            fire('onLibNote', (nom || 'Kitob') + ' — matn tayyor (' + f.belgilar + ' belgi)');
+            self.sync(false);
+          } else if (f.tahlil === -1) {
+            clearInterval(iv);
+            fire('onLibErr', (nom || 'Kitob') + ' — ' + (f.xato || 'matn tanilmadi'));
+          }
+        }).catch(function () {});
+      }, 10000);
+    },
+
     /* ——— PDF sahifa koʻrinishi uchun baytlar ———
        Ilovaning PDF oʻquvchisi N.libSize va N.libRange ni SINXRON chaqiradi,
        tarmoq esa hamisha asinxron. Shuning uchun kichik PDF fayllar fonda
@@ -573,8 +596,11 @@
             var fid = j.fayl.id;
             return self.api('/api/web/lib/parse/' + fid, { method: 'POST' })
               .then(function (pj) {
+                var f = pj.fayl || {};
                 books.push(self.book({ id: fid, nom: j.fayl.nom, hajm: j.fayl.hajm,
-                                       sana: j.fayl.sana, kind: (pj.fayl || {}).kind }));
+                                       sana: j.fayl.sana, kind: f.kind }));
+                /* skan: matn fonda tanib olinmoqda — tayyor boʻlgach xabar beramiz */
+                if (f.ocr) { self.ocrKuz(fid, j.fayl.nom); }
               });
           }).catch(function (e) {
             xato.push(f.name + ' — ' + e.message);

@@ -11,6 +11,9 @@ Ishlatilganlar: pypdf (BSD-3), python-docx (MIT), beautifulsoup4 (MIT), lxml (BS
 """
 
 import io
+import pathlib
+import shutil
+import threading
 import os
 import re
 import zipfile
@@ -279,6 +282,128 @@ def text_path(email, fid):
     return filesweb._path(email, fid).with_suffix(".txt")
 
 
+
+# ——— OCR: skanerlangan PDF va DjVu (11.18) ———
+# Rasm koʻrinishidagi kitoblardan matn chiqmaydi — na oʻqib, na qidirib boʻladi.
+# Tesseract (Apache-2.0) alohida jarayon boʻlib chaqiriladi; sahifalar avval
+# rasmga aylantiriladi (pdftoppm / ddjvu), soʻng tanib olinadi.
+#
+# OCR sekin: bitta sahifa 2–6 soniya. Shuning uchun u HTTP javobini kutdirmaydi —
+# fonda ishlaydi, mijoz esa roʻyxatdan holatni koʻradi. Bir vaqtda faqat bitta
+# OCR ishlaydi (`_OCR_LOCK`), aks holda 4 yadro toʻlib qoladi.
+
+OCR_LANG = "uzb+uzb_cyrl+rus+eng"
+OCR_PAGES = 30                     # bitta kitobdan eng koʻpi — 30 sahifa
+OCR_DPI = 200
+OCR_PAGE_SEC = 60                  # bitta sahifa uchun chegara
+_OCR_LOCK = threading.Lock()
+_OCR_BUSY = set()                  # hozir ishlanayotgan fayl id lari
+
+
+def ocr_bormi():
+    """Serverda OCR vositalari bormi."""
+    return bool(shutil.which("tesseract"))
+
+
+def _ocr_sahifa(img):
+    """Bitta rasmdan matn."""
+    import subprocess
+    try:
+        r = subprocess.run(["tesseract", str(img), "-", "-l", OCR_LANG, "--psm", "1"],
+                           capture_output=True, timeout=OCR_PAGE_SEC)
+    except Exception:
+        return ""
+    return (r.stdout or b"").decode("utf-8", "replace")
+
+
+def _ocr_pdf(src, ish):
+    """PDF sahifalarini rasmga aylantirib tanib oladi."""
+    import subprocess
+    out = []
+    subprocess.run(["pdftoppm", "-r", str(OCR_DPI), "-gray", "-png",
+                    "-f", "1", "-l", str(OCR_PAGES), str(src), str(ish / "p")],
+                   capture_output=True, timeout=OCR_PAGE_SEC * OCR_PAGES)
+    for img in sorted(ish.glob("p*.png")):
+        t = _ocr_sahifa(img)
+        if t.strip():
+            out.append(t)
+        try:
+            img.unlink()
+        except Exception:
+            pass
+    return "\n\n".join(out), len(out)
+
+
+def _ocr_djvu(src, ish):
+    """DjVu sahifalarini bittalab rasmga chiqarib tanib oladi."""
+    import subprocess
+    out, n = [], 0
+    for i in range(1, OCR_PAGES + 1):
+        img = ish / ("d%03d.pgm" % i)
+        try:
+            r = subprocess.run(["ddjvu", "-format=pgm", "-page=%d" % i,
+                                "-scale=%d" % OCR_DPI, str(src), str(img)],
+                               capture_output=True, timeout=OCR_PAGE_SEC)
+        except Exception:
+            break
+        if r.returncode != 0 or not img.exists():
+            break
+        t = _ocr_sahifa(img)
+        n += 1
+        if t.strip():
+            out.append(t)
+        try:
+            img.unlink()
+        except Exception:
+            pass
+    return "\n\n".join(out), n
+
+
+def _ocr_ishla(email, fid, k):
+    """Fonda ishlaydi: sahifalarni tanib, matnni saqlaydi."""
+    import tempfile
+    src = filesweb._path(email, fid)
+    ish = pathlib.Path(tempfile.mkdtemp(prefix="ovzocr_"))
+    try:
+        with _OCR_LOCK:                       # bir vaqtda bitta kitob
+            if k == "pdf":
+                txt, n = _ocr_pdf(src, ish)
+            else:
+                txt, n = _ocr_djvu(src, ish)
+        txt = _tidy(txt)[:MAX_CHARS]
+        if not txt:
+            with db() as c:
+                c.execute("UPDATE web_files SET parsed=-1, parse_err=? WHERE id=? AND email=?",
+                          ("OCR matn topa olmadi", fid, email))
+            return
+        text_path(email, fid).write_text(txt, encoding="utf-8")
+        with db() as c:
+            c.execute("UPDATE web_files SET parsed=1, parse_err='', text_chars=?, pages=?"
+                      " WHERE id=? AND email=?", (len(txt), n, fid, email))
+    except Exception as e:
+        with db() as c:
+            c.execute("UPDATE web_files SET parsed=-1, parse_err=? WHERE id=? AND email=?",
+                      (("OCR xatosi: %s" % type(e).__name__)[:180], fid, email))
+    finally:
+        _OCR_BUSY.discard(fid)
+        try:
+            shutil.rmtree(str(ish), ignore_errors=True)
+        except Exception:
+            pass
+
+
+def ocr_boshla(email, fid, k):
+    """Fon ishini boshlaydi. True — boshlandi."""
+    if not ocr_bormi() or k not in ("pdf", "djvu") or fid in _OCR_BUSY:
+        return False
+    _OCR_BUSY.add(fid)
+    with db() as c:
+        c.execute("UPDATE web_files SET parsed=0, parse_err=? WHERE id=? AND email=?",
+                  ("OCR ishlayapti", fid, email))
+    threading.Thread(target=_ocr_ishla, args=(email, fid, k), daemon=True).start()
+    return True
+
+
 def parse(email, fid):
     """Faylning matnini ajratadi va `<id>.txt` boʻlib saqlaydi. (xato, maʼlumot)."""
     r = filesweb.meta(email, fid)
@@ -323,6 +448,12 @@ def parse(email, fid):
         return "oʻqib boʻlmadi", None
 
     txt = _tidy(txt)[:MAX_CHARS]
+    # Skan: matn qatlami yoʻq yoki juda oz — OCR ni fonda boshlaymiz
+    oz = len(txt) < max(200, 40 * int(pages or 1))
+    if (not txt or oz) and k in ("pdf", "djvu"):
+        if ocr_boshla(email, fid, k):
+            return None, {"id": fid, "kind": k, "belgilar": len(txt),
+                          "sahifalar": int(pages or 0), "ocr": True}
     if not txt:
         with db() as c:
             c.execute("UPDATE web_files SET parsed=-1, parse_err=? WHERE id=? AND email=?",
