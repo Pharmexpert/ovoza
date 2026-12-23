@@ -1508,3 +1508,37 @@ sahifada 0 xato.
 
 **Qolgan cheklov:** brauzerda PDF sahifa koʻrinishi yoʻq (faqat matn);
 DjVu uchun matn qatlami boʻlsa oʻqiladi, skan boʻlsa — yoʻq (OCR qoʻyilmagan).
+
+### 23.12 — toʻliq funksional sinov (ovoza.cloud/app)
+
+Haqiqiy brauzerda (Playwright, 1440×900), **kirgan foydalanuvchi sifatida**: sinov
+hisobi `sinov.web.qa@ovoza.cloud` (rol `user`) yaratilib, `ovz_s` kukisi bilan
+kirildi. **Ish tugagach hisob va uning fayllari oʻchiriladi.**
+
+| Sinov | Natija |
+|---|---|
+| kirish, rol | ✅ user |
+| 6 ta fayl yuklash (pdf/epub/docx/xlsx/pptx/md) | ✅ |
+| har biridan matn ajratish | ✅ 6/6 (46–3291 belgi) |
+| kitob ilova bazasida (`lib_books.json`) | ✅ |
+| kitob ochildi, matn chiqdi | ✅ |
+| `libParse` xato yoʻlida | ✅ «Bu kitob serverda emas» |
+| TTS (nilufar) | ✅ 200 |
+| tarjima uz→ru va uchala til | ✅ 1,18 s / 0,33 s |
+| Fayllarim sahifasi, kvota | ✅ 73,5 KB / 500 MB |
+| Boshqaruv `user` uchun yopiq | ✅ «Ruxsat yoʻq» |
+| sahifa xatolari | ✅ 0 |
+
+**TUZOQ (ikki marta aldadi):** `/app/*.html` sahifalari **`DATA/web/`** dan
+beriladi, `/opt/ovoza/ovoza_admin/` dan EMAS. `web_files.html` va `web_admin.html`
+ni faqat `$A` ga nusxalagan skript hech narsa oʻzgartirmaydi — fayl `$D/web/files.html`
+va `$D/web/admin.html` ga ham qoʻyilishi shart.
+
+### 23.12 — ergonomika (11.18)
+- **Sana formati:** `toLocaleDateString('uz-UZ')` Chromium'da «2026 M12 23» beradi.
+  Fayllarim va Boshqaruvda qoʻlda `dd.mm.yyyy` yozildi.
+- **Oʻqish ustuni:** kompyuterda 760px (bir qatorda ~100 belgi) edi — koʻz
+  charchaydi. `#krText{max-width:34em}` → 646px (~70 belgi), markazda.
+  `em` tanlandi: foydalanuvchi shrift oʻlchamini oshirsa, ustun ham kengayadi.
+- Oʻqigichning pastki paneli matn ustida turadi — bu ataylab (matnga 140px
+  pastki boʻshliq berilgan, oxirgi qatorlar yashirinmaydi).

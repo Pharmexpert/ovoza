@@ -131,8 +131,10 @@
   function sana(t) {
     if (!t) return '';
     var d = new Date(t * 1000);
-    return isNaN(d.getTime()) ? '' : d.toLocaleDateString('uz-UZ',
-      { year: 'numeric', month: 'short', day: 'numeric' });
+    if (isNaN(d.getTime())) return '';
+    /* toLocaleDateString('uz-UZ') Chromium'da «2026 M12 23» beradi — qoʻlda yozamiz */
+    var p = function (n) { return (n < 10 ? '0' : '') + n; };
+    return p(d.getDate()) + '.' + p(d.getMonth() + 1) + '.' + d.getFullYear();
   }
   function deny(h, p) {
     $('main').hidden = true; $('gate').hidden = false;

@@ -128,7 +128,8 @@
     if (!t) return '—';
     var d = new Date(t * 1000);
     if (isNaN(d.getTime())) return '—';
-    return d.toLocaleDateString('uz-UZ', { year: 'numeric', month: 'short', day: 'numeric' });
+    var p = function (n) { return (n < 10 ? '0' : '') + n; };
+    return p(d.getDate()) + '.' + p(d.getMonth() + 1) + '.' + d.getFullYear();
   }
   function api(path, body) {
     var o = { credentials: 'same-origin', headers: { 'Content-Type': 'application/json' } };

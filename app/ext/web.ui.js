@@ -65,6 +65,9 @@
     '  body.ovzweb section.screen:not(#onb)>*:not(.top){padding-left:30px!important;padding-right:30px!important}',
     /* 11.18: ikki ustun qilsak, boʻlim sarlavhalari ("BUGUN", "MENING ISHLARIM")
        ajralib ketardi va oʻng yarmi boʻsh qolardi — bitta markazlashgan ustun toʻgʻri keladi */
+    /* 11.18: oʻqish ustuni 760px da bir qatorga ~100 belgi sigʻardi — koʻz charchaydi.
+       Qulay oʻlcham 45–75 belgi, shuning uchun 34em (foydalanuvchi shrift oʻlchamiga ergashadi). */
+    '  body.ovzweb #krText{max-width:34em;margin-inline:auto}',
     '  body.ovzweb #setBody,body.ovzweb #pfBody{grid-template-columns:minmax(0,1fr)!important;',
     '    max-width:720px!important;margin-inline:auto!important;width:100%}',
     /* sozlamalar/profil roʻyxati bitta oʻram ichida — u ikkala ustunni egallasin, aks holda
