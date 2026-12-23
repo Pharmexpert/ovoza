@@ -1891,3 +1891,33 @@ oʻchgan; 900 px — xuddi shunday (132 px); ikkalasida ham 0 ta xato.
 **Sinov tuzogʻi (yana bittasi):** sahifada bir nechta `.scroll` bor.
 Tanishtiruv sahifasini aylantirish uchun aynan `#onbBody` ni olish kerak,
 «birinchi aylanadigan `.scroll`» emas.
+
+### 23.12 (oʻn uchinchi aylanish) — bosh sahifa va DKIM
+
+**1. Bosh sahifa eskirgan edi.** `ovoza.cloud` hamon **Ovoza uchun** tester
+chaqirardi, holbuki Ovoza 23.12 dan beri Production'da hammaga ochiq. Testerlar
+kerak boʻlgan uchta ilova esa sahifada umuman yoʻq edi.
+
+Yangilandi (uch tilda — oʻzbek, rus, ingliz):
+- yorliq «Yopiq test ochiq» → «Google Play’da · bepul»;
+- sarlavhadagi va pastdagi «yopiq testga qoʻshilish» havolalari Ovoza'ning
+  doʻkon sahifasiga va yangi boʻlimga yoʻnaltirildi;
+- yangi boʻlim **`#test3`** — «Uchta yangi ilova testerlar kutmoqda»: Reader,
+  English, Diary, har birida opt-in havolasi va «🎁 14 kun sinaganlarga —
+  Ovoza English (IELTS) kurslariga butunlay bepul» yozuvi;
+- `q4` savoli ham toʻgʻrilandi (avval «Ovoza nega ochiq emas» deb turardi).
+
+**Yoʻl-yoʻlakay oʻzim kiritgan xato va tuzatish:** avval opt-in havolalarini
+tarjima qilinadigan `<span data-t="...">` ichiga qoʻygan edim — tarjima
+`textContent` ni almashtirgani uchun **havolalar yoʻqolardi** (rus va ingliz
+tilida 0 ta havola). Havolalar alohida `<a data-t="t3lnk">` ga chiqarildi.
+Uch tilda tekshirildi: uchala havola ham joyida, 0 ta xato. Sovgʻa yozuvi juda
+och rangda edi — sariq fon va toʻq matn berildi.
+
+**2. DKIM — kalit serverda tayyor, faqat DNS yozuvi yoʻq.** `opendkim` va
+`postfix` ishlab turibdi, selektor `ovz1`, kalit
+`/etc/dkimkeys/ovoza.cloud/ovz1.private`, KeyTable va SigningTable sozlangan.
+DNS holati: SPF **bor** (`v=spf1 +a +mx +ip4:185.196.212.52 ~all` — `+a` bizning
+178.218.207.185 ni qamraydi), DMARC **bor** (`p=none`), MX **bor**, DKIM
+**yoʻq**. Akmalga tayyor yozuv berildi (`ovoza-DKIM-yozuvi.txt`).
+Qoʻyilgandan keyin tekshirish: `opendkim-testkey -d ovoza.cloud -s ovz1 -vvv`.
