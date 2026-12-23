@@ -1940,3 +1940,30 @@ test havolasi koʻrsatiladi. Oʻzgartirish kerak emas.
 **Mening xatom:** `re.subn` natijasini teskari oʻqidim (u avval **matnni**,
 keyin sonni qaytaradi) — birinchi urinish yiqildi, fayl oʻzgarmadi. Zarar
 boʻlmadi, lekin bir sikl behuda ketdi.
+
+### 23.12 (oʻn toʻrtinchi aylanish) — K5, K6 va yon menyu
+
+**K5 — OCR endi 30 sahifada toʻxtamaydi.** `libweb.py`: sahifalar bittalab
+taniladi (`_ocr_bitta`), ikki bosqichda: birinchi `OCR_PAGES=30` sahifadan keyin
+matn saqlanadi va kitob ochiladi; qolganlari `OCR_BOLAK=10` tadan davom etadi,
+har boʻlakdan keyin matn yangilanadi va `_OCR_LOCK` boʻshatiladi (boshqa
+foydalanuvchining kitobi kutib qolmaydi). Chegara `OCR_MAX=600` sahifa yoki
+`MAX_CHARS`. Jarayonlar `nice -n 10` bilan. Sinov: 40 sahifali skan PDF —
+**40 tadan 40 tasi tanildi** (1…40-sahifa matnda bor). Zaxira: `/root/libweb.bak.ocr2`.
+Cheklov: server qayta ishga tushsa, fon ishi toʻxtaydi — tanilgan qismi qoladi,
+davomi oʻzi tiklanmaydi (qayta `parse` chaqirish kerak).
+
+**K6 — 25 MB dan katta PDF sahifa koʻrinishida ochiladi.** `nat.web.js`
+`LIBW.big/blok/rng/fill`: katta fayl 512 KB boʻlaklab **sinxron XHR + Range**
+bilan oʻqiladi (oxirgi 24 boʻlak eslab qolinadi), ochilgan kitob esa fonda
+toʻliq olinadi (`fill`) — tayyor boʻlgach sahifalar xotiradan ochiladi.
+Sinov (31,7 MB, 40 sahifa): `libSize` toʻgʻri, `%PDF-1.4`/`%%EOF` oʻqildi,
+Range javobi bayt-bayt bir xil, oʻquvchi «PDF · 40 sahifa» ochdi; fon yuklash
+tugagach 35-sahifaga oʻtishda **0 ta** yangi soʻrov. Birinchi sahifa mening
+sekin kanalimda ~30 s chiqdi (sinxron soʻrovlar paytida sahifa qotib turadi) —
+haqiqiy tarmoqda tezroq boʻlishi kerak, lekin oʻlchanmagan.
+
+**Yon menyu:** «Boshqaruv» havolasi har kimga, «Fayllarim» mehmonga ham
+koʻrinardi. Endi `/api/web/me` ga qarab: mehmon — boʻlim yoʻq; foydalanuvchi —
+faqat «Fayllarim»; admin/ega — ikkalasi. (Ega koʻrinishi kuki yoʻqligi uchun
+brauzerda sinalmagan.)

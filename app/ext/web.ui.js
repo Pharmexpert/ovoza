@@ -252,6 +252,19 @@
           '<span>' + x[0] + '</span></a>');
         wrap.appendChild(a);
       });
+    /* 11.19: avval yashirin — kim ekani aniqlangach ochiladi. Ilgari «Boshqaruv»
+       har kimga, «Fayllarim» esa mehmonga ham koʻrinardi (sahifaning oʻzi baribir
+       kiritmasdi, lekin boʻlmagan imkoniyatni koʻrsatish chalgʻitadi). */
+    wrap.style.display = 'none';
+    var links = wrap.querySelectorAll('a.rlink');
+    if (links[1]) links[1].style.display = 'none';
+    fetch('/api/web/me', { credentials: 'same-origin' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (m) {
+        if (!m || !m.kirgan) return;                 /* mehmon — boʻlim koʻrinmaydi */
+        wrap.style.display = '';
+        if (links[1] && (m.ega || m.rol === 'admin' || m.rol === 'owner')) links[1].style.display = '';
+      }).catch(function () {});
     /* «Sozlamalar» eng oxirida qolsin — hisob boʻlimini undan oldin qoʻyamiz */
     if (rail.lastElementChild) rail.insertBefore(wrap, rail.lastElementChild);
     else rail.appendChild(wrap);
