@@ -233,6 +233,148 @@
   }
 
 
+  /* ——— Kutubxona (veb) ——————————————————————————————————————————————— */
+  var LIBW = {
+    cache: {},            /* uri → libParsed() uchun tayyor JSON */
+    FMT: '.pdf,.epub,.djvu,.djv,.docx,.doc,.pptx,.ppt,.xlsx,.xls,.fb2,.txt,.md,.csv,.html,.htm',
+
+    api: function (path, opt) {
+      opt = opt || {};
+      opt.credentials = 'same-origin';
+      return fetch(path, opt).then(function (r) {
+        if (r.ok) return r.json();
+        return r.json().catch(function () { return {}; }).then(function (j) {
+          throw new Error(j.detail || ('HTTP ' + r.status));
+        });
+      });
+    },
+
+    book: function (f) {
+      var k = (f.kind || '').toUpperCase();
+      return {
+        id: 'srv_' + f.id,
+        uri: 'srv:' + f.id,
+        name: f.nom || 'kitob',
+        ext: 'txt',                       /* oʻquvchi matn rejimida ochsin */
+        author: k ? k + ' · serverda' : 'serverda',
+        size: f.hajm || 0,
+        mod: (f.sana || 0) * 1000,
+        srv: 1
+      };
+    },
+
+    /* serverdagi kutubxonani ilovaga koʻchiradi */
+    sync: function (loud) {
+      var self = this;
+      return this.api('/api/web/lib').then(function (d) {
+        var l = (d.royxat || []).map(function (f) { return self.book(f); });
+        if (l.length) fire('onLibAdd', JSON.stringify(l));
+        else if (loud) fire('onLibNote', 'Serverda kitob yoʻq');
+        return l.length;
+      }).catch(function (e) {
+        if (loud) fire('onLibErr', 'Kutubxonani olib boʻlmadi: ' + e.message);
+      });
+    },
+
+    pick: function () {
+      var self = this;
+      var inp = document.createElement('input');
+      inp.type = 'file';
+      inp.multiple = true;
+      inp.accept = this.FMT;
+      inp.style.display = 'none';
+      document.body.appendChild(inp);
+      inp.onchange = function () {
+        var files = [].slice.call(inp.files || []);
+        document.body.removeChild(inp);
+        if (!files.length) return;
+        fire('onLibNote', files.length > 1
+          ? files.length + ' ta fayl yuklanmoqda…' : 'Yuklanmoqda…');
+        var books = [], xato = [];
+        var step = function () {
+          if (!files.length) {
+            if (books.length) fire('onLibAdd', JSON.stringify(books));
+            if (xato.length) fire('onLibErr', xato[0]);
+            return;
+          }
+          var f = files.shift();
+          fetch('/api/web/files?nom=' + encodeURIComponent(f.name) +
+                '&turi=' + encodeURIComponent(f.type || ''), {
+            method: 'POST', credentials: 'same-origin', body: f
+          }).then(function (r) {
+            if (r.ok) return r.json();
+            return r.json().catch(function () { return {}; }).then(function (j) {
+              throw new Error(j.detail || ('HTTP ' + r.status));
+            });
+          }).then(function (j) {
+            var fid = j.fayl.id;
+            return self.api('/api/web/lib/parse/' + fid, { method: 'POST' })
+              .then(function (pj) {
+                books.push(self.book({ id: fid, nom: j.fayl.nom, hajm: j.fayl.hajm,
+                                       sana: j.fayl.sana, kind: (pj.fayl || {}).kind }));
+              });
+          }).catch(function (e) {
+            xato.push(f.name + ' — ' + e.message);
+          }).then(step);
+        };
+        step();
+      };
+      inp.click();
+    },
+
+    /* matnni serverdan boʻlaklab olib, boblarga ajratadi */
+    parse: function (uri, name, req) {
+      var self = this;
+      var fid = String(uri || '').indexOf('srv:') === 0 ? String(uri).slice(4) : '';
+      if (!fid) { fire('onLibParsed', req, 'err', 'Bu kitob serverda emas'); return; }
+      if (this.cache[uri]) { fire('onLibParsed', req, 'ok', ''); return; }
+      var all = '';
+      var pull = function (dan) {
+        return self.api('/api/web/lib/text/' + fid + '?dan=' + dan + '&gacha=' + (dan + 200000))
+          .then(function (d) {
+            all += d.matn || '';
+            if (!d.tugadi && (d.matn || '').length && all.length < 4000000) {
+              return pull(dan + (d.matn || '').length);
+            }
+          });
+      };
+      pull(0).then(function () {
+        self.cache[uri] = JSON.stringify({ chapters: self.chapters(all, name) });
+        fire('onLibParsed', req, 'ok', '');
+      }).catch(function (e) {
+        fire('onLibParsed', req, 'err', e.message);
+      });
+    },
+
+    /* matnni ~6000 belgidan iborat boblarga boʻladi (xatboshi chegarasida) */
+    chapters: function (txt, name) {
+      var esc = function (s) {
+        return String(s).replace(/[&<>]/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c];
+        });
+      };
+      var paras = String(txt || '').split(/\n{2,}/);
+      var out = [], cur = [], len = 0;
+      var push = function () {
+        if (!cur.length) return;
+        var head = (cur[0] || '').trim().slice(0, 60);
+        out.push({
+          t: head || ('Bob ' + (out.length + 1)),
+          h: cur.map(function (p) { return '<p>' + esc(p.trim()) + '</p>'; }).join('')
+        });
+        cur = []; len = 0;
+      };
+      paras.forEach(function (p) {
+        if (!p.trim()) return;
+        cur.push(p); len += p.length;
+        if (len > 6000) push();
+      });
+      push();
+      if (!out.length) out.push({ t: name || 'Matn', h: '<p></p>' });
+      return out;
+    }
+  };
+
   var W = {
     /* ——— ishlaydi ——— */
     isOnline: function () { return navigator.onLine !== false; },
@@ -485,13 +627,18 @@
   libConvert: function(){ miss('libConvert'); },
   libDownload: function(){ miss('libDownload'); },
   libHttp: function(){ miss('libHttp'); },
-  libParse: function(){ miss('libParse'); },
-  libParsed: function(){ miss('libParsed'); return '{}'; },
-  libPick: function(){ miss('libPick'); },
-  libPickFolder: function(){ miss('libPickFolder'); },
-  libRange: function(){ miss('libRange'); return ''; },
-  libRescan: function(){ miss('libRescan'); },
-  libSize: function(){ miss('libSize'); return 0; },
+  /* ——— 11.18: Kutubxona serverda ———————————————————————————————————
+     Telefonda kitobni Java ochadi; brauzerda esa fayl serverga yuklanadi,
+     matni u yerda ajratiladi (PDF, EPUB, DOCX, DJVU, PPT(X), XLS(X), DOC…),
+     ilova esa shu matnni oʻqiydi. Shuning uchun kitob bir marta yuklanadi va
+     istalgan qurilmada ochiladi. `ext:'txt'` — oʻquvchi matn rejimida ishlasin. */
+  libParse: function(uri, name, req){ LIBW.parse(uri, name, req); },
+  libParsed: function(uri){ return LIBW.cache[uri] || '{}'; },
+  libPick: function(){ LIBW.pick(); },
+  libPickFolder: function(){ LIBW.pick(); },
+  libRange: function(){ return ''; },
+  libRescan: function(){ LIBW.sync(true); },
+  libSize: function(){ return 0; },
   noteRemind: function(){ miss('noteRemind'); },
   noteReminders: function(){ miss('noteReminders'); return '[]'; },
   noticesSeen: function(){ miss('noticesSeen'); },
@@ -595,4 +742,20 @@
     __missing: function () { return JSON.parse(JSON.stringify(MISS)); }
   };
   window.OVZ_NAT_WEB = W;
+
+  /* Ilova tayyor boʻlgach, serverdagi kutubxonani bir marta olib kelamiz —
+     shunda kitoblar istalgan qurilmada roʻyxatda koʻrinadi. */
+  (function libBoot() {
+    var n = 0;
+    var iv = setInterval(function () {
+      n++;
+      var a = window.App;
+      if (a && typeof a.onLibAdd === 'function') {
+        clearInterval(iv);
+        LIBW.sync(false);
+      } else if (n > 60) {
+        clearInterval(iv);
+      }
+    }, 500);
+  })();
 })();

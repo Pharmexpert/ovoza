@@ -1463,3 +1463,48 @@ kirmasdan 401.
 - Google/Microsoft hisobini **toʻliq ulash** (barcha fayllarni koʻrish): Google Cloud
   da `drive.readonly` ruxsati va tekshiruv, Azure da ilova roʻyxati kerak.
   Google Cloud hisobi hozir qarz tufayli toʻxtatilgan.
+
+---
+
+## 23.12.2026 — Kutubxona ilovaga ulandi, 12 ta fayl turi (11.18)
+
+### Qoʻshilgan turlar
+`pdf, epub, docx, fb2, html, txt (md ham), pptx, xlsx, doc, ppt, xls, djvu`
+
+Serverga oʻrnatildi: **openpyxl 3.1.5** (MIT), **python-pptx 1.0.2** (MIT) — pip;
+**catdoc** (catdoc/catppt/xls2csv — eski Office) va **djvulibre-bin** (djvutxt) —
+apt. Bu ikkisi GPL-2, lekin **alohida jarayon** boʻlib chaqiriladi (`subprocess`),
+kodimizga bogʻlanmaydi — shuning uchun litsenziya muammosi yoʻq.
+
+**Tuzoq:** `openpyxl` faylni **kengaytmasi** boʻyicha tekshiradi, bizda esa fayl
+diskda `id` bilan (kengaytmasiz) yotadi → `InvalidFileException`. Yechim: faylni
+`io.BytesIO` orqali berish. `python-pptx` va `python-docx` bunday tekshirmaydi.
+
+**Tekshirildi:** xlsx → `— Jadval — / Nom Qiymat / Oʻzbek matni 42`;
+pptx → `— 1-slayd — / Sinov slayd / Slayddagi oʻzbek matni`; md → toʻgʻri;
+binarlar (catdoc, catppt, xls2csv, djvutxt) oʻrnatilgan.
+
+### `ext/nat.web.js` — `LIBW` moduli
+Telefonda kitobni Java ochadi; brauzerda endi:
+- `libPick()` — fayl tanlash → `/api/web/files` ga yuklash → `/api/web/lib/parse`
+  → kitob obyekti `App.onLibAdd` orqali ilovaga beriladi
+- `libParse(uri,name,req)` — matnni `/api/web/lib/text` dan 200 000 belgidan
+  boʻlaklab oladi, ~6000 belgilik boblarga ajratadi, keshlaydi → `App.onLibParsed`
+- `libParsed(uri)` — keshdan **sinxron** JSON (ilova shunday kutadi)
+- `libRescan()` — serverdagi kutubxonani qayta olib keladi
+- Ilova tayyor boʻlgach `LIBW.sync()` bir marta chaqiriladi — kitoblar istalgan
+  qurilmada roʻyxatda koʻrinadi
+
+**Muhim qaror:** kitob obyektida `ext:'txt'` beriladi. Sabab: `ext34.js` da
+`R.kind = fx(b)==='pdf' ? 'pdf' : 'text'`, PDF yoʻli esa `libSize`/`libRange`
+(sinxron bayt oʻqish) talab qiladi — brauzerda bu mumkin emas. Shuning uchun
+brauzerda hamma kitob **matn rejimida** ochiladi; asl turi `author` maydonida
+(`PDF · serverda`) koʻrinadi.
+
+**Brauzerda tekshirildi:** `lib*` stublaridan birortasi qolmadi (`__missing()` boʻsh),
+Kutubxona ekrani endi «Fayl tanlash» va «Papka qoʻshish» tugmalarini koʻrsatadi
+(«faqat telefonda ishlaydi» yoʻq), notoʻgʻri uri uchun toʻgʻri xato qaytadi,
+sahifada 0 xato.
+
+**Qolgan cheklov:** brauzerda PDF sahifa koʻrinishi yoʻq (faqat matn);
+DjVu uchun matn qatlami boʻlsa oʻqiladi, skan boʻlsa — yoʻq (OCR qoʻyilmagan).

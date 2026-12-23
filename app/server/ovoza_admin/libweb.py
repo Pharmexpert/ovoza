@@ -146,6 +146,101 @@ def _plain(path):
     return data.decode("utf-8", "ignore"), 0
 
 
+def _run(cmd, path):
+    """Tashqi dastur bilan matn olish (catdoc/catppt/xls2csv/djvutxt).
+
+    Bu dasturlar alohida jarayon boʻlib ishlaydi (GPL-2), kodimizga bogʻlanmaydi.
+    """
+    import subprocess
+    try:
+        r = subprocess.run(cmd + [str(path)], capture_output=True, timeout=120)
+    except FileNotFoundError:
+        return "", "dastur oʻrnatilmagan: " + cmd[0]
+    except subprocess.TimeoutExpired:
+        return "", "juda uzoq davom etdi"
+    out = (r.stdout or b"")
+    for enc in ("utf-8", "cp1251", "latin-1"):
+        try:
+            return out.decode(enc), ""
+        except Exception:
+            continue
+    return out.decode("utf-8", "ignore"), ""
+
+
+def _doc(path):
+    t, e = _run(["catdoc", "-w", "-d", "utf-8"], path)
+    if e:
+        raise RuntimeError(e)
+    return t, 0
+
+
+def _ppt(path):
+    t, e = _run(["catppt", "-d", "utf-8"], path)
+    if e:
+        raise RuntimeError(e)
+    return t, 0
+
+
+def _xls(path):
+    t, e = _run(["xls2csv", "-d", "utf-8"], path)
+    if e:
+        raise RuntimeError(e)
+    return t, 0
+
+
+def _djvu(path):
+    t, e = _run(["djvutxt"], path)
+    if e:
+        raise RuntimeError(e)
+    return t, 0
+
+
+def _pptx(path):
+    from pptx import Presentation
+    pr = Presentation(str(path))
+    parts, n = [], 0
+    for i, sl in enumerate(pr.slides, 1):
+        n += 1
+        parts.append("— %d-slayd —" % i)
+        for sh in sl.shapes:
+            if getattr(sh, "has_text_frame", False):
+                for para in sh.text_frame.paragraphs:
+                    t = "".join(r.text for r in para.runs).strip()
+                    if t:
+                        parts.append(t)
+            if getattr(sh, "has_table", False):
+                for row in sh.table.rows:
+                    parts.append("\t".join(c.text for c in row.cells))
+        if sl.has_notes_slide and sl.notes_slide.notes_text_frame is not None:
+            nt = (sl.notes_slide.notes_text_frame.text or "").strip()
+            if nt:
+                parts.append("(izoh) " + nt)
+    return "\n".join(parts), n
+
+
+def _xlsx(path):
+    import openpyxl
+    # openpyxl faylni kengaytmasi boʻyicha tekshiradi, bizda esa fayl id bilan
+    # saqlanadi (kengaytmasiz) — shuning uchun xotiradagi nusxa beriladi.
+    wb = openpyxl.load_workbook(io.BytesIO(open(str(path), "rb").read()),
+                                read_only=True, data_only=True)
+    parts, n = [], 0
+    for ws in wb.worksheets:
+        n += 1
+        parts.append("— %s —" % ws.title)
+        for row in ws.iter_rows(values_only=True):
+            cells = ["" if v is None else str(v) for v in row]
+            if any(c.strip() for c in cells):
+                parts.append("\t".join(cells).rstrip())
+            if sum(len(x) for x in parts) > MAX_CHARS:
+                break
+    try:
+        wb.close()
+    except Exception:
+        pass
+    return "\n".join(parts), n
+
+
 def kind_of(name, mime=""):
     n = (name or "").lower()
     m = (mime or "").lower()
@@ -159,12 +254,25 @@ def kind_of(name, mime=""):
         return "fb2"
     if n.endswith((".htm", ".html", ".xhtml")) or "html" in m:
         return "html"
-    if n.endswith((".txt", ".md", ".csv", ".log")) or m.startswith("text/"):
+    if n.endswith(".pptx") or "presentationml" in m:
+        return "pptx"
+    if n.endswith((".xlsx", ".xlsm")) or "spreadsheetml" in m:
+        return "xlsx"
+    if n.endswith(".doc") or m == "application/msword":
+        return "doc"
+    if n.endswith(".ppt") or m == "application/vnd.ms-powerpoint":
+        return "ppt"
+    if n.endswith(".xls") or m == "application/vnd.ms-excel":
+        return "xls"
+    if n.endswith((".djvu", ".djv")) or "djvu" in m:
+        return "djvu"
+    if n.endswith((".txt", ".md", ".markdown", ".csv", ".log", ".rtf")) or m.startswith("text/"):
         return "txt"
     return ""
 
 
-SUPPORTED = ("pdf", "epub", "docx", "fb2", "html", "txt")
+SUPPORTED = ("pdf", "epub", "docx", "fb2", "html", "txt",
+             "pptx", "xlsx", "doc", "ppt", "xls", "djvu")
 
 
 def text_path(email, fid):
@@ -191,6 +299,18 @@ def parse(email, fid):
             txt, pages = _docx(src)
         elif k == "fb2":
             txt, pages = _fb2(src)
+        elif k == "pptx":
+            txt, pages = _pptx(src)
+        elif k == "xlsx":
+            txt, pages = _xlsx(src)
+        elif k == "doc":
+            txt, pages = _doc(src)
+        elif k == "ppt":
+            txt, pages = _ppt(src)
+        elif k == "xls":
+            txt, pages = _xls(src)
+        elif k == "djvu":
+            txt, pages = _djvu(src)
         elif k == "html":
             txt, pages = _html_text(open(str(src), "rb").read()), 0
         else:
