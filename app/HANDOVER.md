@@ -1670,3 +1670,32 @@ Sahifada 0 xato.
 ### A12 ✅ — `OVZ_VER` endi `build_all.sh` dan keladi
 `OVZ_VER=$VER` qoʻshildi: ichki «Brauzer versiyasi» yozuvi build bilan hamisha
 bir xil boʻladi, qoʻlda berish kerak emas.
+
+### 23.12 (oltinchi aylanish) — qaydlar qurilmalar orasida sinxronlanadi (A7 ✅)
+
+Telefonda yozilgan qayd kompyuterda koʻrinmasdi: hamma narsa `N.save` orqali
+localStorage'da yotardi.
+
+**Ilovada tayyor mexanizm bor ekan** — buni qayta yozish shart emas edi:
+`window.__o42.qdPack()` barcha qaydni (indeks, matnlar, rasmlar, qoʻlyozma)
+bitta obyektga yigʻadi, `__o42.qdMerge(R)` esa ikkitasini birlashtiradi —
+har bir qayd `updated` vaqti boʻyicha, oʻchirilganlar (`gone`) qaytmaydi,
+soʻng roʻyxatni qayta chizadi. Biz faqat tashishni qoʻshdik.
+
+**Server:** yangi `syncweb.py` — `web_state(email, name, data, rev, at, size)`.
+Marshrutlar: `GET /api/web/sync` (holat), `GET|PUT /api/web/sync/{nom}`.
+Nomlar roʻyxati qatʼiy (`qaydlar`, `sozlamalar`, `lugat`), bitta toʻplam ≤ 8 MB,
+faqat toʻgʻri JSON saqlanadi, mehmonga 401. Hisob oʻchirilsa toʻplamlar ham oʻchadi.
+
+**Brauzer (`nat.web.js` → `SYNC`):**
+- `backupChanged()` (ilova qayd saqlaganda chaqiradi) → 3 soniya kechikish → `push()`
+- ishga tushganda `boot()`: `/api/web/me` → kirgan boʻlsa `pull()` → `qdMerge()` → 1,5 s dan keyin `push()`
+- bir xil nusxa qayta yuborilmaydi (`oxirgi`), mehmonda sinxron umuman yoqilmaydi
+
+**Tekshirildi (ikki alohida brauzer konteksti, bitta hisob):** A qurilmada qayd
+yaratildi → server qabul qildi (rev 4, 552 bayt) → B qurilma ochilganda qayd
+oʻzi paydo boʻldi, matni aynan bir xil, ekranda koʻrindi. Ikkala tomonda ham
+0 xato.
+
+**Qolgan cheklov:** kitoblar (`lib_books.json`) allaqachon serverdan keladi,
+lekin oʻqilgan sahifa va xatcho'plar hali sinxronlanmaydi.

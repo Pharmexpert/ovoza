@@ -12,7 +12,7 @@ from starlette.background import BackgroundTask
 
 from .app import CONFIG_EXTRA, DATA, _secret, app, audit, db, get_cfg, ip, limited
 from .control import DEV_RE, acct_of, now
-from . import filesweb, libweb, netget, webauth
+from . import filesweb, libweb, netget, syncweb, webauth
 
 PACKS = DATA / "packs"; PACKS.mkdir(exist_ok=True)
 TESS = Path(os.environ.get("OVOZA_TESSDATA", DATA / "tessdata")); TESS.mkdir(exist_ok=True)
@@ -550,6 +550,7 @@ def purge_account(email, dev=None):
     # 11.18: hisob oʻchirilsa, serverdagi fayllari ham qolib ketmasin
     try:
         n["fayllar"] = filesweb.remove_all(email)
+        n["toplamlar"] = syncweb.remove_all(email)
     except Exception:
         pass
     return n, devs
@@ -1028,6 +1029,53 @@ def _web_files_who(req: Request):
     role, _key, email = webauth.who(req)
     row = webauth.row_of(email) if email else None
     return role, (email or "").strip().lower(), row
+
+
+# ——— 11.18 · qurilmalar orasida sinxronlash ———
+
+@app.get("/api/web/sync")
+def web_sync_list(req: Request):
+    """Hisobdagi toʻplamlar holati (mazmunsiz)."""
+    _role, email, _row = _web_files_who(req)
+    if not email:
+        raise HTTPException(401, "avval kiring")
+    return {"ok": True, "royxat": syncweb.listing(email)}
+
+
+@app.get("/api/web/sync/{name}")
+def web_sync_get(req: Request, name: str):
+    """Bitta toʻplamni qaytaradi."""
+    _role, email, _row = _web_files_who(req)
+    if not email:
+        raise HTTPException(401, "avval kiring")
+    if not syncweb.ok_name(name):
+        raise HTTPException(400, "nomaʼlum toʻplam nomi")
+    got = syncweb.get(email, name.strip().lower())
+    if not got:
+        return {"ok": True, "bor": False}
+    return {"ok": True, "bor": True, "rev": got["rev"], "sana": got["at"],
+            "hajm": got["hajm"], "data": got["data"]}
+
+
+@app.put("/api/web/sync/{name}")
+async def web_sync_put(req: Request, name: str):
+    """Toʻplamni saqlaydi — tanasi JSON matni."""
+    _role, email, _row = _web_files_who(req)
+    if not email:
+        raise HTTPException(401, "avval kiring")
+    if not syncweb.ok_name(name):
+        raise HTTPException(400, "nomaʼlum toʻplam nomi")
+    raw = await req.body()
+    if len(raw) > syncweb.MAX_BLOB:
+        raise HTTPException(400, "toʻplam juda katta (eng koʻpi 8 MB)")
+    try:
+        txt = raw.decode("utf-8")
+    except Exception:
+        raise HTTPException(400, "matn UTF-8 emas")
+    r = syncweb.put(email, name.strip().lower(), txt)
+    if not r.get("ok"):
+        raise HTTPException(400, r.get("xato") or "saqlanmadi")
+    return r
 
 
 @app.get("/api/web/files")

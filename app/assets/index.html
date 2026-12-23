@@ -237,6 +237,93 @@
 
 
   /* ——— Kutubxona (veb) ——————————————————————————————————————————————— */
+  /* ——— Qurilmalar orasida sinxronlash (11.18) ———
+     Qaydlar localStorage'da saqlanadi, shuning uchun telefonda yozilgani
+     kompyuterda koʻrinmasdi. Ilovaning oʻzida tayyor mexanizm bor:
+     `__o42.qdPack()` hamma qaydni bitta obyektga yigʻadi, `__o42.qdMerge()`
+     esa ikki qurilmanikini birlashtiradi — har bir qayd vaqt belgisi boʻyicha,
+     oʻchirilganlari qaytmaydi. Biz faqat shu obyektni serverga qoʻyamiz va
+     olib kelamiz; birlashtirish mantigʻiga tegmaymiz. */
+  var SYNC = {
+    NOM: 'qaydlar',
+    tmr: 0,
+    busy: false,
+    oxirgi: '',          /* oxirgi yuborilgan nusxa — bir xili qayta yuborilmasin */
+    yoqiq: false,        /* faqat kirgan foydalanuvchida */
+
+    o42: function () { return window.__o42 || null; },
+
+    pack: function () {
+      var m = this.o42();
+      if (!m || !m.qdPack) return null;
+      try { return m.qdPack(); } catch (e) { return null; }
+    },
+
+    /* serverdan olib, ilovaga birlashtiradi */
+    pull: function () {
+      var self = this;
+      return fetch('/api/web/sync/' + self.NOM, { credentials: 'same-origin' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (j) {
+          if (!j || !j.bor || !j.data) return false;
+          var m = self.o42();
+          if (!m || !m.qdMerge) return false;
+          var R = null;
+          try { R = JSON.parse(j.data); } catch (e) { return false; }
+          if (!R || !R.index) return false;
+          try {
+            m.qdMerge(R);
+            var ink = R.ink || {};
+            for (var id in ink) { W.save('ink_' + id + '.json', ink[id]); }
+          } catch (e) { return false; }
+          return true;
+        })
+        .catch(function () { return false; });
+    },
+
+    /* ilovadagi holatni serverga qoʻyadi (kechikish bilan) */
+    push: function () {
+      var self = this;
+      if (!self.yoqiq || self.busy) return;
+      var p = self.pack();
+      if (!p || !p.index) return;
+      var txt;
+      try { txt = JSON.stringify(p); } catch (e) { return; }
+      if (txt === self.oxirgi) return;
+      if (txt.length > 8 * 1024 * 1024) return;   /* server chegarasi */
+      self.busy = true;
+      fetch('/api/web/sync/' + self.NOM, {
+        method: 'PUT', credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' }, body: txt
+      }).then(function (r) {
+        self.busy = false;
+        if (r.ok) self.oxirgi = txt;
+      }).catch(function () { self.busy = false; });
+    },
+
+    /* qayd oʻzgarganda chaqiriladi — 3 soniya tinchlikdan keyin yuboriladi */
+    kech: function () {
+      var self = this;
+      clearTimeout(self.tmr);
+      self.tmr = setTimeout(function () { self.push(); }, 3000);
+    },
+
+    /* kirgan boʻlsa: avval olib kelamiz, soʻng oʻzimiznikini qoʻyamiz */
+    boot: function () {
+      var self = this;
+      return fetch('/api/web/me', { credentials: 'same-origin' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (m) {
+          if (!m || !m.email) return;            /* mehmon — sinxron yoʻq */
+          self.yoqiq = true;
+          return self.pull().then(function () {
+            setTimeout(function () { self.push(); }, 1500);
+          });
+        })
+        .catch(function () {});
+    }
+  };
+
   var LIBW = {
     cache: {},            /* uri → libParsed() uchun tayyor JSON */
     FMT: '.pdf,.epub,.djvu,.djv,.docx,.doc,.pptx,.ppt,.xlsx,.xls,.fb2,.txt,.md,.csv,.html,.htm',
@@ -658,7 +745,7 @@
   auSynthCancel: function(){ miss('auSynthCancel'); },
   auSynthStopKeep: function(){ miss('auSynthStopKeep'); },
   auTitle: function(){ miss('auTitle'); },
-  backupChanged: function(){ miss('backupChanged'); },
+  backupChanged: function () { SYNC.kech(); },
   calAddAccount: function(){ miss('calAddAccount'); },
   calAsk: function(){ miss('calAsk'); },
   calDelete: function(){ miss('calDelete'); return false; },
@@ -811,6 +898,7 @@
       if (a && typeof a.onLibAdd === 'function') {
         clearInterval(iv);
         LIBW.sync(false);
+        SYNC.boot();
       } else if (n > 60) {
         clearInterval(iv);
       }
