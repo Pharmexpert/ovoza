@@ -1378,3 +1378,37 @@ naqshdagi gmail manzillariga oʻxshaydi (ingliz ism-familiyasi + nuqta + 5 raqam
 Bu bot roʻyxatdan oʻtishi boʻlishi mumkin. Manzillar bu yerga yozilmaydi — repozitoriy
 ochiq; roʻyxatni /app/admin.html panelidan koʻrish mumkin. Akmalning qaroridan keyin
 tozalanadi yoki roʻyxatdan oʻtishga cheklov qoʻyiladi.
+
+---
+
+## 23.12.2026 — A5: foydalanuvchi fayllari serverda (11.18)
+
+**Yangi modul `ovoza_admin/filesweb.py`.** Fayllar `DATA/userfiles/<hisob papkasi>/<id>`
+da yotadi — diskda fayl nomi ishlatilmaydi, shuning uchun nomdagi hech qanday belgi
+yoʻlga taʼsir qilmaydi. Maʼlumot `web_files` jadvalida (id, email, nom, hajm, turi,
+sana, sha256, kind).
+
+**Kvota** rol boʻyicha (`webauth.LIMITS[...]['quota_mb']`): mehmon — saqlay olmaydi,
+foydalanuvchi 500 MB, muallif 2 GB, moderator 4 GB, administrator 10 GB, ega — cheksiz.
+Bitta fayl eng koʻpi **64 MB**. Soatiga 60 ta yuklash cheklovi.
+
+**API (`api2.py`):**
+- `GET /api/web/files` — roʻyxat va kvota holati (mehmonga ham ochiq, `ruxsat:false` bilan)
+- `POST /api/web/files?nom=&turi=&kind=` — tanasi faylning oʻzi (**multipart emas**,
+  shuning uchun serverga `python-multipart` kerak emas)
+- `GET /api/web/files/{id}` — yuklab olish, faqat egasiga
+- `DELETE /api/web/files/{id}`
+- Hisob oʻchirilganda fayllar ham oʻchadi (`filesweb.remove_all`)
+
+**Serverda tekshirildi:** mehmon yuklay olmadi (401), ega 200 KB fayl yukladi →
+roʻyxatda koʻrindi → yuklab olinganda **mazmuni bayt-bayt bir xil** → oʻchirildi,
+kvota hisobi 0 ga qaytdi; notoʻgʻri id — 404; eski yoʻllar (me, tts, /app, admin) 200.
+
+**Sahifa:** https://ovoza.cloud/app/files.html (`ovoza_admin/web_files.html`) — kvota
+chizigʻi, sudrab tashlash, bir nechta faylni ketma-ket yuklash, yuklab olish, oʻchirish.
+Yon menyuga «Hisob» boʻlimi qoʻshildi: **Fayllarim** va **Boshqaruv** havolalari
+(`web.ui.js`, `.rlink`).
+
+**Hali bogʻlanmagan:** Kutubxona (`libPick/libParse/libRange/libSize`) hamon serverdan
+foydalanmaydi — buning uchun serverda PDF/EPUB tahlil qiluvchi kutubxona kerak
+(`pypdf`, `ebooklib` yoki `pdftotext`). Akmalning qarori kutilmoqda.

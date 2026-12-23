@@ -12,7 +12,7 @@ from starlette.background import BackgroundTask
 
 from .app import CONFIG_EXTRA, DATA, _secret, app, audit, db, get_cfg, ip, limited
 from .control import DEV_RE, acct_of, now
-from . import webauth
+from . import filesweb, webauth
 
 PACKS = DATA / "packs"; PACKS.mkdir(exist_ok=True)
 TESS = Path(os.environ.get("OVOZA_TESSDATA", DATA / "tessdata")); TESS.mkdir(exist_ok=True)
@@ -547,6 +547,11 @@ def purge_account(email, dev=None):
         n["tickets"] += c.execute("DELETE FROM tickets WHERE lower(email)=?", (email,)).rowcount
         c.execute("DELETE FROM otps WHERE email=?", (email,))
         c.execute("DELETE FROM accounts WHERE email=?", (email,))
+    # 11.18: hisob oʻchirilsa, serverdagi fayllari ham qolib ketmasin
+    try:
+        n["fayllar"] = filesweb.remove_all(email)
+    except Exception:
+        pass
     return n, devs
 
 # ======================= 10.2.1: «Xatoni belgilash» — diktovka tuzatishlari (faqat matn, rozilik bilan) =======================
@@ -1012,6 +1017,70 @@ async def web_role(req: Request):
         raise HTTPException(400, "rol yoki hisob notoʻgʻri")
     audit("web-rol", "%s → %s" % (str(j.get("email", ""))[:64], want))
     return {"ok": True}
+
+
+# ——— 11.18 veb platforma: foydalanuvchi fayllari ————————————————————————————
+# Yuklash multipart emas, oddiy bayt oqimi bilan: `POST /api/web/files?nom=...` —
+# tanasi faylning oʻzi. Shunda serverga qoʻshimcha kutubxona (python-multipart) kerak emas.
+
+
+def _web_files_who(req: Request):
+    role, _key, email = webauth.who(req)
+    row = webauth.row_of(email) if email else None
+    return role, (email or "").strip().lower(), row
+
+
+@app.get("/api/web/files")
+def web_files_list(req: Request, limit: int = 200, offset: int = 0):
+    """Hisobdagi fayllar roʻyxati va kvota holati."""
+    role, email, row = _web_files_who(req)
+    st = filesweb.state(email, role, row)
+    if not email:
+        return {"ok": True, "royxat": [], "holat": st}
+    return {"ok": True, "royxat": filesweb.listing(email, limit, offset), "holat": st}
+
+
+@app.post("/api/web/files")
+async def web_files_put(req: Request, nom: str = "fayl", turi: str = "", kind: str = ""):
+    """Faylni saqlaydi. Tanasi — faylning oʻzi (bayt oqimi)."""
+    role, email, row = _web_files_who(req)
+    if not email:
+        raise HTTPException(401, "kirish kerak")
+    if limited("wfu:" + (email or ip(req)), 60, 3600):
+        raise HTTPException(429, "juda koʻp urinish")
+    data = await req.body()
+    err, info = filesweb.save(email, role, row, data, nom, turi, kind)
+    if err:
+        raise HTTPException(400, err)
+    audit("web-fayl", "%s +%s (%d bayt)" % (email[:48], info["nom"][:40], info["hajm"]))
+    return {"ok": True, "fayl": info, "holat": filesweb.state(email, role, row)}
+
+
+@app.get("/api/web/files/{fid}")
+def web_files_get(req: Request, fid: str):
+    """Faylni qaytaradi — faqat egasiga."""
+    _role, email, _row = _web_files_who(req)
+    if not email:
+        raise HTTPException(401, "kirish kerak")
+    r = filesweb.meta(email, fid)
+    if not r:
+        raise HTTPException(404, "fayl yoʻq")
+    p = filesweb._path(email, fid)
+    if not p.exists():
+        raise HTTPException(404, "fayl yoʻq")
+    return FileResponse(str(p), media_type=r["mime"] or "application/octet-stream",
+                        filename=r["name"] or "fayl")
+
+
+@app.delete("/api/web/files/{fid}")
+def web_files_del(req: Request, fid: str):
+    _role, email, row = _web_files_who(req)
+    if not email:
+        raise HTTPException(401, "kirish kerak")
+    if not filesweb.remove(email, fid):
+        raise HTTPException(404, "fayl yoʻq")
+    audit("web-fayl", "%s -%s" % (email[:48], fid))
+    return {"ok": True, "holat": filesweb.state(email, _role, row)}
 
 
 # ——— 11.18 veb boshqaruv paneli: hisoblar va rollar ————————————————————————
