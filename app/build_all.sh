@@ -113,6 +113,21 @@ fi
 # LITE=1: modelsiz kichik APK (<30 MB) — oʻzbekcha oflayn ovoz fayllari ilovada «fayldan oʻrnatish» orqali qoʻshiladi
 if [ "$LITE" = "1" ]; then find $B/apk/assets -maxdepth 1 -name "*.onnx" ! -name "silero_vad.onnx" -delete; NAME=$NAME-lite; fi
 for abi in $ABIS; do mkdir -p $B/apk/lib/$abi; cp /home/claude/ort/jni/$abi/*.so $B/apk/lib/$abi/; cp /home/claude/tiny/$abi/libtinyasr_jni.so $B/apk/lib/$abi/; done
+# 11.19: nativ kutubxonalardan debug-belgilar olib tashlanadi (arm64 da ≈4,5 MB tejaladi —
+# .so siqilmagan holda saqlangani uchun bu toʻgʻridan-toʻgʻri oʻrnatish hajmi). Asl nusxalar
+# $B/sym da qoladi: build_aab.sh ularni AAB ga (BUNDLE-METADATA) va alohida zip ga qoʻyadi,
+# shunda Play sboy hisobotlarini ochib bera oladi.
+STRIP=$(ls /home/claude/sdk/ndk/*/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-strip 2>/dev/null | tail -1)
+rm -rf $B/sym
+if [ -n "$STRIP" ]; then
+  for abi in $ABIS; do mkdir -p $B/sym/$abi
+    for so in $B/apk/lib/$abi/*.so; do
+      if "$STRIP" --strip-unneeded -o $so.tmp $so 2>/dev/null && [ $(( $(stat -c%s $so) - $(stat -c%s $so.tmp) )) -gt 4096 ]; then   # allaqachon tozalangan kutubxona (ORT) oʻtkazib yuboriladi
+        cp $so $B/sym/$abi/; mv $so.tmp $so
+      else rm -f $so.tmp; fi
+    done
+  done
+fi
 cp $B/base.apk $B/unsigned.apk
 # .onnx va .so siqilmaydi (extractNativeLibs=false — .so toʻgʻridan-toʻgʻri APK dan yuklanadi, 16 KB tekislash)
 ( cd $B/apk && zip -q -r -X -n .onnx:.so ../unsigned.apk classes.dex assets lib )

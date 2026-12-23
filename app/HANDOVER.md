@@ -1967,3 +1967,29 @@ haqiqiy tarmoqda tezroq boʻlishi kerak, lekin oʻlchanmagan.
 koʻrinardi. Endi `/api/web/me` ga qarab: mehmon — boʻlim yoʻq; foydalanuvchi —
 faqat «Fayllarim»; admin/ega — ikkalasi. (Ega koʻrinishi kuki yoʻqligi uchun
 brauzerda sinalmagan.)
+
+**K4 — nativ debug-belgilar.** Topilma: `libtinyasr_jni.so` APK'ga **debug
+maʼlumoti bilan** (6,2 MB) kirib kelgan, tozalangani 1,76 MB. `.so` siqilmay
+saqlangani uchun bu toʻgʻridan-toʻgʻri oʻrnatish hajmi edi.
+- `build_all.sh`: `llvm-strip --strip-unneeded` (farq > 4 KB boʻlsa; ORT allaqachon
+  toza), asl nusxalar `build/sym/<abi>/` da. JNI eksportlari 16/16, LOAD align 0x4000 saqlangan.
+- `build_aab.sh`: belgilar AAB ichiga (`BUNDLE-METADATA/com.android.tools.build.debugsymbols/
+  <abi>/<nom>.so.dbg`) va `…-native-debug-symbols.zip` ga.
+- Sinov yigʻish **11.19.0 (169)**: AAB OK, arm64 `libtinyasr_jni.so` 6 235 024 → 1 763 160,
+  armv7 5 262 744 → 1 257 892 (har ABI ≈ −4,5 / −4,0 MB). **Nashr qilinmagan** — Akmal ruxsati kerak.
+- 168 uchun `native-debug-symbols-168.zip` (3,72 MB) Play'ga **toʻrtala ilovada** yuklandi
+  (App bundle explorer → Скачанные файлы). Usul: dialog ochilgach DOM dagi `file-input` ga
+  `file_upload`. Qator tugmasini ref bilan bosish notoʻgʻri dialogni (ReTrace) ochishi mumkin —
+  koordinata bilan bosib, dialog sarlavhasini tekshirish kerak.
+
+**K7 — yopildi (xato emas).** Telefonda internet yoʻq boʻlsa rus/ingliz oʻqish
+Android tizim ovoziga oʻtadi (`ReadAloud`: «Onlayn ovozga ulanib boʻlmadi — oflayn ovoz
+bilan davom etilmoqda»). Piper'ni ilovaga qoʻshish espeak-ng + ≈120 MB model talab qiladi — foydasi kam.
+
+**C6 — kechki eslatma natijasi (audit):** 20–23.12: 12/14, 12/14, 11/13, 12/14 —
+har kuni oʻsha ~14 kishi ochmagan boʻlib chiqyapti, yaʼni eslatma xulqni oʻzgartirmayapti.
+Bundan tashqari u **Ovoza** testerlariga ketadi, Ovoza esa Production'da — Play uchun endi
+ahamiyati yoʻq. Akmalga taklif: oʻchirish yoki uchta sinov ilovasiga qaratish.
+
+**K1 — DNS ahost.uz da** (`rdns1-3.ahost.uz`, kabinet `clients.ahost.uz`). Kirish sahifasi
+ochildi, parol bilan kirishni Akmal bajaradi; soʻng TXT `ovz1._domainkey` qoʻshiladi.

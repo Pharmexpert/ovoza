@@ -48,7 +48,15 @@ cat > $M/config.json <<'J'
 {"optimizations":{"splitsConfig":{"splitDimension":[{"value":"ABI","negate":false},{"value":"LANGUAGE","negate":true},{"value":"SCREEN_DENSITY","negate":true}]},"uncompressNativeLibraries":{"enabled":true}},"compression":{"uncompressedGlob":["assets/*.onnx"]}}
 J
 rm -f $OUT/$NAME-$VER.aab
-java -jar $BTOOL build-bundle --modules=$MODS --config=$M/config.json --output=$OUT/$NAME-$VER.aab 2>&1 | grep -v JAVA_TOOL || true
+# 11.19: debug-belgilar AAB ichiga (Play oʻzi oladi) va alohida zip ga
+SYMS=""
+if [ -d $B/sym ]; then
+  for f in $B/sym/*/*.so; do [ -f "$f" ] || continue
+    SYMS="$SYMS --metadata-file=com.android.tools.build.debugsymbols/$(basename $(dirname $f))/$(basename $f).dbg:$f"
+  done
+  rm -f $OUT/$NAME-$VER-native-debug-symbols.zip; ( cd $B/sym && zip -q -r -9 $OUT/$NAME-$VER-native-debug-symbols.zip . )
+fi
+java -jar $BTOOL build-bundle --modules=$MODS --config=$M/config.json $SYMS --output=$OUT/$NAME-$VER.aab 2>&1 | grep -v JAVA_TOOL || true
 KSP=$(cat $ROOT/keys/pass.txt)
 jarsigner -keystore $ROOT/keys/ovozxat.jks -storepass "$KSP" -keypass "$KSP" -sigalg SHA256withRSA -digestalg SHA-256 $OUT/$NAME-$VER.aab ovozxat 2>&1 | grep -v JAVA_TOOL || true
 jarsigner -verify $OUT/$NAME-$VER.aab 2>&1 | grep -v JAVA_TOOL | head -2
