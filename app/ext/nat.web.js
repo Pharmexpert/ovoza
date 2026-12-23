@@ -255,12 +255,59 @@
         id: 'srv_' + f.id,
         uri: 'srv:' + f.id,
         name: f.nom || 'kitob',
-        ext: 'txt',                       /* oʻquvchi matn rejimida ochsin */
+        /* PDF baytlari xotiraga olingan boʻlsa — ilovaning oʻz PDF oʻquvchisi
+           (sahifa koʻrinishi) ishlaydi; aks holda matn rejimi (11.18) */
+        ext: (LIBW.bytes['srv:' + f.id] ? 'pdf' : 'txt'),
         author: k ? k + ' · serverda' : 'serverda',
         size: f.hajm || 0,
         mod: (f.sana || 0) * 1000,
         srv: 1
       };
+    },
+
+    /* ——— PDF sahifa koʻrinishi uchun baytlar ———
+       Ilovaning PDF oʻquvchisi N.libSize va N.libRange ni SINXRON chaqiradi,
+       tarmoq esa hamisha asinxron. Shuning uchun kichik PDF fayllar fonda
+       butunligicha xotiraga olinadi; shundan keyin ikkala chaqiruv ham
+       xotiradan javob beradi. Katta fayllar matn rejimida qoladi. */
+    bytes: {},
+    MAXB: 25 * 1024 * 1024,      /* bitta fayl uchun chegara */
+    MAXALL: 60 * 1024 * 1024,    /* jami xotira chegarasi */
+    busy: false,
+
+    used: function () {
+      var n = 0, k;
+      for (k in this.bytes) if (this.bytes[k]) n += this.bytes[k].length;
+      return n;
+    },
+
+    b64: function (u8) {
+      var out = '', CH = 0x8000;
+      for (var i = 0; i < u8.length; i += CH) {
+        out += String.fromCharCode.apply(null, u8.subarray(i, i + CH));
+      }
+      return btoa(out);
+    },
+
+    prefetch: function (rows) {
+      var self = this;
+      if (self.busy) return;
+      var next = (rows || []).filter(function (f) {
+        return (f.kind || '') === 'pdf' && f.hajm > 0 && f.hajm <= self.MAXB &&
+          !self.bytes['srv:' + f.id];
+      })[0];
+      if (!next || self.used() + next.hajm > self.MAXALL) return;
+      self.busy = true;
+      fetch('/api/web/files/' + next.id, { credentials: 'same-origin' })
+        .then(function (r) { return r.ok ? r.arrayBuffer() : null; })
+        .then(function (buf) {
+          self.busy = false;
+          if (!buf) return;
+          self.bytes['srv:' + next.id] = new Uint8Array(buf);
+          /* roʻyxatni qayta yuboramiz — endi bu kitob 'pdf' boʻlib ochiladi */
+          self.sync(false);
+        })
+        .catch(function () { self.busy = false; });
     },
 
     /* serverdagi kutubxonani ilovaga koʻchiradi */
@@ -270,6 +317,7 @@
         var l = (d.royxat || []).map(function (f) { return self.book(f); });
         if (l.length) fire('onLibAdd', JSON.stringify(l));
         else if (loud) fire('onLibNote', 'Serverda kitob yoʻq');
+        self.prefetch(d.royxat || []);
         return l.length;
       }).catch(function (e) {
         if (loud) fire('onLibErr', 'Kutubxonani olib boʻlmadi: ' + e.message);
@@ -295,6 +343,8 @@
           if (!files.length) {
             if (books.length) fire('onLibAdd', JSON.stringify(books));
             if (xato.length) fire('onLibErr', xato[0]);
+            /* yangi PDF larni fonda xotiraga olish uchun (11.18) */
+            if (books.length) self.sync(false);
             return;
           }
           var f = files.shift();
@@ -636,9 +686,14 @@
   libParsed: function(uri){ return LIBW.cache[uri] || '{}'; },
   libPick: function(){ LIBW.pick(); },
   libPickFolder: function(){ LIBW.pick(); },
-  libRange: function(){ return ''; },
+  libRange: function (uri, a, e) {
+    var b = LIBW.bytes[uri];
+    if (!b) return '';
+    a = Math.max(0, a | 0); e = Math.min(b.length, e | 0);
+    return e > a ? LIBW.b64(b.subarray(a, e)) : '';
+  },
   libRescan: function(){ LIBW.sync(true); },
-  libSize: function(){ return 0; },
+  libSize: function (uri) { var b = LIBW.bytes[uri]; return b ? b.length : 0; },
   noteRemind: function(){ miss('noteRemind'); },
   noteReminders: function(){ miss('noteReminders'); return '[]'; },
   noticesSeen: function(){ miss('noticesSeen'); },

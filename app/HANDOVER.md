@@ -1645,3 +1645,28 @@ qoʻshilgandan keyin.
 koʻrinishida» deb yozgan edim. Tekshirildi: **bu notoʻgʻri**. Naqshga mos
 atigi 4 ta hisob bor, ularning hammasida haqiqiy qurilma bor, birortasi
 toʻda boʻlib yaratilmagan, qurilmasiz hisob umuman yoʻq. 49 tasi ham haqiqiy.
+
+### 23.12 (beshinchi aylanish) — PDF sahifa koʻrinishi brauzerda (A14 ✅)
+
+Ilovaning oʻz PDF oʻquvchisi (PDF.js) `N.libSize` va `N.libRange` ni **sinxron**
+chaqiradi, tarmoq esa hamisha asinxron — shu sababli veb'da PDF faqat matn
+rejimida ochilardi. Yechim: kichik PDF fayllarni **fonda butunligicha xotiraga
+olish**, soʻng ikkala chaqiruvga xotiradan javob berish.
+
+- `LIBW.bytes` — uri → Uint8Array; chegaralar: bitta fayl 25 MB, jami 60 MB
+- `LIBW.prefetch()` — `sync()` dan va fayl yuklangandan keyin ishga tushadi,
+  bittadan yuklaydi, tugagach `sync(false)` bilan roʻyxatni yangilaydi
+- `book()` endi baytlar xotirada boʻlsa `ext:'pdf'`, aks holda `ext:'txt'`
+- `libSize` / `libRange` — xotiradan (base64, 32 KB lik boʻlaklar bilan)
+
+Chegaradan katta yoki hali yuklanmagan PDF **matn rejimida ochilaveradi** —
+foydalanuvchi hech narsa yoʻqotmaydi, sahifa koʻrinishi keyin oʻzi paydo boʻladi.
+
+**Tekshirildi:** PDF yuklandi → 30 soniyada `ext` `txt` dan `pdf` ga oʻtdi →
+`libRange(0,8)` `%PDF-` qaytardi → kitob ochilganda **canvas 918px** bilan
+chizildi, sarlavhada «PDF · serverda · 1 sahifa», pastda sahifa boshqaruvi.
+Sahifada 0 xato.
+
+### A12 ✅ — `OVZ_VER` endi `build_all.sh` dan keladi
+`OVZ_VER=$VER` qoʻshildi: ichki «Brauzer versiyasi» yozuvi build bilan hamisha
+bir xil boʻladi, qoʻlda berish kerak emas.

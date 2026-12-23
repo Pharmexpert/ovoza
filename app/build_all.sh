@@ -106,7 +106,8 @@ cp -r assets $B/apk/assets
 rm -f $B/apk/assets/_*
 # mahsulot: oʻz interfeysi (OVZ_PRODUCT) bilan index.html qayta yigʻiladi; keraksiz katta fayllar olib tashlanadi
 if [ "$PRODUCT" != "ovoza" ]; then
-  PRODUCT=$PRODUCT OUT_HTML=$B/apk/assets/index.html python3 ext/build.py
+  # OVZ_VER: ichki «Brauzer versiyasi» yozuvi build bilan bir xil boʻlsin (11.18)
+  OVZ_VER=$VER PRODUCT=$PRODUCT OUT_HTML=$B/apk/assets/index.html python3 ext/build.py
   for g in $(python3 -c "import json;print(' '.join(json.load(open('$PJ')).get('dropAssets',[])))"); do rm -f $B/apk/assets/$g; done
 fi
 # LITE=1: modelsiz kichik APK (<30 MB) — oʻzbekcha oflayn ovoz fayllari ilovada «fayldan oʻrnatish» orqali qoʻshiladi
