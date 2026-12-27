@@ -16,6 +16,9 @@ const off=()=>typeof offOnly!=='undefined'&&!!offOnly;
 const lang=()=>typeof cur!=='undefined'?cur:'uz';
 /* MainActivity.choose(): vosk → Vosk; auto/google + internet → Google; auto/device + telefon ichida bor → Google (qurilmada); aks holda Vosk */
 function active(){const I=info(),eng=I.engine||'auto',net=online()&&!off(),dev=!!I.device;
+  /* 11.19.2 · brauzer: tanish serverda (tinyasr) — qurilmada model yoʻq, shuning uchun
+     «Ovoza modeli» (oflayn Vosk) deb koʻrsatish notoʻgʻri edi. */
+  if(eng==='srv')return {id:'srv',name:online()?'Ovoza serveri':'Internet yoʻq'};
   const listening=typeof state!=='undefined'&&state==='listening',e=typeof engine!=='undefined'?engine:'';
   if(listening&&e==='offline')return {id:'vosk',name:'Ovoza modeli'};
   if(eng==='vosk')return {id:'vosk',name:'Ovoza modeli'};
@@ -33,6 +36,8 @@ function build(){const L=document.getElementById('langs');if(!L||document.getEle
     '<button type="button" role="radio" data-m="off">'+(S(()=>svg('wifiOff'))||'')+'<span>'+E(T('Internetsiz'))+'</span></button></div>'+
     '<button type="button" class="chip117" id="chip117" aria-live="polite"></button>';
   L.after(d);document.body.classList.add('m117');
+  /* brauzerda qurilma modeli yoʻq — «Onlayn/Internetsiz» almashtirgich hech narsani oʻzgartirmaydi */
+  if(S(()=>info().engine)==='srv')d.querySelector('.seg117').style.display='none';
   d.querySelectorAll('.seg117 button').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
   document.getElementById('chip117').onclick=()=>S(()=>window.__o111?__o111.engSheet():null);
   render()}

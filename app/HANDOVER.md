@@ -2261,3 +2261,54 @@ AAB dagi kabi vaqtinchalik `pub/demo/map/` + CORS bloki ishlatildi, soʻng tozal
 Nativ otladka belgilari (native-debug-symbols.zip, 3,84 MB) toʻrtalasida ham AAB dan
 avtomatik olingan — alohida yuklash shart emas. «С типом App Bundle не связан ни один
 файл деобфускации» ogohlantirishi endi yoʻq.
+
+### 27.12.2026 (kechqurun) — brauzer versiyasi (ovoza.cloud/app) kritik tekshiruvi
+
+Akmal: «brauzer variantida ovoz diktovkasi ishlamadi, yozmayapti; lugʻatlar ham chiqmayapti».
+Tekshirildi — **uchta mustaqil nuqson** topildi, uchalasi ham `ext/nat.web.js` da.
+
+**1. `asset()` har doim boʻsh qaytarardi — Katta lugʻat shuning uchun yoʻq edi.**
+`asset: function () { return '[]'; }` — argument ham olmasdi. Vaholanki lugʻat fayllari
+serverda joyida: `/app/lx_idx.json` (7 069 b, **387 121 soʻz**, 684 shard), `lx_<xx>.json`
+(1 356 ta fayl, 317 MB; 25 tasi tasodifiy tekshirildi — hammasi 200). `ext90.js` ularni
+`N.asset('lx_idx.json')` orqali soʻraydi, javob boʻsh boʻlgani uchun «Hammasi · 0» va
+«Hech narsa topilmadi» chiqardi.
+Tuzatish: `asset(name)` endi sinxron XHR bilan sahifa yonidan oʻqiydi (ilova javobni
+darhol kutadi, shuning uchun sinxron; fayllar 7–30 KB) va natijani `ASSET` keshida saqlaydi.
+Tekshirildi: «Hammasi · **15 406**», darajalar A1 791 / A2 1 600 / B1 2 981 / B2 4 253 /
+C1 2 433 / C2 3 348; «pharmacopoeia» qidiruvi — transkripsiya /fɑː.mə.kəˈpi.ə/, Tibbiyot
+yorligʻi, UZ «farmakopeya», RU «фармакопея», ikkita inglizcha taʼrif, kross-havolalar.
+
+**2. «Tinglanmoqda» holati mikrofon ochilishidan OLDIN qoʻyilardi — diktovka «yozmasdi».**
+`start()` da `state('listening')` `getUserMedia` dan oldin turardi. Brauzer ruxsat soʻrab
+turganda ilova allaqachon «yozilmoqda» koʻrsatardi, foydalanuvchi gapirardi, lekin
+MediaRecorder hali yoʻq edi → `RECbuf` boʻsh → `send()` serverga **hech narsa yubormasdi**
+(tekshirildi: yozuv-toʻxtatish tsiklida `/api/web/asr` ga bironta ham soʻrov ketmadi).
+Ruxsat oynasi javobsiz qolsa Promise umuman hal boʻlmaydi va ilova abadiy «yozilmoqda»
+holatida qolardi.
+Tuzatish: `getUserMedia` oldidan `thinking`, `MediaRecorder.start()` dan keyin `listening`;
+20 soniyalik kutish chegarasi, tugasa mikrofon boʻshatiladi va «Mikrofon ochilmadi — brauzer
+ruxsatini tekshiring» deyiladi. Tekshirildi (javob bermaydigan mikrofon bilan):
+`thinking` → 20 s → `idle` + xabar.
+
+**3. Rejim chipi «Ovoza modeli» (oflayn) deb turardi — yozuvda «oflayn» yorligʻi.**
+`asrInfo().engine` `'tinyasr-server'` edi; `ext117.js` dagi `active()` bu nomni tanimay,
+oxirgi tarmoqqa tushib `{id:'vosk', name:'Ovoza modeli'}` qaytarardi. Shuning uchun
+foydalanuvchi onlayn rejimda ham «oflayn» koʻrardi (Akmal rasmida ham shunday edi).
+Tuzatish: `engine: 'srv'`; `ext117.js` ga `if(eng==='srv')` tarmogʻi — chip endi
+«Ovoza serveri». Brauzerda qurilma modeli yoʻq, shuning uchun «Onlayn / Internetsiz»
+almashtirgichi yashirildi (u hech narsani oʻzgartirmasdi).
+
+**Yoʻl-yoʻlakay:** `padState()` stub `'{}'` qaytarib, `ext90.js` ni «Katta lugʻat
+yuklanmoqda — 0%» bannerini osishga majburlashi mumkin edi → endi `{"s":"ready"}`
+(brauzerda Play Asset Delivery yoʻq, assetlar sahifa yonida). `uzLexGet()` stub `'{}'`
+qaytarib, `ext35.js` ni foydalanuvchining talaffuz lugʻatini oʻchirishga olib kelishi
+mumkin edi → endi `localStorage`.
+
+**Server tomoni toza:** `/api/web/asr` ga TTS bilan yasalgan audio yuborilib tekshirildi —
+«Assalomu alaykum. Bugun havo juda yaxshi.» (0,19 s, audio 3,3 s). `/api/web/tr` ham ishlaydi
+(uz→en «Hello world», uz→ru «Здравствуйте»). Yaʼni nuqsonlar faqat mijoz tomonida edi.
+
+Yangi test: `qa/t129_web.py` (19 tekshiruv) — `run_all.sh` ga qoʻshildi.
+Veb versiya serverga joylandi (`web_app.html` → `/var/lib/ovoza/web/index.html`,
+zaxira `/root/web_index.bak.*`), 2 096 225 bayt, sahifada 11.19.2.

@@ -50,6 +50,7 @@
   /* diktovka holati */
   var RECon = false, RECmr = null, RECbuf = [], RECstream = null, RECctx = null, RECan = null,
       RECtick = 0, REClvl = 0, REClang = 'uz', RECbusy = false;
+  var ASSET = {};                 /* asset(nom) keshi: bir fayl bir marta oʻqiladi */
   function app() { return window.App || null; }
   function state(s, m) { var A = app(); if (A && A.onState) try { A.onState(s, m || ''); } catch (e) {} }
   /* 11.17: uchta argumentli hodisalar ham bor (onTr(id, ok, matn)) — hammasini uzatamiz */
@@ -763,7 +764,23 @@
     appPackage: function () { return String(P.package || 'uz.ovoza'); },
     appMode: function (m) { if (m != null) W.save('mode', m); },
     appModeGet: function () { return W.load('mode') || 'pro'; },
-    asset: function () { return '[]'; },
+    /* 11.19.2: ilova assetlari (katta lugʻat lx_*.json, lxe_*.json va b.) — brauzerda ular
+       sahifa yonida (/app/) turadi. Ilova javobni DARHOL kutadi (sinxron), shuning uchun XHR
+       sinxron; fayllar kichik (7–30 KB) va bir marta oʻqilib keshlanadi. 404 → boʻsh satr. */
+    asset: function (name) {
+      var n = String(name == null ? '' : name);
+      if (!n) return '';
+      if (Object.prototype.hasOwnProperty.call(ASSET, n)) return ASSET[n];
+      var t = '';
+      try {
+        var x = new XMLHttpRequest();
+        x.open('GET', new URL(n, location.href).href, false);
+        x.send(null);
+        if (x.status >= 200 && x.status < 300) t = x.responseText || '';
+      } catch (e) {}
+      ASSET[n] = t;
+      return t;
+    },
     exportFile: function (name, text, mime) { return dl(name, new Blob([String(text == null ? '' : text)], { type: mime || 'text/plain;charset=utf-8' })); },
     saveB64: function (name, b64, mime) { return dl(name, b2blob(b64, mime)); },
     download: function (url) { W.openUrl(url); },
@@ -905,7 +922,7 @@
 
     /* ——— diktovka: mikrofon → server (2-bosqich) ——————————————————————————— */
     hasModel: function () { return true; },          /* server tanlaydi, qurilmaga model kerak emas */
-    asrInfo: function () { return JSON.stringify({ engine: 'tinyasr-server', web: true }); },
+    asrInfo: function () { return JSON.stringify({ engine: 'srv', web: true, device: false }); },
     noiseSup: function () { return true; },
     setNoiseSup: function () {},
     dictBg: function () { return false; },
@@ -915,9 +932,20 @@
     start: function (lang, offline) {
       if (RECon) return;
       RECon = true; REClang = String(lang || 'uz').slice(0, 2);
-      state('listening');
+      /* 11.19.2: «tinglanmoqda» holati mikrofon HAQIQATAN ochilgandan keyin beriladi.
+         Avval u getUserMedia'dan oldin qoʻyilardi: brauzer ruxsat soʻrab turganda ham
+         ilova «yozilmoqda» deb koʻrsatar, foydalanuvchi gapirar, lekin hech narsa yozilmasdi.
+         Ruxsat oynasi javobsiz qolsa Promise umuman hal boʻlmaydi — shuning uchun kutish chegarasi. */
+      state('thinking');
+      var tmr = setTimeout(function () {
+        if (!RECon || RECmr) return;
+        RECon = false; freeMic(); state('idle');
+        toast('Mikrofon ochilmadi — brauzer ruxsatini tekshiring');
+      }, 20000);
       navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, noiseSuppression: true, echoCancellation: true } })
         .then(function (st) {
+          clearTimeout(tmr);
+          if (!RECon) { try { st.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {} return; }
           RECstream = st;
           try {
             var AC = window.AudioContext || window.webkitAudioContext;
@@ -932,9 +960,11 @@
           RECmr.ondataavailable = function (e) { if (e.data && e.data.size) RECbuf.push(e.data); };
           RECmr.onstop = send;
           RECmr.start(1000);
+          state('listening');                 /* mikrofon ochildi — endi haqiqatan yozilmoqda */
         })
         .catch(function (e) {
-          RECon = false; state('idle');
+          clearTimeout(tmr);
+          RECon = false; freeMic(); state('idle');
           toast(e && e.name === 'NotAllowedError' ? 'Mikrofonga ruxsat berilmadi' : 'Mikrofon ochilmadi');
         });
     },
@@ -1018,8 +1048,10 @@
   ocrDownload: function(){ miss('ocrDownload'); },
   ocrLangs: function(){ miss('ocrLangs'); return '[]'; },
   ocrRun: function(){ miss('ocrRun'); },
-  padFetch: function(){ miss('padFetch'); },
-  padState: function(){ miss('padState'); return '{}'; },
+  /* 11.19.2: Play Asset Delivery brauzerda yoʻq — katta lugʻat sahifa yonida (asset() oʻqiydi),
+     shuning uchun paket «tayyor»: aks holda ext90 «Katta lugʻat yuklanmoqda — 0%» bannerini osib qoʻyardi. */
+  padState: function () { return '{"s":"ready"}'; },
+  padFetch: function () {},
   pickDoc: function(){ miss('pickDoc'); },
   playEnd: function(){ miss('playEnd'); },
   proBuy: function(){ miss('proBuy'); },
@@ -1102,8 +1134,10 @@
   uzDownload: function(){ miss('uzDownload'); },
   uzEngine: function(){ miss('uzEngine'); return ''; },
   uzImport: function(){ miss('uzImport'); },
-  uzLexGet: function(){ miss('uzLexGet'); return '{}'; },
-  uzLexSet: function(){ miss('uzLexSet'); },
+  /* 11.19.2: TTS talaffuz lugʻati («yozilishi = oʻqilishi») — brauzerda localStorage'da.
+     Avval stub '{}' qaytarardi va ext35 uni «nat bazasi» deb olib, foydalanuvchi qatorlarini oʻchirardi. */
+  uzLexGet: function () { try { return localStorage.getItem('uzLex') || ''; } catch (e) { return ''; } },
+  uzLexSet: function (v) { try { localStorage.setItem('uzLex', String(v == null ? '' : v)); } catch (e) {} },
   uzMmsReady: function(){ miss('uzMmsReady'); return false; },
   uzTtsBundled: function(){ miss('uzTtsBundled'); return false; },
   uzTtsDelete: function(){ miss('uzTtsDelete'); },
