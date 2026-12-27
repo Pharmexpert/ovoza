@@ -90,7 +90,7 @@ That is its only purpose.
 
 | Ruxsat | Izoh (inglizcha, doʻkon uchun) |
 | --- | --- |
-| `host_permissions: <all_urls>` | The user may ask any page to be read aloud, so the extension must be able to read text from the page they are on. It only injects its reader after the user clicks “Read page”, “Start point” or “Download MP3”; it never runs on page load and never sends page content anywhere except ovoza.cloud. |
+| `optional_host_permissions: <all_urls>` | The extension does not ask for broad host access at install time. `<all_urls>` is declared under `optional_host_permissions` only: the first time the user presses “Read page”, “Start point” or “Download MP3”, Chrome asks them to grant it, and they may decline. It is used only to read the text of the page after that explicit click; there is no content script that runs on page load, and the text is sent only to ovoza.cloud. The only required host permission is `https://ovoza.cloud/*`. |
 | `scripting` | Used to inject the reader script into the active tab on demand, to collect the text and highlight the sentence being read. |
 | `activeTab` | Used together with the context-menu entry so the user can start reading from the current tab. |
 | `cookies` | Reads only the `ovz_s` session cookie of ovoza.cloud so the user’s own account quota applies. No other cookie is read and the value is sent only to ovoza.cloud. |
@@ -118,8 +118,10 @@ That is its only purpose.
 5. **Distribution**: Public, barcha mamlakatlar.
 6. **Submit for review** — odatda 1–5 kun.
 
-> Tekshiruvda eng koʻp uchraydigan izoh: `<all_urls>` nima uchun kerakligi.
-> Yuqoridagi izoh aynan shu savolga javob beradi — oʻzgartirmasdan qoʻying.
+> 28.12.2026: `<all_urls>` majburiy ruxsatdan **ixtiyoriy**ga koʻchirildi
+> (`optional_host_permissions`). Sabab: Google «детальная проверка» ogohlantirishini
+> beradi va oʻrnatishda «barcha saytlardagi maʼlumotlarni oʻqish» yozuvi chiqardi.
+> `panel.js` dagi `ruxsatBor()` / `ruxsatSora()` mexanizmi buni allaqachon qoʻllab-quvvatlagan.
 
 ---
 
