@@ -2751,3 +2751,75 @@ MV3 xizmat ishchisida `URL.createObjectURL` yoʻq, shuning uchun MP3 **panelda**
 - Kengaytma Chrome'da jonli sinalmagan: `chrome://extensions` kengaytma
   tomonidan boshqarilmaydi, «Load unpacked» ni Akmal oʻzi bajaradi.
 - Word uchun Office add-in hali yozilmagan (manifest + taskpane kerak).
+
+## 28.12.2026 (2) — kengaytma nosozligi, Word, do'kon va qolgan ishlar
+
+### Kengaytma v1.1.0 — nima buzilgan edi
+Akmal: «rasshireniya ishlamadi, ovoz chiqmadi». Sabab: `manifest.json` da faqat
+`https://ovoza.cloud/*` ruxsati bor edi. `chrome.scripting.executeScript` kun.uz
+sahifasiga `content.js` ni joylay olmadi, xato esa `async` IIFE ichida yoʻqoldi —
+`reply()` chaqirilmay, panel «Matn tayyorlanmoqda…» da qotib qoldi.
+
+Tuzatildi:
+- `host_permissions: ["<all_urls>", "https://ovoza.cloud/*"]`
+- fon xizmatidagi barcha xabarlar `try/catch` bilan oʻralgan, har doim javob
+  qaytadi; `xatoMatn()` tushunarli xabar beradi
+- **oldindan yuklash:** joriy gap ijro etilayotganda keyingisi yuklanadi.
+  Oʻlchandi (ovoza.cloud, 4 gap): 1-gap 742 ms, 2–4-gaplar **0 ms** kutish
+- matn ajratish: `ROOTS` roʻyxati (article, [itemprop=articleBody] va b.) +
+  `havolaBlok()` — faqat havoladan iborat bloklar (sarlavhalar roʻyxati, menyu)
+  oʻqilmaydi; `h1` sarlavha boshiga qoʻshiladi.
+  kun.uz maqolasida: 30 gap (menyu va «oʻxshash xabarlar» bilan) → **4 gap**, sof matn
+- panelda «Tashxis» tugmasi: varaq, sahifaga kirish, ruxsat, yashirin hujjat,
+  kuki, server javobi (ms), rol
+- `chrome.tabs.onActivated` — varaq almashsa panel yangilanadi
+
+### Word qoʻshimchasi — `app/extension/word/`
+`https://ovoza.cloud/app/word/taskpane.html` (Office.js). Butun hujjat / kursordan /
+tanlangan matn; oʻqilayotgan xatboshi `par.select()` bilan belgilanadi; MP3.
+Serverda ikkita toʻsiq olib tashlandi:
+- `app.py` `_SecHeaders`: `/app/word` uchun `X-Frame-Options` qoʻyilmaydi,
+  `CSP_WORD` da office.js manbalari ochiq
+- Apache vhost (`OVOZA_WORD_FRAME`): `<Location /app/word>` da `Header unset
+  X-Frame-Options` — Apache ham oʻz sarlavhasini qoʻshardi
+- Hisob: `/api/web/ext/token` (faqat kuki bilan) + `ulash.html` + Office dialogi;
+  token `localStorage.ovzTok` da, soʻrovlarda `X-Ovoza-Web`
+
+### Chrome Web Store — `app/extension/store/`
+`sahna.py` va `plitka.py` Playwright bilan haqiqiy `panel.html`/`panel.css` dan
+render qiladi: 5 ta 1280×800 skrinshot + 440×280, 920×680, 1400×560 plitkalar.
+`DOKON.md` — kartochka matnlari, **ruxsatlar izohi** (review da eng koʻp
+soʻraladigan `<all_urls>` uchun tayyor javob), maxfiylik boʻlimi javoblari.
+`privacy.html` ga 7a boʻlimi qoʻshildi (kengaytma va Word).
+
+### Sinovdan oʻtkazilgan eski «chala» ishlar
+| Ish | Natija |
+| --- | --- |
+| Kirgan holatda PDF/DOCX yuklash | **Ishlaydi.** Ega tokeni bilan sinaldi: docx 210 belgi / 2 sahifa, pdf 201 belgi / 2 sahifa |
+| pptx / xlsx | **Ishlaydi.** pptx «— 1-slayd —», xlsx «— Sheet —» sarlavhalari bilan |
+| DjVu | **Ishlaydi.** Matn qatlamisiz DjVu (2 sahifa) yuklandi → OCR fonda 25 soniyada 203 belgi berdi |
+| Kalendar (`cal*`) | **Vebda kerak emas** — `ext110/119/120` boshida `if(PID!=='diary')return`, yaʼni kalendar faqat Ovoza Diary mahsulotida. Veb qurilmasi `ovoza` mahsuloti |
+| Play 11.19.1 (170) | **Jonli** — Play sahifasi «Oxirgi yangilanish: 27-dek, 2026» |
+| PTR | **Yoʻq** — `socket.gethostbyaddr('178.218.207.185')` xato beradi. Xat loyihasi: `app/docs/XATLAR.md` |
+
+### Audiolarni sinxronlash (yangi)
+`/api/web/sync/audio` orqali faqat yozuv tavsifi (id, nomi, matni, tili, tezligi,
+sanasi) yuboriladi — MP3 boʻlaklari emas (bir bob oʻnlab MB, kvotani yeb qoʻyardi).
+Boshqa qurilmada yozuv roʻyxatda koʻrinadi, ochilganda `AUD.rebuild()` ovozni shu
+yerda qayta yasaydi. Oʻchirish «qabr toshi» (`ochirilgan`, 30 kun) bilan tarqaladi.
+
+### Boʻlim manzillari
+`/app/audiolar` Bosh sahifaga otib yuborardi: `routePush` har 600 ms da ishga
+tushib, `routeOpen` (900 ms) dan oldin manzilni almashtirardi; ustiga `au` uchun
+tabbar tugmasi yoʻq edi (u «Qaydlar» ga almashtirilgan). Tuzatildi: `routeOpen`
+6 soniyagacha urinadi va `ROUTE.boot` ungacha yoqilmaydi; Audiolar `scr('au')`,
+Jonli subtitr `__o86.open()`, Suhbat `__o81.open()`, Sozlamalar `#hubSet`.
+`slugNow` ustma-ust ochilgan ekranlardan joriysini saqlaydi.
+Jonli sinaldi: audiolar, subtitr, sozlamalar, kutubxona, lugat, qaydlar, profil,
+katta-lugat, suhbat, bosh.
+
+### Chala qolganlar
+- Chrome Web Store va AppSource ga joylash — hisob va toʻlov Akmalda
+- Kengaytma Word va Chrome'da Akmal tomonidan jonli sinalishi kerak
+- PTR xati yuborilmagan; 30 kishiga taklif xati yuborilmagan (ruxsat kutilmoqda)
+- Audiolar sinxronini ikki qurilmada jonli sinash kerak (kirgan hisob bilan)
