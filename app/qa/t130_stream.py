@@ -179,7 +179,7 @@ ok4('catalog.feedbooks.com/catalog/index.atom' in e34, 'yangi Feedbooks manzili 
 # papka tanlash va mehmon
 ok4('libPickFolder: function(){ LIBW.pick(true); }' in nat, 'papka tanlash fayl tanlash bilan bir xil')
 ok4('inp.webkitdirectory = true' in nat, 'papka tanlash haqiqiy emas')
-ok4('tekshir: function ()' in nat, 'kirish tekshiruvi yoʻq')
+ok4('meYangila: function ()' in nat, 'kirish tekshiruvi yoʻq')
 ok4("fire('onLibNeedLogin'" in nat, 'mehmonga tushunarli xabar yoʻq')
 ok4('function libGuest()' in ui and 'libGuest();' in ui, 'Kutubxonada mehmon ogohlantirishi yoʻq')
 ok4('#ovzguest' in ui, 'mehmon ogohlantirishi uslubi yoʻq')
@@ -222,4 +222,45 @@ ok5('drive' in nat and 'onedrive' in nat and 'ochiq:' in nat, 'libDownload Drive
 
 print(('t130e: %d xato' % len(f5)) if f5 else 't130e: hammasi oʻtdi')
 for x in f5: print('  ✗', x)
-sys.exit(1 if f5 else 0)
+if f5: sys.exit(1)
+
+# ——— 11.19.8: imo-ishora, watchdog, moslashuv, ovozlash, marshrut ———
+f6 = []
+def ok6(c, m):
+    if not c: f6.append(m)
+
+# fayl oynasi SINXRON ochilishi kerak (await dan keyin brauzer bloklaydi)
+ok6('tekshir: function ()' not in nat, 'pick() hali asinxron tekshiruvdan keyin ochilmoqda')
+ok6('me: null,' in nat and 'meYangila: function ()' in nat, 'kirish holati keshlanmagan')
+i_pick = nat.index('pick: function (papka)')
+i_p2 = nat.index('pick2: function (papka)')
+seg = nat[i_pick:i_p2]
+ok6('.then(' not in seg, 'pick() ichida then() bor — fayl oynasi bloklanadi')
+ok6('self.pick2(papka);' in seg, 'pick() pick2 ni chaqirmaydi')
+ok6('LIBW.meYangila();' in nat, 'start da kirish holati olinmaydi')
+
+# watchdog — «koʻz» rejimida sakramasin
+ok6("koRin('textV')" in ui, 'watchdog textV ni hisobga olmaydi')
+ok6('if (++yoq < 5) return;' in ui, 'watchdog darhol sakraydi (kutish yoʻq)')
+ok6("koRin('srcPane')" in ui, 'watchdog srcPane ni hisobga olmaydi')
+
+# oyna moslashuvi
+ok6('--ovz-wrap:min(880px,calc(100vw - var(--ovz-rail) - 40px))' in ui, 'ustun kengligi oynaga moslashmaydi')
+ok6("'html{overflow-x:hidden}'" in ui, 'gorizontal siljish toʻsilmagan')
+
+# matnni ovozlash
+ok6('function spkBtn()' in ui and 'spkBtn();' in ui, 'matnni ovozlash tugmasi yoʻq')
+ok6("getElementById('text')" in ui and 'N.speak(' in ui, 'ovozlash matn maydonini oʻqimaydi')
+ok6('function spkLang()' in ui, 'ovozlash tili aniqlanmaydi')
+
+# boʻlim manzillari
+ok6('var SLUG = {' in ui and 'function router()' in ui, 'marshrutlagich yoʻq')
+ok6('history.pushState' in ui and "popstate" in ui, 'manzil almashmaydi yoki orqaga ishlamaydi')
+ok6('_APP_SLUGS' in srv and 'class _AppSF(_SF)' in srv, 'serverda boʻlim manzillari yoʻq')
+ok6('@app.get("/app/{slug}")' not in srv,
+    'alohida /app/{slug} yoʻli lugʻat fayllarini 404 qiladi — StaticFiles ichida boʻlishi kerak')
+ok6('str(path).strip("/") in _APP_SLUGS' in srv, 'StaticFiles boʻlim manzilini index.html ga yoʻnaltirmaydi')
+
+print(('t130f: %d xato' % len(f6)) if f6 else 't130f: hammasi oʻtdi')
+for x in f6: print('  ✗', x)
+sys.exit(1 if f6 else 0)

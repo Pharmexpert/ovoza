@@ -1034,24 +1034,29 @@
     /* Kitob qoʻshishdan oldin: hisobga kirilganmi va joy bormi.
        Avval mehmon «Fayl tanlash» ni bosib, faylni tanlagandan keyingina
        «kirish kerak» degan tushunarsiz xato olardi. */
-    tekshir: function () {
+    /* Kim ekanimiz — KESHDA. Fayl tanlash oynasini `await` dan keyin ochib
+       boʻlmaydi: brauzer uni foydalanuvchi bosishi bilan bogʻlaydi va tarmoq
+       soʻrovidan keyin bloklaydi. 11.19.7 da shu sabab «Fayl tanlash» ham,
+       «Papka qoʻshish» ham ochilmay qolgandi (Akmal, 27.12).
+       Diqqat: serverda quota_mb = 0 «CHEKSIZ» degani (ega/admin), «joy yoʻq» emas. */
+    me: null,
+    meYangila: function () {
+      var self = this;
       return fetch('/api/web/me', { credentials: 'same-origin' })
         .then(function (r) { return r.ok ? r.json() : null; })
-        .then(function (m) {
-          if (!m) return '';
-          if (!m.kirgan) return 'kirish';
-          /* Diqqat: serverda quota_mb = 0 «CHEKSIZ» degani (ega va admin uchun),
-             «joy yoʻq» degani emas. Mehmonda esa yuklash umuman taqiqlangan. */
-          return '';
-        })
-        .catch(function () { return ''; });
+        .then(function (m) { if (m) self.me = m; return m; })
+        .catch(function () { return null; });
     },
     pick: function (papka) {
       var self = this;
-      self.tekshir().then(function (yoq) {
-        if (yoq === 'kirish') { fire('onLibNeedLogin', ''); fire('onLibErr', 'Kitob qoʻshish uchun hisobga kiring (Profil → Kirish)'); return; }
-        self.pick2(papka);
-      });
+      if (self.me && !self.me.kirgan) {           /* aniq bilamiz: mehmon */
+        fire('onLibNeedLogin', '');
+        fire('onLibErr', 'Kitob qoʻshish uchun hisobga kiring (Profil → Kirish)');
+        self.meYangila();
+        return;
+      }
+      self.pick2(papka);                          /* SINXRON — oyna ochiladi */
+      self.meYangila();
     },
     pick2: function (papka) {
       var self = this;
@@ -1789,6 +1794,7 @@
       var a = window.App;
       if (a && typeof a.onLibAdd === 'function') {
         clearInterval(iv);
+        LIBW.meYangila();          /* kim ekanimiz keshga — fayl oynasi tez ochilsin */
         LIBW.sync(false);
         SYNC.boot();
       } else if (n > 60) {

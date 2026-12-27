@@ -127,8 +127,13 @@
     '}',
     /* ——— 11.18: ergonomika va dizayn ——— */
     /* keng ekranda ustun kengayadi — oʻqish uchun qulay, boʻsh joy kam */
-    '@media (min-width:1280px){:root{--ovz-wrap:980px}}',
-    '@media (min-width:1600px){:root{--ovz-wrap:1080px}}',
+    /* 11.19.8: ustun kengligi endi oynaga moslashadi. Avval qatʼiy 980/1080px edi:
+       1100–1300px li oynada yon menyu (268px) bilan birga sigʻmay, sahifa yon
+       tomonga siljib ketar va menyu tugmalari kesilib qolardi (Akmal, 27.12). */
+    '@media (min-width:1080px){:root{--ovz-wrap:min(880px,calc(100vw - var(--ovz-rail) - 40px))}}',
+    '@media (min-width:1280px){:root{--ovz-wrap:min(980px,calc(100vw - var(--ovz-rail) - 48px))}}',
+    '@media (min-width:1600px){:root{--ovz-wrap:min(1120px,calc(100vw - var(--ovz-rail) - 64px))}}',
+    'html{overflow-x:hidden}',
     /* kirish va tanishtiruv ekranlari: yon menyusiz, butun ekran boʻylab markazda */
     'html.gated body.ovzweb{padding-left:0}',
     'html.gated #ovzrail{display:none!important}',
@@ -324,6 +329,9 @@
     '#ovzguest button{margin-left:auto;flex:0 0 auto;align-self:center;padding:9px 16px;border:0;',
     '  border-radius:10px;background:var(--accent,#2E3EA8);color:#fff;font:inherit;font-weight:600;cursor:pointer}',
     '#ovzguest button:hover{filter:brightness(1.08)}',
+    /* ——— matnni ovozlash tugmasi va boʻlim manzillari ——— */
+    'body.ovzweb #ovzspk.on{color:var(--accent,#2E3EA8)}',
+    'body.ovzweb #ovzspk.on svg{animation:ovzpulse 1.3s infinite}',
     /* ——— Ctrl+K buyruq paneli ——— */
     '#ovzcmd{position:fixed;inset:0;z-index:45;display:none;background:rgba(23,27,42,.32)}',
     '#ovzcmd.on{display:block}',
@@ -623,18 +631,32 @@
     });
   }
 
-  /* xavfsizlik tarmogʻi: hech qaysi ekran ochilmay qolsa — bosh menyuga qaytaramiz */
+  /* Xavfsizlik tarmogʻi: ilova butunlay boʻsh qolsa — bosh menyuga qaytaramiz.
+     11.19.8: avvalgi tekshiruv juda qattiq edi — «koʻz» (grammatik rangli
+     markerlar) rejimida matn maydoni (#text) yashirilib, uning oʻrniga qoplama
+     (#textV) chiqadi; shunda tekshiruv ekranni «boʻsh» deb hisoblab, ishlayotgan
+     odamni Bosh menyuga tashlab yuborardi (Akmal, 27.12). Endi:
+       • asosiy oqimning har qanday koʻrinadigan qismi yetarli;
+       • qaror 10 soniya ketma-ket boʻshlikdan keyin qabul qilinadi. */
+  function koRin(id) {
+    var e = document.getElementById(id);
+    return !!(e && e.offsetParent !== null && e.getBoundingClientRect().height > 8);
+  }
   function watchdog() {
+    var yoq = 0;
     setInterval(function () {
       try {
-        if (document.documentElement.classList.contains('gated')) return;
-        if (document.querySelector('#onb.on, .modal.on, #pkSheet.on')) return;
-        if (document.querySelector('section.screen.on, section.on')) return;
-        var main = document.getElementById('text') || document.getElementById('mode117');
-        if (main && main.offsetParent !== null) return;   /* «Ovozli daftar» koʻrinib turibdi */
+        if (document.documentElement.classList.contains('gated')) { yoq = 0; return; }
+        if (document.querySelector('#onb.on, .modal.on, #pkSheet.on, .pksh.on, .sheet.on, #ovzcmd.on, #ovzkeys.on')) { yoq = 0; return; }
+        if (document.querySelector('section.screen.on, section.on')) { yoq = 0; return; }
+        if (koRin('text') || koRin('textV') || koRin('mode117') || koRin('langs') || koRin('srcPane')) { yoq = 0; return; }
+        var m = document.querySelector('body.ovzweb>main');
+        if (m && m.offsetParent !== null && m.getBoundingClientRect().height > 40) { yoq = 0; return; }
+        if (++yoq < 5) return;                    /* 5 × 2 s = 10 soniya */
+        yoq = 0;
         var nav = window.__o20 && window.__o20.navTo;
         if (nav) nav('hub');
-      } catch (e) {}
+      } catch (e) { yoq = 0; }
     }, 2000);
   }
 
@@ -915,6 +937,119 @@
     if (first) host.insertBefore(b, first); else host.appendChild(b);
   }
 
+  /* ——— 11.19.8: diktovka matnini ovozlash ———
+     Ilovadagi «Tinglash» tugmasi faqat TARJIMA maydonini oʻqiydi. Akmal: «ishchi
+     oynadagi diktovka qilib yozilgan matnni ham ovozlash imkoni boʻlsin».
+     Shuning uchun matn maydoni ustidagi asboblar qatoriga alohida tugma qoʻyamiz. */
+  var SPK = { on: false, hooked: false };
+  function spkLang() {
+    var b = document.querySelector('#langs [aria-selected="true"], #langs .on, #langs button.sel');
+    var l = b && (b.dataset.l || b.dataset.lang || b.getAttribute('data-l'));
+    if (l) return String(l).slice(0, 2);
+    var t = (b && b.textContent || '').toLowerCase();
+    if (t.indexOf('рус') >= 0) return 'ru';
+    if (t.indexOf('engl') >= 0) return 'en';
+    return 'uz';
+  }
+  function spkBtn() {
+    var tools = document.querySelector('#srcPane .tools');
+    if (!tools || document.getElementById('ovzspk')) return;
+    var b = el('<button class="ib" id="ovzspk" type="button" aria-label="Matnni tinglash" ' +
+      'title="Matnni tinglash"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" ' +
+      'stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' +
+      '<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/>' +
+      '<path d="M19 6a9 9 0 0 1 0 12"/></svg></button>');
+    b.addEventListener('click', function () {
+      var N = window.OVZ_NAT_WEB || window.Native;
+      if (!N) return;
+      if (SPK.on) { try { N.stopSpeak(); } catch (e) {} return; }
+      var ta = document.getElementById('text');
+      var t = (ta && ta.value || '').trim();
+      if (!t) { try { window.toast && window.toast('Matn boʻsh'); } catch (e) {} return; }
+      try { N.speak(t.slice(0, 6000), spkLang()); } catch (e) {}
+    });
+    var first = tools.firstElementChild;
+    if (first) tools.insertBefore(b, first); else tools.appendChild(b);
+    /* holatni TTS hodisalaridan olamiz */
+    if (!SPK.hooked) {
+      SPK.hooked = true;
+      var A = window.App;
+      if (A) {
+        var oT = A.onTts;
+        A.onTts = function (st) {
+          try {
+            var e = document.getElementById('ovzspk');
+            if (st === 'start') { SPK.on = true; if (e) e.classList.add('on'); }
+            else if (st === 'done' || st === 'error') { SPK.on = false; if (e) e.classList.remove('on'); }
+          } catch (x) {}
+          return oT && oT.apply(this, arguments);
+        };
+      }
+    }
+  }
+
+  /* ——— 11.19.8: har boʻlim — alohida manzil ———
+     Akmal: «alohida menyular alohida sahifada ochilishi kerak». Ilova bitta
+     sahifa, shuning uchun manzil History API bilan almashadi; serverda shu
+     manzillar oʻsha sahifani beradi (api2.py: _APP_SLUGS). Orqaga tugmasi ham
+     ishlaydi. */
+  var SLUG = {
+    main: 'daftar', hub: 'bosh', kt: 'kutubxona', lib: 'lugat', qd: 'qaydlar',
+    pf: 'profil', au: 'audiolar', big97: 'katta-lugat', cv81: 'suhbat',
+    cap86: 'subtitr', set: 'sozlamalar', kr: 'oquvchi'
+  };
+  var ROUTE = { now: '', boot: false };
+  function slugNow() {
+    var a = [].slice.call(document.querySelectorAll('section.screen.on'));
+    for (var i = a.length - 1; i >= 0; i--) {
+      var r = a[i].getBoundingClientRect();
+      if (r.width > 100 && r.height > 60 && SLUG[a[i].id]) return SLUG[a[i].id];
+    }
+    return 'daftar';
+  }
+  function routePush() {
+    if (!ROUTE.boot) return;
+    var sl = slugNow();
+    if (sl === ROUTE.now) return;
+    ROUTE.now = sl;
+    try {
+      var u = '/app/' + (sl === 'daftar' ? '' : sl);
+      if (location.pathname !== u) history.pushState({ ovz: sl }, '', u);
+    } catch (e) {}
+  }
+  function routeOpen(sl, push) {
+    var id = null, k;
+    for (k in SLUG) if (SLUG[k] === sl) { id = k; break; }
+    if (!id) return false;
+    ROUTE.now = sl;
+    var tab = document.querySelector('[data-t="' + id + '"]');
+    if (tab) { tab.click(); return true; }
+    if (id === 'au' && typeof window.auOpen === 'function') { window.auOpen(); return true; }
+    if (id === 'cv81') { var c = document.getElementById('q80conv'); if (c) { goQuick(c); return true; } }
+    if (id === 'cap86') { var p = document.getElementById('q80cap'); if (p) { goQuick(p); return true; } }
+    if (id === 'big97') { var g = document.getElementById('big97go'); if (g) { g.click(); return true; } }
+    return false;
+  }
+  function goQuick(btn) {
+    var hb = document.querySelector('[data-t="hub"]');
+    if (hb) hb.click();
+    setTimeout(function () { try { btn.click(); } catch (e) {} }, 160);
+  }
+  function router() {
+    var sl = (location.pathname.replace(/^\/app\/?/, '').replace(/\/$/, '') || 'daftar');
+    ROUTE.boot = true;
+    if (sl !== 'daftar') setTimeout(function () { routeOpen(sl, false); }, 900);
+    else ROUTE.now = 'daftar';
+    window.addEventListener('popstate', function () {
+      var s2 = (location.pathname.replace(/^\/app\/?/, '').replace(/\/$/, '') || 'daftar');
+      if (s2 === ROUTE.now) return;
+      ROUTE.now = s2;
+      if (s2 === 'daftar') { var m = document.querySelector('[data-t="main"]'); if (m) m.click(); }
+      else routeOpen(s2, false);
+    });
+    setInterval(routePush, 600);
+  }
+
   function start() {
     document.body.classList.add('ovzweb');
     var s = document.createElement('style');
@@ -927,6 +1062,7 @@
     watchdog();
     hoverCard();
     recHud();
+    router();
     /* interfeys kechroq tuzilsa — bir necha marta qayta urinamiz */
     var n = 0, iv = setInterval(function () {
       build();
@@ -936,6 +1072,7 @@
       unfoldTiles();
       onbFade();
       libGuest();
+      spkBtn();
       if (++n > 40) clearInterval(iv);
     }, 500);
   }

@@ -2600,3 +2600,54 @@ Sana xatosi ham tuzatildi (roʻyxatda `created` yoʻqligidan 01.01.1970 chiqardi
 
 `qa/t130_stream.py` 97 → 136 tekshiruv. Ilova chaqiradigan **barcha** native
 funksiyalar mavjud (yetishmaydigan: 0).
+
+### 27.12.2026 (23:30) — fayl oynasi, «koʻz» rejimidagi sakrash, alohida manzillar
+
+Akmal: «ovozli daftar matnini ham ovozlash; koʻz rejimida oʻzidan-oʻzi Bosh menyuga
+oʻtib ketyapti; Papka qoʻshish orqali fayllarni ochib boʻlmayapti; ishchi oyna chala
+ochilib menyu tugmalari kesilyapti; alohida menyular alohida sahifada ochilishi kerak».
+
+**1. ASOSIY SABAB topildi: fayl tanlash oynasi umuman ochilmasdi.**
+11.19.7 da qoʻshgan kirish tekshiruvim `pick()` ni asinxron qilib qoʻygandi:
+```
+tekshir().then(function(){ ... self.pick2(); })   // ← xato
+```
+Brauzer fayl oynasini foydalanuvchi bosishi bilan bogʻlaydi va **tarmoq soʻrovidan
+keyin bloklaydi** — shuning uchun «Fayl tanlash» ham, «Papka qoʻshish» ham jim
+qolardi. Endi kirish holati **keshda** (`LIBW.me`, `meYangila()` start va har
+bosishdan keyin yangilaydi), `pick()` esa sinxron. Brauzerda oʻlchandi: ikkala oyna
+ham **1 ms** ichida ochiladi (`accept` filtri bilan fayl oynasi, `webkitdirectory`
+bilan papka oynasi).
+
+**2. «Koʻz» rejimida Bosh menyuga sakrash — mening regressiyam.**
+`watchdog()` ekran boʻshligini `#text` koʻrinishi boʻyicha tekshirardi. «Lugʻat
+koʻrinishi» (`#wvT`, rangli markerlar) yoqilganda matn maydoni yashirilib, oʻrniga
+qoplama (`#textV`) chiqadi — tekshiruv ekranni «boʻsh» deb hisoblab, ishlayotgan
+odamni **2 soniyada** Bosh menyuga tashlardi. Endi `textV`, `srcPane`, `langs`,
+`mode117` va `main` ham hisobga olinadi, qaror esa **10 soniya** ketma-ket
+boʻshlikdan keyin qabul qilinadi. Sinov: koʻz rejimida 16 soniya — sakramadi.
+
+**3. Ishchi oyna kesilishi.** Ustun kengligi qatʼiy 980/1080px edi; 1100–1300px li
+oynada yon menyu (268px) bilan birga sigʻmay, sahifa yon tomonga siljir va menyu
+tugmalari kesilardi. Endi kenglik oynaga moslashadi
+(`min(880px, 100vw − rail − 40px)` va h.k.), `overflow-x:hidden` qoʻshildi.
+
+**4. Diktovka matnini ovozlash.** Ilovadagi «Tinglash» faqat TARJIMA maydonini
+oʻqiydi. Matn maydoni ustidagi asboblar qatoriga alohida karnaycha tugmasi qoʻshildi
+(`#ovzspk`): matnni serverdagi TTS bilan oʻqiydi, til `#langs` dan aniqlanadi,
+ijro paytida tugma yonadi, ikkinchi bosishda toʻxtaydi. Sinaldi.
+
+**5. Har boʻlim — alohida manzil.**
+`/app/bosh`, `/app/kutubxona`, `/app/lugat`, `/app/qaydlar`, `/app/profil`,
+`/app/audiolar`, `/app/katta-lugat`, `/app/suhbat`, `/app/subtitr`, `/app/sozlamalar`.
+Mijozda History API (`history.pushState` + `popstate` — **orqaga tugmasi ishlaydi**),
+serverda esa StaticFiles ning `get_response` i qayta aniqlangan: boʻlim nomi 404
+boʻlsa `index.html` beriladi.
+
+⚠️ **Muhim tajriba:** avval buni alohida `@app.get("/app/{slug}")` yoʻli bilan qilgandim —
+u bir boʻgʻinli **hamma** manzilni ushlab, `lx_idx.json`, `sw.js` va lugʻat
+shardlarini 404 qilib qoʻydi. StaticFiles ning oʻzida ushlash toʻgʻri yoʻl.
+Tekshirildi: `/app/kutubxona` 200, `/app/yoq-sahifa` 404, `/app/lx_idx.json` 200,
+`/app/lx_aa.json` 200, `/app/sw.js` 200.
+
+`qa/t130_stream.py` 136 → 160 tekshiruv.

@@ -1361,9 +1361,34 @@ def web_holat():
     return out
 
 
+# ——— 11.19.8: har boʻlim uchun alohida manzil ———————————————————————————————
+# Akmal: «alohida menyular alohida sahifada ochilishi kerak, hozir hammasi
+# /app/ adresda». Ilova bitta sahifa (SPA), shuning uchun bu manzillarning
+# hammasi oʻsha index.html ni beradi — boʻlimni esa sahifaning oʻzi ochadi.
+# Bu yoʻl StaticFiles mount'idan OLDIN eʼlon qilinadi, aks holda u 404 qaytarardi.
+_APP_SLUGS = {
+    "daftar", "bosh", "kutubxona", "lugat", "qaydlar", "profil", "audiolar",
+    "katta-lugat", "suhbat", "subtitr", "oqib-ber", "sozlamalar", "oquvchi",
+}
+
+
 # Sahifa va uning yordamchi fayllari (js/, pdf/, *.json) — /app/ ostida.
+# Boʻlim manzillari (/app/kutubxona) alohida yoʻl bilan emas, StaticFiles ning
+# oʻzida ushlanadi: alohida yoʻl qoʻyilsa, u bir boʻgʻinli HAMMA manzilni
+# (lx_idx.json, sw.js …) ushlab, lugʻat fayllarini 404 qilib qoʻyardi.
 try:
     from fastapi.staticfiles import StaticFiles as _SF
-    app.mount("/app", _SF(directory=str(WEB_DIR), html=True), name="ovoza-web")
+    from starlette.exceptions import HTTPException as _StarHTTP
+
+    class _AppSF(_SF):
+        async def get_response(self, path, scope):
+            try:
+                return await super().get_response(path, scope)
+            except _StarHTTP as e:
+                if e.status_code == 404 and str(path).strip("/") in _APP_SLUGS:
+                    return await super().get_response("index.html", scope)
+                raise
+
+    app.mount("/app", _AppSF(directory=str(WEB_DIR), html=True), name="ovoza-web")
 except Exception as _e:  # papka yoʻq boʻlsa ham server koʻtarilaveradi
     pass
