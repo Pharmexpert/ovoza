@@ -18,6 +18,9 @@ Ovoza — sahifani ovoz bilan oʻqish
 Istalgan sahifani oʻzbek, rus va ingliz ovozida oʻqib beradi. Boshlanish nuqtasi, tezlik va ton, MP3 qilib yuklab olish.
 ```
 
+> Bu matn `manifest.json` dagi `description` bilan bir xil (120 belgi).
+> Chrome Web Store 132 belgidan uzun tavsifni qabul qilmaydi.
+
 **Toʻliq tavsif**
 ```
 Ovoza brauzerdagi istalgan maqola, hujjat yoki sahifani ovoz bilan oʻqib beradi.
@@ -27,8 +30,8 @@ boʻlganingizda ishlatiladi.
 NIMALAR QILA OLADI
 • Boshlanish nuqtasini sichqoncha bilan tanlash — tugmani bosasiz, sahifada kerakli
   joyni bosasiz, oʻqish oʻsha gapdan boshlanadi.
-• 11 ta tabiiy ovoz, 3 ta til: oʻzbek (Nilufar, Madina, Jasur, Bekzod va Ovoza
-  modellari), rus (Natasha, Denis), ingliz (Linda, Mike). Ayol/erkak boʻyicha saralash.
+• 8 ta tabiiy ovoz, 3 ta til: oʻzbek (Nilufar, Madina, Jasur, Bekzod),
+  rus (Natasha, Denis), ingliz (Linda, Mike). Ayol/erkak boʻyicha saralash.
 • Tezlik 0,6×–2× va ton 0,75×–1,35× — alohida sozlanadi. Ton ovozni yoʻgʻonroq yoki
   ingichkaroq qiladi, tezlikni oʻzgartirmaydi.
 • Butun sahifani bitta MP3 fayl qilib yuklab olish.
