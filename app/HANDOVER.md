@@ -2432,3 +2432,55 @@ Barcha ekranlar aylanib chiqilganda konsolda **bitta ham xato yoki
 `qa/t130_stream.py` kengaytirildi (31 → 53 tekshiruv), shu jumladan ilova chaqiradigan
 HAMMA native funksiya `nat.web.js` da borligini avtomatik tekshiradigan sinov —
 kelgusida yana bir funksiya unutilsa, test darhol koʻrsatadi.
+
+### 27.12.2026 (kech, 21:30) — jonli (oraliq) diktovka va UI/UX
+
+Akmal: «diktovka qilganimni men koʻrmayapman, sinxron ravishda yozuvlar koʻz oldimda
+paydo boʻlmayapti… gapirayotgan gaplar shundoq koʻrinib tursin, qizil yozuvlari bilan
+chiqib»; «UI/UX ni keskin yaxshila, hozir juda oddiy, kam funksional».
+
+**1. Oraliq (jonli) natija — server (`server/ovoza_admin/api2.py`).**
+`POST /api/web/asr?partial=1` qoʻshildi: natijani qaytaradi, lekin `_web_usage` ga
+**yozmaydi** (aks holda bitta diktovka kunlik chegarani bir necha barobar tez tugatardi)
+va chegarasi kengroq (daqiqasiga 150, oddiy soʻrovda 30). Xato boʻlsa jurnalga
+yozmasdan boʻsh matn qaytaradi. Serverga joylandi, `systemctl restart ovoza` — active.
+
+**2. Oraliq natija — mijoz (`ext/nat.web.js`).**
+Har `MediaRecorder` ichida 1,2 soniyalik taymer: boʻlak yopilishini kutmasdan,
+shu boʻlakning hozirgacha yigʻilgan audiosi `?partial=1` bilan yuboriladi va
+`onPartial` orqali ekranga chiqadi. Bir vaqtda bitta soʻrov (`pbusy`), eskirgan
+javob tashlanadi (`mr !== RECmr`), bir xil matn qayta yuborilmaydi. Boʻlak
+oʻlchami 400 ms ga tushirildi (avval 1000 ms) — birinchi oraliq tezroq chiqadi.
+
+Oʻlchangan natija (bitta 7 soniyalik jumla):
+
+| Vaqt | Ekranda |
+|---|---|
+| 2,9 s | «Farmatsevtika mahsuloti.» |
+| 4,1 s | «…mahsulotlari xavfsizligi» |
+| 5,5 s | «…xavfsizligi markazi davlat» |
+| 7,0 s | «…markazi davlat farmakopeyasini ishlab» |
+| 7,9 s | **yakuniy, toʻliq va tuzatilgan matn** |
+
+`#live` matni 0 → 26 → 53 → 81 belgi boʻlib oʻsgani DOM da tasdiqlandi.
+
+**3. «oflayn» yorligʻi yana bir joyda qolgan edi.** Yozuv ustidagi soat
+«00:16 · oflayn» deb turardi: ilova `state('listening', msg)` dagi msg `'online'`
+boʻlsagina «onlayn» yozadi, bizda msg boʻsh edi. Tuzatildi.
+
+**4. UI/UX (`ext/web.ui.js`, faqat brauzer).**
+- **Jonli matn kartasi**: `#live` endi uzuq chegarali qizil karta, chap tomonida
+  urib turuvchi nuqta, oxirida miltillovchi kursor. Qizil rang ataylab: tasdiqlanmagan
+  matn tayyor matndan darhol ajralib turadi.
+- **Mikrofon halqasi**: tugma atrofidagi halqa ovoz sathiga qarab kengayadi
+  (`--ovz-lvl`, 120 ms da bir yangilanadi) — mikrofon eshitayotgani koʻrinib turadi.
+- **«0:12 Yozilmoqda» soati** — oʻng pastki burchakda, qaysi ekranda boʻlsangiz ham.
+  Tanish paytida «Tanilmoqda…» ga oʻtadi.
+- **Ctrl+K buyruq paneli** — boʻlimlar va tezkor amallar bitta qidiruvdan ochiladi
+  (↑↓ va Enter bilan). Yon menyu pastida «Qidirish va ochish Ctrl K» tugmasi.
+- **Ctrl+Shift+D** — diktovkani boshlash/toʻxtatish (matn maydonida turganda ham).
+- **Shift+/ (?)** — klaviatura yorliqlari varaqasi.
+- **Ustma-ust tushish tuzatildi**: «Tuzatish» paneli chiqqanda «Lotin → Кирилл» va
+  «Bayonnoma» tugmalari uning ustiga tushardi — panelga 58px joy ajratildi.
+
+`qa/t130_stream.py` 53 → 75 tekshiruv; `t129_web` yangi `state('listening','online')` ga moslandi.

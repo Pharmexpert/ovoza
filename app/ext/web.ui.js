@@ -61,6 +61,12 @@
     '#ovzrail button[aria-current="true"]{background:var(--accent,#2E3EA8);color:#fff}',
     '#ovzrail button[aria-current="true"] svg{opacity:1}',
     '#ovzrail .foot{margin-top:auto;padding-top:12px;font-size:.76rem;color:var(--muted,#565B6E);padding-inline:10px}',
+    '#ovzrail .foot span{display:block;margin-top:8px;opacity:.75}',
+    '#ovzrail .foot #ovzkeyb,#ovzrail .foot #ovzcmdb{display:flex;align-items:center;gap:7px;width:100%;padding:7px 10px;border-radius:9px;',
+    '  border:0;background:transparent;color:var(--muted,#565B6E);font:inherit;font-size:.78rem;cursor:pointer}',
+    '#ovzrail .foot #ovzkeyb:hover,#ovzrail .foot #ovzcmdb:hover{background:rgba(46,62,168,.07);color:var(--ink,#171B2A)}',
+    '#ovzrail .foot kbd{margin-left:auto;padding:1px 6px;border-radius:5px;border:1px solid var(--line,#E1E4EF);',
+    '  background:var(--surface,#fff);font:inherit;font-size:.72rem;font-weight:700}',
     '@media (min-width:1080px){',
     '  #ovzrail{display:flex}',
     '  body.ovzweb{padding-left:var(--ovz-rail)}',
@@ -264,6 +270,80 @@
     '  color:var(--muted,#565B6E)}',
     '#ovzpv .pvh{margin-top:8px;font-size:.74rem;color:var(--muted,#565B6E);opacity:.8}',
     '@media (max-width:1079px){#ovzpv{display:none}}',
+    /* ——— 11.19.5 · jonli diktovka koʻrinishi ———
+       Akmal (27.12): «diktovka qilganimni koʻrmayapman, yozuvlar koʻz oldimda
+       paydo boʻlmayapti». Oraliq matn (#live) endi ajralib turadigan karta;
+       mikrofon tugmasi atrofida ovoz sathiga qarab halqa kengayadi; yon tomonda
+       «Yozilmoqda · 00:12» soati. */
+    /* Hali tasdiqlanmagan matn — ilovaning oʻz qizil rangida qoladi, shunda
+       foydalanuvchi uni tayyor matndan darhol ajratadi (Akmal: «qizil yozuvlari
+       bilan chiqib tursin»). */
+    'body.ovzweb #live:not(:empty){position:relative;margin:12px 0 2px;padding:13px 15px 13px 38px;',
+    '  border-radius:13px;background:rgba(229,72,77,.07);',
+    '  border:1px dashed rgba(229,72,77,.45);',
+    '  font-size:1.02rem;line-height:1.55;letter-spacing:-.005em}',
+    'body.ovzweb #live:not(:empty)::before{content:"";position:absolute;left:15px;top:20px;',
+    '  width:9px;height:9px;border-radius:50%;background:#E5484D;animation:ovzpulse 1.1s infinite}',
+    'body.ovzweb #live:not(:empty)::after{content:"";display:inline-block;width:2px;height:1.05em;',
+    '  margin-left:4px;background:#E5484D;vertical-align:-3px;animation:ovzcaret 1s steps(1) infinite}',
+    '@keyframes ovzpulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(.7)}}',
+    '@keyframes ovzcaret{0%,50%{opacity:1}51%,100%{opacity:0}}',
+    '@media (prefers-reduced-motion:reduce){body.ovzweb #live::before,body.ovzweb #live::after{animation:none}}',
+    /* mikrofon tugmasi: ovoz sathiga qarab kengayuvchi halqa */
+    'body.ovzweb #mic{position:relative}',
+    'body.ovzweb #mic::after{content:"";position:absolute;inset:-9px;border-radius:50%;pointer-events:none;',
+    '  border:2px solid var(--accent,#2E3EA8);opacity:0;transform:scale(.88);',
+    '  transition:transform .09s linear,opacity .18s ease}',
+    'body.ovzweb[data-ovzrec="listening"] #mic::after{opacity:.55;',
+    '  transform:scale(calc(1 + var(--ovz-lvl,0) * .6))}',
+    'body.ovzweb[data-ovzrec="thinking"] #mic::after{opacity:.3;transform:scale(1.05)}',
+    /* «Yozilmoqda · 00:12» soati */
+    '#ovzrec{position:fixed;z-index:12;right:22px;bottom:22px;transform:translateY(10px);',
+    '  display:none;align-items:center;gap:9px;padding:8px 15px 8px 12px;',
+    '  border-radius:999px;background:var(--surface,#fff);color:var(--ink,#171B2A);',
+    '  border:1px solid var(--line,#E1E4EF);box-shadow:0 10px 26px -10px rgba(23,27,42,.3);',
+    '  font-size:.84rem;font-weight:600;opacity:0;transition:opacity .18s ease,transform .18s ease}',
+    'body.ovzweb[data-ovzrec="listening"] #ovzrec,body.ovzweb[data-ovzrec="thinking"] #ovzrec{',
+    '  display:flex;opacity:1;transform:translateY(0)}',
+    '#ovzrec .dot{width:9px;height:9px;border-radius:50%;background:#E5484D;animation:ovzpulse 1.1s infinite}',
+    'body.ovzweb[data-ovzrec="thinking"] #ovzrec .dot{background:var(--accent,#2E3EA8);animation:none}',
+    '#ovzrec b{font-variant-numeric:tabular-nums;letter-spacing:.01em}',
+    '#ovzrec small{color:var(--muted,#565B6E);font-weight:500}',
+    '@media (max-width:1079px){#ovzrec{bottom:96px;right:14px}}',
+    /* Matn maydoni ostidagi suzuvchi tugmalar («Lotin → Кирилл», «Bayonnoma») panel
+       pastiga mixlangan. «Tuzatish» paneli (#fx113) chiqqanda ular ustma-ust tushardi —
+       pastdan joy ajratamiz. */
+    'body.ovzweb #srcPane,body.ovzweb #dstPane{padding-bottom:58px}',
+    /* ——— Ctrl+K buyruq paneli ——— */
+    '#ovzcmd{position:fixed;inset:0;z-index:45;display:none;background:rgba(23,27,42,.32)}',
+    '#ovzcmd.on{display:block}',
+    '#ovzcmd .box{position:absolute;left:50%;top:14vh;transform:translateX(-50%);width:min(560px,92vw);',
+    '  background:var(--surface,#fff);border:1px solid var(--line,#E1E4EF);border-radius:16px;overflow:hidden;',
+    '  box-shadow:0 30px 80px rgba(23,27,42,.3)}',
+    '#ovzcmd input{width:100%;border:0;border-bottom:1px solid var(--line,#E1E4EF);padding:16px 18px;',
+    '  font:inherit;font-size:1.02rem;background:transparent;color:var(--ink,#171B2A);outline:none}',
+    '#ovzcmd ul{list-style:none;margin:0;padding:6px;max-height:min(52vh,420px);overflow-y:auto}',
+    '#ovzcmd li{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:10px;cursor:pointer;',
+    '  font-size:.95rem;color:var(--ink,#171B2A)}',
+    '#ovzcmd li svg{width:18px;height:18px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.8;',
+    '  stroke-linecap:round;stroke-linejoin:round;opacity:.75}',
+    '#ovzcmd li .k{margin-left:auto;font-size:.74rem;color:var(--muted,#565B6E);font-weight:600}',
+    '#ovzcmd li[aria-selected="true"]{background:var(--accent,#2E3EA8);color:#fff}',
+    '#ovzcmd li[aria-selected="true"] .k{color:#fff;opacity:.85}',
+    '#ovzcmd .none{padding:18px;color:var(--muted,#565B6E);font-size:.92rem;text-align:center}',
+    /* klaviatura yorliqlari varaqasi */
+    '#ovzkeys{position:fixed;inset:0;z-index:40;display:none;place-items:center;background:rgba(23,27,42,.3)}',
+    '#ovzkeys.on{display:grid}',
+    '#ovzkeys .box{background:var(--surface,#fff);border:1px solid var(--line,#E1E4EF);border-radius:18px;',
+    '  padding:22px 24px;min-width:340px;box-shadow:0 26px 70px rgba(23,27,42,.26)}',
+    '#ovzkeys h3{margin:0 0 14px;font-size:1.05rem;letter-spacing:-.01em}',
+    '#ovzkeys table{border-collapse:collapse;width:100%}',
+    '#ovzkeys td{padding:5px 0;font-size:.9rem}',
+    '#ovzkeys td:first-child{width:112px}',
+    '#ovzkeys kbd{display:inline-block;padding:2px 7px;border-radius:6px;border:1px solid var(--line,#E1E4EF);',
+    '  background:var(--md-surface-2,#eceff9);font:inherit;font-size:.78rem;font-weight:600}',
+    '#ovzkeys .cl{margin-top:16px;width:100%;padding:9px;border-radius:10px;border:1px solid var(--line,#E1E4EF);',
+    '  background:transparent;color:var(--ink,#171B2A);font:inherit;font-weight:600;cursor:pointer}',
     /* telefon kengligida hech nima oʻzgarmaydi */
     '@media (max-width:760px){body.ovzweb section.screen:not(#onb){border-radius:0;box-shadow:none}}'
   ].join('\n');
@@ -416,7 +496,11 @@
       pastki.appendChild(b);
     });
     if (pastki.children.length) { rail.appendChild(el('<div class="sep"></div>')); rail.appendChild(pastki); }
-    rail.appendChild(el('<div class="foot">Brauzer versiyasi · ovoza.cloud</div>'));
+    var foot = el('<div class="foot"><button type="button" id="ovzcmdb">Qidirish va ochish <kbd>Ctrl K</kbd></button><button type="button" id="ovzkeyb">Klaviatura yorliqlari <kbd>?</kbd></button>' +
+      '<span>Brauzer versiyasi · ovoza.cloud</span></div>');
+    foot.querySelector('#ovzkeyb').addEventListener('click', keysSheet);
+    foot.querySelector('#ovzcmdb').addEventListener('click', cmdPalette);
+    rail.appendChild(foot);
     extraLinks(rail);
     document.body.appendChild(rail);
 
@@ -498,6 +582,26 @@
   /* Alt+1…Alt+6 — yon menyudagi boʻlimlar */
   function hotkeys() {
     document.addEventListener('keydown', function (e) {
+      var tag = (e.target && e.target.tagName || '').toLowerCase();
+      var yoz = tag === 'input' || tag === 'textarea' || (e.target && e.target.isContentEditable);
+      /* Ctrl+Shift+D — diktovka (matn maydonida ham ishlaydi: shunda ayni keraklisi) */
+      if (e.ctrlKey && e.shiftKey && !e.altKey && (e.key === 'D' || e.key === 'd')) {
+        var mic = document.getElementById('mic');
+        if (mic) { e.preventDefault(); mic.click(); }
+        return;
+      }
+      /* Ctrl+K — buyruq paneli */
+      if ((e.ctrlKey || e.metaKey) && !e.altKey && (e.key === 'k' || e.key === 'K')) {
+        e.preventDefault(); cmdPalette(); return;
+      }
+      /* Shift+/ — yorliqlar roʻyxati */
+      if (!yoz && !e.ctrlKey && !e.metaKey && !e.altKey && e.key === '?') { e.preventDefault(); keysSheet(); return; }
+      if (e.key === 'Escape') {
+        var w = document.getElementById('ovzkeys');
+        if (w && w.classList.contains('on')) { w.classList.remove('on'); return; }
+        var c = document.getElementById('ovzcmd');
+        if (c && c.classList.contains('on')) { c.classList.remove('on'); return; }
+      }
       if (!e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
       if (document.documentElement.classList.contains('gated')) return;
       var n = parseInt(e.key, 10);
@@ -630,6 +734,139 @@
     window.addEventListener('blur', pvHide);
   }
 
+  /* ——— yozuv holati koʻrsatkichi (11.19.5) ——— */
+  function recHud() {
+    var A = window.App;
+    if (!A || !A.onState) { setTimeout(recHud, 400); return; }
+    if (recHud.on) return;
+    recHud.on = 1;
+    var oS = A.onState, t0 = 0, iv = 0, badge = null;
+    function box() {
+      if (badge) return badge;
+      badge = el('<div id="ovzrec" role="status" aria-live="polite">' +
+        '<span class="dot"></span><b>0:00</b><small>Yozilmoqda</small></div>');
+      document.body.appendChild(badge);
+      return badge;
+    }
+    function tick() {
+      var m = document.getElementById('mic'), lv = 0;
+      try { lv = +window.OVZ_NAT_WEB.micLevel() || 0; } catch (e) {}
+      if (m) m.style.setProperty('--ovz-lvl', lv.toFixed(2));
+      var n = Math.max(0, Math.floor((Date.now() - t0) / 1000));
+      var b = box().querySelector('b');
+      var txt = (n / 60 | 0) + ':' + ('0' + (n % 60)).slice(-2);
+      if (b.textContent !== txt) b.textContent = txt;
+    }
+    A.onState = function (s, msg) {
+      try {
+        document.body.dataset.ovzrec = s || 'idle';
+        if (s === 'listening') {
+          if (!t0) t0 = Date.now();
+          box().querySelector('small').textContent = 'Yozilmoqda';
+          if (!iv) { tick(); iv = setInterval(tick, 120); }
+        } else if (s === 'thinking' || s === 'loading') {
+          if (!t0) t0 = Date.now();
+          box().querySelector('small').textContent = 'Tanilmoqda…';
+        } else {
+          if (iv) { clearInterval(iv); iv = 0; }
+          t0 = 0;
+          var m = document.getElementById('mic');
+          if (m) m.style.setProperty('--ovz-lvl', '0');
+        }
+      } catch (e) {}
+      return oS.apply(this, arguments);
+    };
+  }
+
+  /* ——— klaviatura yorliqlari varaqasi (Shift+/) ——— */
+  var KEYS = [
+    ['Ctrl + K', 'Buyruq paneli — boʻlim yoki amalni qidirib ochish'],
+    ['Alt + 1…6', 'Boʻlimlar orasida oʻtish'],
+    ['Ctrl + Shift + D', 'Diktovkani boshlash / toʻxtatish'],
+    ['Esc', 'Ochiq oynani yopish'],
+    ['Shift + /', 'Shu roʻyxat']
+  ];
+  function keysSheet() {
+    var w = document.getElementById('ovzkeys');
+    if (w) { w.classList.toggle('on'); return; }
+    w = el('<div id="ovzkeys" role="dialog" aria-modal="true" aria-label="Klaviatura yorliqlari">' +
+      '<div class="box"><h3>Klaviatura yorliqlari</h3><table>' +
+      KEYS.map(function (k) { return '<tr><td><kbd>' + k[0] + '</kbd></td><td>' + k[1] + '</td></tr>'; }).join('') +
+      '</table><button type="button" class="cl">Yopish</button></div></div>');
+    w.addEventListener('click', function (e) {
+      if (e.target === w || e.target.classList.contains('cl')) w.classList.remove('on');
+    });
+    document.body.appendChild(w);
+    w.classList.add('on');
+  }
+
+  /* ——— Ctrl+K: buyruq paneli (11.19.5) ——— */
+  function cmdList() {
+    var out = [];
+    HOT.forEach(function (b) {
+      out.push({ t: (b.querySelector('span') || {}).textContent || '', ic: 'home',
+                 k: (b.querySelector('.kbd') || {}).textContent || '', go: function () { b.click(); } });
+    });
+    [['Matnni oʻqib ber', '#q80read', 'read'], ['Suhbat tarjimoni', '#q80conv', 'chat'],
+     ['Jonli subtitr', '#q80cap', 'cap']].forEach(function (x) {
+      if (!document.querySelector(x[1])) return;
+      out.push({ t: x[0], ic: x[2], go: function () {
+        var hb = document.querySelector('[data-t="hub"]'); if (hb) hb.click();
+        setTimeout(function () { var q = document.querySelector(x[1]); if (q) q.click(); }, 140);
+      } });
+    });
+    var mic = document.getElementById('mic');
+    if (mic) out.push({ t: 'Diktovkani boshlash / toʻxtatish', ic: 'mic', k: 'Ctrl+Shift+D', go: function () { mic.click(); } });
+    out.push({ t: 'Klaviatura yorliqlari', ic: 'gear', k: '?', go: keysSheet });
+    return out.filter(function (x) { return x.t; });
+  }
+  function cmdPalette() {
+    var w = document.getElementById('ovzcmd');
+    if (w && w.classList.contains('on')) { w.classList.remove('on'); return; }
+    var items = cmdList(), sel = 0, shown = items;
+    if (!w) {
+      w = el('<div id="ovzcmd" role="dialog" aria-modal="true" aria-label="Buyruq paneli">' +
+        '<div class="box"><input type="text" placeholder="Boʻlim yoki amalni yozing…" ' +
+        'aria-label="Qidiruv" autocomplete="off"><ul role="listbox"></ul></div></div>');
+      document.body.appendChild(w);
+      w.addEventListener('click', function (e) { if (e.target === w) w.classList.remove('on'); });
+    }
+    var inp = w.querySelector('input'), ul = w.querySelector('ul');
+    function paint() {
+      ul.innerHTML = shown.length
+        ? shown.map(function (x, i) {
+            return '<li role="option" data-i="' + i + '" aria-selected="' + (i === sel) + '">' +
+              icon(x.ic) + '<span>' + x.t + '</span>' + (x.k ? '<span class="k">' + x.k + '</span>' : '') + '</li>';
+          }).join('')
+        : '<div class="none">Hech narsa topilmadi</div>';
+      var cur = ul.querySelector('[aria-selected="true"]');
+      if (cur && cur.scrollIntoView) cur.scrollIntoView({ block: 'nearest' });
+    }
+    function run(i) {
+      var x = shown[i]; if (!x) return;
+      w.classList.remove('on');
+      try { x.go(); } catch (e) {}
+    }
+    inp.oninput = function () {
+      var q = inp.value.trim().toLowerCase();
+      shown = q ? items.filter(function (x) { return x.t.toLowerCase().indexOf(q) >= 0; }) : items;
+      sel = 0; paint();
+    };
+    inp.onkeydown = function (e) {
+      if (e.key === 'ArrowDown') { e.preventDefault(); sel = Math.min(shown.length - 1, sel + 1); paint(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); sel = Math.max(0, sel - 1); paint(); }
+      else if (e.key === 'Enter') { e.preventDefault(); run(sel); }
+      else if (e.key === 'Escape') { e.preventDefault(); w.classList.remove('on'); }
+    };
+    ul.onclick = function (e) {
+      var li = e.target.closest && e.target.closest('li[data-i]');
+      if (li) run(+li.dataset.i);
+    };
+    inp.value = ''; sel = 0; shown = items; paint();
+    w.classList.add('on');
+    setTimeout(function () { try { inp.focus(); } catch (e) {} }, 20);
+  }
+
   function start() {
     document.body.classList.add('ovzweb');
     var s = document.createElement('style');
@@ -641,6 +878,7 @@
     hotkeys();
     watchdog();
     hoverCard();
+    recHud();
     /* interfeys kechroq tuzilsa — bir necha marta qayta urinamiz */
     var n = 0, iv = setInterval(function () {
       build();

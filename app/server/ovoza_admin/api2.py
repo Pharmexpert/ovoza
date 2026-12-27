@@ -802,9 +802,15 @@ def web_asr_info(req: Request):
 
 @app.post("/api/web/asr")
 async def web_asr(req: Request):
-    """Audio → matn. Brauzer MediaRecorder bilan yozib, shu yerga yuboradi."""
+    """Audio → matn. Brauzer MediaRecorder bilan yozib, shu yerga yuboradi.
+
+    `?partial=1` — oraliq natija: foydalanuvchi hali gapirib turganda, boʻlak
+    yopilmasdan oldin yuboriladi (brauzerda matn jonli koʻrinishi uchun).
+    Bunday soʻrov kunlik hisobga qoʻshilmaydi — aks holda bitta diktovka
+    chegarani bir necha barobar tez tugatib qoʻyardi."""
     role, who, lim = _web_lim(req)
-    if limited("wasr:" + who, 30, 60):
+    partial = req.query_params.get("partial") == "1"
+    if limited("wasr%s:%s" % ("p" if partial else "", who), 150 if partial else 30, 60):
         raise HTTPException(429, "juda koʻp soʻrov")
     raw = await req.body()
     if not raw:
@@ -821,8 +827,13 @@ async def web_asr(req: Request):
     try:
         r = asrweb.recognise(raw, lang=lang, role=role)
     except Exception as e:
+        if partial:                      # oraliq natija — jurnalni toʻldirmaydi
+            return {"text": "", "partial": True}
         audit("web-asr", "xato: " + str(e)[:160])
         raise HTTPException(503, "tanish xizmati javob bermadi")
+    if partial:
+        return {"text": r.get("text", ""), "partial": True,
+                "qolgan": max(0, round(day_max - used, 1))}
     _web_usage(who, add_sec=r.get("audio_sec", 0))
     r["qolgan"] = max(0, round(day_max - used - r.get("audio_sec", 0), 1))
     return r

@@ -319,8 +319,38 @@
       .filter(function (m) { try { return MediaRecorder.isTypeSupported(m); } catch (e) { return false; } })[0];
     var mr = mime ? new MediaRecorder(st, { mimeType: mime, audioBitsPerSecond: 32000 }) : new MediaRecorder(st);
     var buf = [];
+    var ptmr = 0, pbusy = false, pgen = SEGgen, plast = '';
+    /* ——— 11.19.5: oraliq (jonli) natija ———
+       Akmal (27.12): «diktovka qilganimni koʻrmayapman, yozuvlar koʻz oldimda
+       paydo boʻlmayapti». Boʻlak yopilishini kutmasdan, har 1,2 soniyada shu
+       boʻlakning HOZIRGACHA yigʻilgan audiosi `?partial=1` bilan yuboriladi.
+       Server bunday soʻrovni kunlik hisobga qoʻshmaydi. Natija onPartial bilan
+       ekranga chiqadi va boʻlak yopilganda aniq matn bilan almashadi. */
+    function pSend() {
+      if (pbusy || !RECon || pgen !== SEGgen || mr !== RECmr) return;
+      if (mr.state !== 'recording' || !buf.length) return;
+      if (Date.now() - VADt0 < 800) return;              /* juda qisqa — maʼnosi yoʻq */
+      var b = new Blob(buf.slice(), { type: buf[0].type || 'audio/webm' });
+      if (b.size < 900 || b.size > 900000) return;       /* jimlik yoki juda katta */
+      pbusy = true;
+      fetch('/api/web/asr?partial=1&lang=' + encodeURIComponent(REClang), {
+        method: 'POST', body: b, credentials: 'same-origin',
+        headers: { 'Content-Type': b.type || 'application/octet-stream' }
+      })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (j) {
+          if (!j || pgen !== SEGgen || mr !== RECmr) return;
+          var t = String((j && j.text) || '').trim();
+          if (t && t !== plast) { plast = t; fire('onPartial', JSON.stringify({ partial: t })); }
+        })
+        .catch(function () {})
+        .then(function () { pbusy = false; });
+    }
+    function pStop() { if (ptmr) { clearInterval(ptmr); ptmr = 0; } }
+    mr.onstart = function () { pStop(); ptmr = setInterval(pSend, 1200); };
     mr.ondataavailable = function (e) { if (e.data && e.data.size) buf.push(e.data); };
     mr.onstop = function () {
+      pStop();
       var parts = buf.slice(); buf = [];
       var last = !RECon;                           /* stop() bosilgan — bu oxirgi boʻlak */
       var hadVoice = VADvoice;
@@ -331,7 +361,7 @@
       if (blob) segPush(blob, last);
       else if (last && !SEGbusy && !SEGq.length) segEnd();
       if (!last && RECon) {
-        try { RECmr = mkRec(RECstream); RECmr.start(1000); vadReset(); }
+        try { RECmr = mkRec(RECstream); RECmr.start(400); vadReset(); }
         catch (e) { RECon = false; freeMic(); segEnd(); }
       }
     };
@@ -1128,9 +1158,11 @@
             RECtick = setInterval(level, 100);
           } catch (e) {}
           RECmr = mkRec(st);
-          RECmr.start(1000);
+          RECmr.start(400);
           vadReset();
-          state('listening');                 /* mikrofon ochildi — endi haqiqatan yozilmoqda */
+          /* 'online' — ilova yozuv ustidagi yorliqda «onlayn» deb koʻrsatadi.
+             Vebda tanish hamisha serverda, shuning uchun «oflayn» notoʻgʻri edi. */
+          state('listening', 'online');       /* mikrofon ochildi — endi haqiqatan yozilmoqda */
         })
         .catch(function (e) {
           clearTimeout(tmr);

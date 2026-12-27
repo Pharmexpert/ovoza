@@ -28,7 +28,7 @@ ok('it.g !== SEGgen' in nat, 'avlod tekshiruvi yoʻq')
 ok('SEGgen++; SEGq = [];' in nat, 'start() avlodni yangilamaydi')
 # mikrofon ochilgandan keyingina «tinglanmoqda»
 i_gum = nat.index('navigator.mediaDevices.getUserMedia')
-i_lis = nat.index("state('listening')")
+i_lis = nat.index("state('listening', 'online')")
 ok(i_lis > i_gum, '«listening» mikrofondan oldin qoʻyilgan')
 ok('vadReset();' in nat, 'vadReset chaqirilmaydi')
 # eski bitta-blob yoʻli olib tashlandi
@@ -106,4 +106,45 @@ ok2(not yoq, 'nat.web.js da yetishmaydi: ' + ', '.join(yoq))
 
 print(('t130b: %d xato' % len(fails2)) if fails2 else 't130b: hammasi oʻtdi')
 for f in fails2: print('  ✗', f)
-sys.exit(1 if fails2 else 0)
+if fails2: sys.exit(1)
+
+# ——— 11.19.5: jonli (oraliq) natija, HUD, buyruq paneli ———
+f3 = []
+def ok3(c, m):
+    if not c: f3.append(m)
+
+srv = io.open(os.path.join(d, 'server', 'ovoza_admin', 'api2.py'), encoding='utf-8').read()
+# server: ?partial=1 kunlik hisobga qoʻshilmaydi
+ok3('partial = req.query_params.get("partial") == "1"' in srv, 'server oraliq soʻrovni ajratmaydi')
+ok3('150 if partial else 30' in srv, 'oraliq soʻrov uchun chegara koʻtarilmagan')
+ok3('if partial:\n        return {"text": r.get("text", ""), "partial": True,' in srv,
+    'oraliq natija kunlik hisobga qoʻshilmasligi kerak')
+i_p = srv.index('if partial:\n        return {"text"')
+i_u = srv.index('_web_usage(who, add_sec=')
+ok3(i_p < i_u, 'oraliq qaytish _web_usage dan oldin boʻlishi kerak')
+
+# mijoz: oraliq yuborish
+ok3('function pSend()' in nat, 'pSend() yoʻq — oraliq natija yuborilmaydi')
+ok3("'/api/web/asr?partial=1&lang='" in nat, 'oraliq soʻrov manzili notoʻgʻri')
+ok3("fire('onPartial'" in nat, 'onPartial yuborilmaydi')
+ok3('ptmr = setInterval(pSend, 1200)' in nat, 'oraliq soʻrov 1,2 s da bir boʻlishi kerak')
+ok3('function pStop()' in nat and nat.count('pStop();') >= 2, 'oraliq taymer toʻxtatilmaydi')
+ok3("mr !== RECmr" in nat, 'eskirgan oraliq javob ajratilmaydi')
+ok3(nat.count('.start(400)') == 2, 'MediaRecorder boʻlagi 400 ms boʻlishi kerak')
+ok3("state('listening', 'online')" in nat, "yozuv yorligʻi «oflayn» deb qolgan")
+
+# web.ui: jonli karta, HUD, Ctrl+K
+ok3('#live:not(:empty)' in ui, 'jonli matn kartasi uslubi yoʻq')
+ok3('@keyframes ovzpulse' in ui and '@keyframes ovzcaret' in ui, 'jonli belgilar animatsiyasi yoʻq')
+ok3('function recHud()' in ui and 'recHud();' in ui, 'yozuv koʻrsatkichi yoʻq')
+ok3("--ovz-lvl" in ui, 'mikrofon sathi halqasi yoʻq')
+ok3("dataset.ovzrec" in ui, 'yozuv holati body ga yozilmaydi')
+ok3('#ovzrec' in ui, 'yozuv soati yoʻq')
+ok3('function cmdPalette()' in ui and "e.key === 'k'" in ui, 'Ctrl+K buyruq paneli yoʻq')
+ok3('function keysSheet()' in ui, 'klaviatura yorliqlari varaqasi yoʻq')
+ok3("e.key === 'D'" in ui, 'Ctrl+Shift+D yorligʻi yoʻq')
+ok3('#srcPane,body.ovzweb #dstPane{padding-bottom' in ui, 'suzuvchi tugmalar ustma-ust tushadi')
+
+print(('t130c: %d xato' % len(f3)) if f3 else 't130c: hammasi oʻtdi')
+for x in f3: print('  ✗', x)
+sys.exit(1 if f3 else 0)
