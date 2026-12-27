@@ -1,0 +1,169 @@
+<!doctype html><html lang="uz"><head><meta charset="utf-8"><style>
+*{box-sizing:border-box}
+html,body{margin:0;width:1280px;height:800px;overflow:hidden;
+ font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#171B2A}
+body{background:radial-gradient(1100px 620px at 18% -8%,#D9F0E7 0%,#EEF1F8 48%,#E7EAF4 100%)}
+.cap{height:116px;display:flex;flex-direction:column;justify-content:center;padding:0 64px}
+.cap h2{margin:0;font-size:32px;line-height:1.18;letter-spacing:-.025em;font-weight:700}
+.cap p{margin:6px 0 0;font-size:16.5px;color:#4A5064;max-width:900px}
+.win{position:absolute;left:64px;top:130px;width:1152px;height:652px;background:#fff;
+ border-radius:14px 14px 0 0;box-shadow:0 28px 70px -24px rgba(23,27,42,.45),0 0 0 1px rgba(23,27,42,.07);
+ overflow:hidden;display:flex;flex-direction:column}
+.bar{height:44px;background:#EDEFF5;display:flex;align-items:center;gap:8px;padding:0 14px;
+ border-bottom:1px solid #DDE0EA;flex:0 0 auto}
+.dot{width:11px;height:11px;border-radius:50%}
+.url{flex:1;margin-left:10px;height:26px;background:#fff;border-radius:8px;border:1px solid #DDE0EA;
+ display:flex;align-items:center;padding:0 11px;font-size:12.5px;color:#565B6E}
+.pin{width:24px;height:24px;border-radius:7px;background:#0B7A5F;flex:0 0 auto;
+ background-image:radial-gradient(circle at 50% 50%,#FFC447 0 22%,transparent 23%)}
+.main{flex:1;display:flex;min-height:0}
+.doc{flex:1;padding:30px 38px;overflow:hidden}
+.doc h1{font-size:28px;line-height:1.22;margin:0 0 10px;letter-spacing:-.02em}
+.doc .meta{color:#7A7F92;font-size:13.5px;margin:0 0 18px}
+.doc p{margin:0 0 15px;font-size:15.5px;color:#2B3043}
+.doc mark{background:#FFE89A;box-shadow:0 0 0 2px #FFE89A;border-radius:3px}
+.pane{width:372px;flex:0 0 auto;border-left:1px solid #DDE0EA;background:#F6F7FB;overflow:hidden}
+.pane .bd{padding:10px 14px;gap:9px}
+.pane .grp{padding:9px 12px;border-radius:12px}
+.pane .lbl{margin-bottom:6px}
+.pane .hint,.pane .foot{display:none}
+.pane .rows{gap:7px}
+.pane .b{padding:9px 11px}
+.pane input[type=range]{margin:1px 0 7px}
+.list{position:absolute;right:92px;top:372px;width:300px;background:#fff;border-radius:12px;
+ box-shadow:0 20px 50px -14px rgba(23,27,42,.4),0 0 0 1px rgba(23,27,42,.08);padding:7px;font-size:14px}
+.list .t{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#7A7F92;padding:8px 10px 4px}
+.list .i{padding:8px 10px;border-radius:8px}
+.list .i.on{background:#0B7A5F;color:#fff;font-weight:600}
+</style>
+<style>:root{--ink:#171B2A;--muted:#565B6E;--line:#E1E4EF;--accent:#0B7A5F;--surface:#fff;--bg:#F6F7FB}
+@media (prefers-color-scheme:dark){:root{--ink:#EDEFF7;--muted:#A3A8BC;--line:#2A3047;--surface:#171B2A;--bg:#0F1320}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.hd{display:flex;align-items:center;gap:10px;padding:14px 16px;background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2}
+.hd .mark{width:30px;height:30px;border-radius:9px;background:var(--accent);flex:0 0 auto;
+  background-image:radial-gradient(circle at 50% 50%,#FFC447 0 22%,transparent 23%)}
+.hd b{display:block;font-size:15px;letter-spacing:-.01em}
+.hd small{display:block;font-size:11.5px;color:var(--muted)}
+.hd .acc{margin-left:auto;font-size:12px;color:var(--muted);text-decoration:none;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hd .acc.ok{color:var(--accent);font-weight:600}
+.bd{padding:14px 16px 20px;display:flex;flex-direction:column;gap:16px}
+.grp{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:13px 14px}
+.lbl{display:flex;justify-content:space-between;font-size:12px;font-weight:600;color:var(--muted);margin:0 0 8px;text-transform:uppercase;letter-spacing:.04em}
+.lbl b{color:var(--ink);font-variant-numeric:tabular-nums}
+.segs{display:flex;gap:6px}
+.segs button{flex:1;padding:8px 6px;border:1px solid var(--line);background:transparent;color:var(--ink);
+  border-radius:9px;font:inherit;font-size:13px;cursor:pointer}
+.segs button.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.segs.sm{margin-top:8px}.segs.sm button{font-size:12px;padding:6px}
+select{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit}
+input[type=range]{width:100%;accent-color:var(--accent);margin:2px 0 10px}
+.hint{margin:4px 0 0;font-size:11.5px;color:var(--muted)}
+.rows{display:flex;flex-direction:column;gap:8px}
+.b{padding:11px 12px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:11px;
+  font:inherit;font-weight:600;cursor:pointer;text-align:center}
+.b:hover{background:rgba(11,122,95,.07)}
+.b.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+.b.pri.on{background:#B4201F;border-color:#B4201F}
+.b:disabled{opacity:.5;cursor:default}
+.prog{margin-top:10px}
+.prog .bar{height:6px;border-radius:99px;background:var(--line);overflow:hidden}
+.prog .bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+.prog small{display:block;margin-top:6px;font-size:12px;color:var(--muted)}
+.msg{margin:10px 0 0;font-size:12.5px;color:var(--muted);min-height:1em}
+.msg.err{color:#B4201F}
+.foot small{color:var(--muted);font-size:11.5px}
+.foot a{color:var(--accent)}
+
+.grp.warn{border-color:#E0B34A;background:linear-gradient(0deg,rgba(224,179,74,.08),rgba(224,179,74,.08)),var(--surface)}
+.grp.warn b{display:block;font-size:14.5px;margin-bottom:4px}
+.grp.warn p{margin:0 0 11px;font-size:13px;color:var(--muted)}
+.lnk{display:block;margin-top:10px;background:none;border:0;padding:0;color:var(--muted);
+  font:inherit;font-size:12px;text-decoration:underline;cursor:pointer}
+.lnk:hover{color:var(--accent)}
+#diagOut{margin:10px 0 0;padding:9px 10px;background:rgba(127,127,127,.1);border-radius:9px;
+  font:11.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;word-break:break-word;color:var(--ink)}
+</style></head><body>
+<div class="cap"><h2>11 ta tabiiy ovoz — ayol va erkak</h2><p>Oʻzbek: Nilufar, Madina, Jasur, Bekzod va Ovoza modellari. Rus: Natasha, Denis. Ingliz: Linda, Mike.</p></div>
+<div class="win">
+  <div class="bar">
+    <span class="dot" style="background:#F2655A"></span><span class="dot" style="background:#F5BE4F"></span>
+    <span class="dot" style="background:#5FC37A"></span>
+    <span class="url">misol.uz/yangiliklar/elektromobillar</span><span class="pin"></span>
+  </div>
+  <div class="main">
+    <div class="doc"><h1>Elektromobillar uchun utilizatsiya yigʻimi bekor qilinadi</h1>
+<p class="meta">Iqtisodiyot · 25.12.2026 · 3 daqiqa oʻqish</p>
+<p><mark>Oʻzbekistonda qiymati 20 ming dollargacha boʻlgan elektr va gibrid
+avtomobillar importida utilizatsiya yigʻimini 2029-yilga qadar bekor qilish
+rejalashtirilmoqda.</mark></p>
+<p>Davlat rahbarining soʻzlariga koʻra, yashil energiyada harakatlanadigan
+transportlarga beriladigan imtiyozlar koʻlami yanada kengaytiriladi. Xususan,
+ishlab chiqarilganiga 10 yildan oshgan, metan uskunasi oʻrnatilgan transportdan
+voz kechib, elektr yoki gibrid avtomobil sotib olgan haydovchilarga arzon kredit
+va alohida subsidiya ajratish koʻzda tutilmoqda.</p>
+<p>Mutaxassislar bu qaror ichki bozorda elektromobillar ulushini oshirishi va
+zaryadlash infratuzilmasiga investitsiyalarni jalb qilishi mumkinligini
+taʼkidlamoqda.</p></div>
+    <div class="pane">
+<header class="hd">
+  <span class="mark"></span>
+  <div><b>Ovoza</b><small>sahifani ovoz bilan oʻqish</small></div>
+  <a class="acc" id="acc" href="https://ovoza.cloud/app/profil" target="_blank" rel="noopener">Kirish →</a>
+</header>
+
+<div class="bd">
+  <section class="grp warn" id="perm" hidden style="display:none">
+    <b>Sahifalarni oʻqishga ruxsat kerak</b>
+    <p>Kengaytma matnni faqat siz ruxsat bergan sahifalardan oladi.</p>
+    <button type="button" class="b pri" id="permBtn">Ruxsat berish</button>
+  </section>
+
+  <section class="grp">
+    <label class="lbl">Til</label>
+    <div class="segs" id="lang">
+      <button type="button" data-l="uz" class="on">Oʻzbek</button>
+      <button type="button" data-l="ru">Русский</button>
+      <button type="button" data-l="en">English</button>
+    </div>
+  </section>
+
+  <section class="grp">
+    <label class="lbl" for="voice">Ovoz</label>
+    <select id="voice"><option>Madina (ayol) · tez</option></select>
+    <div class="segs sm" id="jins">
+      <button type="button" data-j="">Hammasi</button>
+      <button type="button" data-j="ayol" class="on">Ayol</button>
+      <button type="button" data-j="erkak">Erkak</button>
+    </div>
+  </section>
+
+  <section class="grp">
+    <label class="lbl">Tezlik <b id="spV">1.00×</b></label>
+    <input type="range" id="sp" min="0.6" max="2" step="0.05" value="1">
+    <label class="lbl">Ton <b id="ptV">1.00×</b></label>
+    <input type="range" id="pt" min="0.75" max="1.35" step="0.01" value="1">
+    <p class="hint">Ton ovozni yoʻgʻonroq yoki ingichkaroq qiladi; tezlikka taʼsir qilmaydi.</p>
+  </section>
+
+  <section class="grp">
+    <div class="rows">
+      <button type="button" class="b pri" id="go">▶ Sahifani oʻqish</button>
+      <button type="button" class="b" id="pickBtn">⌖ Boshlanish nuqtasi</button>
+      <button type="button" class="b" id="dl">⇩ MP3 yuklab olish</button>
+    </div>
+    <div class="prog" id="prog" hidden><div class="bar"><i id="bar"></i></div><small id="pt2">—</small></div>
+    <p class="msg" id="msg"></p>
+  </section>
+
+  <section class="grp foot">
+    <small>Ovoz <a href="https://ovoza.cloud" target="_blank" rel="noopener">ovoza.cloud</a> serverida yasaladi.
+    Hisobga kirsangiz chegara kattaroq boʻladi.</small>
+    <button type="button" class="lnk" id="diag">Tashxis</button>
+    <pre id="diagOut" hidden></pre>
+  </section>
+</div>
+
+</div>
+  </div>
+</div><div class="list"><div class="t">Oʻzbek · ayol</div><div class="i on">Nilufar (ayol) · tez</div><div class="i">Madina (ayol) · tez</div><div class="i">Ovoza ayol ovozi</div><div class="t">Oʻzbek · erkak</div><div class="i">Jasur (erkak) · tez</div><div class="i">Bekzod (erkak) · tez</div></div></body></html>
