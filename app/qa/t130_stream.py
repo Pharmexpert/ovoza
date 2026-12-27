@@ -147,4 +147,46 @@ ok3('#srcPane,body.ovzweb #dstPane{padding-bottom' in ui, 'suzuvchi tugmalar ust
 
 print(('t130c: %d xato' % len(f3)) if f3 else 't130c: hammasi oʻtdi')
 for x in f3: print('  ✗', x)
-sys.exit(1 if f3 else 0)
+if f3: sys.exit(1)
+
+# ——— 11.19.6: kutubxona — PDF sahifa koʻrinishi, OPDS, mehmon ———
+f4 = []
+def ok4(c, m):
+    if not c: f4.append(m)
+
+e34 = io.open(os.path.join(d, 'ext', 'ext34.js'), encoding='utf-8').read()
+ng = io.open(os.path.join(d, 'server', 'ovoza_admin', 'netget.py'), encoding='utf-8').read()
+
+# PDF endigina yuklangan boʻlsa ham sahifa koʻrinishida ochilsin
+ok4("ext: ((f.kind || '') === 'pdf' ? 'pdf' : 'txt')" in nat, 'PDF matn rejimida ochiladi')
+ok4("LIBW.big['srv:' + f.id] = f.hajm;" in nat, 'PDF hajmi big ga yozilmaydi — Range oʻqish ishlamaydi')
+ok4('self.MAXB * 2) return;' in nat, 'juda katta PDF butunlay xotiraga tortiladi')
+
+# OPDS kataloglari
+ok4("libHttp: function (url, id)" in nat, 'libHttp hali stub')
+ok4("'/api/web/net?url='" in nat, 'OPDS vositachisi ishlatilmaydi')
+ok4("fire('onLibHttp'" in nat, 'onLibHttp qaytarilmaydi')
+ok4("libDownload: function (url, nom, id)" in nat, 'libDownload hali stub')
+ok4("'/api/web/import'" in nat and "ochiq: 1" in nat, 'katalogdan yuklash ochiq rejimda emas')
+ok4('@app.get("/api/web/net")' in srv, 'server vositachisi yoʻq')
+ok4('def fetch(url, ochiq=False)' in ng, 'netget ochiq rejimi yoʻq')
+ok4('if not _public_ip(urllib.parse.urlparse(u).hostname)' in ng, 'ochiq rejimda SSRF tekshiruvi yoʻq')
+ok4('not u.lower().startswith("https://")' in ng, 'ochiq rejim http ni rad etmaydi')
+ok4('bookserver.archive.org' not in e34, 'oʻlik katalog manzili qolgan (archive.org)')
+ok4('public_domain.atom' not in e34, 'oʻlik katalog manzili qolgan (feedbooks)')
+ok4('catalog.feedbooks.com/catalog/index.atom' in e34, 'yangi Feedbooks manzili yoʻq')
+
+# papka tanlash va mehmon
+ok4('libPickFolder: function(){ LIBW.pick(true); }' in nat, 'papka tanlash fayl tanlash bilan bir xil')
+ok4('inp.webkitdirectory = true' in nat, 'papka tanlash haqiqiy emas')
+ok4('tekshir: function ()' in nat, 'kirish tekshiruvi yoʻq')
+ok4("fire('onLibNeedLogin'" in nat, 'mehmonga tushunarli xabar yoʻq')
+ok4('function libGuest()' in ui and 'libGuest();' in ui, 'Kutubxonada mehmon ogohlantirishi yoʻq')
+ok4('#ovzguest' in ui, 'mehmon ogohlantirishi uslubi yoʻq')
+# ilova chaqiradigan funksiyalarda stub qolmasin (kutubxona)
+for fn in ('libHttp', 'libDownload', 'libSaveText', 'libPickFolder'):
+    ok4(("miss('%s')" % fn) not in nat, '%s hali stub' % fn)
+
+print(('t130d: %d xato' % len(f4)) if f4 else 't130d: hammasi oʻtdi')
+for x in f4: print('  ✗', x)
+sys.exit(1 if f4 else 0)

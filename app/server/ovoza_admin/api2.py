@@ -1178,7 +1178,9 @@ async def web_import(req: Request):
     except Exception:
         j = {}
     url = str(j.get("havola", "") or j.get("url", ""))
-    err, data, name, ctype = netget.fetch(url)
+    # OPDS kataloglaridan kitob yuklash: xostlar roʻyxati bilan cheklanmaydi,
+    # lekin https va ommaviy IP tekshiruvi saqlanadi.
+    err, data, name, ctype = netget.fetch(url, ochiq=bool(j.get("ochiq")))
     if err:
         raise HTTPException(400, err)
     err, info = filesweb.save(email, role, row, data, name, ctype, "havola")
@@ -1190,6 +1192,30 @@ async def web_import(req: Request):
         perr, pinfo = libweb.parse(email, info["id"])
         out["tahlil"] = pinfo if not perr else {"xato": perr}
     return out
+
+
+@app.get("/api/web/net")
+def web_net(req: Request, url: str = ""):
+    """OPDS kataloglari uchun oddiy vositachi: sahifani olib, matnini qaytaradi.
+
+    Brauzer boshqa saytdan CORS tufayli oʻqiy olmaydi, shuning uchun soʻrov server
+    orqali oʻtadi. Manzil `netget.check()` bilan tekshiriladi (ichki tarmoq va
+    xususiy IP larga chiqish taqiqlangan)."""
+    role, who = _web_who(req)
+    if limited("wnet:" + who, 40, 60):
+        raise HTTPException(429, "juda koʻp soʻrov")
+    if not url:
+        raise HTTPException(400, "manzil yoʻq")
+    err, data, name, ctype = netget.fetch(url, ochiq=True)
+    if err:
+        return {"ok": False, "code": 0, "xato": err, "text": "", "url": url}
+    if len(data or b"") > 4 * 1024 * 1024:
+        return {"ok": False, "code": 0, "xato": "javob juda katta", "text": "", "url": url}
+    try:
+        txt = (data or b"").decode("utf-8")
+    except Exception:
+        txt = (data or b"").decode("utf-8", "replace")
+    return {"ok": True, "code": 200, "text": txt, "turi": ctype or "", "url": url}
 
 
 # ——— 11.18 kutubxona: serverda matn ajratish ————————————————————————————————

@@ -314,6 +314,16 @@
        pastiga mixlangan. «Tuzatish» paneli (#fx113) chiqqanda ular ustma-ust tushardi —
        pastdan joy ajratamiz. */
     'body.ovzweb #srcPane,body.ovzweb #dstPane{padding-bottom:58px}',
+    /* ——— Kutubxona: mehmon uchun ogohlantirish ——— */
+    '#ovzguest{display:flex;gap:12px;align-items:flex-start;margin:0 0 14px;padding:13px 15px;',
+    '  border-radius:13px;background:var(--accent-soft,rgba(46,62,168,.07));',
+    '  border:1px solid color-mix(in srgb,var(--accent,#2E3EA8) 25%,transparent)}',
+    '#ovzguest .ic{flex:0 0 auto;width:20px;height:20px;color:var(--accent,#2E3EA8)}',
+    '#ovzguest b{display:block;font-size:.95rem;margin-bottom:3px}',
+    '#ovzguest p{margin:0;font-size:.86rem;color:var(--muted,#565B6E);line-height:1.45}',
+    '#ovzguest button{margin-left:auto;flex:0 0 auto;align-self:center;padding:9px 16px;border:0;',
+    '  border-radius:10px;background:var(--accent,#2E3EA8);color:#fff;font:inherit;font-weight:600;cursor:pointer}',
+    '#ovzguest button:hover{filter:brightness(1.08)}',
     /* ——— Ctrl+K buyruq paneli ——— */
     '#ovzcmd{position:fixed;inset:0;z-index:45;display:none;background:rgba(23,27,42,.32)}',
     '#ovzcmd.on{display:block}',
@@ -867,6 +877,43 @@
     setTimeout(function () { try { inp.focus(); } catch (e) {} }, 20);
   }
 
+  /* ——— Kutubxona: mehmonga nima qilish kerakligini aytamiz (11.19.6) ———
+     Mehmonda server kvotasi 0 — «Fayl tanlash» bosilgach «kirish kerak» degan
+     tushunarsiz xato chiqardi. Endi ekranning oʻzida sababi va yoʻli koʻrinadi. */
+  var GUEST = null;
+  function libGuest() {
+    var kt = document.getElementById('kt');
+    if (!kt || !kt.classList.contains('on')) return;
+    if (GUEST === null) {
+      GUEST = 'kutilmoqda';
+      fetch('/api/web/me', { credentials: 'same-origin' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (m) { GUEST = m ? (!m.kirgan ? 'mehmon' : (m.limit && !m.limit.quota_mb ? 'joy' : 'ok')) : 'ok'; })
+        .catch(function () { GUEST = 'ok'; });
+      return;
+    }
+    if (GUEST !== 'mehmon' && GUEST !== 'joy') return;
+    if (document.getElementById('ovzguest')) return;
+    var mehmon = GUEST === 'mehmon';
+    var b = el('<div id="ovzguest" role="note">' +
+      '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" ' +
+      'stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/>' +
+      '<path d="M12 8h.01M11 12h1v4h1"/></svg><div>' +
+      '<b>' + (mehmon ? 'Kitob qoʻshish uchun hisobga kiring' : 'Kitob uchun joy ajratilmagan') + '</b>' +
+      '<p>' + (mehmon
+        ? 'PDF, EPUB, DOCX va boshqa kitoblar hisobingizda saqlanadi — shuning uchun kirish kerak. Diktovka, lugʻat va matn qaydlari kirishsiz ham ishlaydi.'
+        : 'Hisobingizda kitob saqlash uchun joy yoʻq. Administratorga murojaat qiling.') + '</p></div>' +
+      (mehmon ? '<button type="button">Kirish</button>' : '') + '</div>');
+    var btn = b.querySelector('button');
+    if (btn) btn.addEventListener('click', function () {
+      try { if (window.__o66 && window.__o66.show) { window.__o66.show(); return; } } catch (e) {}
+      var pf = document.querySelector('[data-t="pf"]'); if (pf) pf.click();
+    });
+    var host = kt.querySelector('.scroll') || kt.querySelector('.wrap') || kt;
+    var first = host.firstElementChild;
+    if (first) host.insertBefore(b, first); else host.appendChild(b);
+  }
+
   function start() {
     document.body.classList.add('ovzweb');
     var s = document.createElement('style');
@@ -887,6 +934,7 @@
       if (window.__ovzRailSync) window.__ovzRailSync();
       unfoldTiles();
       onbFade();
+      libGuest();
       if (++n > 40) clearInterval(iv);
     }, 500);
   }

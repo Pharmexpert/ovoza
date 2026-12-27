@@ -658,13 +658,20 @@
 
     book: function (f) {
       var k = (f.kind || '').toUpperCase();
+      /* 11.19.6: PDF hamisha sahifa koʻrinishida ochiladi.
+         Avval baytlar xotiraga olinmaguncha 'txt' boʻlib turardi — shuning uchun
+         endigina yuklangan PDF matn rejimida ochilar, APK dagidek sahifa
+         koʻrinishi faqat sahifa qayta yuklangandan keyin paydo boʻlardi.
+         Endi hajmi `big` ga yoziladi: `blok()` kerakli 512 KB ni Range soʻrovi
+         bilan oladi, `prefetch()` esa kichik fayllarni fonda butunlay keshlaydi. */
+      if ((f.kind || '') === 'pdf' && f.hajm > 0 && !LIBW.bytes['srv:' + f.id]) {
+        LIBW.big['srv:' + f.id] = f.hajm;
+      }
       return {
         id: 'srv_' + f.id,
         uri: 'srv:' + f.id,
         name: f.nom || 'kitob',
-        /* PDF baytlari xotiraga olingan boʻlsa — ilovaning oʻz PDF oʻquvchisi
-           (sahifa koʻrinishi) ishlaydi; aks holda matn rejimi (11.18) */
-        ext: ((LIBW.bytes['srv:' + f.id] || LIBW.big['srv:' + f.id]) ? 'pdf' : 'txt'),
+        ext: ((f.kind || '') === 'pdf' ? 'pdf' : 'txt'),
         author: k ? k + ' · serverda' : 'serverda',
         size: f.hajm || 0,
         mod: (f.sana || 0) * 1000,
@@ -741,6 +748,7 @@
     fill: function (uri) {
       var self = this;
       if (self.filling || self.bytes[uri]) return;
+      if ((self.big[uri] || 0) > self.MAXB * 2) return;   /* 50 MB dan katta — faqat boʻlaklab */
       var dm = navigator.deviceMemory;
       if (dm && dm < 4) return;
       self.filling = uri;
@@ -832,17 +840,48 @@
       });
     },
 
-    pick: function () {
+    /* Kitob qoʻshishdan oldin: hisobga kirilganmi va joy bormi.
+       Avval mehmon «Fayl tanlash» ni bosib, faylni tanlagandan keyingina
+       «kirish kerak» degan tushunarsiz xato olardi. */
+    tekshir: function () {
+      return fetch('/api/web/me', { credentials: 'same-origin' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (m) {
+          if (!m) return '';
+          if (!m.kirgan) return 'kirish';
+          if (m.limit && !m.limit.quota_mb) return 'joy';
+          return '';
+        })
+        .catch(function () { return ''; });
+    },
+    pick: function (papka) {
+      var self = this;
+      self.tekshir().then(function (yoq) {
+        if (yoq === 'kirish') { fire('onLibNeedLogin', ''); fire('onLibErr', 'Kitob qoʻshish uchun hisobga kiring (Profil → Kirish)'); return; }
+        if (yoq === 'joy') { fire('onLibErr', 'Hisobingizda kitob uchun joy ajratilmagan'); return; }
+        self.pick2(papka);
+      });
+    },
+    pick2: function (papka) {
       var self = this;
       var inp = document.createElement('input');
       inp.type = 'file';
       inp.multiple = true;
-      inp.accept = this.FMT;
+      if (papka) { try { inp.webkitdirectory = true; inp.directory = true; } catch (e) {} }
+      else inp.accept = this.FMT;
       inp.style.display = 'none';
       document.body.appendChild(inp);
       inp.onchange = function () {
         var files = [].slice.call(inp.files || []);
         document.body.removeChild(inp);
+        if (papka) {
+          var fmt = self.FMT.split(',');
+          files = files.filter(function (f) {
+            var n = (f.name || '').toLowerCase();
+            return fmt.some(function (x) { return n.slice(-x.length) === x; });
+          }).slice(0, 50);
+          if (!files.length) { fire('onLibErr', 'Papkada oʻqiladigan kitob topilmadi'); return; }
+        }
         if (!files.length) return;
         fire('onLibNote', files.length > 1
           ? files.length + ' ta fayl yuklanmoqda…' : 'Yuklanmoqda…');
@@ -1259,9 +1298,47 @@
   lumoState: function () { return 'null'; },           /* oflayn ovoz modeli — faqat ilovada */
   lumoDownload: function () { toast('Oflayn ovoz modeli faqat Android ilovasida'); },
   lumoDelete: function () {},
-  libConvert: function(){ miss('libConvert'); },
-  libDownload: function(){ miss('libDownload'); },
-  libHttp: function(){ miss('libHttp'); },
+  libConvert: function () { toast('DjVu ni PDF ga oʻgirish hozircha faqat Android ilovasida'); },
+  /* katalogdan kitobni yuklab olish: server havoladan olib, hisobga saqlaydi */
+  libDownload: function (url, nom, id) {
+    fetch('/api/web/import', {
+      method: 'POST', credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ havola: String(url || ''), ochiq: 1 })
+    })
+      .then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (j) {
+          if (!r.ok) throw new Error(j.detail || ('HTTP ' + r.status));
+          return j;
+        });
+      })
+      .then(function (j) {
+        var f = j.fayl || {}, t = j.tahlil || {};
+        var b = LIBW.book({ id: f.id, nom: nom || f.nom, hajm: f.hajm, sana: f.sana, kind: t.kind });
+        fire('onLibDl', id, 'ok', JSON.stringify(b));
+        LIBW.sync(false);
+      })
+      .catch(function (e) {
+        var m = String((e && e.message) || e);
+        if (/kirish kerak|HTTP 401/.test(m)) m = 'Kitob yuklab olish uchun hisobga kiring';
+        fire('onLibDl', id, 'err', m);
+      });
+  },
+  /* OPDS kataloglari: brauzer boshqa saytni CORS tufayli oʻqiy olmaydi —
+     soʻrov server vositachisidan oʻtadi (/api/web/net, SSRF tekshiruvi bilan). */
+  libHttp: function (url, id) {
+    fetch('/api/web/net?url=' + encodeURIComponent(String(url || '')), { credentials: 'same-origin' })
+      .then(function (r) {
+        return r.json().catch(function () { return {}; })
+          .then(function (j) { return { st: r.status, j: j }; });
+      })
+      .then(function (x) {
+        var j = x.j || {};
+        if (j.ok) fire('onLibHttp', id, 200, j.text || '', j.url || url);
+        else fire('onLibHttp', id, x.st === 200 ? 0 : x.st, '', url);
+      })
+      .catch(function () { fire('onLibHttp', id, 0, '', url); });
+  },
   /* ——— 11.18: Kutubxona serverda ———————————————————————————————————
      Telefonda kitobni Java ochadi; brauzerda esa fayl serverga yuklanadi,
      matni u yerda ajratiladi (PDF, EPUB, DOCX, DJVU, PPT(X), XLS(X), DOC…),
@@ -1270,7 +1347,7 @@
   libParse: function(uri, name, req){ LIBW.parse(uri, name, req); },
   libParsed: function(uri){ return LIBW.cache[uri] || '{}'; },
   libPick: function(){ LIBW.pick(); },
-  libPickFolder: function(){ LIBW.pick(); },
+  libPickFolder: function(){ LIBW.pick(true); },
   libRange: function (uri, a, e) {
     var b = LIBW.bytes[uri];
     if (!b) return LIBW.big[uri] ? LIBW.rng(uri, a, e) : '';

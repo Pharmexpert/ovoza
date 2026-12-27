@@ -31,9 +31,11 @@ const FMTMAP={'fb2.zip':'fb2',markdown:'md',htm:'html',xhtml:'html',prc:'mobi',a
 let SET=Object.assign({view:'grid',sort:'added',dir:-1,fmt:{},covers:1,fs:19,lh:1.6,font:'serif',theme:'auto',margin:18,justify:0,hl:'y',auto:1,autoNext:1,rlang:'auto',rate:1,tab:'all'},LS.get('lbSet',{}));
 FMT.forEach(f=>{if(SET.fmt[f]===undefined)SET.fmt[f]=1});
 let OPDS=LS.get('lbOpds',null)||[
+ /* 27.12.2026: manzillar tekshirildi. Feedbooks'ning eski yoʻli 404 qaytarardi,
+    Internet Archive ning OPDS xizmati esa umuman javob bermaydi — almashtirildi. */
  {t:'Project Gutenberg',u:'https://m.gutenberg.org/ebooks.opds/',d:'Free ebooks since 1971 · 70 000+'},
- {t:'Feedbooks — Public Domain',u:'https://catalog.feedbooks.com/catalog/public_domain.atom',d:'Public domain books'},
- {t:'Internet Archive',u:'https://bookserver.archive.org/catalog/',d:'Internet Archive'}];
+ {t:'Project Gutenberg — eng koʻp yuklanganlar',u:'https://m.gutenberg.org/ebooks/search.opds/?sort_order=downloads',d:'Top 100'},
+ {t:'Feedbooks',u:'https://catalog.feedbooks.com/catalog/index.atom',d:'Public domain books'}];
 function saveBooks(){clearTimeout(saveBooks.t);saveBooks.t=setTimeout(()=>{nat('save','lib_books.json',JSON.stringify(BOOKS))},250)}
 const saveST=()=>LS.set('lbState',ST),saveNotes=()=>LS.set('lbNotes',NOTES),saveSet=()=>LS.set('lbSet',SET);
 try{['lbState','lbNotes','lbSet','lbOpds'].forEach(k=>{if(!BK_KEYS.includes(k))BK_KEYS.push(k)})}catch(e){}

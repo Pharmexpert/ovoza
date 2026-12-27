@@ -89,16 +89,33 @@ def check(url):
     return None, u
 
 
-def fetch(url):
-    """(xato, baytlar, nom, turi). Faylni olib keladi; har qadamda xost tekshiriladi."""
-    err, direct = check(url)
-    if err:
-        return err, None, None, None
+def fetch(url, ochiq=False):
+    """(xato, baytlar, nom, turi). Faylni olib keladi; har qadamda xost tekshiriladi.
+
+    `ochiq=True` — OPDS kataloglari va ochiq kutubxonalar uchun: xostlar roʻyxati
+    bilan cheklanmaydi, lekin https majburiy va har bir qadamda xost **ommaviy**
+    IP ga qarashi tekshiriladi (ichki tarmoq, loopback va xususiy manzillar rad
+    etiladi) — SSRF ga qarshi himoya shu bilan saqlanadi.
+    """
+    if ochiq:
+        u = (url or "").strip()
+        if not u.lower().startswith("https://"):
+            return "faqat https havola", None, None, None
+        try:
+            if not _public_ip(urllib.parse.urlparse(u).hostname):
+                return "ruxsat etilmagan manzil", None, None, None
+        except Exception:
+            return "manzilni oʻqib boʻlmadi", None, None, None
+        direct = u
+    else:
+        err, direct = check(url)
+        if err:
+            return err, None, None, None
 
     cur, hops = direct, 0
     while hops < MAX_HOPS:
         p = urllib.parse.urlparse(cur)
-        if not host_ok(p.hostname) or not _public_ip(p.hostname):
+        if (not ochiq and not host_ok(p.hostname)) or not _public_ip(p.hostname):
             return "ruxsat etilmagan manzilga yoʻnaltirildi", None, None, None
         req = urllib.request.Request(cur, headers={"User-Agent": UA, "Accept": "*/*"})
         op = urllib.request.build_opener(_NoRedirect())

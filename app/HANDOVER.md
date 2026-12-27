@@ -2484,3 +2484,61 @@ boʻlsagina «onlayn» yozadi, bizda msg boʻsh edi. Tuzatildi.
   «Bayonnoma» tugmalari uning ustiga tushardi — panelga 58px joy ajratildi.
 
 `qa/t130_stream.py` 53 → 75 tekshiruv; `t129_web` yangi `state('listening','online')` ga moslandi.
+
+### 27.12.2026 (22:00) — Kutubxona: PDF sahifa koʻrinishi, OPDS kataloglari, mehmon holati
+
+Akmal: «kutubxonada APK dagi singari PDF, DOCX kitoblar ochilmayapti, koʻp funksiyalar
+yoʻq, bor boʻlsa ham ishlamayapti».
+
+**Avval serverni tekshirdim** — matn ajratish sogʻlom. Sinov fayllari serverda yasalib,
+`libweb` funksiyalariga berildi:
+
+| Fayl | kind | Belgi | Natija |
+|---|---|---|---|
+| t.pdf | pdf | 146 | ✓ matn toʻliq |
+| t.docx | docx | 145 | ✓ |
+| t.epub | epub | 145 | ✓ |
+| t.txt / t.html / t.fb2 | — | 145–196 | ✓ |
+
+(pptx/xlsx sinovim buzuq fayl boʻlgani uchun oʻtmadi — kutubxona kodining kamchiligi emas.)
+OCR (tesseract) serverda oʻrnatilgan.
+
+**Demak nuqsonlar mijozda edi — uchtasi topildi va tuzatildi.**
+
+**1. PDF matn rejimida ochilardi, APK dagidek sahifa koʻrinishida emas.**
+`LIBW.book()` da `ext` faqat `bytes`/`big` da yozuv boʻlsa `'pdf'` boʻlardi, ular esa
+`sync()`/`prefetch()` dan keyin toʻlardi. Natijada **endigina yuklangan PDF hamisha
+matn rejimida** ochilar, sahifa koʻrinishi faqat sahifa qayta yuklangandan keyin paydo
+boʻlardi. Endi `kind === 'pdf'` boʻlsa darhol `'pdf'`, hajmi esa `big` ga yoziladi —
+`blok()` kerakli 512 KB ni Range soʻrovi bilan sinxron oladi. `fill()` ga chegara
+qoʻshildi: 50 MB dan katta fayl butunlay xotiraga tortilmaydi.
+
+**2. «Tarmoq» (OPDS kataloglari) umuman ishlamasdi — `libHttp` stub edi.**
+Brauzer boshqa saytdan CORS tufayli oʻqiy olmaydi. Serverga `GET /api/web/net?url=…`
+vositachisi qoʻshildi; `netget.fetch()` ga `ochiq=True` rejimi qoʻshildi — xostlar
+roʻyxati bilan cheklanmaydi, lekin **https majburiy** va har bir qadamda xost ommaviy
+IP ga qarashi tekshiriladi (SSRF himoyasi saqlanadi). Tekshirildi:
+`http://127.0.0.1:8090/` → «faqat https havola», `https://localhost/` → «ruxsat
+etilmagan manzil», `https://m.gutenberg.org/ebooks.opds/` → 200.
+`libDownload` ham joriy qilindi (`/api/web/import` + `ochiq:1`).
+
+Brauzerda uchdan-uchga sinaldi: Tarmoq → Project Gutenberg → Popular → muqovalari
+bilan haqiqiy kitoblar roʻyxati (Pride and Prejudice, Moby Dick, Frankenstein…).
+
+**Oʻlik katalog manzillari almashtirildi** (`ext/ext34.js` — APK ga ham tegishli):
+Feedbooks `public_domain.atom` → **404**, Internet Archive `bookserver.archive.org`
+→ **umuman javob bermaydi**. Endi: Project Gutenberg, Project Gutenberg (eng koʻp
+yuklanganlar), Feedbooks `catalog/index.atom` — uchalasi tekshirildi.
+
+**3. Mehmon kitob qoʻsha olmaydi, lekin buni bilmasdi.**
+Mehmonda server kvotasi 0 (`/api/web/me` → `quota_mb: 0`). Avval foydalanuvchi
+«Fayl tanlash» ni bosib, faylni tanlab boʻlgandan keyin **«kirish kerak»** degan
+tushunarsiz xato olardi. Endi: (a) `LIBW.pick()` fayl oynasini ochishdan oldin
+tekshiradi va sababni aytadi; (b) Kutubxona ekranining oʻzida «Kirish» tugmasi bilan
+izoh chiqadi — diktovka, lugʻat va matn qaydlari kirishsiz ham ishlashi aytiladi.
+
+**4. «Papka qoʻshish» fayl tanlash bilan bir xil edi** — endi haqiqiy papka tanlash
+(`webkitdirectory`), ichidan faqat oʻqiladigan formatlar olinadi (eng koʻpi 50 ta).
+**`libConvert`** (DjVu→PDF) stub oʻrniga tushunarli xabar beradi.
+
+`qa/t130_stream.py` 75 → 97 tekshiruv.
