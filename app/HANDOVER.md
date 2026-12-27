@@ -2190,3 +2190,62 @@ oʻchirish). Akmal oʻzi bajaradi yoki aniq ruxsat beradi.
 
 **Oʻsish koʻrsatkichlari (Production'dan keyin):** oʻrnatishlar 23 (+113 %), oyiga faol
 qurilmalar 18 (+197 %), joriy etish 100 %.
+
+### 27.12.2026 (kechqurun) — 11.19.1 (170) toʻrtala ilovada tekshiruvga yuborildi
+
+**Akmal 15:31 da uchta ruxsat berdi:** 170 ni Play'ga yuklash, Play sharhlariga javob,
+serverdagi jurnalni tozalash. Hammasi bajarildi.
+
+**Jurnal tozalandi (B9 yopildi).** `journald.conf` ga `SystemMaxUse=300M` va
+`MaxRetentionSec=30day` (zaxira `/root/journald.conf.bak.20261227`), journald qayta
+ishga tushirildi, `journalctl --vacuum-size=300M`. Natija: `/var/log` **1,5 GB → 394 MB**,
+journal 1,3 GB → 288 MB, diskda ~1,1 GB boʻshadi (64 % band). Apache jurnallari
+oʻzining `logrotate.d/apache2` qoidasi bilan kunlik rotatsiya qilinadi (`rotate 14`),
+qoʻlda majburlash shart emas (`logrotate` PATH da yoʻq — cron oʻzi `/usr/sbin/` dan
+chaqiradi).
+
+**Play sharhlariga javob berildi (B5 yopildi).** Ikkalasi ham 27.12, 15:51–15:52:
+Alibek Abdunazarov'ga ruscha, Murodilla'ga **oʻzbek kirill** (Akmalning doimiy qoidasi).
+Matnlarda dekabr yangilanishi (xato 2,5 barobar kam, tinish belgilari, 4 ta yangi ovoz)
+va `@Ovoza1_bot` havolasi.
+
+**MUHIM BUILD XATOSI TOPILDI VA TUZATILDI.** Birinchi urinishda `./build_aab.sh 11.19.1 170`
+chaqirildi, lekin **`build_aab.sh` ikkinchi argumentni (versionCode) umuman olmaydi** —
+u `build/` papkasidagi tayyor manifestni ishlatadi, uni esa `build_all.sh` yozadi.
+Natijada AAB ichida 169 qoldi va Play rad etdi: «Код версии 169 уже использован».
+Toʻgʻri tartib: **`./build_all.sh <ver> <code>` → `./build_aab.sh <ver>`**. Shu bilan
+birga aniqlandiki, 169 da yigʻilgan oila AAB lari ham notoʻgʻri edi (`build_all.sh`
+PRODUCT bilan chaqirilmagani uchun ular boshqa ilovaning assetlarini olgan: Diary
+200 MB chiqqandi, toʻgʻrisi 122 MB — 22 ta asset fayli, 97 MB). Ular yuklanmagan,
+zarar yoʻq.
+
+**Yuborilgan relizlar (hammasi «Изменения на проверке»):**
+| Ilova | Trek | Versiya | AAB | Yuklab olish |
+|---|---|---|---|---|
+| uz.ovoza | **Production** 100 % | 170 (11.19.1) | 200 875 436 b | 30,1 MB |
+| uz.ovoza.reader | Alpha | 170 (11.19.1) | 200 875 672 b | 30,1 MB |
+| uz.ovoza.english | Alpha | 170 (11.19.1) | 200 860 969 b | 181 MB (PAD yoʻq) |
+| uz.ovoza.diary | Alpha | 170 (11.19.1) | 122 464 878 b | — |
+Izohlar ikki tilda (en-US, ru-RU): edge-to-edge tuzatishi haqida. Reliz nomi «11.19.1 (170)».
+
+**Oila ilovalarini Production'ga chiqarib boʻlmadi.** Reader'ning Production sahifasi:
+«Сейчас вы не можете опубликовать рабочую версию… Отправить заявку можно через панель
+управления» — yaʼni Google'ning 12 tester × 14 kun talabi bajarilmagan (hozir opt-in
+qilgan tester 0 ta). Shuning uchun uchalasi **Alpha** (yopiq sinov) trekiga yuborildi.
+Production'ga oʻtish uchun avval testerlar kerak — taklif xati shuni hal qilishi lozim.
+
+**AAB yuklash usuli (ishlab turgan tartib):** AAB ni 90 MB boʻlaklab train API ga PUT →
+koʻprik skripti `pub/demo/aab/` da yigʻadi va Apache'ga vaqtinchalik CORS bloki qoʻshadi
+(`Access-Control-Allow-Origin: https://play.google.com`) → Play sahifasida
+`javascript_tool` orqali `fetch` → `File` → `DataTransfer` → `input[accept=".aab"]` +
+`change` hodisasi. Bitta AAB uchun fetch ~4 daqiqa. Ish tugagach papka va CORS bloki
+olib tashlandi (`DB-toza.sh`; zaxira `/root/vhost.bak.after170`), tekshirildi:
+`demo/aab` 404, `/app` 200, `/ovoza/testlar` 200, `demo/lf/5_taklif_v2.jpg` 200.
+
+**Qolgan ogohlantirish:** har bir relizda «С типом App Bundle не связан ни один файл
+деобфускации» — mapping fayllari (`*-mapping.txt` chiqish papkasida bor) hali
+yuklanmagan. Yuklash joyi: Bundle Explorer → versiya → «Загрузить файл деобфускации».
+
+**Chala / kutilmoqda:** PTR (tcloud.uz, xat tayyor); 30 kishiga taklif (Akmal matnni
+tasdiqlagan, PTR dan keyin); toʻrtala relizning Google tekshiruvi natijasi; mapping
+fayllari; testerlar 0 — opt-in kerak; Google Cloud 33,75 $; TEHNIKUM posti.
