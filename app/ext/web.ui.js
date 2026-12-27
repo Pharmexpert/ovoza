@@ -1019,10 +1019,25 @@
   };
   var ROUTE = { now: '', boot: false };
   function slugNow() {
+    var ko = function (el) {
+      if (!el) return false;
+      var r = el.getBoundingClientRect();
+      return r.width > 100 && r.height > 60;
+    };
+    /* Ekranlar bir-birining ustiga ochiladi (masalan «Audiolar» — «Qaydlar»
+       ustida). DOM tartibi ustki ekranni bermaydi, shuning uchun hozirgi
+       boʻlim hali koʻrinib tursa — oʻshani saqlaymiz. */
+    if (ROUTE.now) {
+      for (var k in SLUG) {
+        if (SLUG[k] !== ROUTE.now) continue;
+        var cur = document.getElementById(k);
+        if (cur && cur.classList.contains('on') && ko(cur)) return ROUTE.now;
+        break;
+      }
+    }
     var a = [].slice.call(document.querySelectorAll('section.screen.on'));
     for (var i = a.length - 1; i >= 0; i--) {
-      var r = a[i].getBoundingClientRect();
-      if (r.width > 100 && r.height > 60 && SLUG[a[i].id]) return SLUG[a[i].id];
+      if (ko(a[i]) && SLUG[a[i].id]) return SLUG[a[i].id];
     }
     return 'daftar';
   }
@@ -1043,10 +1058,47 @@
     ROUTE.now = sl;
     var tab = document.querySelector('[data-t="' + id + '"]');
     if (tab) { tab.click(); return true; }
-    if (id === 'au' && typeof window.auOpen === 'function') { window.auOpen(); return true; }
-    if (id === 'cv81') { var c = document.getElementById('q80conv'); if (c) { goQuick(c); return true; } }
-    if (id === 'cap86') { var p = document.getElementById('q80cap'); if (p) { goQuick(p); return true; } }
+    if (id === 'au') {
+      /* Audiolar — tabbar'da tugmasi yoʻq (u «Qaydlar» ga almashtirilgan),
+         shuning uchun ekranni toʻgʻridan-toʻgʻri ochamiz. */
+      if (typeof window.scr === 'function' && document.getElementById('au')) {
+        try { window.scr('au'); } catch (e) {}
+        try { if (typeof window.auRender === 'function') window.auRender(); } catch (e) {}
+        return !!document.querySelector('#au.on');
+      }
+      var ab = document.querySelector('[data-a="au"]');
+      if (ab) { ab.click(); return true; }
+      var qd = document.querySelector('[data-t="qd"]');
+      if (qd) {
+        qd.click();
+        setTimeout(function () { var b2 = document.querySelector('[data-a="au"]'); if (b2) b2.click(); }, 200);
+        return true;
+      }
+      return false;
+    }
+    if (id === 'cv81') {
+      if (window.__o81 && typeof window.__o81.open === 'function') { try { window.__o81.open(); return true; } catch (e) {} }
+      var c = document.getElementById('q80conv'); if (c) { goQuick(c); return true; }
+    }
+    if (id === 'cap86') {
+      /* Jonli subtitr ekrani talab boʻyicha yasaladi; bosh menyudagi tugmasi
+         «Soʻz oʻrganish» bilan almashib turadi, shuning uchun moduldan ochamiz */
+      if (window.__o86 && typeof window.__o86.open === 'function') { try { window.__o86.open(); return true; } catch (e) {} }
+      var p = document.getElementById('q80cap'); if (p) { goQuick(p); return true; }
+    }
+    if (id === 'set') {
+      var sb = document.getElementById('hubSet');
+      if (sb) { sb.click(); return true; }
+      if (typeof window.scr === 'function' && document.getElementById('set')) {
+        try { window.scr('set'); } catch (e) {}
+        return !!document.querySelector('#set.on');
+      }
+    }
     if (id === 'big97') { var g = document.getElementById('big97go'); if (g) { g.click(); return true; } }
+    if (typeof window.scr === 'function' && document.getElementById(id)) {
+      try { window.scr(id); } catch (e) {}
+      return !!document.querySelector('#' + id + '.on');
+    }
     return false;
   }
   function goQuick(btn) {
@@ -1056,9 +1108,22 @@
   }
   function router() {
     var sl = (location.pathname.replace(/^\/app\/?/, '').replace(/\/$/, '') || 'daftar');
-    ROUTE.boot = true;
-    if (sl !== 'daftar') setTimeout(function () { routeOpen(sl, false); }, 900);
-    else ROUTE.now = 'daftar';
+    if (sl !== 'daftar') {
+      /* Ilova hali qurilmagan boʻlishi mumkin — 6 soniyagacha urinib koʻramiz.
+         ROUTE.boot shu paytgacha yoqilmaydi: aks holda davriy routePush
+         manzilni «bosh» ga almashtirib, soʻralgan boʻlim ochilmay qolardi. */
+      ROUTE.now = sl;
+      var k = 0;
+      var urin = setInterval(function () {
+        var ok = false;
+        try { ok = routeOpen(sl, false); } catch (e) { ok = false; }
+        if (ok || ++k > 15) {
+          clearInterval(urin);
+          ROUTE.now = sl;
+          setTimeout(function () { ROUTE.boot = true; }, 800);
+        }
+      }, 400);
+    } else { ROUTE.boot = true; ROUTE.now = 'daftar'; }
     window.addEventListener('popstate', function () {
       var s2 = (location.pathname.replace(/^\/app\/?/, '').replace(/\/$/, '') || 'daftar');
       if (s2 === ROUTE.now) return;

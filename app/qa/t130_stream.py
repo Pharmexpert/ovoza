@@ -287,4 +287,23 @@ ok7('ASRqolgan' in nat and 'qolgan' in ui, 'qolgan chegara koʻrsatilmaydi')
 
 print(('t130g: %d xato' % len(f7)) if f7 else 't130g: hammasi oʻtdi')
 for x in f7: print('  ✗', x)
-sys.exit(1 if f7 else 0)
+
+# ——— t130h: audiolarni qurilmalar orasida sinxronlash (11.20) ———
+f8 = []
+def ok8(c, m):
+    if not c: f8.append(m)
+
+for k in ("SNOM: 'audio'", 'syncPull: function', 'syncPush: function',
+          'rebuild: function', 'ochirilgan', 'auQayta'):
+    ok8(k in nat, 'nat.web.js da yoʻq: ' + k)
+ok8('if (!(r.parts > 0))' in nat, 'auOpen bulutdagi yozuvni ajratmaydi')
+ok8('AUD.ochirilgan.push' in nat, 'auDelete qabr toshi qoʻymaydi — oʻchirish tarqalmaydi')
+ok8(nat.count('AUD.syncPush()') >= 3, 'syncPush synth/rename/delete dan chaqirilmaydi')
+_i = nat.index('syncPush: function'); _j = nat.index('rebuild: function', _i)
+ok8('blob' not in nat[_i:_j], 'syncPush MP3 boʻlaklarini yuboradi — kvota yeyiladi')
+ok8('(?<=' not in nat, 'lookbehind ishlatilgan — eski Safari da yiqiladi')
+ok8("fetch('/api/web/sync/' + self.SNOM" in nat, 'sinxron yoʻli notoʻgʻri')
+
+print(('t130h: %d xato' % len(f8)) if f8 else 't130h: hammasi oʻtdi')
+for x in f8: print('  ✗', x)
+sys.exit(1 if (f7 or f8) else 0)

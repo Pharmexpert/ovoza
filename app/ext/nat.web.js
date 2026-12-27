@@ -147,6 +147,14 @@
          faylda `currentTime` ishonchsiz boʻlardi.
      Ilova `auList/auMeta/auState` ni SINXRON chaqiradi, shuning uchun roʻyxat va
      metama'lumot xotirada keshda turadi; IndexedDB ga yozish fonda ketadi. */
+  /* Audiolar roʻyxati ochiq boʻlsa — qayta chizamiz (ilova `auRender` ni beradi) */
+  function auQayta() {
+    try {
+      var el = document.getElementById('au');
+      if (typeof window.auRender === 'function' && el && el.classList.contains('on')) window.auRender();
+    } catch (e) {}
+  }
+
   var AUD = {
     DB: 'ovz_au', VER: 1,
     recs: [],            /* [{id,title,text,lang,rate,dur,segments,parts,created}] */
@@ -193,6 +201,112 @@
     },
     put: function (rec) {
       return this.tx('rec', 'readwrite').then(function (st) { st.put(rec); }).catch(function () {});
+    },
+
+    /* ——— Qurilmalar orasida sinxronlash (11.20) ———
+       Ovozning oʻzi (MP3 boʻlaklari) yuborilmaydi: bir kitob bobi oʻnlab MB
+       boʻladi va foydalanuvchining fayl kvotasini yeb qoʻyardi. Faqat yozuv
+       tavsifi — nomi, matni, tili, tezligi — sinxronlanadi; boshqa qurilmada
+       yozuv roʻyxatda koʻrinadi va ochilganda ovoz shu yerda qayta yasaladi.
+       Oʻchirilganlar «qabr toshi» (ochirilgan) roʻyxatida 30 kun saqlanadi,
+       shunda oʻchirish ham tarqaladi. */
+    SNOM: 'audio',
+    ochirilgan: [],
+    sYuk: null,
+    meta: function (r) {
+      return { id: r.id, title: r.title, text: r.text, lang: r.lang,
+               rate: r.rate || 1, created: r.created || 0, src: r.src || 'doc' };
+    },
+    syncPull: function () {
+      var self = this;
+      return fetch('/api/web/sync/' + self.SNOM, { credentials: 'same-origin' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (j) {
+          if (!j || !j.bor || !j.data) return false;
+          var R = null;
+          try { R = JSON.parse(j.data); } catch (e) { return false; }
+          if (!R || !R.recs) return false;
+          var bor = {}, i;
+          for (i = 0; i < self.recs.length; i++) bor[self.recs[i].id] = 1;
+          var och = {};
+          self.ochirilgan = (R.ochirilgan || []).concat(self.ochirilgan)
+            .filter(function (x) { return x && x.id && Date.now() - (x.t || 0) < 30 * 86400000; });
+          for (i = 0; i < self.ochirilgan.length; i++) och[self.ochirilgan[i].id] = 1;
+          var qoshildi = 0;
+          for (i = 0; i < R.recs.length; i++) {
+            var u = R.recs[i];
+            if (!u || !u.id || bor[u.id] || och[u.id] || !u.text) continue;
+            var rec = { id: u.id, title: u.title || 'Audio', text: u.text,
+                        lang: u.lang || 'uz', rate: u.rate || 1, dur: 0, durs: [],
+                        parts: 0, segments: [], created: u.created || Date.now(),
+                        src: u.src || 'doc', bulut: 1 };
+            self.recs.push(rec); self.put(rec); qoshildi++;
+          }
+          /* oʻchirilganlarni mahalliydan ham olib tashlaymiz */
+          if (self.ochirilgan.length) {
+            var qolgan = [];
+            for (i = 0; i < self.recs.length; i++) {
+              if (och[self.recs[i].id]) { self.del(self.recs[i].id); continue; }
+              qolgan.push(self.recs[i]);
+            }
+            self.recs = qolgan;
+          }
+          self.recs.sort(function (a, b) { return (b.created || 0) - (a.created || 0); });
+          if (qoshildi) auQayta();
+          return true;
+        })
+        .catch(function () { return false; });
+    },
+    syncPush: function () {
+      var self = this;
+      clearTimeout(self.sYuk);
+      self.sYuk = setTimeout(function () {
+        var p = { v: 1, recs: self.recs.slice(0, 300).map(function (r) { return self.meta(r); }),
+                  ochirilgan: self.ochirilgan.slice(-300) };
+        var txt;
+        try { txt = JSON.stringify(p); } catch (e) { return; }
+        if (txt.length > 4 * 1024 * 1024) return;
+        fetch('/api/web/sync/' + self.SNOM, {
+          method: 'PUT', credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' }, body: txt
+        }).catch(function () {});
+      }, 2500);
+    },
+    /* bulutdan kelgan yozuv — ovozini shu qurilmada qayta yasaymiz */
+    rebuild: function (rec) {
+      var self = this;
+      if (self.synth) { fire('onAuErr', 'Avvalgi sintez tugamadi'); return; }
+      var parts = (String(rec.text || '').match(/[^.!?…]+[.!?…]+[\s"'»)\]]*|[^.!?…]+$/g) || [])
+        .map(function (x) { return x.replace(/\s+/g, ' ').trim(); }).filter(Boolean);
+      if (!parts.length) { fire('onAuErr', 'Matn yoʻq'); return; }
+      var job = { stop: false, keep: false };
+      self.synth = job;
+      var segs = [], durs = [], t = 0, i = 0, n = parts.length;
+      var step = function () {
+        if (job.stop) { self.synth = null; fire('onAuErr', 'Bekor qilindi'); return; }
+        if (i >= n) {
+          self.synth = null;
+          rec.segments = segs; rec.durs = durs; rec.parts = durs.length; rec.dur = t;
+          delete rec.bulut;
+          self.put(rec).then(function () {
+            auQayta();
+            W.auOpen(rec.id);
+          });
+          return;
+        }
+        fire('onAuProg', i, n);
+        auTts(parts[i], rec.lang, rec.rate || 1)
+          .then(function (b) { return auDur(b).then(function (ms) { return { b: b, ms: ms }; }); })
+          .then(function (x) {
+            var ms = x.ms || Math.max(900, parts[i].length * 65);
+            segs.push({ t0: t, t1: t + ms, text: parts[i] });
+            durs.push(ms); t += ms;
+            return self.putBlob(rec.id + '|' + (durs.length - 1), x.b);
+          })
+          .then(function () { i++; step(); })
+          .catch(function () { self.synth = null; fire('onAuErr', 'Ovoz xizmati javob bermadi'); });
+      };
+      step();
     },
     putBlob: function (key, b) {
       return this.tx('blob', 'readwrite').then(function (st) { st.put(b, key); }).catch(function () {});
@@ -282,6 +396,15 @@
   /* roʻyxat IndexedDB dan kech keladi — tayyor boʻlgach ekranni yangilaymiz */
   try {
     AUD.load().then(function (l) {
+      /* kirgan boʻlsa — boshqa qurilmalardagi yozuvlarni olib kelamiz */
+      setTimeout(function () {
+        AUD.syncPull().then(function (b) {
+          if (b) {
+            try { if (typeof window.auRender === 'function' && document.getElementById('au')
+                       && document.getElementById('au').classList.contains('on')) window.auRender(); } catch (e) {}
+          }
+        });
+      }, 1200);
       if (!l || !l.length) return;
       try { if (typeof window.auRender === 'function' && document.getElementById('au')
                  && document.getElementById('au').classList.contains('on')) window.auRender(); } catch (e) {}
@@ -1475,6 +1598,10 @@
   auOpen: function (id) {
     var r = AUD.find(id);
     if (!r) return false;
+    if (!(r.parts > 0)) {                 /* boshqa qurilmada yasalgan — ovozi bu yerda yoʻq */
+      if (r.text) { AUD.rebuild(r); return true; }
+      fire('onAuErr', 'Yozuv matni yoʻq'); return false;
+    }
     try { if (AUD.el) AUD.el.pause(); } catch (e) {}
     AUD.cur = r; AUD.idx = 0; AUD.base = 0; AUD.want = false;
     AUD.blobs = []; AUD.freeUrls();
@@ -1524,12 +1651,15 @@
   auTitle: function (t) { W.playMeta(t || 'Ovoza', ''); },
   auRename: function (id, t) {
     var r = AUD.find(id); if (!r) return false;
-    r.title = String(t || '').slice(0, 120); AUD.put(r); return true;
+    r.title = String(t || '').slice(0, 120); AUD.put(r); AUD.syncPush(); return true;
   },
   auDelete: function (id) {
     if (!AUD.find(id)) return false;
     if (AUD.cur && AUD.cur.id === id) W.auStop();
-    AUD.del(id); return true;
+    AUD.del(id);
+    AUD.ochirilgan.push({ id: id, t: Date.now() });
+    AUD.syncPush();
+    return true;
   },
   auEditSeg: function (id, i, text) {
     var r = AUD.find(id); if (!r || !r.segments || !r.segments[i]) return false;
@@ -1570,7 +1700,7 @@
                     dur: t, durs: durs, parts: durs.length, segments: segs,
                     created: Date.now(), src: 'doc' };
         AUD.recs.unshift(rec);
-        AUD.put(rec).then(function () { fire('onAuSaved', id, 'doc'); });
+        AUD.put(rec).then(function () { fire('onAuSaved', id, 'doc'); AUD.syncPush(); });
         return;
       }
       fire('onAuProg', i, n);
