@@ -1722,6 +1722,11 @@
     };
     step();
   },
+  /* Qoʻlda sinxronlash: serverdan olib keladi, soʻng oʻzinikini yuboradi.
+     Qaytaradi: Promise<bool> — serverdan maʼlumot kelgan-kelmagani. */
+  auSync: function () {
+    return AUD.syncPull().then(function (b) { AUD.syncPush(); return b; });
+  },
   auSynthCancel: function () { if (AUD.synth) AUD.synth.stop = true; },
   auSynthStopKeep: function () { if (AUD.synth) { AUD.synth.stop = true; AUD.synth.keep = true; } },
   /* ——— hali ko'chirilmagan ——— */

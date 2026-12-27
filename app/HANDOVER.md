@@ -2846,3 +2846,23 @@ katta-lugat, suhbat, bosh.
   (v1.1.0, Load unpacked uchun) va `C:\Users\texno\Downloads\Ovoza-Word\`.
 - Gmail qoralamalari (yuborilmagan): tcloud.uz ga PTR xati (info@tcloud.uz),
   sinovchilarga taklif xati (qabul qiluvchisiz).
+
+## 28.12.2026 (4) — jonli sinovlar va PTR xati
+
+- **PTR xati yuborildi** → info@tcloud.uz (Gmail, 28.12 02:10). tcloud.uz da
+  `support@` yoʻq; muqobil yoʻl — Telegram @tcloud_supports_bot, +998 95 636-04-24.
+- **`auSync()`** ochiq funksiya qoʻshildi (pull + push). Brauzerda soxta server
+  bilan sinaldi:
+  1) bulutdan 2 ta yozuv keldi → roʻyxat 1 → 3 ta, `parts: 0` (ovoz yoʻq, ochilganda
+     qayta yasaladi);
+  2) ketma-ket ikkita «qabr toshi» (b1, b2) — ikkalasi ham oʻchdi, mahalliy yozuv
+     qoldi. Eski kodda ikkinchisi oʻtkazib yuborilardi;
+  3) push 373 bayt, ichida `blob/durs/segments` yoʻq, `ochirilgan: [b1, b2]`.
+- **Word .reg ni oʻzim ishga tushirib boʻlmadi**: File Explorer kompyuter
+  boshqaruvida «click» darajasida beriladi (Windows qobigʻi orqali fayl ishga
+  tushirish toʻsilgan), `regedit.exe` esa UAC talab qiladi — UAC himoyalangan
+  ish stolida chiqadi va unga hech qanday avtomatlashtirish tegmaydi. Fayl
+  joyida, bir marta ikki marta bosish kifoya. Hech narsa oʻzgartirilmadi
+  (regedit ishga tushmagan).
+- **chrome://extensions** ham ikkala vosita uchun yopiq (Chrome kompyuter
+  boshqaruvida faqat «read»).

@@ -303,6 +303,7 @@ _i = nat.index('syncPush: function'); _j = nat.index('rebuild: function', _i)
 ok8('blob' not in nat[_i:_j], 'syncPush MP3 boʻlaklarini yuboradi — kvota yeyiladi')
 ok8('(?<=' not in nat, 'lookbehind ishlatilgan — eski Safari da yiqiladi')
 ok8("fetch('/api/web/sync/' + self.SNOM" in nat, 'sinxron yoʻli notoʻgʻri')
+ok8('auSync: function' in nat, 'qoʻlda sinxronlash funksiyasi yoʻq')
 ok8('var hammasi = self.recs.slice()' in nat,
     'oʻchirishda roʻyxat ustida yurilmoqda — yozuvlar oʻtkazib yuboriladi')
 srv_sync = io.open(os.path.join(d, 'server', 'ovoza_admin', 'syncweb.py'), encoding='utf-8').read()
