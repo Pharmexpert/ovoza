@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="uz"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ovoza — Chrome kengaytmasi</title>
-<meta name="description" content="Brauzerdagi istalgan sahifani oʻzbek, rus va ingliz ovozida oʻqib beradigan Chrome kengaytmasi. MP3 qilib yuklab olish, tezlik va ton sozlash.">
+<title>Ovoza — Chrome kengaytmasi va Word qoʻshimchasi</title>
+<meta name="description" content="Brauzerdagi istalgan sahifani va Word hujjatini oʻzbek, rus va ingliz ovozida oʻqib beradi. MP3 qilib yuklab oling va yoʻlda tinglang.">
 <style>
 :root{--ink:#171B2A;--muted:#565B6E;--line:#E1E4EF;--accent:#0B7A5F;--surface:#fff;--bg:#F6F7FB}
 @media (prefers-color-scheme:dark){:root{--ink:#EDEFF7;--muted:#A3A8BC;--line:#2A3047;--surface:#171B2A;--bg:#0F1320}}
@@ -45,9 +45,20 @@ footer{color:var(--muted);font-size:13.5px;margin-top:28px}
   <a class="back" href="/app/">← Platformaga qaytish</a>
 </div>
 
-<h1>Chrome uchun Ovoza kengaytmasi</h1>
-<p class="lead">Brauzerda ochilgan istalgan sahifa yoki hujjatni ovoza.cloud serveridagi ovoz
-dvigateli bilan oʻqib beradi. Oʻzbek, rus va ingliz tillarida, ayol va erkak ovozida.</p>
+<h1>Ovoza kengaytmalari</h1>
+<p class="lead">Brauzerdagi istalgan sahifani va Microsoft Word hujjatini ovoza.cloud
+serveridagi ovoz dvigateli bilan oʻqib beradi — oʻzbek, rus va ingliz tillarida,
+ayol va erkak ovozida. Butun matnni MP3 qilib olib, yoʻlda tinglashingiz mumkin.</p>
+
+<div class="card" style="border-color:var(--accent)">
+  <h2>Ikkita qoʻshimcha</h2>
+  <ul class="feat">
+    <li><i>C</i><div><b>Chrome kengaytmasi</b>
+      <span>Maqola, hujjat, kitob sahifasi — brauzerda ochilgan hamma narsa.</span></div></li>
+    <li><i>W</i><div><b>Word qoʻshimchasi</b>
+      <span>Hujjatni butunlay, kursordan boshlab yoki faqat tanlangan matnni oʻqitadi.</span></div></li>
+  </ul>
+</div>
 
 <div class="card">
   <h2>Yuklab olish</h2>
@@ -74,8 +85,25 @@ dvigateli bilan oʻqib beradi. Oʻzbek, rus va ingliz tillarida, ayol va erkak o
   </ul>
 </div>
 
+<div class="card" id="word">
+  <h2>Microsoft Word qoʻshimchasi</h2>
+  <p><a class="dl" href="/app/word/manifest.xml" download>⇩ manifest.xml <small>Word uchun</small></a></p>
+  <ul class="feat" style="margin-top:16px">
+    <li><i>▤</i><div><b>Uch rejim</b>
+      <span>Butun hujjat · kursordan boshlab · faqat tanlangan matn.</span></div></li>
+    <li><i>▸</i><div><b>Oʻqilayotgan xatboshi belgilanadi</b>
+      <span>Hujjatda koʻrinib turadi — qayerda ekanini yoʻqotmaysiz.</span></div></li>
+    <li><i>⇩</i><div><b>Hujjat → MP3</b>
+      <span>Hisobot yoki maqolani faylga saqlab, yoʻlda tinglang.</span></div></li>
+  </ul>
+  <p class="note" style="margin-bottom:0"><b>Oʻrnatish:</b> Word → Вставка → Надстройки →
+  Мои надстройки → <b>Upload My Add-in</b> → <code>manifest.xml</code>. Panelning oʻzi
+  serverda turadi, shuning uchun yangilanishlar avtomatik keladi. Hisobga ulanish —
+  panelning oʻng yuqorisidagi «Kirish →».</p>
+</div>
+
 <div class="card">
-  <h2>Oʻrnatish</h2>
+  <h2>Chrome kengaytmasini oʻrnatish</h2>
   <ol>
     <li>Yuqoridagi arxivni yuklab oling va papkaga chiqaring (masalan <code>C:\Ovoza</code>).</li>
     <li>Chrome'da <code>chrome://extensions</code> manzilini oching.</li>

@@ -2897,3 +2897,18 @@ qoʻshildi (Registry Editor tasdigʻi). Word qayta ochilgandan keyin:
 ### Kengaytma v1.1.1
 Akmalning kompyuteridagi `Downloads\Ovoza-kengaytma\` yangilandi — `chrome://extensions`
 da ↻ bosilsa yetarli.
+
+## 28.12.2026 (6) — kengaytma sahifasi va reklama materiallari
+
+- `/app/kengaytma.html` endi ikkala qoʻshimchani qamraydi: yuqorida «Ikkita
+  qoʻshimcha» kartasi, Word uchun alohida boʻlim (`#word`) — uch rejim, xatboshi
+  belgilanishi, MP3, sideload tartibi va `manifest.xml` havolasi.
+- `app/marketing/` — leflet va eʼlon matnlari:
+  `leflet.html` (manba, QR kod ichiga base64 bilan joylangan),
+  `ovoza-leflet-1.png` va `-2.png` (1080×1350, Telegram/Instagram uchun),
+  `ovoza-leflet.pdf` (A4, 2 bet, bosma uchun),
+  `MATNLAR.md` — Telegram posti, pochta xati, TEHNIKUM guruhi uchun matn,
+  kanal/sayt uchun toʻliq tavsif va qisqa sarlavhalar.
+  Render: Playwright (`python3 -c` bilan `leflet.html` dan).
+- Asosiy xabar: «Ishxonada tayyorla — yoʻlda tingla» — Word/Chrome qoʻshimchasi
+  bilan hujjatni MP3 qilib, mashinada tinglash.

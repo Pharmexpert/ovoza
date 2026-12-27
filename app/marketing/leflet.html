@@ -1,0 +1,163 @@
+<!doctype html><html lang="uz"><head><meta charset="utf-8"><title>Ovoza — leflet</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#0B3B2E}
+.sheet{width:1080px;height:1350px;position:relative;overflow:hidden;color:#fff;
+ background:radial-gradient(900px 700px at 85% -10%,#15A77F 0%,#0B7A5F 38%,#073E31 100%);
+ display:flex;flex-direction:column;padding:62px 62px 54px}
+.sheet.light{background:#F3F6F9;color:#15202B}
+.brand{display:flex;align-items:center;gap:16px}
+.mk{width:66px;height:66px;border-radius:19px;background:#0A6B53;position:relative;flex:0 0 auto;
+ box-shadow:0 14px 34px -10px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.16)}
+.light .mk{background:#0B7A5F}
+.mk i{position:absolute;inset:0}
+.ray{position:absolute;left:50%;top:50%;height:4px;background:#fff;border-radius:9px;transform-origin:0 50%}
+.core{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;
+ border-radius:50%;border:4px solid #FFC447}
+.brand b{font-size:30px;letter-spacing:-.02em;display:block;line-height:1.1}
+.brand span{font-size:15px;opacity:.78}
+.tag{margin-left:auto;font-size:15px;font-weight:600;background:rgba(255,255,255,.16);
+ border-radius:999px;padding:9px 20px}
+.light .tag{background:#0B7A5F;color:#fff}
+
+h1{font-size:82px;line-height:.98;letter-spacing:-.035em;font-weight:800;margin-top:54px}
+h1 em{font-style:normal;color:#FFC447}
+.sub{font-size:27px;line-height:1.38;margin-top:22px;max-width:880px;color:#D6F0E6}
+.light .sub{color:#4A5A66}
+
+.steps{display:flex;gap:18px;margin-top:46px}
+.step{flex:1;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.17);
+ border-radius:22px;padding:24px 22px}
+.step .n{width:40px;height:40px;border-radius:12px;background:#FFC447;color:#073E31;
+ font-weight:800;font-size:20px;display:grid;place-items:center;margin-bottom:14px}
+.step b{display:block;font-size:22px;line-height:1.2;margin-bottom:7px;letter-spacing:-.01em}
+.step span{font-size:16.5px;line-height:1.45;color:#CDE9DE}
+
+.hero{margin-top:40px;background:rgba(0,0,0,.26);border:1px solid rgba(255,255,255,.14);
+ border-radius:26px;padding:30px 32px;display:flex;align-items:center;gap:26px}
+.hero .big{font-size:25px;line-height:1.36;font-weight:600}
+.hero .big u{text-decoration:none;color:#FFC447}
+
+.chips{display:flex;flex-wrap:wrap;gap:11px;margin-top:34px}
+.why{margin-top:30px;font-size:19.5px;line-height:1.5;color:#BFE3D5;
+ border-left:4px solid #FFC447;padding-left:20px;max-width:900px}
+.chips span{font-size:18px;background:rgba(255,255,255,.14);border-radius:999px;padding:11px 20px}
+.light .chips span{background:#E3EAF0;color:#15202B}
+
+.foot{margin-top:auto;display:flex;align-items:flex-end;gap:28px}
+.foot .url{font-size:44px;font-weight:800;letter-spacing:-.02em}
+.foot .small{font-size:17px;color:#CDE9DE;margin-top:8px;line-height:1.5}
+.light .foot .small{color:#55646F}
+.qr{margin-left:auto;background:#fff;border-radius:18px;padding:12px;flex:0 0 auto}
+.qr img{width:150px;height:150px;display:block}
+.qr p{font-size:13px;color:#15202B;text-align:center;margin-top:5px;font-weight:600}
+
+/* 2-bet */
+.light h2{font-size:46px;letter-spacing:-.03em;margin-top:40px;line-height:1.05}
+.light .sub2{font-size:20.5px;color:#4A5A66;margin-top:14px;max-width:900px;line-height:1.45}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:26px}
+.cell{background:#fff;border:1px solid #DDE4EA;border-radius:18px;padding:18px 20px}
+.cell .ic{letter-spacing:-.02em;width:38px;height:38px;border-radius:12px;background:#0B7A5F;color:#fff;
+ display:grid;place-items:center;font-size:19px;margin-bottom:10px;font-family:serif}
+.cell b{display:block;font-size:20px;letter-spacing:-.01em;margin-bottom:5px}
+.cell span{font-size:15.5px;line-height:1.42;color:#55646F}
+.band{margin-top:18px;background:#0B7A5F;color:#fff;border-radius:20px;padding:22px 26px}
+.band b{font-size:23px;display:block;margin-bottom:7px}
+.band span{font-size:17px;line-height:1.46;color:#D6F0E6}
+
+@media print{
+  @page{size:A4;margin:0}
+  body{background:#fff}
+  .sheet{width:210mm;height:297mm;padding:14mm 13mm 11mm;page-break-after:always}
+  h1{font-size:17.5mm}.sub{font-size:5.6mm}
+  .step b{font-size:4.7mm}.step span{font-size:3.6mm}.step .n{width:9mm;height:9mm;font-size:4.3mm}
+  .hero .big{font-size:5.3mm}.chips span{font-size:3.9mm;padding:2.4mm 4.4mm}
+  .why{font-size:4.1mm;margin-top:6mm}
+  .foot .url{font-size:9mm}.foot .small{font-size:3.7mm}.qr img{width:32mm;height:32mm}
+  .brand b{font-size:6.4mm}.brand span{font-size:3.3mm}.mk{width:14mm;height:14mm}
+  .light h2{font-size:11mm}.light .sub2{font-size:4.7mm}
+  .cell b{font-size:4.5mm}.cell span{font-size:3.5mm}.cell .ic{width:9mm;height:9mm}
+  .band b{font-size:5.3mm}.band span{font-size:3.9mm}
+  .tag{font-size:3.3mm}
+}
+</style></head><body>
+<div class="sheet">
+  <div class="brand"><span class="mk"><i><span class="ray" style="transform:rotate(0deg) translateX(22px);width:22px;margin-top:-2px"></span><span class="ray" style="transform:rotate(22deg) translateX(22px);width:22px;margin-top:-2px"></span><span class="ray" style="transform:rotate(45deg) translateX(22px);width:22px;margin-top:-2px"></span><span class="ray" style="transform:rotate(67deg) translateX(22px);width:22px;margin-top:-2px"></span><span class="ray" style="transform:rotate(90deg) translateX(22px);width:22px;margin-top:-2px"></span><span class="ray" style="transform:rotate(112deg) translateX(22px);width:22px;margin-top:-2px"></span><span class="ray" style="transform:rotate(135deg) translateX(22px);width:22px;margin-top:-2px"></span><span class="ray" style="transform:rotate(157deg) translateX(22px);width:22px;margin-top:-2px"></span><span class="ray" style="transform:rotate(180deg) translateX(22px);width:22px;margin-top:-2px"></span><span class="ray" style="transform:rotate(202deg) translateX(22px);width:22px;margin-top:-2px"></span><span class="ray" style="transform:rotate(225deg) translateX(22px);width:22px;margin-top:-2px"></span><span class="ray" style="transform:rotate(247deg) translateX(22px);width:22px;margin-top:-2px"></span><span class="ray" style="transform:rotate(270deg) translateX(22px);width:22px;margin-top:-2px"></span><span class="ray" style="transform:rotate(292deg) translateX(22px);width:22px;margin-top:-2px"></span><span class="ray" style="transform:rotate(315deg) translateX(22px);width:22px;margin-top:-2px"></span><span class="ray" style="transform:rotate(337deg) translateX(22px);width:22px;margin-top:-2px"></span><span class="core"></span></i></span><div><b>Ovoza</b><span>ovoza.cloud</span></div>
+    <span class="tag">Ishga tushdi</span></div>
+
+  <h1>Ishxonada tayyorla —<br><em>yoʻlda tingla.</em></h1>
+  <p class="sub">Word hujjatingiz yoki brauzerdagi maqola bir bosishda tabiiy oʻzbek
+  ovoziga aylanadi. Istasangiz — darhol tinglang, istasangiz — MP3 qilib oling.</p>
+
+  <div class="steps">
+    <div class="step"><div class="n">1</div><b>Oching</b>
+      <span>Word'dagi hisobot, brauzerdagi maqola, PDF yoki kitob.</span></div>
+    <div class="step"><div class="n">2</div><b>Bosing</b>
+      <span>«Oʻqish» yoki «MP3 qilib yuklab olish». Boshlanish nuqtasini oʻzingiz tanlaysiz.</span></div>
+    <div class="step"><div class="n">3</div><b>Tinglang</b>
+      <span>Mashinada, yoʻlda, mashgʻulot paytida — internet ham shart emas.</span></div>
+  </div>
+
+  <div class="hero">
+    <div class="big">Ertalab ishxonada <u>Word qoʻshimchasi</u> bilan hujjatni MP3 qiling.
+    Kechqurun yoʻlda <u>mashinangizda</u> tinglab, ertangi majlisga tayyor boʻling.</div>
+  </div>
+
+  <div class="chips">
+    <span>11 ta tabiiy ovoz</span><span>Oʻzbek · Rus · Ingliz</span>
+    <span>Ayol va erkak</span><span>Tezlik 0,6–2×</span><span>Ton sozlash · MP3</span>
+  </div>
+
+  <div class="why">Internet tejamkor: ovoz serverda yasaladi, qurilmangizga hech qanday
+  model yuklanmaydi. Oʻzbek tili uchun maxsus — lotin va kirill yozuvini ham tushunadi.</div>
+
+  <div class="foot">
+    <div><div class="url">ovoza.cloud</div>
+      <div class="small">Chrome kengaytmasi va Microsoft Word qoʻshimchasi — bepul.<br>
+      Android ilovasi Google Play'da: «Ovoza».</div></div>
+    <div class="qr"><img src="data:image/png;base64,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" alt=""><p>ovoza.cloud</p></div>
+  </div>
+</div>
+
+<div class="sheet light">
+  <div class="brand"><span class="mk"><i><span class="ray" style="transform:rotate(0deg) translateX(22px);width:22px;margin-top:-2px"></span><span class="ray" style="transform:rotate(22deg) translateX(22px);width:22px;margin-top:-2px"></span><span class="ray" style="transform:rotate(45deg) translateX(22px);width:22px;margin-top:-2px"></span><span class="ray" style="transform:rotate(67deg) translateX(22px);width:22px;margin-top:-2px"></span><span class="ray" style="transform:rotate(90deg) translateX(22px);width:22px;margin-top:-2px"></span><span class="ray" style="transform:rotate(112deg) translateX(22px);width:22px;margin-top:-2px"></span><span class="ray" style="transform:rotate(135deg) translateX(22px);width:22px;margin-top:-2px"></span><span class="ray" style="transform:rotate(157deg) translateX(22px);width:22px;margin-top:-2px"></span><span class="ray" style="transform:rotate(180deg) translateX(22px);width:22px;margin-top:-2px"></span><span class="ray" style="transform:rotate(202deg) translateX(22px);width:22px;margin-top:-2px"></span><span class="ray" style="transform:rotate(225deg) translateX(22px);width:22px;margin-top:-2px"></span><span class="ray" style="transform:rotate(247deg) translateX(22px);width:22px;margin-top:-2px"></span><span class="ray" style="transform:rotate(270deg) translateX(22px);width:22px;margin-top:-2px"></span><span class="ray" style="transform:rotate(292deg) translateX(22px);width:22px;margin-top:-2px"></span><span class="ray" style="transform:rotate(315deg) translateX(22px);width:22px;margin-top:-2px"></span><span class="ray" style="transform:rotate(337deg) translateX(22px);width:22px;margin-top:-2px"></span><span class="core"></span></i></span><div><b>Ovoza</b><span>ovoza.cloud</span></div>
+    <span class="tag">Bitta platforma</span></div>
+
+  <h2>Ovoz bilan ishlaydigan<br>hamma narsa bir joyda</h2>
+  <p class="sub2">Brauzerda oching — hech narsa oʻrnatmasdan. Kompyuter, telefon, planshet:
+  hisobingiz bilan kirsangiz, qaydlar, kitoblar va audiolaringiz barcha qurilmada bir xil.</p>
+
+  <div class="grid">
+    <div class="cell"><div class="ic">◉</div><b>Diktovka</b>
+      <span>Gapirasiz — matn tinish belgilari va bosh harflar bilan yoziladi.
+      Oʻzbek, rus, ingliz. Yozilayotgani ekranda darhol koʻrinadi.</span></div>
+    <div class="cell"><div class="ic">►</div><b>Ovoz bilan oʻqish</b>
+      <span>PDF, DOCX, EPUB, FB2, DjVu, TXT. Skanerlangan kitob ham — OCR
+      matnni oʻzi tanib oladi. Oʻqilayotgan gap belgilanadi.</span></div>
+    <div class="cell"><div class="ic">⇩</div><b>Audiolar va MP3</b>
+      <span>Kitob bobini yoki maqolani MP3 qilib saqlang. Yozuvlar qurilmalar
+      orasida sinxronlanadi.</span></div>
+    <div class="cell"><div class="ic">⇄</div><b>Tarjima</b>
+      <span>Matn tarjimasi va suhbat rejimi: har kim oʻz tilida gapiradi,
+      platforma ovoz bilan tarjima qiladi. Bepul.</span></div>
+    <div class="cell"><div class="ic">Aa</div><b>387 000 soʻzlik lugʻat</b>
+      <span>Tarjima, taʼrif, misollar, IPA, sinonimlar. Kitob oʻqiyotib soʻzni
+      bosing — kartochkasi ochiladi.</span></div>
+    <div class="cell"><div class="ic">✎</div><b>Qaydlar</b>
+      <span>Ovozli qaydlar, papkalar, eslatmalar. Word va PDF ga chiqarish,
+      kirill ↔ lotin bir bosishda.</span></div>
+  </div>
+
+  <div class="band">
+    <b>Yangi: Chrome kengaytmasi va Word qoʻshimchasi</b>
+    <span>Brauzerda ochilgan istalgan sahifani va Word hujjatini oʻqib beradi.
+    Boshlanish nuqtasini sichqoncha bilan belgilaysiz, tezlik va tonni sozlaysiz,
+    butun matnni MP3 qilib olasiz. Ikkalasi ham bepul: ovoza.cloud/app/kengaytma.html</span>
+  </div>
+
+  <div class="foot">
+    <div><div class="url" style="font-size:38px">ovoza.cloud</div>
+      <div class="small">Bepul. Reklama yoʻq. Hisobga kirsangiz chegara kattaroq.</div></div>
+    <div class="qr"><img src="data:image/png;base64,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" alt=""><p>ovoza.cloud</p></div>
+  </div>
+</div>
+</body></html>
