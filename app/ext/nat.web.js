@@ -59,8 +59,9 @@
      Tanilgan matn oʻsha zahoti onResult bilan maydonga qoʻshiladi: APK dagidek,
      foydalanuvchi gapirayotib matnni koʻradi. */
   var SEGq = [], SEGbusy = false, SEGgen = 0, SEGgot = false, SEGfin = false;
-  var VADt0 = 0, VADsil = 0, VADvoice = false;
-  var SEG_MIN = 1100, SEG_MAX = 13000, SEG_SIL = 600, VAD_TH = 0.045;
+  var VADt0 = 0, VADsil = 0, VADvoice = false, VADfloor = 0;
+  var VADring = [], VADri = 0, VAD_RING = 30;     /* oxirgi 3 soniya (100 ms × 30) */
+  var SEG_MIN = 1100, SEG_MAX = 13000, SEG_SIL = 600, VAD_TH = 0.045, VAD_CAP = 0.35;
   function app() { return window.App || null; }
   function state(s, m) { var A = app(); if (A && A.onState) try { A.onState(s, m || ''); } catch (e) {} }
   /* 11.17: uchta argumentli hodisalar ham bor (onTr(id, ok, matn)) — hammasini uzatamiz */
@@ -69,6 +70,15 @@
     if (A && A[n]) try { A[n].apply(A, x); } catch (e) {}
   }
   function toast(m) { var A = app(); if (A && A.onToast) try { A.onToast(m); } catch (e) {} else if (window.console) console.warn(m); }
+  /* 11.19.4: ovoz chiqarish holati. Ilova «Tinglash» tugmasini shu hodisalar bilan
+     boshqaradi (start → «toʻxtatish» belgisi, done → qaytadi). Ular yuborilmaganda
+     tugma holatini koʻrsatmas va ikkinchi bosishda toʻxtatish oʻrniga ikkinchi ovoz
+     qoʻshilib ketardi. */
+  function ttsFire(s, m) {
+    var A = app();
+    if (A && A.onTts) { try { A.onTts(s, m || ''); } catch (e) {} return true; }
+    return false;
+  }
   function level() {
     if (!RECan) return;
     var b = new Uint8Array(RECan.frequencyBinCount); RECan.getByteTimeDomainData(b);
@@ -76,14 +86,40 @@
     REClvl = Math.min(1, Math.sqrt(s / b.length) * 4);
     vad();
   }
+  /* Shovqin darajasi (noise floor) — 11.19.4.
+     Qatʼiy chegara shovqinli xonada ishlamaydi: 27.12 sinovida fon sathi 0,115 boʻlganda
+     jimlik umuman sezilmadi va boʻlak 13 soniyagacha choʻzildi. Shuning uchun chegara
+     fonga moslashadi: past sath tez, yuqori sath juda sekin oʻrtachalanadi. */
+  function vadFloor() {
+    VADring[VADri % VAD_RING] = REClvl; VADri++;
+    /* Oynadagi eng past 4 sath; fon sifatida 4-chisi olinadi (≈10-foiz).
+       Eng pastini olsak, mikrofonning bir lahzalik uzilishi (Bluetooth, shovqin
+       bostirgich) fonni nolga tushirib, 3 soniya davomida kesimni toʻxtatib qoʻyardi. */
+    var a0 = 1, a1 = 1, a2 = 1, a3 = 1, n = VADring.length, i, v;
+    for (i = 0; i < n; i++) {
+      v = VADring[i];
+      if (v < a0) { a3 = a2; a2 = a1; a1 = a0; a0 = v; }
+      else if (v < a1) { a3 = a2; a2 = a1; a1 = v; }
+      else if (v < a2) { a3 = a2; a2 = v; }
+      else if (v < a3) { a3 = v; }
+    }
+    var m = n >= 10 ? a3 : a0;
+    VADfloor = m > VAD_CAP ? VAD_CAP : m;
+  }
+  function vadTh() { return Math.max(VAD_TH, VADfloor * 1.6 + 0.02); }
   /* jim pauza — boʻlakni yopish vaqti */
   function vad() {
     if (!RECon || !RECmr || RECmr.state !== 'recording') return;
-    var now = Date.now(), dur = now - VADt0;
-    if (REClvl >= VAD_TH) { VADvoice = true; VADsil = 0; }
-    else if (VADvoice && !VADsil) VADsil = now;
+    vadFloor();
+    var now = Date.now(), dur = now - VADt0, th = vadTh();
+    if (REClvl >= th * 1.35) { VADvoice = true; VADsil = 0; }   /* ovoz — chegaradan sezilarli yuqori */
+    else if (REClvl < th && VADvoice && !VADsil) VADsil = now;  /* jimlik boshlandi */
     if (dur < SEG_MIN) return;
-    if ((VADvoice && VADsil && now - VADsil >= SEG_SIL) || dur >= SEG_MAX) cut();
+    /* Boʻlak choʻzilgan sari qisqaroq pauza ham kesim uchun yetarli: uzluksiz
+       gapirilganda foydalanuvchi 13 soniya kutib qolmaydi, kesim esa baribir
+       jimlikka tushadi — soʻz boʻlinmaydi. */
+    var sil = dur > 8000 ? 260 : dur > 5000 ? 380 : SEG_SIL;
+    if ((VADvoice && VADsil && now - VADsil >= sil) || dur >= SEG_MAX) cut();
   }
   function vadReset() { VADt0 = Date.now(); VADsil = 0; VADvoice = false; }
   function cut() {
@@ -161,12 +197,18 @@
       if (g !== TTS.gen) return;                      /* oradan to'xtatilgan bo'lsa — tashlab yuboriladi */
       var au = new Audio(URL.createObjectURL(b));
       TTS.au = au;
-      au.onended = au.onerror = function () { if (g === TTS.gen) TTS.au = null; };
-      au.play().catch(function () {});
+      au.onended = au.onerror = function () { if (g === TTS.gen) { TTS.au = null; ttsFire('done'); } };
+      ttsFire('start');
+      au.play().catch(function () {
+        if (g !== TTS.gen) return;
+        TTS.au = null; ttsFire('done');
+        if (!ttsFire('error', 'Ovozni qoʻyib boʻlmadi — sahifada bir marta bosing')) toast('Ovozni qoʻyib boʻlmadi');
+      });
     }).catch(function (e) {
       if (g !== TTS.gen) return;
       if (L !== 'uz' && browserSpeak(text, L)) return;
-      toast('Ovoz xizmati javob bermadi');
+      ttsFire('done');
+      if (!ttsFire('error', 'Ovoz xizmati javob bermadi')) toast('Ovoz xizmati javob bermadi');
     });
   }
   function uzSpeak(text) { srvSpeak(text, 'uz'); }
@@ -175,6 +217,8 @@
       var u = new SpeechSynthesisUtterance(text);
       u.lang = L === 'ru' ? 'ru-RU' : 'en-US';
       u.rate = Math.max(0.5, Math.min(2, TTS.rate || 1));
+      u.onstart = function () { ttsFire('start'); };
+      u.onend = u.onerror = function () { ttsFire('done'); };
       speechSynthesis.cancel(); speechSynthesis.speak(u);
       return true;
     } catch (e) { return false; }
@@ -509,6 +553,64 @@
     }
   };
 
+  /* ——— 11.19.4: «Matn» kitoblar (Buferdan / Yozish) ———
+     Ilova nat('libSaveText', sarlavha, matn) ni SINXRON chaqiradi va darhol kitob
+     obyektini kutadi, shuning uchun serverga yuklab boʻlmaydi — matn brauzer
+     xotirasida saqlanadi. uri «file:txt/<id>» koʻrinishida: ilovaning oʻz
+     removeBook() si shunday uri'larni oʻchirishda libDeleteLocal ni chaqiradi. */
+  var TXTB = {
+    pre: 'ovz:txtb:',
+    id: function (uri) {
+      var u = String(uri || '');
+      return u.indexOf('file:txt/') === 0 ? u.slice(9) : '';
+    },
+    get: function (uri) {
+      var i = this.id(uri); if (!i) return null;
+      try { return localStorage.getItem(this.pre + i); } catch (e) { return null; }
+    },
+    save: function (title, text) {
+      var t = String(text == null ? '' : text);
+      var i = 't' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+      try { localStorage.setItem(this.pre + i, t); } catch (e) { return ''; }
+      var nom = String(title || 'matn').replace(/[\\/:*?"<>|]/g, ' ').trim().slice(0, 50) || 'matn';
+      return JSON.stringify({
+        id: 'txt_' + i, uri: 'file:txt/' + i, name: nom + '.txt', ext: 'txt',
+        author: 'Matn', size: t.length, mod: Date.now(), added: Date.now()
+      });
+    },
+    del: function (uri) {
+      var i = this.id(uri); if (!i) return;
+      try { localStorage.removeItem(this.pre + i); } catch (e) {}
+    }
+  };
+  /* muqovalar — kitob roʻyxatidagi rasmlar */
+  var CVB = {
+    pre: 'ovz:cv:',
+    get: function (id) { try { return localStorage.getItem(this.pre + id) || ''; } catch (e) { return ''; } },
+    put: function (id, d) {
+      var v = String(d || '');
+      if (!v || v.length > 200000) return;            /* juda katta muqova saqlanmaydi */
+      try { localStorage.setItem(this.pre + id, v); } catch (e) {}
+    },
+    clear: function () {
+      try {
+        var del = [], i, k;
+        for (i = 0; i < localStorage.length; i++) { k = localStorage.key(i); if (k && k.indexOf(this.pre) === 0) del.push(k); }
+        for (i = 0; i < del.length; i++) localStorage.removeItem(del[i]);
+      } catch (e) {}
+    },
+    size: function () {
+      var n = 0;
+      try {
+        for (var i = 0; i < localStorage.length; i++) {
+          var k = localStorage.key(i);
+          if (k && (k.indexOf(this.pre) === 0 || k.indexOf(TXTB.pre) === 0)) n += (localStorage.getItem(k) || '').length;
+        }
+      } catch (e) {}
+      return n * 2;                                    /* UTF-16 */
+    }
+  };
+
   var LIBW = {
     cache: {},            /* uri → libParsed() uchun tayyor JSON */
     FMT: '.pdf,.epub,.djvu,.djv,.docx,.doc,.pptx,.ppt,.xlsx,.xls,.fb2,.txt,.md,.csv,.html,.htm',
@@ -754,6 +856,12 @@
     /* matnni serverdan boʻlaklab olib, boblarga ajratadi */
     parse: function (uri, name, req) {
       var self = this;
+      var loc = TXTB.get(uri);                         /* brauzerda saqlangan matn kitob */
+      if (loc != null) {
+        if (!this.cache[uri]) this.cache[uri] = JSON.stringify({ chapters: this.chapters(loc, name) });
+        fire('onLibParsed', req, 'ok', '');
+        return;
+      }
       var fid = String(uri || '').indexOf('srv:') === 0 ? String(uri).slice(4) : '';
       if (!fid) { fire('onLibParsed', req, 'err', 'Bu kitob serverda emas'); return; }
       if (this.cache[uri]) { fire('onLibParsed', req, 'ok', ''); return; }
@@ -857,9 +965,12 @@
     },
     speakNow: function (t, l, r) { if (r) W.setRate(r); W.speak(t, l); },
     stopSpeak: function () {
+      var bor = !!TTS.au;
+      try { bor = bor || speechSynthesis.speaking || speechSynthesis.pending; } catch (e) {}
       try { speechSynthesis.cancel(); } catch (e) {}
       try { if (TTS.au) { TTS.au.pause(); TTS.au.src = ''; TTS.au = null; } } catch (e) {}
       TTS.gen++;
+      if (bor) ttsFire('done');          /* tugma «tinglash» holatiga qaytsin */
     },
     setRate: function (r) { TTS.rate = Math.max(0.5, Math.min(2, parseFloat(r) || 1)); },
 
@@ -994,6 +1105,7 @@
       if (RECon) return;
       RECon = true; REClang = String(lang || 'uz').slice(0, 2);
       SEGgen++; SEGq = []; SEGgot = false; SEGfin = false;
+      VADfloor = 0; VADring = []; VADri = 0;
       /* 11.19.2: «tinglanmoqda» holati mikrofon HAQIQATAN ochilgandan keyin beriladi.
          Avval u getUserMedia'dan oldin qoʻyilardi: brauzer ruxsat soʻrab turganda ham
          ilova «yozilmoqda» deb koʻrsatar, foydalanuvchi gapirar, lekin hech narsa yozilmasdi.
@@ -1084,6 +1196,37 @@
   diag: function(){ miss('diag'); return '{}'; },
   hasMt: function () { return MT.ok !== false; },
   importFile: function(){ miss('importFile'); },
+  /* ——— 11.19.4: ilova kutgan, lekin vebda yoʻq boʻlgan funksiyalar ——— */
+  libSaveText: function (title, text) { return TXTB.save(title, text); },
+  libDeleteLocal: function (uri) { TXTB.del(uri); },
+  libCoverGet: function (id) { return CVB.get(id); },
+  libCoverPut: function (id, d) { CVB.put(id, d); },
+  libCacheSize: function () { return CVB.size(); },
+  libClearCache: function () { CVB.clear(); try { LIBW.cache = {}; } catch (e) {} },
+  libFolders: function () { return '[]'; },            /* brauzerda papka ulanmaydi */
+  libRemoveFolder: function () {},
+  libRes: function () { return ''; },                  /* epub ichidagi rasm — vebda yoʻq */
+  libPendingView: function () { return ''; },
+  libOpenExternal: function (uri, mime) {
+    var u = String(uri || '');
+    if (u.indexOf('srv:') === 0) u = '/api/web/lib/file/' + u.slice(4);
+    if (!u || u.indexOf('file:txt/') === 0) { toast('Bu matn faqat shu yerda saqlangan'); return; }
+    try { window.open(u, '_blank', 'noopener'); } catch (e) {}
+  },
+  /* tizim pleyeri va qulflangan ekrandagi yozuv */
+  playMeta: function (title, sub) {
+    try {
+      if (!navigator.mediaSession || !window.MediaMetadata) return;
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: String(title || 'Ovoza'), artist: String(sub || ''), album: 'Ovoza'
+      });
+    } catch (e) {}
+  },
+  uzWarm: function () {},                              /* serverda sintez — isitish shart emas */
+  noticesConfig: function () {},                       /* fon bildirishnomalari — vebda yoʻq */
+  lumoState: function () { return 'null'; },           /* oflayn ovoz modeli — faqat ilovada */
+  lumoDownload: function () { toast('Oflayn ovoz modeli faqat Android ilovasida'); },
+  lumoDelete: function () {},
   libConvert: function(){ miss('libConvert'); },
   libDownload: function(){ miss('libDownload'); },
   libHttp: function(){ miss('libHttp'); },
@@ -1207,6 +1350,7 @@
   uzTtsDownload: function(){ miss('uzTtsDownload'); },
   uzUpdCheck: function(){ miss('uzUpdCheck'); },
     /* tashxis uchun: tayyor audio blobini xuddi diktovka kabi yuboradi */
+    __vad: function () { return JSON.stringify({ floor: VADfloor, th: vadTh(), lvl: REClvl, voice: VADvoice }); },
     __send: function (blob, lang) {
       REClang = String(lang || 'uz').slice(0, 2);
       SEGgot = false; SEGfin = true; segPush(blob, true);

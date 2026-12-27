@@ -63,4 +63,47 @@ ok("aria-current=\"true\"]::before" in ui, 'faol boʻlim koʻrsatkichi yoʻq')
 
 print(('t130: %d xato' % len(fails)) if fails else 't130: hammasi oʻtdi')
 for f in fails: print('  ✗', f)
-sys.exit(1 if fails else 0)
+if fails: sys.exit(1)
+
+# ——— 11.19.4: moslashuvchan VAD, TTS hodisalari, yetishmagan native funksiyalar ———
+fails2 = []
+def ok2(c, m):
+    if not c: fails2.append(m)
+
+ok2('function vadFloor()' in nat, 'vadFloor() yoʻq')
+ok2('VAD_RING' in nat and 'VADring' in nat, 'fon shovqini oynasi yoʻq')
+ok2('function vadTh()' in nat and 'VADfloor * 1.6' in nat, 'chegara fonga moslashmaydi')
+ok2('n >= 10 ? a3 : a0' in nat, 'fon 10-foizlik qiymat emas (bir lahzalik uzilish buzadi)')
+ok2('dur > 8000 ? 260 : dur > 5000 ? 380' in nat, 'uzun boʻlakda pauza talabi qisqarmaydi')
+ok2('VADfloor = 0; VADring = []; VADri = 0;' in nat, 'start() fonni tiklamaydi')
+
+# TTS hodisalari — «Tinglash» tugmasi holati
+ok2('function ttsFire(' in nat, 'ttsFire() yoʻq')
+ok2("ttsFire('start')" in nat and "ttsFire('done')" in nat, 'TTS start/done yuborilmaydi')
+ok2(nat.count("ttsFire('done')") >= 3, 'TTS done barcha yoʻllarda emas')
+ok2("u.onstart = function () { ttsFire('start'); };" in nat, 'brauzer ovozi start bermaydi')
+ok2('if (bor) ttsFire(\'done\');' in nat, 'stopSpeak() done bermaydi')
+
+# Kutubxona: matn kitob
+ok2('var TXTB' in nat and 'libSaveText: function' in nat, 'libSaveText yoʻq — kitob qoʻshib boʻlmaydi')
+ok2("u.indexOf('file:txt/') === 0" in nat, 'matn kitob uri sxemasi notoʻgʻri')
+ok2('var loc = TXTB.get(uri);' in nat, 'parse() mahalliy matn kitobni ochmaydi')
+ok2('var CVB' in nat and 'libCoverPut: function' in nat, 'muqova saqlash yoʻq')
+
+# ilova chaqiradigan HAMMA native funksiya mavjudligi
+import glob
+keys = set(re.findall(r"^\s{2,4}([A-Za-z_$][\w$]*)\s*:\s*function", nat, re.M))
+used = set()
+for fp in glob.glob(os.path.join(d, 'ext', '*.js')):
+    if os.path.basename(fp) in ('nat.web.js', 'web.ui.js'): continue
+    t = io.open(fp, encoding='utf-8').read()
+    used |= set(re.findall(r"nat\(\s*'([A-Za-z_$][\w$]*)'", t))
+    used |= set(re.findall(r"\bN\.([A-Za-z_$][\w$]*)\s*\(", t))
+t = io.open(os.path.join(d, 'ext', 'index.base.html'), encoding='utf-8').read()
+used |= set(re.findall(r"\bN\.([A-Za-z_$][\w$]*)\s*\(", t))
+yoq = sorted(used - keys)
+ok2(not yoq, 'nat.web.js da yetishmaydi: ' + ', '.join(yoq))
+
+print(('t130b: %d xato' % len(fails2)) if fails2 else 't130b: hammasi oʻtdi')
+for f in fails2: print('  ✗', f)
+sys.exit(1 if fails2 else 0)

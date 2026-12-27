@@ -2365,3 +2365,70 @@ va serverda bor. Brauzerda tekshirildi: soʻz shakllari (`formOf('running')` →
 teskari qidiruv (`revLookup('kitob')` → `["bk.","book"]`), `uzRu('kitob')` → `["книга","книжный"]`,
 mavzular indeksi — hammasi ishlaydi. Shuningdek barcha ekranlar aylanib chiqilib,
 `[nat.web] vebʼda hali yoʻq` ogohlantirishi **bitta ham** chiqmadi.
+
+### 27.12.2026 (tun) — brauzer versiyasining toʻliq sinovi va tuzatishlar
+
+Akmal: «chala va bajarilmagan qolganlarni oʻzing sina, kamchiliklarni bartaraf et».
+Chrome'da soxta mikrofon bilan (TTS nutqi → `MediaStreamDestination` → `getUserMedia`
+almashtirildi) uchdan-uchga sinaldi. Topilgan **toʻrtta nuqson tuzatildi**.
+
+**1. Shovqinli xonada diktovka umuman boʻlaklanmasdi (`ext/nat.web.js`).**
+VAD chegarasi qatʼiy 0,045 edi. Fon sathi 0,115 boʻlgan sinovda jimlik hech qachon
+sezilmadi: 6 soniyada bitta ham soʻrov ketmadi, matn faqat 13 s chegara yoki `stop()`
+dan keyin chiqardi. Endi chegara **fonga moslashadi**: oxirgi 3 soniyaning (100 ms × 30)
+eng past 4 sathidan 4-chisi (≈10-foizlik) fon deb olinadi, chegara `max(0,045; fon×1,6+0,02)`,
+ovoz esa chegaradan 1,35 barobar yuqori boʻlganda tasdiqlanadi (gisterezis).
+Eng pastini emas, 10-foizlikni olish sababi: mikrofonning bir lahzalik uzilishi
+(Bluetooth, shovqin bostirgich) fonni nolga tushirib, 3 soniya kesimni toʻxtatib qoʻyardi.
+Sinov natijasi (ikki jumla, 1,6 s pauza):
+
+| Holat | Avval | Keyin |
+|---|---|---|
+| Jim xona | 2 boʻlak | 2 boʻlak, birinchi matn 4,3 s |
+| Shovqin 0,05 | **0 boʻlak** | 2 boʻlak, 4,3 s |
+| Shovqin + har 2 s da 150 ms uzilish | — | 2 boʻlak, 4,2 s |
+| Kuchli shovqin 0,10 | — | 3 boʻlak, 3,9 s |
+
+**2. Uzluksiz nutqda birinchi matn juda kech chiqardi.** Boʻlak choʻzilgani sari pauza
+talabi qisqaradi: 5 s dan keyin 380 ms, 8 s dan keyin 260 ms (avval doim 600 ms).
+Kesim baribir jimlikka tushadi — soʻz boʻlinmaydi. 25 soniyalik uzluksiz nutq sinovida
+5 jumlaning hammasi toʻliq va toʻgʻri tanildi.
+
+**3. TTS ilovaga holat yubormasdi (`srvSpeak`).** Ovoz chiqardi, lekin `App.onTts`
+hech qachon chaqirilmasdi: «Tinglash» tugmasi holatini koʻrsatmas, ikkinchi bosishda
+toʻxtatish oʻrniga **ikkinchi ovoz ustiga qoʻshilib ketardi**. Endi `onTts('start')`,
+`onTts('done')` (tugash, xato, `stopSpeak`) va `onTts('error', xabar)` yuboriladi;
+brauzer ovozi (`SpeechSynthesisUtterance`) uchun ham. Tekshirildi: start → tugmada
+`on` sinfi, done → qaytadi; toʻxtatishda ham `done`.
+
+**4. Kutubxonaga kitob qoʻshib boʻlmasdi — `libSaveText` umuman yoʻq edi.**
+«Buferdan» va «Yozish» yoʻllari `nat('libSaveText', …)` ni SINXRON chaqiradi;
+funksiya yoʻqligi uchun `nat()` `undefined` qaytarar va «Saqlab boʻlmadi» chiqardi.
+Avvalgi tekshiruvim buni sezmagan edi, chunki `miss()` ogohlantirishi faqat *stub*
+mavjud boʻlganda chiqadi — bu funksiyalar obyektda umuman yoʻq edi.
+
+Shuning uchun **barcha ext fayllardagi `nat('…')` va `N.…()` chaqiruvlari**
+`nat.web.js` kalitlari bilan solishtirildi: **17 ta funksiya yetishmayotgan ekan**.
+Hammasi qoʻshildi (endi 0 ta):
+`libSaveText`, `libDeleteLocal`, `libCoverGet`, `libCoverPut`, `libCacheSize`,
+`libClearCache`, `libFolders`, `libRemoveFolder`, `libRes`, `libPendingView`,
+`libOpenExternal`, `playMeta`, `uzWarm`, `noticesConfig`, `lumoState`,
+`lumoDownload`, `lumoDelete`.
+
+Matn kitoblar brauzer xotirasida saqlanadi (`ovz:txtb:<id>`), uri `file:txt/<id>` —
+ilovaning oʻz `removeBook()` si shunday uri'ni oʻchirishda `libDeleteLocal` ni
+chaqiradi, demak qoldiq qolmaydi. `LIBW.parse()` bu uri'ni serverga bormasdan,
+toʻgʻridan-toʻgʻri boblarga boʻlib ochadi. Muqovalar `ovz:cv:<id>` da (200 KB chegara).
+Sinaldi: kitob saqlandi → oʻquvchida ochildi → ovozli oʻqish karaoke belgilash bilan
+ishladi → sahifa qayta yuklangandan keyin ham joyida.
+
+**Sinalgan va ishlayotgani tasdiqlangan:** Jonli subtitr (ikkala jumla ham chiqdi),
+Suhbat tarjimoni (uz→ru tarjima bilan), Ovozli daftar (uz va ru), Kutubxona (matn
+kitob qoʻshish, oʻqish, TTS), Lugʻat va Katta lugʻat (hover-preview bilan), Qaydlar
+(yangi qayd yaratish), bosh sahifa https://ovoza.cloud/.
+Barcha ekranlar aylanib chiqilganda konsolda **bitta ham xato yoki
+«vebʼda hali yoʻq» ogohlantirishi yoʻq**.
+
+`qa/t130_stream.py` kengaytirildi (31 → 53 tekshiruv), shu jumladan ilova chaqiradigan
+HAMMA native funksiya `nat.web.js` da borligini avtomatik tekshiradigan sinov —
+kelgusida yana bir funksiya unutilsa, test darhol koʻrsatadi.
