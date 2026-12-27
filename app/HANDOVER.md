@@ -2018,3 +2018,58 @@ Yuklash usuli avvalgidek (`/demo/aab` + CORS faqat `https://play.google.com` uch
 ish tugagach papka va CORS bloki olib tashlandi (`demo/aab` 404, `/app` 200,
 `microphone=(self)` joyida; zaxira `/root/vhost.bak.cors169`).
 Reader/English/Diary uchun 169 yigʻilmagan.
+
+### 27.12.2026 — 11.19.0 (169) Production'ga, sinov xati yuborildi (SPAMga tushdi), taklif xati yangilandi
+
+**Production.** Akmal Alpha'dagi 169 ni telefonda sinab tasdiqladi → `uz.ovoza`
+Production trekida yangi reliz (releases/7): kutubxonadan 169 (11.19.0), 100 % joriy
+etish, izohlar en-US/ru-RU («Smaller install size…»). ~12:05 da «Отправить 1
+изменение на проверку» → **«Изменения на проверке»**. Natija kuzatilishi kerak.
+
+**Server koʻprigi oʻchiq edi** (oxirgi `.out` 23.12). `deploy\6-server-koprik.bat`
+File Explorer orqali qayta ishga tushirildi (Akmal ruxsati bilan, fon rejimida);
+konsol oynasi ochiq qolishi kerak. Eslatma: `/var/log/mail.log` YOʻQ — pochta jurnali
+faqat `journalctl -u 'postfix*'`; serverda `dig` oʻrnatilmagan (DNS tekshiruvi
+`dns.google/resolve` orqali).
+
+**Sinov xati (bitta, Akmalning oʻz manziliga)** — `CP-sinovxat.sh`: mahalliy postfix
+(`127.0.0.1:25`), `From: Ovoza <info@ovoza.cloud>`, mavzu `[NAMUNA] …`, yangilangan
+taklif matni (uz). Natija:
+- postfix: `relay=gmail-smtp-in.l.google.com … status=sent (250 2.0.0 OK)`, navbat boʻsh;
+- **Gmail xatni SPAM jildiga soldi** (Gmail qidiruvi: 1 ta natija, sababi SPAM).
+- opendkim jurnalida «DKIM-Signature field added» yoʻq — bu imzo yoʻq degani EMAS:
+  `opendkim.conf` da `SyslogSuccess` yoqilmagan. Haqiqiy `dkim=pass` ni faqat Gmail'da
+  «Показать оригинал» koʻrsatadi (Akmal tekshiradi).
+- **Topilgan asosiy nuqson: `178.218.207.185` uchun PTR (teskari DNS) yozuvi yoʻq**
+  (NXDOMAIN). Gmail talabi: joʻnatuvchi IP ning PTR yozuvi boʻlishi va u koʻrsatgan
+  nom shu IP ga qaytishi shart; aks holda rad etish yoki spam
+  (https://support.google.com/mail/answer/81126). IP TURON-NET tarmogʻida
+  (RIPE `178.218.200.0–207.255`) — PTR ni server provayderi qoʻyadi:
+  `178.218.207.185 → mail.ovoza.cloud` (`mail.ovoza.cloud` A yozuvi bor, shu IP ga
+  qaraydi). SPF (`+a`), DMARC (`p=none`), MX, DKIM kaliti DNS'da joyida.
+- Xulosa: **sinov oʻtmadi → 30 kishiga yuborish TOʻXTATILDI** (Akmal sharti:
+  «sinov oʻtgach yubor»). Tartib: PTR → `SyslogSuccess yes` → qayta bitta sinov →
+  Inbox'ga tushsa, Akmal matnni tasdiqlagach yuboriladi.
+- Yana bir ehtimoliy nuqson: `Reply-To: info@ovoza.cloud` — MX shu serverga qaraydi,
+  `mydestination` da `ovoza.cloud` bor; `info` mahalliy qutisi/aliasi borligi
+  tekshirilmagan (javob xatlari qaytib ketishi mumkin).
+
+**Taklif xati yangilandi** (`app/store/promo-testers/mk_mail.py` — uz/ru/en HTML+matn
+generatori, endi repoda; `leaflet_mail1227.py` → `out1114/5_taklif_v2.png|jpg`,
+serverda `https://ovoza.cloud/demo/lf/5_taklif_v2.jpg`; eski `5_taklif.jpg` joyida):
+- «11.14.0» hamma joydan olib tashlandi (sarlavha, rasm, `p1` → «Dekabr yangilanishida»);
+- «sanoqli foydalanuvchilardan» → «dastlabki foydalanuvchilaridan»;
+- preheader «xato 3 barobar» → «2,5 barobar» (28,8→11,1 = 2,6×; 3× oshirib yozilgan edi);
+- yangi bandlar: 4 ta oʻzbekcha ovoz (Nilufar, Madina, Jasur, Bekzod), `ovoza.cloud/app`;
+- «butunlay bepul, obuna yoʻq» → «asosiy imkoniyatlar (ovozli oʻqish, diktovka,
+  tarjima, qaydlar) bepul, reklama yoʻq» (bosh sahifa matniga mos; obuna keyin
+  joriy qilinishi mumkin — vaʼda berilmaydi);
+- «Ovozaning oʻzi Play'da hamma uchun ochiq, uchta yangi ilova yopiq sinovda»;
+- 4-qadam «kuniga bir marta oching» → «14 kun oʻchirmang, vaqti-vaqti bilan oching»;
+- sovgʻa: «14 kun sinaganlarga — Ovoza English (IELTS) kurslariga butunlay bepul».
+Qadamlar hamon bot orqali (`@Ovoza1_bot?start=pochta` → Gmail → havola), chunki
+yopiq test roʻyxati pochta manzili boʻyicha. Serverda `train/lf_mail_payload2.json`.
+
+**Chala / kutilmoqda:** PTR yozuvi (provayder); Gmail'da `dkim=pass` ni koʻrish;
+30 kishiga yuborish (Akmal tasdigʻi + sinov oʻtishi); Production 169 tekshiruvi
+natijasi; kechki 20:00 eslatma boʻyicha qaror; oila ilovalari uchun 169.
