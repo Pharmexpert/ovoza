@@ -2866,3 +2866,34 @@ katta-lugat, suhbat, bosh.
   (regedit ishga tushmagan).
 - **chrome://extensions** ham ikkala vosita uchun yopiq (Chrome kompyuter
   boshqaruvida faqat «read»).
+
+## 28.12.2026 (5) — TTS daqiqalik chegarasi
+
+### Topilgan nosozlik: uzun sahifada MP3 ishlamasdi
+`/api/web/tts` da `limited("wtts:"+who, 40, 60)` — daqiqasiga 40 ta soʻrov.
+Kengaytma va Word qoʻshimchasi matnni gap-gap yuboradi; «MP3 qilib yuklab olish»
+esa ketma-ket soʻraydi, shuning uchun 40 tadan uzun maqolada 429 bilan toʻxtardi.
+
+- Server: chegara **120/60** ga koʻtarildi (asosiy himoya — kunlik belgi kvotasi,
+  u 11.20 da allaqachon 400 000 belgiga chiqarilgan).
+- Mijozlar (veb `auTts`, kengaytma `tts` va MP3 halqasi, Word `tts`): 429 kelganda
+  6 → 10 → 14 soniya kutib 3 martagacha qayta urinadi. Kunlik chegara boshqa matn
+  qaytargani uchun ajratiladi va qayta urinilmaydi.
+- Sinov (serverda, ketma-ket 60 ta soʻrov): **200 — 60 ta, 429 — 0 ta**.
+  Ilgari 41-soʻrovdan boshlab 429 boʻlardi.
+
+### Xatlar yuborildi
+- PTR soʻrovi → tcloud.uz qoʻllab-quvvatlash xizmati (28.12 02:10).
+- Sinovchilarga taklif → 22 manzil (1 ta To + 21 BCC), 28.12 02:42. Roʻyxat
+  Akmalda, bu yerda saqlanmaydi (repozitoriy ochiq). Uchtasi mail.ru domenida —
+  Play yopiq sinovi Google hisobini talab qiladi, shuning uchun xatda Gmail
+  manzilini soʻrash qadami birinchi oʻringa qoʻyildi.
+
+### Word qoʻshimchasi
+`Ovoza-Word-ornatish.reg` Akmal tomonidan ishga tushirildi — registrga muvaffaqiyatli
+qoʻshildi (Registry Editor tasdigʻi). Word qayta ochilgandan keyin:
+Вставка → Надстройки → Мои надстройки → РАЗРАБОТЧИК → Ovoza.
+
+### Kengaytma v1.1.1
+Akmalning kompyuteridagi `Downloads\Ovoza-kengaytma\` yangilandi — `chrome://extensions`
+da ↻ bosilsa yetarli.

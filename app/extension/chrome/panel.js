@@ -163,15 +163,24 @@ $('dl').addEventListener('click', async () => {
       $('pt2').textContent = 'MP3: ' + (i + 1) + ' / ' + list.length + ' gap';
       const body = { text: list[i], speed: Math.max(0.5, Math.min(2, S.sp / S.pt)), fmt: 'mp3' };
       if (S.voice) body.voice = S.voice; else body.lang = S.lang;
-      const r = await fetch(API + '/api/web/tts', {
-        method: 'POST', credentials: 'include', headers: await ovzHdr(true), body: JSON.stringify(body)
-      });
-      if (!r.ok) {
+      let blob = null;
+      for (let u = 0; u < 4 && !blob; u++) {
+        const r = await fetch(API + '/api/web/tts', {
+          method: 'POST', credentials: 'include', headers: await ovzHdr(true), body: JSON.stringify(body)
+        });
+        if (r.ok) { blob = await r.blob(); break; }
         let d = 'HTTP ' + r.status;
         try { d = (await r.json()).detail || d; } catch (e) {}
-        throw new Error(r.status === 429 ? 'Kunlik chegara tugadi — hisobga kiring' : d);
+        if (r.status === 429 && /kunlik|kun/i.test(String(d))) throw new Error('Kunlik chegara tugadi — hisobga kiring');
+        if (r.status === 429 && u < 3) {
+          /* daqiqalik soʻrov chegarasi — uzun sahifada tabiiy; kutamiz */
+          $('pt2').textContent = 'Chegara — ' + (6 + 4 * u) + ' soniya kutilmoqda…';
+          await new Promise((ok) => setTimeout(ok, (6 + 4 * u) * 1000));
+          continue;
+        }
+        throw new Error(d);
       }
-      parts.push(await r.blob());
+      parts.push(blob);
     }
     const nom = ((ex.title || 'ovoza').replace(/[\\/:*?"<>|]/g, ' ').trim().slice(0, 60) || 'ovoza') + '.mp3';
     const url = URL.createObjectURL(new Blob(parts, { type: 'audio/mpeg' }));

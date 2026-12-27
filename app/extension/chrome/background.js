@@ -41,7 +41,7 @@ async function toTab(tabId, msg) {
 }
 
 /* ——— ovoz ——— */
-async function tts(text, opts) {
+async function tts(text, opts, urinish = 0) {
   const body = {
     text,
     speed: Math.max(0.5, Math.min(2, (opts.speed || 1) / (opts.pitch || 1))),
@@ -54,6 +54,11 @@ async function tts(text, opts) {
   if (!r.ok) {
     let d = 'HTTP ' + r.status;
     try { d = (await r.json()).detail || d; } catch (e) {}
+    /* 429 — daqiqalik soʻrov chegarasi; kunlik chegara boshqa matn beradi */
+    if (r.status === 429 && !/kunlik|kun/i.test(String(d)) && urinish < 3) {
+      await new Promise((ok) => setTimeout(ok, 6000 + 4000 * urinish));
+      return tts(text, opts, urinish + 1);
+    }
     const err = new Error(String(d)); err.kod = r.status; throw err;
   }
   const buf = await r.arrayBuffer();

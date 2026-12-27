@@ -856,7 +856,10 @@ def web_tts_info(req: Request):
 async def web_tts(req: Request):
     """Matn → ovoz. Natija keshlanadi, shuning uchun bir xil matn ikki marta sintez qilinmaydi."""
     role, who = _web_who(req)
-    if limited("wtts:" + who, 40, 60):
+    # 11.20: 40 → 120. Kengaytma va Word qoʻshimchasi matnni gap-gap yuboradi;
+    # «MP3 qilib yuklab olish» esa ketma-ket soʻraydi — uzun maqolada 40 ta
+    # soʻrov bir daqiqada tugardi. Asosiy himoya — kunlik belgi kvotasi.
+    if limited("wtts:" + who, 120, 60):
         raise HTTPException(429, "juda koʻp soʻrov")
     try:
         body = await req.json()

@@ -142,7 +142,7 @@ async function matnOl() {
 }
 
 /* ——— ovoz ——— */
-async function tts(text) {
+async function tts(text, urinish = 0) {
   const body = { text, speed: Math.max(0.5, Math.min(2, S.sp / S.pt)), fmt: 'mp3' };
   if (S.voice) body.voice = S.voice; else body.lang = S.lang;
   const r = await fetch('/api/web/tts', {
@@ -151,7 +151,14 @@ async function tts(text) {
   if (!r.ok) {
     let d = 'HTTP ' + r.status;
     try { d = (await r.json()).detail || d; } catch (e) {}
-    const err = new Error(r.status === 429 ? 'Kunlik chegara tugadi — hisobga kiring' : String(d));
+    const kunlik = /kunlik|kun/i.test(String(d));
+    /* 429 va kunlik emas — daqiqalik soʻrov chegarasi; uzun hujjatda kutamiz */
+    if (r.status === 429 && !kunlik && urinish < 3) {
+      msg('Chegara — ' + (6 + 4 * urinish) + ' soniya kutilmoqda…');
+      await new Promise((ok) => setTimeout(ok, (6 + 4 * urinish) * 1000));
+      return tts(text, urinish + 1);
+    }
+    const err = new Error(kunlik ? 'Kunlik chegara tugadi — hisobga kiring' : String(d));
     err.kod = r.status; throw err;
   }
   return r.blob();

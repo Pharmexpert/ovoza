@@ -425,7 +425,7 @@
   } catch (e) {}
 
   /* matnni gaplarga ajratib, serverdan ovoz oladi */
-  function auTts(text, lang, rate) {
+  function auTts(text, lang, rate, urinish) {
     return fetch('/api/web/tts', {
       method: 'POST', credentials: 'same-origin',
       headers: { 'Content-Type': 'application/json' },
@@ -433,8 +433,15 @@
                              voice: (String(lang || 'uz').slice(0, 2) === 'uz') ? TTS.voice : undefined,
                              lang: (String(lang || 'uz').slice(0, 2) === 'uz') ? undefined : String(lang).slice(0, 2) })
     }).then(function (r) {
-      if (!r.ok) throw new Error('tts ' + r.status);
-      return r.blob();
+      if (r.ok) return r.blob();
+      /* 429 — daqiqalik soʻrov chegarasi. Uzun hujjatda gaplar ketma-ket
+         soʻraladi, shuning uchun kutib qayta urinamiz (kunlik chegara boʻlsa
+         serverning oʻzi boshqa matn qaytaradi va qayta urinish ham 429 beradi). */
+      if (r.status === 429 && (urinish || 0) < 3) {
+        return new Promise(function (ok) { setTimeout(ok, 6000 + 4000 * (urinish || 0)); })
+          .then(function () { return auTts(text, lang, rate, (urinish || 0) + 1); });
+      }
+      throw new Error('tts ' + r.status);
     });
   }
   /* MP3 davomiyligi (ms) */
