@@ -10,7 +10,21 @@ Word hujjatini **ovoza.cloud** serveridagi ovoz dvigateli bilan oʻqib beradi.
 - **MP3 qilib saqlash**
 - Keyingi gap oldindan yuklanadi — gaplar orasida pauza yoʻq
 
-## Oʻrnatish (sideload — doʻkondan tashqari)
+## Eng oson yoʻl (Windows)
+Arxivni papkaga chiqaring va **`Ovoza-Word-ornatish.bat`** ni ikki marta bosing.
+Skript bitta qator bajaradi — qoʻshimchani Office roʻyxatiga qoʻshadi:
+
+    reg add "HKCU\Software\Microsoft\Office\16.0\WEF\Developer" /v Ovoza /t REG_SZ /d "<papka>\manifest.xml" /f
+
+Bu kalit faqat sizning hisobingizga tegishli, administrator huquqi kerak emas.
+Soʻng Word'ni yopib qayta oching:
+**Вставка → Надстройки → Мои надстройки → РАЗРАБОТЧИК → Ovoza.**
+
+Olib tashlash: **`Ovoza-Word-ochirish.bat`**.
+(`.reg` fayllari ham bor, lekin ularda yoʻl qatʼiy yozilgan — `.bat` har qanday
+papkadan ishlaydi.)
+
+## Boshqa yoʻllar (sideload)
 ### Windows, Word 2016 va undan yangi
 1. Biror papkani tarmoq ulashuviga chiqaring, masalan `C:\OvozaAddin` →
    oʻng tugma → Properties → Sharing → Share.

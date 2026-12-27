@@ -2912,3 +2912,20 @@ da ↻ bosilsa yetarli.
   Render: Playwright (`python3 -c` bilan `leflet.html` dan).
 - Asosiy xabar: «Ishxonada tayyorla — yoʻlda tingla» — Word/Chrome qoʻshimchasi
   bilan hujjatni MP3 qilib, mashinada tinglash.
+
+## 28.12.2026 (7) — ovozlar filtri, Word paketi, leflet v2
+
+- **Oʻzbek ovozlari.** Kengaytma va Word panelida endi faqat `nilufar, madina,
+  jasur, bekzod` koʻrsatiladi (`UZ_OVOZ` roʻyxati, `ovozOk()`): eski
+  «Ovoza bazaviy/ayol/erkak» modellari sifat boʻyicha mos kelmadi. Rus va ingliz
+  ovozlari oʻzgarmadi. Server roʻyxatni toʻliq qaytaraveradi — filtr mijozda.
+- **Word paketi** `/app/ovoza-word.zip`: `manifest.xml`, `OQING.md` va
+  `Ovoza-Word-ornatish.bat` / `-ochirish.bat`. `.bat` `%~dp0manifest.xml` ishlatadi,
+  shuning uchun istalgan papkadan ishlaydi va administrator huquqi talab qilmaydi
+  (`.reg` fayllarida yoʻl qatʼiy edi — ular faqat Akmalning nusxasida qoldi).
+  Sahifada ham yuklab olish tugmasi bor.
+- **Leflet v2** — birinchi variant «imkoniyatlarni ochmadi» deb qaytarildi.
+  Yangi variantda haqiqiy ekran koʻrinishlari ishlatildi: 1-betda kengaytma ish
+  paytida (brauzer + panel), 2-betda platformaning lugʻat ekrani (Playwright
+  bilan `https://ovoza.cloud/app/lugat` dan olindi). Sarlavha: «Oʻqishga vaqt
+  yoʻqmi? Tinglang.» Uch qadamli ssenariy: ishxonada → yoʻlda → majlisda.

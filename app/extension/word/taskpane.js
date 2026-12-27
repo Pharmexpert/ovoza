@@ -72,6 +72,14 @@ async function ovozlar() {
   } catch (e) { VOICES = []; }
   paintVoices();
 }
+/* Oʻzbek ovozlari: faqat tabiiy (Lumo) modellari koʻrsatiladi — eski
+   «Ovoza bazaviy/ayol/erkak» modellari sifat boʻyicha mos kelmadi. */
+const UZ_OVOZ = ['nilufar', 'madina', 'jasur', 'bekzod'];
+function ovozOk(v) {
+  const til = v.til || 'uz';
+  return til !== 'uz' || UZ_OVOZ.indexOf(v.id) >= 0;
+}
+
 function jinsOf(v) {
   const n = (v.nom || '').toLowerCase();
   if (n.indexOf('ayol') >= 0) return 'ayol';
@@ -80,7 +88,8 @@ function jinsOf(v) {
 }
 function paintVoices() {
   const sel = $('voice');
-  const list = VOICES.filter((v) => (v.til || 'uz') === S.lang && (!S.jins || jinsOf(v) === S.jins));
+  const list = VOICES.filter((v) => (v.til || 'uz') === S.lang && ovozOk(v) &&
+    (!S.jins || jinsOf(v) === S.jins));
   sel.innerHTML = list.length
     ? list.map((v) => '<option value="' + v.id + '">' + v.nom + (v.tez ? ' · tez' : '') + '</option>').join('')
     : '<option value="">(bu til uchun ovoz yoʻq)</option>';
