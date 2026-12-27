@@ -2073,3 +2073,60 @@ yopiq test roʻyxati pochta manzili boʻyicha. Serverda `train/lf_mail_payload2.
 **Chala / kutilmoqda:** PTR yozuvi (provayder); Gmail'da `dkim=pass` ni koʻrish;
 30 kishiga yuborish (Akmal tasdigʻi + sinov oʻtishi); Production 169 tekshiruvi
 natijasi; kechki 20:00 eslatma boʻyicha qaror; oila ilovalari uchun 169.
+
+### 27.12.2026 (kunduzi) — Production nashr qilindi, kechki eslatma qayta qaratildi, oila 169 yigʻildi
+
+**Production: `uz.ovoza` 11.19.0 (169) NASHR QILINDI.** Play Console → Обзор публикации:
+«Последняя публикация: 27 декабря 2026 г.», tekshiruvda qolgan oʻzgarish yoʻq. Yaʼni
+tozalangan `.so` lar bilan versiya hamma foydalanuvchilarga chiqa boshladi.
+
+**Pochta — DKIM ishlayotgani TASDIQLANDI.** `opendkim.conf` ga `SyslogSuccess yes` va
+`LogWhy yes` qoʻshildi (zaxira `/root/opendkim.conf.bak.20261227`), opendkim qayta
+ishga tushirildi. Shundan keyin serverning oʻziga yuborilgan sinov xatida:
+`opendkim: DKIM-Signature field added (s=ovz1, d=ovoza.cloud)`, xat sarlavhasida
+`DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ovoza.cloud; s=ovz1` turibdi.
+Kalit DNS bilan mos (`opendkim-testkey` → key OK), demak Gmail'da `dkim=pass` kutiladi.
+`info@ovoza.cloud` — virtual alias, `texnopharm@gmail.com` ga yoʻnaltirilgan, yaʼni
+`Reply-To` boʻyicha xavotir oʻrinsiz: javoblar Akmalga keladi.
+
+**Qolgan yagona nuqson — PTR.** `dig -x 178.218.207.185` → NXDOMAIN. Provayderga
+yuboriladigan xat loyihasi (rus + oʻzbek) tayyor: `/mnt/user-data/outputs/PTR-sorovi-provayderga.txt`
+(soʻralayotgan yozuv: `178.218.207.185 → mail.ovoza.cloud`). Server AS59668 Turon Media,
+ehtimol tcloud.uz. Yozuv qoʻyilgach — yana bitta sinov xati, Inbox'ga tushsa 30 kishiga
+taklif (Akmal 27.12 da matnni tasdiqlagan).
+
+**Kechki eslatma (nudge) — oila ilovalariga qaratildi.** Sabab: Ovoza 23.12 dan
+Production'da, uning kundalik zanjiri endi kerak emas, lekin eslatma aynan «Bugun Ovoza
+ochilmadi» deb yozardi.
+- `nudge.py`: `_active_today` endi `(dev, app)` juftlarini oladi; yangi sof funksiya
+  `split(devs, dev_app, opened)` → (oʻrnatilgan-bugun ochilmagan, umuman oʻrnatilmagan)
+  oila ilovalari. `pending()` faqat Reader/English/Diary boʻyicha qaraydi; `miss` va
+  `apps` alohida maydon. Matnlar uch tilda yangilandi («Sinov ilovasi bugun ochilmadi»,
+  «Sinov ilovalari hali oʻrnatilmagan» + «Ovozaning oʻzi endi hamma uchun ochiq» izohi).
+  Tugmalar: ochilmaganga doʻkon havolasi, oʻrnatilmaganga opt-in havolasi; Ovoza tugmasi
+  olib tashlandi.
+- Yangi `due_none()` + `NONE_EVERY = 3`: hali hech narsa oʻrnatmaganlarga bir xil
+  «oʻrnating» xabari har kuni emas, **3 kunda bir marta** ketadi (bloklash xavfi).
+  Sozlanadi: `config.tg.nudge.none_every`, holat `last_none`.
+- `tgbot.py` `/nudge` admin koʻrinishi: endi kimga nima sababdan ketishini koʻrsatadi.
+- Yangi test `qa/t127_nudge.py` (23 ta tekshiruv, `run_all.sh` ga qoʻshildi) — hammasi OK.
+- Serverga joylandi (zaxiralar `/root/nudge.bak.family.py`, `/root/tgbot.bak.family.py`),
+  `ovoza` qayta ishga tushdi, `/testlar` 200.
+
+**MUHIM TOPILMA (yangi eslatma birinchi oʻlchovi):** botdagi **14 ta testerning hech biri
+uchta sinov ilovasidan birortasini ham oʻrnatmagan** (`ornatmaganlar: 14`,
+`ornatgan-ochmaganlar: 0`). Yaʼni 20–23.12 dagi «12/14» raqami aslida «Ovozani bugun
+ochmaganlar» edi va yopiq sinovga aloqasi yoʻq edi. Reader/English/Diary nolda turishining
+sababi shu — eslatma emas, **opt-in qilgan odam yoʻq**. Play Console: «Ovoza testers»
+roʻyxatida 34 ta manzil bor, lekin roʻyxatda boʻlish ≠ oʻrnatish.
+
+**Oila ilovalari uchun 11.19.0 (169) yigʻildi** (`PRODUCT=<id> ./build_aab.sh 11.19.0 169`):
+`Ovoza-Reader-11.19.0.aab` 200 873 596 b, `Ovoza-English-11.19.0.aab` 200 858 866 b,
+`Ovoza-Diary-11.19.0.aab` 200 858 868 b + har biriga `-mapping.txt`. **Play'ga
+yuklanmadi** — nashr Akmal ruxsatini talab qiladi, u soʻralmagan.
+
+**Chala / kutilmoqda:** PTR (provayder, xat tayyor); Gmail'da `dkim=pass` ni koʻrish
+(«Показать оригинал»); 30 kishiga yuborish (PTR + qayta sinovdan keyin); oila 169
+AAB larini Alpha'ga yuklash (ruxsat kerak); testerlar: opt-in qilgan odam yoʻq —
+taklif xati shu muammoni hal qilishi kerak; Google Cloud 33,75 $ qarz; TEHNIKUM posti;
+Mamurov Kamol sharhiga javob; botdagi shubhali akkaunt.

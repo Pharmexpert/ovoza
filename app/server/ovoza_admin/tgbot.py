@@ -986,9 +986,11 @@ def process_update(upd):
             from . import nudge as _N
             rows = _N.pending()
             d = _N.cfg()
-            head = "⏰ Kechki eslatma — %s, soat %s:%02d\nBugun ochmaganlar: <b>%s</b>\n\n" % (
+            head = "⏰ Kechki eslatma (faqat Reader/English/Diary) — %s, soat %s:%02d\nXabar ketadi: <b>%s</b> kishiga\n\n" % (
                 "YOQILGAN" if d.get("on") else "oʻchiq", d.get("hour", 20), int(d.get("min", 0)), len(rows))
-            body = "\n".join("• %s%s" % (r["email"] or r["chat"], "" if r["installed"] else " (oʻrnatmagan)") for r in rows[:30])
+            body = "\n".join("• %s — %s" % (
+                r["email"] or r["chat"],
+                "ochmagan: " + ", ".join(r["miss"]) if r["miss"] else "hech birini oʻrnatmagan") for r in rows[:30])
             call("sendMessage", chat_id=chat, text=head + body, parse_mode="HTML")
             return
         if isadm["admin"] and (m.get("text") or "").strip() == "/vitals":
