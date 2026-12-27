@@ -27,13 +27,20 @@ NAMES = {"guest": "Mehmon", "user": "Foydalanuvchi", "author": "Muallif",
 
 # asr_sec — bitta soʻrovdagi eng uzun audio; asr_day — kunlik diktovka; tts_chars — bitta soʻrovdagi belgi;
 # tts_day — kunlik belgi; tr_chars/tr_day — tarjima (11.17); quota_mb — serverdagi fayllar uchun joy. 0 = cheksiz.
+# 28.12.2026 (Akmal): mehmonga kunlik ovoz chegarasi 20 barobar, roʻyxatdan
+# oʻtganlarga 50 barobar koʻtarildi. Ega (OWNER) va administratorda chegara yoʻq
+# (0 = cheksiz) — bu avvaldan shunday edi.
+# Diqqat: `asr_sec` — BITTA soʻrovdagi audio uzunligi. U kunlik chegara kabi
+# koʻtarilmaydi: ASR hovuzida atigi ikkita ishchi bor, 40 daqiqalik bitta fayl
+# ularni uzoq band qilib, boshqa foydalanuvchilarni kutishga majbur qilardi.
+# Brauzer diktovkasi baribir boʻlaklab yuboradi (eng uzuni 13 soniya).
 LIMITS = {
-    "guest":     {"asr_sec": 120,  "asr_day": 600,    "tts_chars": 1200, "tts_day": 20000,   "tr_chars": 1500,  "tr_day": 20000,   "quota_mb": 0},
-    "user":      {"asr_sec": 600,  "asr_day": 3600,   "tts_chars": 4000, "tts_day": 200000,  "tr_chars": 6000,  "tr_day": 200000,  "quota_mb": 500},
-    "author":    {"asr_sec": 1800, "asr_day": 10800,  "tts_chars": 8000, "tts_day": 600000,  "tr_chars": 8000,  "tr_day": 600000,  "quota_mb": 2000},
-    "moderator": {"asr_sec": 1800, "asr_day": 14400,  "tts_chars": 8000, "tts_day": 800000,  "tr_chars": 8000,  "tr_day": 800000,  "quota_mb": 4000},
-    "admin":     {"asr_sec": 3600, "asr_day": 0,      "tts_chars": 20000, "tts_day": 0,      "tr_chars": 20000, "tr_day": 0,       "quota_mb": 10000},
-    "owner":     {"asr_sec": 0,    "asr_day": 0,      "tts_chars": 20000, "tts_day": 0,      "tr_chars": 20000, "tr_day": 0,       "quota_mb": 0},
+    "guest":     {"asr_sec": 600,  "asr_day": 12000,  "tts_chars": 6000,  "tts_day": 400000,    "tr_chars": 3000,  "tr_day": 400000,    "quota_mb": 0},
+    "user":      {"asr_sec": 1800, "asr_day": 180000, "tts_chars": 20000, "tts_day": 10000000,  "tr_chars": 12000, "tr_day": 10000000,  "quota_mb": 500},
+    "author":    {"asr_sec": 1800, "asr_day": 300000, "tts_chars": 20000, "tts_day": 20000000,  "tr_chars": 16000, "tr_day": 20000000,  "quota_mb": 2000},
+    "moderator": {"asr_sec": 1800, "asr_day": 400000, "tts_chars": 20000, "tts_day": 30000000,  "tr_chars": 16000, "tr_day": 30000000,  "quota_mb": 4000},
+    "admin":     {"asr_sec": 3600, "asr_day": 0,      "tts_chars": 20000, "tts_day": 0,         "tr_chars": 20000, "tr_day": 0,         "quota_mb": 10000},
+    "owner":     {"asr_sec": 0,    "asr_day": 0,      "tts_chars": 20000, "tts_day": 0,         "tr_chars": 20000, "tr_day": 0,         "quota_mb": 0},
 }
 
 _COLS = ("role TEXT DEFAULT 'user'", "quota_mb INTEGER DEFAULT 0",
@@ -118,6 +125,8 @@ def role_of(email, row=None):
 def limits_of(role, row=None):
     """Rol kvotasi; hisobda alohida qiymat boʻlsa — oʻsha ustun turadi."""
     out = dict(LIMITS.get(role, LIMITS["user"]))
+    if role == "owner":
+        return out            # egaga chegara yoʻq: hisobdagi qiymat ham ustun turmaydi
     if row is not None:
         try:
             if row["quota_mb"]:
@@ -146,6 +155,10 @@ def who(req):
     Ilova (APK) kuki ishlatmaydi: u `X-Ovoza-Acct` (hisob tokeni) va `X-Ovoza-Dev` (qurilma)
     sarlavhalarini yuboradi — shunda ham foydalanuvchi sifatida tanilaveradi."""
     email = read(req.cookies.get(COOKIE))
+    if not email:
+        # Chrome kengaytmasi: kuki SameSite=lax boʻlgani uchun kengaytmadan
+        # yuborilmasligi mumkin — oʻsha kukining qiymati sarlavhada keladi.
+        email = read((req.headers.get("x-ovoza-web") or "").strip())
     if not email:
         tok = (req.headers.get("x-ovoza-acct") or "").strip()
         dev = (req.headers.get("x-ovoza-dev") or "").strip()

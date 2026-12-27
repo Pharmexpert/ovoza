@@ -392,7 +392,8 @@
       home: '<path d="M4 11l8-6 8 6v8a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1z"/>',
       note: '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h4"/>',
       file: '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 13h6M10 17h4"/>',
-      shield: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>'
+      shield: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+      download: '<path d="M12 3v12M7 11l5 5 5-5"/><path d="M4 19h16"/>'
     }[name] || '';
     return '<svg viewBox="0 0 24 24" aria-hidden="true">' + p + '</svg>';
   }
@@ -418,6 +419,14 @@
   /* 11.18: platformadan tashqaridagi sahifalar — oʻz hisobidagi fayllar va boshqaruv.
      Ular alohida sahifa (ilova kodiga tegmaydi), shuning uchun oddiy havola. */
   function extraLinks(rail) {
+    /* Kengaytma — mehmonga ham koʻrinadi (kengaytma kirmasdan ham ishlaydi) */
+    var kg = el('<div class="grp"></div>');
+    kg.appendChild(el('<div class="lbl">Kengaytma</div>'));
+    kg.appendChild(el('<a class="rlink" href="/app/kengaytma.html">' + icon('download') +
+      '<span>Chrome uchun Ovoza</span></a>'));
+    if (rail.lastElementChild) rail.insertBefore(kg, rail.lastElementChild);
+    else rail.appendChild(kg);
+
     var wrap = el('<div class="grp"></div>');
     wrap.appendChild(el('<div class="lbl">Hisob</div>'));
     [['Fayllarim', '/app/files.html', 'file'], ['Boshqaruv', '/app/admin.html', 'shield']]

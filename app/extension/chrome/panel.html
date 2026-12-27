@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ovoza</title><link rel="stylesheet" href="panel.css"></head>
+<body>
+<header class="hd">
+  <span class="mark"></span>
+  <div><b>Ovoza</b><small>sahifani ovoz bilan oʻqish</small></div>
+  <a class="acc" id="acc" href="https://ovoza.cloud/app/profil" target="_blank" rel="noopener">…</a>
+</header>
+
+<div class="bd">
+  <section class="grp">
+    <label class="lbl" for="lang">Til</label>
+    <div class="segs" id="lang">
+      <button type="button" data-l="uz" class="on">Oʻzbek</button>
+      <button type="button" data-l="ru">Русский</button>
+      <button type="button" data-l="en">English</button>
+    </div>
+  </section>
+
+  <section class="grp">
+    <label class="lbl" for="voice">Ovoz</label>
+    <select id="voice"></select>
+    <div class="segs sm" id="jins">
+      <button type="button" data-j="" class="on">Hammasi</button>
+      <button type="button" data-j="ayol">Ayol</button>
+      <button type="button" data-j="erkak">Erkak</button>
+    </div>
+  </section>
+
+  <section class="grp">
+    <label class="lbl">Tezlik <b id="spV">1.0×</b></label>
+    <input type="range" id="sp" min="0.6" max="2" step="0.05" value="1">
+    <label class="lbl">Ton <b id="ptV">1.0×</b></label>
+    <input type="range" id="pt" min="0.75" max="1.35" step="0.01" value="1">
+    <p class="hint">Ton ovozni yoʻgʻonroq yoki ingichkaroq qiladi; tezlikka taʼsir qilmaydi.</p>
+  </section>
+
+  <section class="grp">
+    <div class="rows">
+      <button type="button" class="b pri" id="go">▶ Sahifani oʻqish</button>
+      <button type="button" class="b" id="pickBtn">⌖ Boshlanish nuqtasi</button>
+      <button type="button" class="b" id="dl">⇩ MP3 yuklab olish</button>
+    </div>
+    <div class="prog" id="prog" hidden><div class="bar"><i id="bar"></i></div><small id="pt2">—</small></div>
+    <p class="msg" id="msg"></p>
+  </section>
+
+  <section class="grp foot">
+    <small>Ovoz <a href="https://ovoza.cloud" target="_blank" rel="noopener">ovoza.cloud</a> serverida yasaladi.
+    Ishlatish uchun shu saytga pochta orqali kiring.</small>
+  </section>
+</div>
+<script src="panel.js"></script>
+</body></html>

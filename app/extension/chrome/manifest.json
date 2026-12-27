@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "Ovoza — sahifani ovoz bilan oʻqish",
+  "short_name": "Ovoza",
+  "version": "1.0.0",
+  "description": "Brauzerdagi istalgan sahifa yoki hujjatni oʻzbek, rus va ingliz ovozida oʻqib beradi. Boshlanish nuqtasini tanlang, tezlik va tonni sozlang, MP3 qilib yuklab oling.",
+  "icons": {
+    "16": "icons/16.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "action": {
+    "default_title": "Ovoza — sahifani oʻqib berish"
+  },
+  "side_panel": {
+    "default_path": "panel.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "sidePanel",
+    "downloads",
+    "contextMenus",
+    "cookies",
+    "offscreen"
+  ],
+  "host_permissions": [
+    "https://ovoza.cloud/*"
+  ]
+}

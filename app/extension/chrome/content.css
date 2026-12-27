@@ -1,0 +1,6 @@
+.ovz-hl { background: #FFE89A; box-shadow: 0 0 0 2px #FFE89A; border-radius: 3px; }
+.ovz-pick, .ovz-pick * { cursor: crosshair !important; }
+.ovz-pick-hover { outline: 2px dashed #0B7A5F !important; outline-offset: 2px; }
+.ovz-tip { position: fixed; left: 50%; transform: translateX(-50%); bottom: 24px; z-index: 2147483000;
+  background: #171B2A; color: #fff; padding: 10px 16px; border-radius: 999px;
+  font: 14px/1.3 system-ui, sans-serif; box-shadow: 0 10px 30px rgba(0,0,0,.3); }

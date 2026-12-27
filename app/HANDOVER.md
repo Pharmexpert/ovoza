@@ -2698,3 +2698,56 @@ soniyani beradi; 120 soniyadan kam qolganda ogohlantirish chiqadi, yozuv
 soatida esa «Yozilmoqda · 2:30 qoldi» deb turadi.
 
 `qa/t130_stream.py` 160 → 171 tekshiruv.
+
+## 28.12.2026 — chegaralar 20×/50× va Chrome kengaytmasi
+
+### Chegaralar (`server/ovoza_admin/webauth.py`)
+Akmal: «Mehmon uchun 20 barobar, roʻyxatdan oʻtganlarga 50 barobar, menga chegara yoʻq».
+
+| Rol | `asr_day` (eski → yangi) | `tts_day` | `tr_day` |
+| --- | --- | --- | --- |
+| guest | 600 → **12 000** (20×) | 20 000 → 400 000 | 20 000 → 400 000 |
+| user | 3 600 → **180 000** (50×) | 200 000 → 10 000 000 | 200 000 → 10 000 000 |
+| author / moderator | 300 000 / 400 000 | 20 / 30 mln | 20 / 30 mln |
+| admin | 0 (cheksiz) | 0 | 0 |
+| **owner** (`OVOZA_WEB_OWNER`, odatiy texnopharm@gmail.com) | **0 — cheksiz** | 0 | 0 |
+
+- `asr_sec` (bitta soʻrovdagi audio) kunlik chegara kabi koʻtarilmadi: ASR hovuzida 2 ta
+  ishchi bor, 40 daqiqalik bitta fayl ularni uzoq band qilardi. Brauzer diktovkasi
+  baribir ≤13 soniyalik boʻlaklar yuboradi. Ega uchun `asr_sec=0` → `_cap` 36 000 s.
+- `limits_of()` da yangi qoida: **rol `owner` boʻlsa, hisobdagi `daily_sec`/`quota_mb`
+  ustunlari ustun turmaydi** — egaga chegara qoʻyib boʻlmaydi.
+- `who()` ga uchinchi yoʻl qoʻshildi: `X-Ovoza-Web` sarlavhasi (kuki qiymati).
+  Sabab: kuki `SameSite=lax`, Chrome kengaytmasidan yuborilmasligi mumkin.
+  Tekshirildi: sarlavha bilan `rol=owner`, sarlavhasiz `rol=guest`.
+
+### Chrome kengaytmasi — `app/extension/chrome/`
+MV3. Yuklab olish: https://ovoza.cloud/app/ovoza-chrome.zip (≈30 KB),
+sahifa: https://ovoza.cloud/app/kengaytma.html, ДФ rail'ida «Kengaytma» bandi.
+
+| Fayl | Vazifasi |
+| --- | --- |
+| `manifest.json` | activeTab, scripting, storage, sidePanel, downloads, contextMenus, cookies, offscreen; host: ovoza.cloud |
+| `background.js` | yon panelni ochish, content.js ni talab boʻyicha joylash, `/api/web/tts` dan gap-gap ovoz olish, ijro navbati |
+| `content.js` | matnni gaplarga ajratish, sichqoncha bilan boshlanish nuqtasi, joriy gapni belgilash (CSS Custom Highlight), zaxira ijro |
+| `offscreen.js/html` | ovozni kengaytma hujjatida ijro etish — sahifaning avtomatik-ijro siyosati toʻsmasligi uchun |
+| `panel.js/html/css` | til (uz/ru/en), ovoz (11 ta, ayol/erkak filtri), tezlik 0,6–2×, ton 0,75–1,35×, MP3 yuklab olish, hisob holati |
+
+**Ton usuli:** serverdan `speed = S/P` soʻraladi, ijro `playbackRate = P` +
+`preservesPitch = false`. Brauzerda sinaldi: P=1,25 da server 7,70 s beradi,
+1,25× ijroda 6,16 s eshitiladi — P=1 dagi 6,17 s bilan bir xil temp, ton esa baland.
+
+**Gaplarga ajratish:** qisqa parchalar («(yun.», «1952 y.») bitta blok ichida
+oldingi gapga qoʻshiladi. uz.wikipedia.org/wiki/Farmakopeya da 27 → 15 gap,
+oʻrtacha 114 belgi.
+
+**MP3:** boʻlaklar `new Blob(parts,{type:'audio/mpeg'})` bilan ulanadi —
+`decodeAudioData` 7,23 s (boʻlaklar yigʻindisi 7,10 s), toʻliq ijro etiladi.
+MV3 xizmat ishchisida `URL.createObjectURL` yoʻq, shuning uchun MP3 **panelda** yigʻiladi.
+
+### Chala qolganlar
+- Chrome Web Store va Microsoft (Word) doʻkoniga joylash — hisob, toʻlov va
+  tasdiqlash kerak, Claude oʻzi qila olmaydi.
+- Kengaytma Chrome'da jonli sinalmagan: `chrome://extensions` kengaytma
+  tomonidan boshqarilmaydi, «Load unpacked» ni Akmal oʻzi bajaradi.
+- Word uchun Office add-in hali yozilmagan (manifest + taskpane kerak).
