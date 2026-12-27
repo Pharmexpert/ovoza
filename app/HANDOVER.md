@@ -2249,3 +2249,15 @@ yuklanmagan. Yuklash joyi: Bundle Explorer → versiya → «Загрузить 
 **Chala / kutilmoqda:** PTR (tcloud.uz, xat tayyor); 30 kishiga taklif (Akmal matnni
 tasdiqlagan, PTR dan keyin); toʻrtala relizning Google tekshiruvi natijasi; mapping
 fayllari; testerlar 0 — opt-in kerak; Google Cloud 33,75 $; TEHNIKUM posti.
+
+**Mapping fayllari yuklandi (27.12, 17:10–17:14).** Toʻrtala 170 relizi uchun ReTrace
+fayli (har biri 12 905 734 b, bir xil — bitta kod bazasi) Play'ga qoʻyildi. Yoʻli:
+Play Console → ilova → **Все наборы App Bundle** → 170 qatori → **«Скачанные файлы»**
+yorligʻi (`?tab=downloads`) → «Файл сопоставления ReTrace» qatoridagi yuklash belgisi →
+dialogdagi `input[accept=".txt,.map"]` ga JS bilan `fetch` → `File` → `DataTransfer`.
+AAB dagi kabi vaqtinchalik `pub/demo/map/` + CORS bloki ishlatildi, soʻng tozalandi
+(`DD-maptoza.sh`, zaxira `/root/vhost.bak.aftermap`): `demo/map` 404, `demo/aab` 404,
+`/app` 200, `/ovoza/testlar` 200, `demo/lf` 200.
+Nativ otladka belgilari (native-debug-symbols.zip, 3,84 MB) toʻrtalasida ham AAB dan
+avtomatik olingan — alohida yuklash shart emas. «С типом App Bundle не связан ни один
+файл деобфускации» ogohlantirishi endi yoʻq.
