@@ -176,14 +176,21 @@ def seconds_of(f32path):
     return os.path.getsize(f32path) / 4.0 / 16000.0
 
 
-def recognise(raw, lang="uz", role="guest"):
-    """Audio baytlaridan matn. Chaqiruvchi limitlarni oldindan tekshiradi."""
-    max_sec = MAX_SEC.get(role, MAX_SEC["guest"])
-    f32 = to_f32(raw, max_sec)
+def recognise(raw, lang="uz", role="guest", wait=30, max_sec=None):
+    """Audio baytlaridan matn. Chaqiruvchi limitlarni oldindan tekshiradi.
+
+    `wait` — hovuzdan ishchi kutish vaqti. Oraliq (jonli) soʻrov uchun u qisqa
+    boʻladi: ishchi band boʻlsa, oraliq natija kutmasdan boʻsh qaytadi va
+    YAKUNIY soʻrovga yoʻl beradi. Aks holda oraliq soʻrovlar ikkala ishchini
+    egallab, yakuniy soʻrov 30 soniya kutgach xato berardi (Akmal, 27.12).
+    `max_sec` — shu soʻrov uchun audio uzunligi chegarasi.
+    """
+    lim = int(max_sec or MAX_SEC.get(role, MAX_SEC["guest"]))
+    f32 = to_f32(raw, lim)
     try:
         sec = seconds_of(f32)
         t0 = time.time()
-        r = POOL.transcribe(lang, f32)
+        r = POOL.transcribe(lang, f32, wait=wait)
         r["audio_sec"] = round(sec, 2)
         r["jami_sec"] = round(time.time() - t0, 3)
         return r

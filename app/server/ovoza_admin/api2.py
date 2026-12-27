@@ -825,7 +825,12 @@ async def web_asr(req: Request):
     if used >= day_max:
         raise HTTPException(429, "kunlik chegara tugadi")
     try:
-        r = asrweb.recognise(raw, lang=lang, role=role)
+        # Oraliq soʻrov yakuniysini kutib qoldirmasin: ishchi band boʻlsa 2 soniyada
+        # voz kechadi va eng koʻpi 24 soniyalik audioni oʻqiydi.
+        if partial:
+            r = asrweb.recognise(raw, lang=lang, role=role, wait=2, max_sec=24)
+        else:
+            r = asrweb.recognise(raw, lang=lang, role=role)
     except Exception as e:
         if partial:                      # oraliq natija — jurnalni toʻldirmaydi
             return {"text": "", "partial": True}

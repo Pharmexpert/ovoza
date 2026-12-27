@@ -263,4 +263,28 @@ ok6('str(path).strip("/") in _APP_SLUGS' in srv, 'StaticFiles boʻlim manzilini 
 
 print(('t130f: %d xato' % len(f6)) if f6 else 't130f: hammasi oʻtdi')
 for x in f6: print('  ✗', x)
-sys.exit(1 if f6 else 0)
+if f6: sys.exit(1)
+
+# ——— 11.19.9: ASR xatolari va oraliq soʻrovning ustuvorligi ———
+f7 = []
+def ok7(c, m):
+    if not c: f7.append(m)
+
+asr = io.open(os.path.join(d, 'server', 'ovoza_admin', 'asrweb.py'), encoding='utf-8').read()
+ok7('def recognise(raw, lang="uz", role="guest", wait=30, max_sec=None)' in asr,
+    'recognise() wait/max_sec qabul qilmaydi')
+ok7('POOL.transcribe(lang, f32, wait=wait)' in asr, 'wait hovuzga uzatilmaydi')
+ok7('asrweb.recognise(raw, lang=lang, role=role, wait=2, max_sec=24)' in srv,
+    'oraliq soʻrov yakuniyni kutib qoldiradi')
+ok7('if (SEGbusy || SEGq.length) return;' in nat, 'oraliq soʻrov yakuniyga yoʻl bermaydi')
+ok7('if (yosh > 9000) return;' in nat, 'uzun boʻlakda oraliq soʻrov toʻxtamaydi')
+ok7('err.kod = r.status;' in nat, 'xato kodi olinmaydi — 429 «javob bermadi» boʻlib chiqadi')
+ok7("if (kod === 429)" in nat and '/kunlik/i.test(m)' in nat, 'kunlik chegara ajratilmagan')
+ok7("kod === 413" in nat, 'juda katta yozuv xabari yoʻq')
+ok7('if (!it.r) { it.r = 1; SEGq.unshift(it); return; }' in nat, 'server band boʻlsa qayta urinilmaydi')
+ok7("it.waited = 1;" in nat, 'qayta urinish darhol — server boʻshashiga vaqt yoʻq')
+ok7('ASRqolgan' in nat and 'qolgan' in ui, 'qolgan chegara koʻrsatilmaydi')
+
+print(('t130g: %d xato' % len(f7)) if f7 else 't130g: hammasi oʻtdi')
+for x in f7: print('  ✗', x)
+sys.exit(1 if f7 else 0)

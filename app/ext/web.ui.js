@@ -789,12 +789,22 @@
       var txt = (n / 60 | 0) + ':' + ('0' + (n % 60)).slice(-2);
       if (b.textContent !== txt) b.textContent = txt;
     }
+    /* kunlik chegaradan qolgani — yozuv soatida koʻrsatiladi */
+    function qolgan() {
+      try {
+        var i = JSON.parse((window.OVZ_NAT_WEB || {}).asrInfo());
+        if (!i || typeof i.qolgan !== 'number' || i.qolgan < 0) return '';
+        if (i.qolgan > 600) return '';
+        var n = Math.max(0, Math.round(i.qolgan));
+        return ' · ' + (n / 60 | 0) + ':' + ('0' + (n % 60)).slice(-2) + ' qoldi';
+      } catch (e) { return ''; }
+    }
     A.onState = function (s, msg) {
       try {
         document.body.dataset.ovzrec = s || 'idle';
         if (s === 'listening') {
           if (!t0) t0 = Date.now();
-          box().querySelector('small').textContent = 'Yozilmoqda';
+          box().querySelector('small').textContent = 'Yozilmoqda' + qolgan();
           if (!iv) { tick(); iv = setInterval(tick, 120); }
         } else if (s === 'thinking' || s === 'loading') {
           if (!t0) t0 = Date.now();

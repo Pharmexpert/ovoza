@@ -59,6 +59,7 @@
      Tanilgan matn oʻsha zahoti onResult bilan maydonga qoʻshiladi: APK dagidek,
      foydalanuvchi gapirayotib matnni koʻradi. */
   var SEGq = [], SEGbusy = false, SEGgen = 0, SEGgot = false, SEGfin = false;
+  var ASRqolgan = -1, ASRogoh = 0;        /* kunlik chegaradan qolgan soniya */
   var VADt0 = 0, VADsil = 0, VADvoice = false, VADfloor = 0;
   var VADring = [], VADri = 0, VAD_RING = 30;     /* oxirgi 3 soniya (100 ms × 30) */
   var SEG_MIN = 1100, SEG_MAX = 13000, SEG_SIL = 600, VAD_TH = 0.045, VAD_CAP = 0.35;
@@ -482,21 +483,56 @@
     if (SEGbusy || !SEGq.length) return;
     var it = SEGq.shift();
     SEGbusy = true;
+    if (it.r && !it.waited) {            /* qayta urinish — server boʻshashiga biroz vaqt */
+      it.waited = 1; SEGbusy = false; SEGq.unshift(it);
+      setTimeout(segPump, 900);
+      return;
+    }
     fetch('/api/web/asr?lang=' + encodeURIComponent(it.l), {
       method: 'POST', body: it.b, credentials: 'same-origin',
       headers: { 'Content-Type': it.b.type || 'application/octet-stream' }
     })
-      .then(function (r) { return r.ok ? r.json() : r.text().then(function (t) { throw new Error(t || r.status); }); })
+      .then(function (r) {
+        if (r.ok) return r.json();
+        return r.text().then(function (t) {
+          var d = t;
+          try { d = (JSON.parse(t) || {}).detail || t; } catch (x) {}
+          var err = new Error(String(d || r.status));
+          err.kod = r.status;                      /* holat kodi xabarda boʻlmaydi */
+          throw err;
+        });
+      })
       .then(function (j) {
         if (it.g !== SEGgen) return;               /* eskirgan yozuvning javobi */
         var t = String((j && j.text) || '').trim();
         if (t) { SEGgot = true; fire('onResult', JSON.stringify({ text: t })); }
         else if (it.f && !SEGgot) toast('Hech narsa eshitilmadi');
+        /* qolgan kunlik chegara — tugashidan oldin ogohlantiramiz */
+        if (j && typeof j.qolgan === 'number') {
+          ASRqolgan = j.qolgan;
+          if (j.qolgan > 0 && j.qolgan < 120 && !ASRogoh) {
+            ASRogoh = 1;
+            toast('Kunlik ovoz chegarasidan ' + Math.round(j.qolgan) + ' soniya qoldi');
+          }
+        }
       })
       .catch(function (e) {
         if (it.g !== SEGgen) return;
-        var m = String(e && e.message || e);
-        toast(m.indexOf('429') >= 0 ? 'Kunlik chegara tugadi' : 'Tanish xizmati javob bermadi');
+        var kod = (e && e.kod) || 0, m = String((e && e.message) || e);
+        /* 11.19.9: avval 429 ham «javob bermadi» deb koʻrsatilardi — xabar
+           javob matnida edi, kod esa yoʻq edi. Endi sabab aniq aytiladi. */
+        if (kod === 429) {
+          if (/kunlik/i.test(m)) {
+            RECon = false;                         /* chegara tugadi — yozishdan maʼno yoʻq */
+            try { W.stop(); } catch (x) {}
+            toast('Kunlik ovoz chegarasi tugadi. Hisobga kirsangiz chegara kattaroq boʻladi.');
+          } else if (!it.r) { it.r = 1; SEGq.unshift(it); }   /* juda koʻp soʻrov — sekinlashamiz */
+          else toast('Juda koʻp soʻrov — bir oz kuting');
+          return;
+        }
+        if (kod === 413) { toast('Yozuv juda uzun — qisqaroq gapiring'); return; }
+        if (!it.r) { it.r = 1; SEGq.unshift(it); return; }    /* server band — bir marta qayta */
+        toast('Tanish xizmati javob bermadi — yozuv davom etmoqda');
       })
       .then(function () {
         SEGbusy = false;
@@ -520,7 +556,13 @@
     function pSend() {
       if (pbusy || !RECon || pgen !== SEGgen || mr !== RECmr) return;
       if (mr.state !== 'recording' || !buf.length) return;
-      if (Date.now() - VADt0 < 800) return;              /* juda qisqa — maʼnosi yoʻq */
+      /* 11.19.9: yakuniy boʻlak tanilayotganda oraliq soʻrov yuborilmaydi —
+         serverda atigi ikkita tanuvchi ishchi bor va oraliqlar ularni egallab,
+         yakuniy soʻrov «javob bermadi» xatosini berardi (Akmal, 27.12). */
+      if (SEGbusy || SEGq.length) return;
+      var yosh = Date.now() - VADt0;
+      if (yosh < 800) return;                            /* juda qisqa — maʼnosi yoʻq */
+      if (yosh > 9000) return;                           /* boʻlak uzayib ketdi — tez orada yopiladi */
       var b = new Blob(buf.slice(), { type: buf[0].type || 'audio/webm' });
       if (b.size < 900 || b.size > 900000) return;       /* jimlik yoki juda katta */
       pbusy = true;
@@ -1359,7 +1401,7 @@
 
     /* ——— diktovka: mikrofon → server (2-bosqich) ——————————————————————————— */
     hasModel: function () { return true; },          /* server tanlaydi, qurilmaga model kerak emas */
-    asrInfo: function () { return JSON.stringify({ engine: 'srv', web: true, device: false }); },
+    asrInfo: function () { return JSON.stringify({ engine: 'srv', web: true, device: false, qolgan: ASRqolgan }); },
     noiseSup: function () { return true; },
     setNoiseSup: function () {},
     dictBg: function () { return false; },
@@ -1369,7 +1411,7 @@
     start: function (lang, offline) {
       if (RECon) return;
       RECon = true; REClang = String(lang || 'uz').slice(0, 2);
-      SEGgen++; SEGq = []; SEGgot = false; SEGfin = false;
+      SEGgen++; SEGq = []; SEGgot = false; SEGfin = false; ASRogoh = 0;
       VADfloor = 0; VADring = []; VADri = 0;
       /* 11.19.2: «tinglanmoqda» holati mikrofon HAQIQATAN ochilgandan keyin beriladi.
          Avval u getUserMedia'dan oldin qoʻyilardi: brauzer ruxsat soʻrab turganda ham

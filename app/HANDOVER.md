@@ -2651,3 +2651,50 @@ Tekshirildi: `/app/kutubxona` 200, `/app/yoq-sahifa` 404, `/app/lx_idx.json` 200
 `/app/lx_aa.json` 200, `/app/sw.js` 200.
 
 `qa/t130_stream.py` 136 → 160 tekshiruv.
+
+### 27.12.2026 (23:55) — «Tanish xizmati javob bermadi» xatosining asl sababi
+
+Akmal: «audio yozganda oʻrtada yozmasdan "tanish xizmati javob bermadi" xatosi chiqdi».
+
+**Ikki sabab topildi — ikkalasi ham tuzatildi.**
+
+**1. Xato xabari notoʻgʻri edi (asosiy sabab).**
+Server kunlik chegara tugaganda `429 {"detail":"kunlik chegara tugadi"}` qaytaradi.
+Mijoz esa xatoni shunday tekshirardi:
+```
+toast(m.indexOf('429') >= 0 ? 'Kunlik chegara tugadi' : 'Tanish xizmati javob bermadi')
+```
+`m` — javob MATNI (`{"detail":"kunlik chegara tugadi"}`), unda «429» yoʻq, holat kodi
+esa umuman olinmasdi. Shuning uchun **chegara tugaganda ham «Tanish xizmati javob
+bermadi»** chiqardi. Endi kod `err.kod` ga olinadi va sabab aniq aytiladi:
+- `429` + «kunlik» → «Kunlik ovoz chegarasi tugadi. Hisobga kirsangiz chegara
+  kattaroq boʻladi» va yozuv toʻxtatiladi (behuda davom etmaydi);
+- `429` + «juda koʻp soʻrov» → 0,9 s kutib qayta urinadi;
+- `413` → «Yozuv juda uzun — qisqaroq gapiring»;
+- boshqalari → bir marta qayta urinish, soʻng xabar.
+Soxta javoblar bilan uchala yoʻl sinaldi — har biri toʻgʻri xabar beradi.
+
+**Diqqat:** mehmon chegarasi **IP boʻyicha** hisoblanadi (`web_usage.who = ip:…`).
+27.12 kuni shu IP dan 602,4 soniya sarflangan (chegara 600) — yaʼni mening
+sinovlarim va Akmalning yozuvlari **bitta hisobni** boʻlishgan. Shuning uchun
+xato uning yozuvi oʻrtasida chiqqan. Kirgan foydalanuvchida hisob email boʻyicha
+yuritiladi (`user`: 3600 s/kun, `owner`: cheksiz).
+
+**2. Oraliq soʻrovlar yakuniy soʻrovni ochdan oʻldirardi.**
+Serverda ASR hovuzida atigi **2 ta ishchi** bor (`OVOZA_ASR_WORKERS=2`, 4 yadroli
+server, har ishchi 2 oqim). Oraliq (jonli) soʻrovlar har 1,2 soniyada kelib,
+oʻsib boruvchi audioni dekodlaydi va ikkala ishchini egallaydi; yakuniy soʻrov
+esa `q.get(timeout=30)` da turib, 30 soniyadan keyin xato berardi.
+Tuzatildi:
+- **serverda** — oraliq soʻrov ishchini atigi **2 soniya** kutadi va boʻsh
+  natija qaytaradi (`recognise(..., wait=2, max_sec=24)`); yakuniy soʻrov
+  avvalgidek 30 soniya kutadi, yaʼni **ustuvorlik yakuniyda**;
+- **mijozda** — yakuniy boʻlak navbatda yoki tanilayotgan boʻlsa (`SEGbusy ||
+  SEGq.length`) oraliq soʻrov umuman yuborilmaydi; boʻlak 9 soniyadan oshsa ham
+  yuborilmaydi (u tez orada yopiladi).
+
+**3. Qolgan chegara koʻrinadigan boʻldi.** Server har yakuniy javobda `qolgan`
+soniyani beradi; 120 soniyadan kam qolganda ogohlantirish chiqadi, yozuv
+soatida esa «Yozilmoqda · 2:30 qoldi» deb turadi.
+
+`qa/t130_stream.py` 160 → 171 tekshiruv.
