@@ -242,12 +242,14 @@
                         src: u.src || 'doc', bulut: 1 };
             self.recs.push(rec); self.put(rec); qoshildi++;
           }
-          /* oʻchirilganlarni mahalliydan ham olib tashlaymiz */
+          /* Oʻchirilganlarni mahalliydan ham olib tashlaymiz. `del()` self.recs ni
+             qaytadan yigʻadi, shuning uchun aylanishda nusxa boʻyicha yuramiz —
+             aks holda har oʻchirishda keyingi yozuv oʻtkazib yuborilardi. */
           if (self.ochirilgan.length) {
-            var qolgan = [];
-            for (i = 0; i < self.recs.length; i++) {
-              if (och[self.recs[i].id]) { self.del(self.recs[i].id); continue; }
-              qolgan.push(self.recs[i]);
+            var hammasi = self.recs.slice(), qolgan = [];
+            for (i = 0; i < hammasi.length; i++) {
+              if (och[hammasi[i].id]) { self.del(hammasi[i].id); continue; }
+              qolgan.push(hammasi[i]);
             }
             self.recs = qolgan;
           }

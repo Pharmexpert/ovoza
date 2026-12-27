@@ -2823,3 +2823,26 @@ katta-lugat, suhbat, bosh.
 - Kengaytma Word va Chrome'da Akmal tomonidan jonli sinalishi kerak
 - PTR xati yuborilmagan; 30 kishiga taklif xati yuborilmagan (ruxsat kutilmoqda)
 - Audiolar sinxronini ikki qurilmada jonli sinash kerak (kirgan hisob bilan)
+
+## 28.12.2026 (3) — qolgan ishlar bajarildi
+
+- **syncweb.py** `OK_NAMES` ga `audio` qoʻshildi (ilgari server «nomaʼlum toʻplam
+  nomi» deb rad etardi — sinxron umuman ishlamasdi).
+- **nat.web.js** `syncPull`: oʻchirilganlarni olib tashlashda roʻyxat nusxasi
+  boʻyicha yuriladi. Ilgari `del()` `self.recs` ni qaytadan yigʻar, aylanish esa
+  oʻsha roʻyxat boʻyicha borardi — har oʻchirishda keyingi yozuv oʻtkazib
+  yuborilardi.
+- Sinov (ega tokeni bilan, ikki «qurilma»): A yuboradi → B oʻqiydi (282 bayt,
+  ovoz boʻlaklari yoʻq) → B a1 ni oʻchirib a3 qoʻshadi → A da `['a2','a3']` va
+  `ochirilgan: ['a1']`. Mehmon 401.
+- **Word qoʻshimchasi oʻrnatish fayli**: `extension/word/Ovoza-Word-ornatish.reg`
+  (va `...-ochirish.reg`). Office qoʻshimchalarni
+  `HKCU\Software\Microsoft\Office\16.0\WEF\Developer` kalitidan oʻqiydi
+  (Microsoft Learn: «The Data value for each entry is the path to the add-in's
+  manifest… When an Office application launches, it reloads all add-ins listed
+  in this key»). Lenta tugmasini fonda bosib boʻlmadi (Office ruxsat bermaydi),
+  shuning uchun registr yoʻli tanlandi.
+- Akmalning kompyuteriga yozildi: `C:\Users\texno\Downloads\Ovoza-kengaytma\`
+  (v1.1.0, Load unpacked uchun) va `C:\Users\texno\Downloads\Ovoza-Word\`.
+- Gmail qoralamalari (yuborilmagan): tcloud.uz ga PTR xati (info@tcloud.uz),
+  sinovchilarga taklif xati (qabul qiluvchisiz).

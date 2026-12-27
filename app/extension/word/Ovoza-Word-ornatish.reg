@@ -1,0 +1,9 @@
+Windows Registry Editor Version 5.00
+
+; Ovoza - Microsoft Word qo'shimchasini o'rnatish.
+; Office qo'shimchalarni shu kalitdan o'qiydi (WEF\Developer).
+; O'rnatgandan keyin Word yopilib qayta ochiladi:
+;   Vstavka (Insert) -> Nadstroyki (Add-ins) -> Moi nadstroyki -> RAZRABOTCHIK -> Ovoza
+
+[HKEY_CURRENT_USER\Software\Microsoft\Office\16.0\WEF\Developer]
+"Ovoza"="C:\\Users\\texno\\Downloads\\Ovoza-Word\\manifest.xml"
