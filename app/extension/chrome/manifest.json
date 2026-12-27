@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Ovoza — sahifani ovoz bilan oʻqish",
   "short_name": "Ovoza",
-  "version": "1.1.3",
+  "version": "1.1.4",
   "description": "Istalgan sahifani oʻzbek, rus va ingliz ovozida oʻqib beradi. Boshlanish nuqtasi, tezlik va ton, MP3 qilib yuklab olish.",
   "icons": {
     "16": "icons/16.png",
@@ -21,7 +21,6 @@
   "permissions": [
     "activeTab",
     "scripting",
-    "storage",
     "sidePanel",
     "downloads",
     "contextMenus",

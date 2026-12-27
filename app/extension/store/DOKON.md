@@ -96,7 +96,6 @@ That is its only purpose.
 | `cookies` | Reads only the `ovz_s` session cookie of ovoza.cloud so the user’s own account quota applies. No other cookie is read and the value is sent only to ovoza.cloud. |
 | `offscreen` | Audio is played in an offscreen document so playback continues when the side panel is closed and is not blocked by a page’s autoplay policy. |
 | `downloads` | Saves the generated MP3 file when the user clicks “Download MP3”. |
-| `storage` | Stores the user’s own settings (language, voice, speed, pitch). |
 | `sidePanel` | The extension’s user interface is a side panel. |
 | `contextMenus` | Adds one right-click item, “Read with Ovoza”. |
 
@@ -117,6 +116,10 @@ That is its only purpose.
 4. **Privacy practices**: yuqoridagi izohlar, maxfiylik siyosati havolasi.
 5. **Distribution**: Public, barcha mamlakatlar.
 6. **Submit for review** — odatda 1–5 kun.
+
+> 28.12.2026 (2): `storage` ruxsati olib tashlandi — doʻkon «Purple Potassium»
+> (ishlatilmaydigan ruxsat) sababi bilan rad etdi. Sozlamalar `localStorage`
+> da saqlanadi, u ruxsat talab qilmaydi. Versiya 1.1.4.
 
 > 28.12.2026: `<all_urls>` majburiy ruxsatdan **ixtiyoriy**ga koʻchirildi
 > (`optional_host_permissions`). Sabab: Google «детальная проверка» ogohlantirishini
