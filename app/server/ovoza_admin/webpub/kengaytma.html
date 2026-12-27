@@ -87,7 +87,7 @@ ayol va erkak ovozida. Butun matnni MP3 qilib olib, yoʻlda tinglashingiz mumkin
 
 <div class="card" id="word">
   <h2>Microsoft Word qoʻshimchasi</h2>
-  <p><a class="dl" href="/app/ovoza-word.zip" download>⇩ ovoza-word.zip <small>v1.0 · ~4 KB · qoʻllanma bilan</small></a></p>
+  <p><a class="dl" href="/app/ovoza-word.zip" download>⇩ ovoza-word.zip <small>v1.0 · ~8 KB · oʻrnatuvchi bilan</small></a></p>
   <p class="note">Faqat <code>manifest.xml</code> kerak boʻlsa:
   <a href="/app/word/manifest.xml" download>shu yerdan</a>.</p>
   <ul class="feat" style="margin-top:16px">
@@ -98,14 +98,9 @@ ayol va erkak ovozida. Butun matnni MP3 qilib olib, yoʻlda tinglashingiz mumkin
     <li><i>⇩</i><div><b>Hujjat → MP3</b>
       <span>Hisobot yoki maqolani faylga saqlab, yoʻlda tinglang.</span></div></li>
   </ul>
-  <p class="note"><b>Oʻrnatish (eng oson yoʻl):</b> arxivni papkaga chiqaring va
-  <code>Ovoza-Word-ornatish.bat</code> ni ikki marta bosing — qoʻshimcha Office
-  roʻyxatiga qoʻshiladi (administrator huquqi kerak emas). Soʻng Word'ni yopib
-  qayta oching: <b>Вставка → Надстройки → Мои надстройки → РАЗРАБОТЧИК → Ovoza</b>.</p>
-  <p class="note" style="margin-bottom:0">Muqobil yoʻl: Word → Вставка → Надстройки →
-  Мои надстройки → <b>Upload My Add-in</b> → <code>manifest.xml</code>.
-  Panelning oʻzi serverda turadi, shuning uchun yangilanishlar avtomatik keladi.
-  Hisobga ulanish — panelning oʻng yuqorisidagi «Kirish →».</p>
+  <p class="note" style="margin-bottom:0">Oʻrnatish tartibi sahifaning pastida —
+  <a href="#word-ornatish">«Word qoʻshimchasini oʻrnatish»</a>. Bir bosishda,
+  administrator huquqisiz.</p>
 </div>
 
 <div class="card">
@@ -119,8 +114,38 @@ ayol va erkak ovozida. Butun matnni MP3 qilib olib, yoʻlda tinglashingiz mumkin
   </ol>
   <p class="note"><b>Yangilash:</b> papkani yangi arxivdan qaytadan chiqaring va
   <code>chrome://extensions</code> da Ovoza kartochkasidagi <b>↻</b> tugmasini bosing.</p>
-  <p class="note" style="margin-bottom:0">Chrome Web Store'dagi versiya tayyorlanmoqda
-  <span class="soon">tez orada</span> — doʻkondan oʻrnatilganda bu qadamlar kerak boʻlmaydi.</p>
+  <p class="note" style="margin-bottom:0">Kengaytma Chrome Web Store'ga yuborildi va
+  hozir tekshiruvda <span class="soon">tez orada</span> — doʻkondan oʻrnatilganda bu
+  qadamlar kerak boʻlmaydi.</p>
+</div>
+
+<div class="card" id="word-ornatish">
+  <h2>Word qoʻshimchasini oʻrnatish</h2>
+  <p class="note" style="margin-top:0">Windows'dagi Microsoft Word 2016 va undan
+  yangi versiyalari uchun. Administrator huquqi kerak emas.</p>
+  <ol>
+    <li>Yuqoridagi <a href="/app/ovoza-word.zip" download><code>ovoza-word.zip</code></a>
+      arxivini yuklab oling.</li>
+    <li><b>Arxivni papkaga chiqaring</b> — oʻng tugma → «Chiqarib olish» / «Extract All».
+      Masalan <code>C:\Ovoza-Word</code>.</li>
+    <li>Chiqqan papkadagi <code>Ovoza-Word-ornatish.bat</code> ni ikki marta bosing.
+      Windows «Bu kompyuterni himoya qildi» deb ogohlantirsa —
+      <b>«Подробнее» → «Выполнить в любом случае»</b>.</li>
+    <li><b>Word'ni butunlay yoping</b> va qayta oching.</li>
+    <li>Word'da: <b>Вставка → Надстройки → Мои надстройки → РАЗРАБОТЧИК → Ovoza</b>.
+      Oʻng tarafda panel ochiladi.</li>
+  </ol>
+  <p class="note"><b>Papkani oʻchirmang va koʻchirmang.</b> Office qoʻshimchani oʻsha
+  papkadagi <code>manifest.xml</code> orqali topadi — papka joyidan qoʻzgʻalsa,
+  qoʻshimcha roʻyxatdan yoʻqoladi.</p>
+  <p class="note">Panelning oʻzi serverda turadi, shuning uchun yangilanishlar
+  avtomatik keladi — qaytadan oʻrnatish shart emas. Kattaroq kunlik chegara uchun
+  panelning oʻng yuqorisidagi <b>«Kirish →»</b> orqali hisobga ulaning.</p>
+  <p class="note"><b>Oʻchirish:</b> oʻsha papkadagi
+  <code>Ovoza-Word-ochirish.bat</code> ni bosing va Word'ni qayta oching.</p>
+  <p class="note" style="margin-bottom:0"><b>Qoʻlda qoʻshish</b> (yoki Mac'da):
+  Word → Вставка → Надстройки → Мои надстройки → <b>Upload My Add-in</b> →
+  <a href="/app/word/manifest.xml" download><code>manifest.xml</code></a>.</p>
 </div>
 
 <div class="card">
