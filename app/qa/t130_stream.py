@@ -167,7 +167,7 @@ ok4("libHttp: function (url, id)" in nat, 'libHttp hali stub')
 ok4("'/api/web/net?url='" in nat, 'OPDS vositachisi ishlatilmaydi')
 ok4("fire('onLibHttp'" in nat, 'onLibHttp qaytarilmaydi')
 ok4("libDownload: function (url, nom, id)" in nat, 'libDownload hali stub')
-ok4("'/api/web/import'" in nat and "ochiq: 1" in nat, 'katalogdan yuklash ochiq rejimda emas')
+ok4("'/api/web/import'" in nat and 'ochiq:' in nat, 'katalogdan yuklash ochiq rejimda emas')
 ok4('@app.get("/api/web/net")' in srv, 'server vositachisi yoʻq')
 ok4('def fetch(url, ochiq=False)' in ng, 'netget ochiq rejimi yoʻq')
 ok4('if not _public_ip(urllib.parse.urlparse(u).hostname)' in ng, 'ochiq rejimda SSRF tekshiruvi yoʻq')
@@ -189,4 +189,37 @@ for fn in ('libHttp', 'libDownload', 'libSaveText', 'libPickFolder'):
 
 print(('t130d: %d xato' % len(f4)) if f4 else 't130d: hammasi oʻtdi')
 for x in f4: print('  ✗', x)
-sys.exit(1 if f4 else 0)
+if f4: sys.exit(1)
+
+# ——— 11.19.7: Audiolar (au*), Google Drive, kvota mantigʻi ———
+f5 = []
+def ok5(c, m):
+    if not c: f5.append(m)
+
+AU = ('auList','auMeta','auOpen','auPlay','auPause','auStop','auSeek','auSpeed','auLoop',
+      'auState','auTitle','auRename','auDelete','auEditSeg','auShare','auSynth',
+      'auSynthCancel','auSynthStopKeep')
+for fn in AU:
+    ok5(("miss('%s')" % fn) not in nat, '%s hali stub' % fn)
+    ok5(re.search(r"^  %s: function" % fn, nat, re.M) is not None, '%s joriy qilinmagan' % fn)
+ok5('var AUD = {' in nat, 'AUD saqlagichi yoʻq')
+ok5("indexedDB.open(self.DB" in nat, 'audio IndexedDB da saqlanmaydi')
+ok5('function auTts(' in nat and 'function auDur(' in nat, 'sintez yordamchilari yoʻq')
+ok5("fire('onAuProg'" in nat and "fire('onAuSaved'" in nat and "fire('onAuErr'" in nat,
+    'sintez hodisalari yuborilmaydi')
+ok5('created: r.created' in nat, 'roʻyxatda `created` yoʻq — sana 1970 boʻlib chiqadi')
+ok5('goPart:' in nat and 'upto:' in nat, 'boʻlaklab ijro yoʻq')
+
+# kvota: 0 = cheksiz
+ok5('!m.limit.quota_mb' not in nat, 'quota_mb=0 notoʻgʻri «joy yoʻq» deb hisoblanmoqda')
+ok5('!m.limit.quota_mb' not in ui, 'quota_mb=0 notoʻgʻri «joy yoʻq» deb hisoblanmoqda (ui)')
+
+# Google Drive
+ok5('const DRIVE=' in e34 and 'async function driveBook(' in e34, 'Drive havolasi yoʻli yoʻq')
+ok5("else if(k==='drive')driveBook();" in e34, 'menyuda Drive bandi yoʻq')
+ok5("if(DRIVE.test(u)){driveBook(u);return}" in e34, 'Drive havolasi sahifa matni sifatida olinmoqda')
+ok5('drive' in nat and 'onedrive' in nat and 'ochiq:' in nat, 'libDownload Drive havolasini ajratmaydi')
+
+print(('t130e: %d xato' % len(f5)) if f5 else 't130e: hammasi oʻtdi')
+for x in f5: print('  ✗', x)
+sys.exit(1 if f5 else 0)

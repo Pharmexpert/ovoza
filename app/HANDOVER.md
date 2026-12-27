@@ -2542,3 +2542,61 @@ izoh chiqadi — diktovka, lugʻat va matn qaydlari kirishsiz ham ishlashi aytil
 **`libConvert`** (DjVu→PDF) stub oʻrniga tushunarli xabar beradi.
 
 `qa/t130_stream.py` 75 → 97 tekshiruv.
+
+### 27.12.2026 (22:45) — Audiolar boʻlimi vebda, Google Drive, kirish/kvota xatosi
+
+Akmal: «kirgan holatda PDF/DOCX yuklashni sinash imkoni boʻlmadi, kirmagansan deyapti…
+Gmail orqali kirsa Google disk orqali fayllarni ochish imkoni ham boʻlsin» + Audiolar
+boʻlimini ham qilish.
+
+**1. Kvota mantigʻida xato — kirganlarga ham yuklashni toʻsardi.**
+Serverda `quota_mb = 0` **«cheksiz»** degani (`webauth.LIMITS`: ega va admin uchun 0),
+men esa uni «joy yoʻq» deb oʻqib, oldingi tuzatishda tekshiruv qoʻyib yuborgandim.
+Ega/admin hisobida kitob yuklash shu sababdan toʻsilardi. Tuzatildi: faqat `kirgan`
+tekshiriladi, mehmonda esa serverning oʻzi yuklashni taqiqlaydi (`quota_bytes` → -1).
+Kirish oynasining oʻzi sogʻlom: Google tugmasi, email+parol, 6 xonali kod — hammasi
+joyida, `googleClientId` ham bor.
+
+**2. Google Drive / OneDrive havolasi.**
+Avval «Veb-sahifa (havola)» bandi disk havolasini **sahifa matni** sifatida olishga
+urinardi — natijada hujjat emas, Google ning HTML sahifasi qoʻshilardi. Endi:
+- `ext34` ga `DRIVE` namunasi va `driveBook()` qoʻshildi — disk havolasi fayl sifatida
+  olinadi (`/api/web/import`, serverda netget havolani toʻgʻridan-toʻgʻri yuklash
+  manziliga oʻgiradi);
+- «Kutubxonaga qoʻshish» menyusiga **«Google Drive / OneDrive havolasi»** bandi qoʻshildi;
+- «Veb-sahifa (havola)» ga disk havolasi kiritilsa ham avtomatik shu yoʻlga oʻtadi;
+- `libDownload` endi ajratadi: disk havolasi → `ochiq:0` (netget oʻgiradi),
+  OPDS katalogi → `ochiq:1`.
+
+**3. Audiolar boʻlimi — 18 ta `au*` stub oʻrniga ishlaydigan pleyer.**
+Ilovada bu boʻlim Java bilan ishlangan, brauzerda esa hammasi `miss()` edi: «Audiolar»
+ochilmas, hujjatdan MP3 yasab boʻlmasdi. Butun boʻlim brauzer vositalari bilan qayta
+qurildi (`ext/nat.web.js`, ~250 qator):
+- **Ovoz** — serverdagi TTS, gap-gap sintez (`onAuProg(i,n)` bilan jarayon koʻrsatiladi);
+- **Saqlash** — IndexedDB (`ovz_au`): yozuv metama'lumoti + har gap uchun alohida MP3.
+  localStorage yaramaydi — bitta audio bir necha MB;
+- **Ijro** — bitta `<audio>`, boʻlaklar ketma-ket qoʻyiladi. MP3 larni yelimlab
+  qoʻyilsa sarlavhasiz faylda `currentTime` ishonchsiz boʻlardi — shuning uchun
+  boʻlaklab ijro: **izlash aniq ishlaydi**.
+- Joriy qilindi: `auList, auMeta, auOpen, auPlay, auPause, auStop, auSeek, auSpeed,
+  auLoop, auState, auTitle, auRename, auDelete, auEditSeg, auShare, auSynth,
+  auSynthCancel, auSynthStopKeep`.
+
+Brauzerda uchdan-uchga sinaldi (3 gapli matn):
+
+| Qadam | Natija |
+|---|---|
+| Sintez | `prog 0/3 → 1/3 → 2/3 → saved`, jami **12 197 ms** |
+| Boblar | 0–3266, 3266–7662, 7662–12197 ms |
+| Ijro 2,5 s | `pos 2453`, `playing: true` |
+| `auSeek(9000)` | 1,4 s dan keyin `pos 10399` ✓ |
+| `auSpeed(1.5)` | tezroq oldinga siljidi ✓ |
+| `auPause` | `playing: false` ✓ |
+
+Ekranda: sarlavha, vaqt belgilari bilan gaplar roʻyxati (joriy gap ajratib
+koʻrsatiladi), har gap yonida tahrir qalami, «Nomini oʻzgartirish / Matnni nusxalash /
+Oʻchirish», izlash chizigʻi, −10/+10, tezlik 0,5×–2×, takrorlash rejimlari.
+Sana xatosi ham tuzatildi (roʻyxatda `created` yoʻqligidan 01.01.1970 chiqardi).
+
+`qa/t130_stream.py` 97 → 136 tekshiruv. Ilova chaqiradigan **barcha** native
+funksiyalar mavjud (yetishmaydigan: 0).

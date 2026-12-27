@@ -888,13 +888,14 @@
       GUEST = 'kutilmoqda';
       fetch('/api/web/me', { credentials: 'same-origin' })
         .then(function (r) { return r.ok ? r.json() : null; })
-        .then(function (m) { GUEST = m ? (!m.kirgan ? 'mehmon' : (m.limit && !m.limit.quota_mb ? 'joy' : 'ok')) : 'ok'; })
+        /* quota_mb = 0 — serverda «cheksiz» (ega/admin), joy yoʻq degani emas */
+        .then(function (m) { GUEST = (m && !m.kirgan) ? 'mehmon' : 'ok'; })
         .catch(function () { GUEST = 'ok'; });
       return;
     }
-    if (GUEST !== 'mehmon' && GUEST !== 'joy') return;
+    if (GUEST !== 'mehmon') return;
     if (document.getElementById('ovzguest')) return;
-    var mehmon = GUEST === 'mehmon';
+    var mehmon = true;
     var b = el('<div id="ovzguest" role="note">' +
       '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" ' +
       'stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/>' +

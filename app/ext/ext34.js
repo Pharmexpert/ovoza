@@ -89,6 +89,7 @@ function addMenu(){menu('Kutubxonaga qoʻshish',[
   ['link','Veb-sahifa (havola)','Maqola yoki sahifa matnini havola orqali qoʻshish va tinglash'],
   ['img','Rasm yoki skaner (OCR)','Rasmdagi matn tanib olinadi (internetsiz) va ovoz bilan oʻqiladi'],
   ['scan','Papkalarni qayta skanerlash','Yangi qoʻshilgan fayllarni topish'],
+  ['drive','Google Drive / OneDrive havolasi','Diskdagi faylni ulashish havolasi orqali qoʻshish'],
   ['net','Onlayn kataloglar (OPDS)','Project Gutenberg va boshqalar']],k=>{
   if(!has()&&k!=='type'){toast('Bu funksiya faqat telefonda ishlaydi');return}
   if(k==='file')N.libPick();else if(k==='dir')N.libPickFolder();else if(k==='scan'){N.libRescan();toast('Skanerlanmoqda…')}
@@ -96,6 +97,7 @@ function addMenu(){menu('Kutubxonaga qoʻshish',[
   else if(k==='clip'){const t=nat('paste')||'';if(!t.trim()){toast('Buferda matn yoʻq');return}textBook(t)}
   else if(k==='type')textBook('');
   else if(k==='link')urlBook();
+  else if(k==='drive')driveBook();
   else if(k==='img')imgBook()})}
 /* 11.9: rasm/skaner → matn (Tesseract, internetsiz) → kitob */
 async function imgBook(){const O=window.__o51,Q=window.__o37;
@@ -127,8 +129,20 @@ function webText(html,url){const d=new DOMParser().parseFromString(html,'text/ht
   if(out.length&&out[0].toLowerCase()===title.toLowerCase())out.shift();   /* sarlavha takrorlanmasin */
   let text=out.join('\n');if(text.length<200)text=(root.textContent||'').replace(/[ \t]+/g,' ').replace(/\n\s*\n+/g,'\n').trim();
   return {title,text}}
+/* Google Drive / OneDrive ulashish havolasi: sahifa matni emas, FAYLNING oʻzi
+   olinadi (server havolani toʻgʻridan-toʻgʻri yuklash manziliga oʻgiradi). */
+const DRIVE=/^https:\/\/(drive\.google\.com|docs\.google\.com|drive\.usercontent\.google\.com|1drv\.ms|onedrive\.live\.com|[^/]+\.sharepoint\.(com|cn))\//i;
+async function driveBook(u){if(!u){const clip=(nat('paste')||'').trim();
+    u=await askInput(T('Google Drive yoki OneDrive havolasi'),DRIVE.test(clip)?clip:'',{placeholder:'https://drive.google.com/file/d/…'})}
+  if(!u)return;u=String(u).trim();
+  if(!DRIVE.test(u)){toast(T('Bu Google Drive yoki OneDrive havolasi emas'));return}
+  if(typeof N.libDownload!=='function'){toast(T('Bu funksiya ilovaning yangi versiyasida ishlaydi'));return}
+  const nm='',id='d'+(++netReq);toast(T('Diskdan olinmoqda…'));
+  dlCb[id]=m=>{const b=JSON.parse(m);addBooks([b]);ktRender();toast(T('Kitob qoʻshildi'),T('Ochish'),()=>openBook(b.id))};
+  N.libDownload(u,nm,id)}
 async function urlBook(u){if(!u){const clip=(nat('paste')||'').trim();u=await askInput(T('Veb-sahifa havolasi'),/^https?:\/\/\S+$/.test(clip)?clip:'',{placeholder:'https://…'})}
   if(!u)return;u=String(u).trim();if(!/^https?:\/\//i.test(u))u='https://'+u;
+  if(DRIVE.test(u)){driveBook(u);return}            /* disk havolasi — fayl sifatida */
   toast(T('Sahifa yuklanmoqda…'));const r=await httpGet(u);
   if(!r||!(r.code>=200&&r.code<300)){toast(T('Sahifani ochib boʻlmadi')+(r&&r.code?' ('+r.code+')':''));return}
   const p=webText(r.body||'',r.url||u);if(!p.text||p.text.length<80){toast(T('Sahifada oʻqiladigan matn topilmadi'));return}
