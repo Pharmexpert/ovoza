@@ -1,4 +1,4 @@
-# Ovoza — Chrome kengaytmasi
+# Ovoza — Chrome kengaytmasi (v1.1.0)
 
 Brauzerdagi istalgan sahifa yoki hujjatni **ovoza.cloud** serveridagi ovoz dvigateli
 bilan oʻqib beradi.
@@ -16,6 +16,10 @@ bilan oʻqib beradi.
 - Ovoz **sahifada** ijro etiladi — yon panelni yopsangiz ham oʻqish davom etadi.
 - Sichqonchaning oʻng tugmasi → «Ovoza bilan oʻqib berish».
 
+## Yangilash (v1.0.0 dan)
+`chrome://extensions` → Ovoza kartochkasidagi **↻ (Обновить / Reload)**. Papkani
+yangi arxivdan qaytadan chiqarib, soʻng Reload bosing.
+
 ## Oʻrnatish (do'kondan tashqari)
 1. Arxivni papkaga chiqaring.
 2. Chrome'da `chrome://extensions` ni oching.
@@ -31,7 +35,7 @@ Kirmasdan ham ishlaydi, lekin mehmon chegarasi kichikroq.
 ## Ruxsatlar nima uchun
 | Ruxsat | Nima uchun |
 | --- | --- |
-| `activeTab`, `scripting` | Siz tugmani bosganingizda — oʻsha sahifadan matn olish va oʻqilayotgan gapni belgilash |
+| `host_permissions: <all_urls>`, `scripting` | Siz «Sahifani oʻqish» ni bosganingizda — oʻsha sahifadan matn olish va oʻqilayotgan gapni belgilash. Kengaytma hech qanday sahifani siz soʻramaguningizcha oʻqimaydi va hech qayerga yubormaydi |
 | `host_permissions: ovoza.cloud` | Ovozni server dvigatelidan olish |
 | `cookies` | Faqat `ovoza.cloud` ning sessiya kukisi — hisobingiz kengaytmada ham tanilishi uchun |
 | `offscreen` | Ovozni kengaytmaning oʻz hujjatida ijro etish (sahifa ijroni toʻsmasligi uchun) |

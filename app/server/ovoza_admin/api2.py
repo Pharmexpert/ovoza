@@ -979,6 +979,20 @@ def web_me(req: Request):
     return out
 
 
+@app.post("/api/web/ext/token")
+def web_ext_token(req: Request):
+    """Kengaytma/qoʻshimcha uchun token.
+
+    Word qoʻshimchasi Office freymida ochiladi — u yerda sessiya kukisi
+    (SameSite=lax) yuborilmaydi. Shuning uchun saytga kirgan foydalanuvchi
+    shu yoʻl orqali token oladi va uni `X-Ovoza-Web` sarlavhasida yuboradi.
+    Token faqat kuki bilan (yaʼni saytning oʻzida kirgan holda) beriladi."""
+    email = webauth.read(req.cookies.get(webauth.COOKIE))
+    if not email:
+        raise HTTPException(401, "Avval hisobga kiring")
+    return {"token": webauth.sign(email), "email": email, "rol": webauth.role_of(email)}
+
+
 @app.post("/api/web/auth/email/start")
 async def web_auth_email_start(req: Request):
     """Pochtaga 6 xonali kod yuboradi (ilovadagi bilan bir xil mexanizm, maqsadi «web»)."""

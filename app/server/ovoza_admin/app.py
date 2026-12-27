@@ -162,6 +162,17 @@ class _SecHeaders:
                "style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' " + GSI + "; "
                "connect-src 'self' " + GSI + "; frame-src " + GSI + "; "
                "worker-src 'self' blob:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'")
+    # /app/word — Microsoft Word qoʻshimchasi. Office uni oʻz freymida ochadi va
+    # office.js ni Microsoft serveridan yuklaydi, shuning uchun bu yoʻlda
+    # X-Frame-Options qoʻyilmaydi va CSP kengroq. Sessiya kukisi SameSite=lax
+    # boʻlgani uchun begona freymda yuborilmaydi — u yerda faqat X-Ovoza-Web
+    # tokeni bilan kirinadi, demak freymga olish bilan hisobni ishlatib boʻlmaydi.
+    MS = ("https://appsforoffice." + "microsoft.com https://*.officeapps.live.com "
+          "https://*.office.com https://*.office.net https://*." + "microsoft.com "
+          "https://*.sharepoint.com")
+    CSP_WORD = ("default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob: data:; "
+                "style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' " + MS + "; "
+                "connect-src 'self' " + MS + "; base-uri 'self'; form-action 'self'")
     PERM = b"camera=(), microphone=(), geolocation=(), payment=(), usb=()"
     PERM_APP = b"camera=(), microphone=(self), geolocation=(), payment=(), usb=()"
 
@@ -177,16 +188,20 @@ class _SecHeaders:
             if msg["type"] == "http.response.start":
                 h = [(k, v) for k, v in msg.get("headers", []) if k.lower() not in
                      (b"strict-transport-security", b"x-frame-options", b"x-content-type-options", b"referrer-policy", b"permissions-policy", b"content-security-policy")]
-                h += [(b"strict-transport-security", b"max-age=31536000; includeSubDomains"), (b"x-frame-options", b"DENY"),
+                h += [(b"strict-transport-security", b"max-age=31536000; includeSubDomains"),
                       (b"x-content-type-options", b"nosniff"), (b"referrer-policy", b"strict-origin-when-cross-origin")]
                 # root_path ("/ovoza") tufayli yoʻl "/ovoza/app/" boʻlib kelishi mumkin — ikkala shaklni ham qabul qilamiz
                 seg = [x for x in path.split("/") if x]
                 if seg and seg[0] == "ovoza":
                     seg = seg[1:]
                 app_page = bool(seg) and seg[0] == "app"
+                word_page = app_page and len(seg) > 1 and seg[1] == "word"
+                if not word_page:
+                    h.append((b"x-frame-options", b"DENY"))
                 h.append((b"permissions-policy", self.PERM_APP if app_page else self.PERM))
                 if not (seg and seg[0] == "api"):
-                    h.append((b"content-security-policy", (self.CSP_APP if app_page else self.CSP).encode()))
+                    csp = self.CSP_WORD if word_page else (self.CSP_APP if app_page else self.CSP)
+                    h.append((b"content-security-policy", csp.encode()))
                 msg = dict(msg, headers=h)
             await send(msg)
         await self.inner(scope, receive, _send)

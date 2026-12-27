@@ -1,6 +1,7 @@
 /* Ovoza kengaytmasi — sahifadagi qism.
    Matnni gaplarga ajratadi, sichqoncha bilan boshlanish nuqtasini tanlashga
-   ruxsat beradi, ovozni SAHIFADA ijro etadi va joriy gapni belgilaydi.
+   ruxsat beradi, joriy gapni belgilaydi. Ovoz odatda kengaytmaning yashirin
+   hujjatida ijro etiladi; bu yerdagi play() — zaxira yoʻl.
    Ikki marta joylansa ham bir marta ishga tushadi. */
 (() => {
   if (window.__ovzReader) return;
@@ -8,20 +9,49 @@
 
   const SKIP = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'IFRAME', 'SVG', 'CANVAS',
     'NAV', 'HEADER', 'FOOTER', 'ASIDE', 'FORM', 'BUTTON', 'SELECT', 'TEXTAREA', 'INPUT']);
-  let NODES = [];          /* har gap: [{node,start,end}, ...] — bir necha tugunga tegishi mumkin */
+  const BLK = 'p,li,h1,h2,h3,h4,h5,h6,td,th,blockquote,figcaption,dd,dt,pre,article,section,div,body';
+  /* maqola matni shu joylarda boʻladi — tartib muhim */
+  const ROOTS = ['article [itemprop="articleBody"]', '[itemprop="articleBody"]',
+    'article .content', 'article', '.article__content', '.article-content', '.article__body',
+    '.single-content', '.entry-content', '.post-content', '.news-content', '.story-body',
+    'main', '[role="main"]', '#content', '.content', '.post'];
+
+  let NODES = [];          /* har gap: [{node,start,end}, ...] */
   let SENTS = [];
-  let au = null, cur = -1;
+  let au = null;
 
   const ko = (el) => {
     if (!el || !el.getBoundingClientRect) return false;
     const r = el.getBoundingClientRect(), s = getComputedStyle(el);
-    return r.width > 1 && r.height > 1 && s.visibility !== 'hidden' && s.display !== 'none' && +s.opacity > 0.05;
+    return r.width > 1 && r.height > 1 && s.visibility !== 'hidden' &&
+      s.display !== 'none' && +s.opacity > 0.05;
   };
+
   function root() {
-    const c = document.querySelector('article, main, [role="main"], #content, .content, .post, .article');
-    return (c && c.innerText && c.innerText.trim().length > 400) ? c : document.body;
+    for (const sel of ROOTS) {
+      let best = null, bl = 0;
+      let list = [];
+      try { list = document.querySelectorAll(sel); } catch (e) { continue; }
+      for (const c of list) {
+        const t = ((c.innerText || '').trim()).length;
+        if (t > 400 && t > bl) { best = c; bl = t; }
+      }
+      if (best) return best;
+    }
+    return document.body;
   }
-  /* matn tugunlarini yigʻib, gaplarga boʻlamiz */
+
+  /* Faqat havoladan iborat blok (sarlavhalar roʻyxati, menyu, «oʻxshash
+     xabarlar») oʻqilmaydi. Matn ichidagi oddiy havola esa qoladi. */
+  function havolaBlok(p) {
+    const a = p.closest('a');
+    if (!a) return false;
+    const blk = a.closest(BLK);
+    const at = ((a.innerText || '').trim()).length;
+    const bt = blk ? ((blk.innerText || '').trim()).length : at;
+    return !bt || at / bt > 0.8;
+  }
+
   function build() {
     NODES = []; SENTS = [];
     const R = root();
@@ -30,6 +60,7 @@
         const p = n.parentElement;
         if (!p || SKIP.has(p.tagName) || p.closest('nav,header,footer,aside,form')) return NodeFilter.FILTER_REJECT;
         if (!n.nodeValue || !n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+        if (havolaBlok(p)) return NodeFilter.FILTER_REJECT;
         if (!ko(p)) return NodeFilter.FILTER_REJECT;
         return NodeFilter.FILTER_ACCEPT;
       }
@@ -37,15 +68,10 @@
     const parts = [];
     let n;
     while ((n = tw.nextNode())) parts.push(n);
-    /* Har tugun matnini gaplarga ajratamiz. Qisqa parchalar («(yun.», «1952 y.»)
-       oʻzidan oldingi gapga qoʻshiladi: shunda TTS ga maʼnosiz boʻlak ketmaydi.
-       Qoʻshish faqat bitta blok ichida boʻladi, aks holda roʻyxat bandlari
-       bir-biriga yopishib ketardi. */
-    const BLK = 'p,li,h1,h2,h3,h4,h5,h6,td,th,blockquote,figcaption,dd,dt,pre,article,section,div,body';
-    const blokOf = (node) => {
-      const p = node.parentElement;
-      return p ? (p.closest(BLK) || p) : null;
-    };
+
+    /* Qisqa parchalar («(yun.», «1952 y.») bitta blok ichida oldingi gapga
+       qoʻshiladi: TTS ga maʼnosiz boʻlak ketmaydi. */
+    const blokOf = (node) => { const p = node.parentElement; return p ? (p.closest(BLK) || p) : null; };
     const RE = /[^.!?…]+[.!?…]+[\s"'»)\]]*|[^.!?…]+$/g;
     let oxBlok = null;
     for (const node of parts) {
@@ -59,23 +85,30 @@
         const ol = SENTS.length - 1;
         const davom = ol >= 0 && blok && blok === oxBlok &&
           (SENTS[ol].length < 40 || /^[\p{Ll}(«"'‘’ʻʼ]/u.test(clean));
-        if (davom) {
-          SENTS[ol] += ' ' + clean;
-          NODES[ol].push({ node, start: a, end: b });
-        } else {
-          SENTS.push(clean);
-          NODES.push([{ node, start: a, end: b }]);
-          oxBlok = blok;
-        }
+        if (davom) { SENTS[ol] += ' ' + clean; NODES[ol].push({ node, start: a, end: b }); }
+        else { SENTS.push(clean); NODES.push([{ node, start: a, end: b }]); oxBlok = blok; }
       }
       if (blok) oxBlok = blok;
     }
+
+    /* Sarlavha maqola tanasidan tashqarida boʻlsa — eng boshiga qoʻshamiz */
+    try {
+      const h = document.querySelector('h1');
+      if (h && ko(h)) {
+        const ht = (h.innerText || '').replace(/\s+/g, ' ').trim();
+        const bosh = ht.slice(0, 30);
+        if (ht.length > 8 && ht.length < 300 && !SENTS.some((s) => s.indexOf(bosh) >= 0)) {
+          const tn = document.createTreeWalker(h, NodeFilter.SHOW_TEXT).nextNode();
+          if (tn) { SENTS.unshift(ht); NODES.unshift([{ node: tn, start: 0, end: tn.length }]); }
+        }
+      }
+    } catch (e) {}
     return SENTS;
   }
-  /* joriy gapni belgilash — DOM ga tegmasdan (CSS Custom Highlight), yoki fallback */
+
+  /* joriy gapni belgilash — DOM ga tegmasdan (CSS Custom Highlight) */
   let HL = null;
   function mark(i) {
-    cur = i;
     const it = NODES[i];
     if (!it || !it.length) return;
     try {
@@ -100,11 +133,9 @@
   function clearMark() { try { if (HL) HL.clear(); } catch (e) {} }
 
   /* sichqoncha bilan boshlanish nuqtasi */
-  let picking = null;
   function pick() {
     return new Promise((ok) => {
       if (!NODES.length) build();
-      picking = ok;
       document.documentElement.classList.add('ovz-pick');
       const tip = document.createElement('div');
       tip.className = 'ovz-tip';
@@ -123,7 +154,7 @@
         document.removeEventListener('mouseover', over, true);
         document.removeEventListener('click', click, true);
         document.removeEventListener('keydown', esc, true);
-        picking = null; ok(idx);
+        ok(idx);
       };
       const click = (e) => {
         e.preventDefault(); e.stopPropagation();
@@ -136,6 +167,7 @@
           const d = Math.abs(r.top + r.height / 2 - y) + Math.abs(r.left - x) * 0.05;
           if (d < bd) { bd = d; best = i; }
         }
+        if (bd < Infinity) mark(best);
         end(best);
       };
       const esc = (e) => { if (e.key === 'Escape') end(-1); };
@@ -149,25 +181,28 @@
     try { if (au) { au.onended = null; au.pause(); au.src = ''; au = null; } } catch (e) {}
     clearMark();
   }
+  /* zaxira ijro — yashirin hujjat ishlamasa */
   function play(i, b64, rate) {
-    return new Promise((ok, no) => {
-      stop();
+    return new Promise((ok) => {
+      try { if (au) { au.onended = null; au.pause(); au.src = ''; au = null; } } catch (e) {}
       mark(i);
       au = new Audio('data:audio/mpeg;base64,' + b64);
       try { au.preservesPitch = false; au.mozPreservesPitch = false; au.webkitPreservesPitch = false; } catch (e) {}
       au.playbackRate = Math.max(0.5, Math.min(2.5, rate || 1));
-      au.onended = () => ok(true);
-      au.onerror = () => ok(false);
-      au.play().catch(() => ok(false));
+      au.onended = () => ok({ ok: true });
+      au.onerror = () => ok({ ok: false, xato: 'audio' });
+      au.play().catch((e) => ok({ ok: false, xato: String((e && e.name) || e) }));
     });
   }
 
   chrome.runtime.onMessage.addListener((m, s, reply) => {
+    if (!m || m.to === 'off') return false;
     if (m.type === 'ovz:extract') { reply({ sents: build(), title: document.title, url: location.href }); return true; }
     if (m.type === 'ovz:pick') { pick().then((i) => reply({ i })); return true; }
     if (m.type === 'ovz:mark') { if (!NODES.length) build(); mark(m.i); reply({ ok: true }); return true; }
-    if (m.type === 'ovz:play') { play(m.i, m.b64, m.rate).then(() => reply({ ok: true })); return true; }
+    if (m.type === 'ovz:play') { play(m.i, m.b64, m.rate).then(reply); return true; }
     if (m.type === 'ovz:stop') { stop(); reply({ ok: true }); return true; }
+    if (m.type === 'ovz:ping') { reply({ ok: true, url: location.href }); return true; }
     return false;
   });
   window.addEventListener('pagehide', stop);

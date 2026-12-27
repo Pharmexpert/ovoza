@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ovoza — hisobga ulanish</title>
+<script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+<style>
+body{margin:0;font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+ background:#F6F7FB;color:#171B2A;display:grid;place-items:center;min-height:100vh;padding:24px}
+.c{max-width:420px;text-align:center}
+.mark{width:46px;height:46px;border-radius:14px;background:#0B7A5F;margin:0 auto 14px;
+ background-image:radial-gradient(circle at 50% 50%,#FFC447 0 22%,transparent 23%)}
+h1{font-size:19px;margin:0 0 8px}
+p{color:#565B6E;margin:0 0 18px}
+a.b,button.b{display:inline-block;background:#0B7A5F;color:#fff;border:0;text-decoration:none;
+ font:inherit;font-weight:600;padding:12px 22px;border-radius:11px;cursor:pointer}
+.ok{color:#0B7A5F;font-weight:600}
+.sm{font-size:13px;color:#565B6E;margin-top:14px}
+</style></head>
+<body><div class="c">
+  <div class="mark"></div>
+  <h1 id="h">Tekshirilmoqda…</h1>
+  <p id="p">Bir soniya.</p>
+  <div id="act"></div>
+  <p class="sm" id="sm"></p>
+</div>
+<script>
+var kutish = null;
+function yuborMi(tok, email) {
+  try {
+    if (window.Office && Office.context && Office.context.ui && Office.context.ui.messageParent) {
+      Office.context.ui.messageParent(JSON.stringify({ token: tok, email: email }));
+      return true;
+    }
+  } catch (e) {}
+  return false;
+}
+async function tekshir(jim) {
+  try {
+    var m = await fetch('/api/web/me', { credentials: 'same-origin' }).then(function (r) { return r.json(); });
+    if (m && m.kirgan) {
+      var t = await fetch('/api/web/ext/token', { method: 'POST', credentials: 'same-origin' })
+        .then(function (r) { return r.json(); });
+      if (t && t.token) {
+        if (kutish) { clearInterval(kutish); kutish = null; }
+        document.getElementById('h').textContent = 'Ulandi';
+        document.getElementById('h').className = 'ok';
+        document.getElementById('p').textContent = t.email + ' — Word paneliga qaytishingiz mumkin.';
+        document.getElementById('act').innerHTML = '';
+        if (!yuborMi(t.token, t.email)) {
+          document.getElementById('sm').textContent =
+            'Bu oynani Word ichidan ochganingizda ulanish avtomatik yakunlanadi.';
+        } else {
+          setTimeout(function () { try { window.close(); } catch (e) {} }, 1200);
+        }
+        return true;
+      }
+    }
+  } catch (e) {}
+  if (!jim) {
+    document.getElementById('h').textContent = 'Hisobga kiring';
+    document.getElementById('p').textContent =
+      'Ovoza hisobingizga pochta orqali kiring — soʻng bu oyna oʻzi ulanadi.';
+    document.getElementById('act').innerHTML =
+      '<a class="b" href="/app/profil" target="_blank" rel="noopener">ovoza.cloud ga kirish</a>';
+    document.getElementById('sm').textContent = 'Kirgandan keyin bu oyna 2 soniyada ulanadi.';
+    if (!kutish) kutish = setInterval(function () { tekshir(true); }, 2000);
+  }
+  return false;
+}
+if (window.Office && Office.onReady) Office.onReady(function () { tekshir(false); });
+else tekshir(false);
+</script>
+</body></html>

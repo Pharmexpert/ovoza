@@ -10,8 +10,14 @@
 </header>
 
 <div class="bd">
+  <section class="grp warn" id="perm" hidden>
+    <b>Sahifalarni oʻqishga ruxsat kerak</b>
+    <p>Kengaytma matnni faqat siz ruxsat bergan sahifalardan oladi.</p>
+    <button type="button" class="b pri" id="permBtn">Ruxsat berish</button>
+  </section>
+
   <section class="grp">
-    <label class="lbl" for="lang">Til</label>
+    <label class="lbl">Til</label>
     <div class="segs" id="lang">
       <button type="button" data-l="uz" class="on">Oʻzbek</button>
       <button type="button" data-l="ru">Русский</button>
@@ -30,9 +36,9 @@
   </section>
 
   <section class="grp">
-    <label class="lbl">Tezlik <b id="spV">1.0×</b></label>
+    <label class="lbl">Tezlik <b id="spV">1.00×</b></label>
     <input type="range" id="sp" min="0.6" max="2" step="0.05" value="1">
-    <label class="lbl">Ton <b id="ptV">1.0×</b></label>
+    <label class="lbl">Ton <b id="ptV">1.00×</b></label>
     <input type="range" id="pt" min="0.75" max="1.35" step="0.01" value="1">
     <p class="hint">Ton ovozni yoʻgʻonroq yoki ingichkaroq qiladi; tezlikka taʼsir qilmaydi.</p>
   </section>
@@ -49,7 +55,9 @@
 
   <section class="grp foot">
     <small>Ovoz <a href="https://ovoza.cloud" target="_blank" rel="noopener">ovoza.cloud</a> serverida yasaladi.
-    Ishlatish uchun shu saytga pochta orqali kiring.</small>
+    Hisobga kirsangiz chegara kattaroq boʻladi.</small>
+    <button type="button" class="lnk" id="diag">Tashxis</button>
+    <pre id="diagOut" hidden></pre>
   </section>
 </div>
 <script src="panel.js"></script>

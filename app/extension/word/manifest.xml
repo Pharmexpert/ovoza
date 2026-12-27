@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
+           xmlns:ov="http://schemas.microsoft.com/office/taskpaneappversionoverrides"
+           xsi:type="TaskPaneApp">
+
+  <Id>b228dd9a-b85d-4995-8ff3-dcc7388c4483</Id>
+  <Version>1.0.0.0</Version>
+  <ProviderName>Ovoza</ProviderName>
+  <DefaultLocale>en-US</DefaultLocale>
+  <DisplayName DefaultValue="Ovoza — hujjatni ovoz bilan oʻqish"/>
+  <Description DefaultValue="Word hujjatini oʻzbek, rus va ingliz ovozida oʻqib beradi. Kursordan boshlash, tezlik va ton, MP3 qilib saqlash."/>
+  <IconUrl DefaultValue="https://ovoza.cloud/app/word/assets/64.png"/>
+  <HighResolutionIconUrl DefaultValue="https://ovoza.cloud/app/word/assets/128.png"/>
+  <SupportUrl DefaultValue="https://ovoza.cloud/app/kengaytma.html"/>
+
+  <AppDomains>
+    <AppDomain>https://ovoza.cloud</AppDomain>
+  </AppDomains>
+
+  <Hosts>
+    <Host Name="Document"/>
+  </Hosts>
+
+  <Requirements>
+    <Sets DefaultMinVersion="1.1">
+      <Set Name="WordApi" MinVersion="1.1"/>
+    </Sets>
+  </Requirements>
+
+  <DefaultSettings>
+    <SourceLocation DefaultValue="https://ovoza.cloud/app/word/taskpane.html"/>
+  </DefaultSettings>
+
+  <Permissions>ReadWriteDocument</Permissions>
+
+  <VersionOverrides xmlns="http://schemas.microsoft.com/office/taskpaneappversionoverrides" xsi:type="VersionOverridesV1_0">
+    <Hosts>
+      <Host xsi:type="Document">
+        <DesktopFormFactor>
+          <GetStarted>
+            <Title resid="Ovoza.Title"/>
+            <Description resid="Ovoza.Desc"/>
+            <LearnMoreUrl resid="Ovoza.Help"/>
+          </GetStarted>
+          <ExtensionPoint xsi:type="PrimaryCommandSurface">
+            <OfficeTab id="TabHome">
+              <Group id="Ovoza.Group">
+                <Label resid="Ovoza.Group.Label"/>
+                <Icon>
+                  <bt:Image size="16" resid="Ovoza.16"/>
+                  <bt:Image size="32" resid="Ovoza.32"/>
+                  <bt:Image size="80" resid="Ovoza.80"/>
+                </Icon>
+                <Control xsi:type="Button" id="Ovoza.Open">
+                  <Label resid="Ovoza.Open.Label"/>
+                  <Supertip>
+                    <Title resid="Ovoza.Open.Label"/>
+                    <Description resid="Ovoza.Open.Tip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Ovoza.16"/>
+                    <bt:Image size="32" resid="Ovoza.32"/>
+                    <bt:Image size="80" resid="Ovoza.80"/>
+                  </Icon>
+                  <Action xsi:type="ShowTaskpane">
+                    <TaskpaneId>OvozaTaskpane</TaskpaneId>
+                    <SourceLocation resid="Ovoza.Url"/>
+                  </Action>
+                </Control>
+              </Group>
+            </OfficeTab>
+          </ExtensionPoint>
+        </DesktopFormFactor>
+      </Host>
+    </Hosts>
+    <Resources>
+      <bt:Images>
+        <bt:Image id="Ovoza.16" DefaultValue="https://ovoza.cloud/app/word/assets/16.png"/>
+        <bt:Image id="Ovoza.32" DefaultValue="https://ovoza.cloud/app/word/assets/32.png"/>
+        <bt:Image id="Ovoza.80" DefaultValue="https://ovoza.cloud/app/word/assets/80.png"/>
+      </bt:Images>
+      <bt:Urls>
+        <bt:Url id="Ovoza.Url" DefaultValue="https://ovoza.cloud/app/word/taskpane.html"/>
+        <bt:Url id="Ovoza.Help" DefaultValue="https://ovoza.cloud/app/kengaytma.html"/>
+      </bt:Urls>
+      <bt:ShortStrings>
+        <bt:String id="Ovoza.Title" DefaultValue="Ovoza"/>
+        <bt:String id="Ovoza.Group.Label" DefaultValue="Ovoza"/>
+        <bt:String id="Ovoza.Open.Label" DefaultValue="Ovoz bilan oʻqish"/>
+      </bt:ShortStrings>
+      <bt:LongStrings>
+        <bt:String id="Ovoza.Desc" DefaultValue="Hujjatni oʻzbek, rus va ingliz ovozida oʻqib beradi."/>
+        <bt:String id="Ovoza.Open.Tip" DefaultValue="Yon panelni ochadi: til, ovoz, tezlik, ton va MP3 qilib saqlash."/>
+      </bt:LongStrings>
+    </Resources>
+  </VersionOverrides>
+</OfficeApp>

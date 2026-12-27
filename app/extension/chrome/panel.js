@@ -1,7 +1,8 @@
 /* Ovoza kengaytmasi — yon panel.
-   Ovozlar roʻyxati va kim ekanligimiz serverdan olinadi; oʻqish fon xizmati
-   orqali boshlanadi (ovoz sahifada ijro etiladi, panel yopilsa ham davom etadi);
-   MP3 esa shu yerda yigʻiladi — MV3 xizmat ishchisida URL.createObjectURL yoʻq. */
+   Ovozlar roʻyxati va hisob holati serverdan olinadi; oʻqish fon xizmati orqali
+   boshlanadi (ovoz kengaytmaning yashirin hujjatida ijro etiladi — panel yopilsa
+   ham davom etadi); MP3 esa shu yerda yigʻiladi, chunki MV3 xizmat ishchisida
+   URL.createObjectURL yoʻq. */
 const API = 'https://ovoza.cloud';
 const $ = (id) => document.getElementById(id);
 let TAB = 0, VOICES = [], FROM = 0, N = 0, ON = false;
@@ -12,9 +13,8 @@ const S = {
   save() { try { localStorage.ovz = JSON.stringify({ lang: S.lang, voice: S.voice, jins: S.jins, sp: S.sp, pt: S.pt }); } catch (e) {} }
 };
 
-/* Hisob sarlavhasi: ovoza.cloud kukisi SameSite=lax boʻlgani uchun kengaytmadan
-   yuborilmasligi mumkin. Kukini oʻqib, qiymatini X-Ovoza-Web sarlavhasida yuboramiz —
-   shunda saytga pochta orqali bir marta kirgan foydalanuvchi kengaytmada ham tanildi. */
+function msg(t, err) { const m = $('msg'); m.textContent = t || ''; m.classList.toggle('err', !!err); }
+
 async function ovzHdr(json) {
   const h = json ? { 'Content-Type': 'application/json' } : {};
   try {
@@ -24,21 +24,44 @@ async function ovzHdr(json) {
   return h;
 }
 
-function msg(t, err) { const m = $('msg'); m.textContent = t || ''; m.classList.toggle('err', !!err); }
-
-async function tab() {
-  const [t] = await chrome.tabs.query({ active: true, currentWindow: true });
-  return t;
+/* ——— joriy varaq ——— */
+async function tabNow() {
+  try {
+    const [t] = await chrome.tabs.query({ active: true, currentWindow: true });
+    if (t) { TAB = t.id; return t; }
+  } catch (e) {}
+  return null;
 }
+
+/* ——— sahifalarga ruxsat ——— */
+async function ruxsatBor() {
+  try { return await chrome.permissions.contains({ origins: ['<all_urls>'] }); }
+  catch (e) { return false; }
+}
+async function ruxsatSora() {
+  try { return await chrome.permissions.request({ origins: ['<all_urls>'] }); }
+  catch (e) { return false; }
+}
+async function permKorsat() {
+  const bor = await ruxsatBor();
+  $('perm').hidden = bor;
+  return bor;
+}
+$('permBtn').addEventListener('click', async () => {
+  if (await ruxsatSora()) { $('perm').hidden = true; msg('Ruxsat berildi'); }
+  else msg('Ruxsat berilmadi', true);
+});
+
+/* ——— hisob va ovozlar ——— */
 async function kim() {
+  const a = $('acc');
   try {
     const r = await fetch(API + '/api/web/me', { credentials: 'include', headers: await ovzHdr(false) });
     const m = await r.json();
-    const a = $('acc');
     if (m && m.kirgan) { a.textContent = m.email || m.rol_nomi || 'Hisob'; a.classList.add('ok'); a.title = m.rol_nomi || ''; }
-    else { a.textContent = 'Kirish →'; a.classList.remove('ok'); a.href = API + '/app/profil'; }
+    else { a.textContent = 'Kirish →'; a.classList.remove('ok'); a.title = 'Mehmon'; }
     return m;
-  } catch (e) { $('acc').textContent = 'Oflayn'; return null; }
+  } catch (e) { a.textContent = 'Oflayn'; return null; }
 }
 async function ovozlar() {
   try {
@@ -79,13 +102,30 @@ $('voice').addEventListener('change', () => { S.voice = $('voice').value; S.save
 $('sp').addEventListener('input', () => { S.sp = +$('sp').value; $('spV').textContent = S.sp.toFixed(2) + '×'; S.save(); });
 $('pt').addEventListener('input', () => { S.pt = +$('pt').value; $('ptV').textContent = S.pt.toFixed(2) + '×'; S.save(); });
 
+/* har amaldan oldin: joriy varaq + ruxsat */
+async function tayyor() {
+  const t = await tabNow();
+  if (!t) { msg('Varaq topilmadi', true); return false; }
+  if (/^(chrome|edge|about|devtools|chrome-extension|moz-extension|view-source):/i.test(t.url || '') ||
+      /^https:\/\/chromewebstore\.google\.com/i.test(t.url || '')) {
+    msg('Brauzerning ichki sahifasida ishlamaydi — oddiy sahifani oching', true);
+    return false;
+  }
+  if (!(await ruxsatBor())) {
+    const ok = await ruxsatSora();          /* tugma bosilgani — foydalanuvchi harakati */
+    $('perm').hidden = ok;
+    if (!ok) { msg('Sahifani oʻqish uchun ruxsat kerak', true); return false; }
+  }
+  return true;
+}
+
 $('pickBtn').addEventListener('click', async () => {
+  if (!(await tayyor())) return;
   msg('Sahifada kerakli joyni bosing…');
-  try {
-    const r = await chrome.runtime.sendMessage({ type: 'ovz:pick', tabId: TAB });
-    if (r && r.i >= 0) { FROM = r.i; msg((r.i + 1) + '-gapdan boshlanadi'); }
-    else msg('Bekor qilindi');
-  } catch (e) { msg('Bu sahifada ishlamaydi (brauzer sahifasi)', true); }
+  const r = await chrome.runtime.sendMessage({ type: 'ovz:pick', tabId: TAB });
+  if (r && r.xato) { msg(r.xato, true); return; }
+  if (r && r.i >= 0) { FROM = r.i; msg((r.i + 1) + '-gapdan boshlanadi'); }
+  else msg('Bekor qilindi');
 });
 
 $('go').addEventListener('click', async () => {
@@ -94,25 +134,27 @@ $('go').addEventListener('click', async () => {
     setOn(false); msg('Toʻxtatildi');
     return;
   }
+  if (!(await tayyor())) return;
   msg('Matn tayyorlanmoqda…');
-  try {
-    const r = await chrome.runtime.sendMessage({
-      type: 'ovz:start', tabId: TAB, from: FROM,
-      opts: { lang: S.lang, voice: S.voice, speed: S.sp, pitch: S.pt }
-    });
-    if (!r || !r.n) { msg('Sahifada oʻqiladigan matn topilmadi', true); return; }
-    N = r.n; setOn(true); $('prog').hidden = false; msg('');
-  } catch (e) { msg('Bu sahifada ishlamaydi (brauzer sahifasi yoki fayl)', true); }
+  const r = await chrome.runtime.sendMessage({
+    type: 'ovz:start', tabId: TAB, from: FROM,
+    opts: { lang: S.lang, voice: S.voice, speed: S.sp, pitch: S.pt }
+  });
+  if (!r || r.xato) { msg((r && r.xato) || 'Boshlanmadi', true); return; }
+  if (!r.n) { msg('Sahifada oʻqiladigan matn topilmadi', true); return; }
+  N = r.n; setOn(true); $('prog').hidden = false; msg('');
 });
 
 $('dl').addEventListener('click', async () => {
+  if (!(await tayyor())) return;
   const b = $('dl');
   b.disabled = true;
   try {
     msg('Matn olinmoqda…');
     const ex = await chrome.runtime.sendMessage({ type: 'ovz:extract', tabId: TAB });
+    if (ex && ex.xato) throw new Error(ex.xato);
     const sents = (ex && ex.sents) || [];
-    if (!sents.length) { msg('Sahifada oʻqiladigan matn topilmadi', true); b.disabled = false; return; }
+    if (!sents.length) throw new Error('Sahifada oʻqiladigan matn topilmadi');
     const list = sents.slice(FROM);
     $('prog').hidden = false;
     const parts = [];
@@ -122,8 +164,7 @@ $('dl').addEventListener('click', async () => {
       const body = { text: list[i], speed: Math.max(0.5, Math.min(2, S.sp / S.pt)), fmt: 'mp3' };
       if (S.voice) body.voice = S.voice; else body.lang = S.lang;
       const r = await fetch(API + '/api/web/tts', {
-        method: 'POST', credentials: 'include',
-        headers: await ovzHdr(true), body: JSON.stringify(body)
+        method: 'POST', credentials: 'include', headers: await ovzHdr(true), body: JSON.stringify(body)
       });
       if (!r.ok) {
         let d = 'HTTP ' + r.status;
@@ -138,8 +179,26 @@ $('dl').addEventListener('click', async () => {
     setTimeout(() => URL.revokeObjectURL(url), 60000);
     $('bar').style.width = '100%';
     msg('MP3 tayyor: ' + nom);
-  } catch (e) { msg(e.message || 'Yuklab boʻlmadi', true); }
+  } catch (e) { msg((e && e.message) || 'Yuklab boʻlmadi', true); }
   b.disabled = false;
+});
+
+$('diag').addEventListener('click', async () => {
+  const out = $('diagOut');
+  out.hidden = false; out.textContent = 'tekshirilmoqda…';
+  await tabNow();
+  const d = await chrome.runtime.sendMessage({ type: 'ovz:tashxis', tabId: TAB }).catch((e) => ({ xato: String(e) }));
+  const q = [
+    'varaq: ' + (d.url || '?'),
+    'sahifaga kirish: ' + (d.sahifa ? 'bor' : 'YOʻQ' + (d.sahifaXato ? ' — ' + d.sahifaXato : '')),
+    'ruxsat (<all_urls>): ' + ((await ruxsatBor()) ? 'bor' : 'yoʻq'),
+    'yashirin hujjat: ' + (d.offscreen ? 'bor' : 'yoʻq (sahifada ijro etiladi)'),
+    'kuki: ' + (d.kuki ? 'bor' : 'yoʻq' + (d.kukiXato ? ' — ' + d.kukiXato : '')),
+    'server: ' + d.server + (d.ms ? ' · ' + d.ms + ' ms' : '') + (d.serverXato ? ' — ' + d.serverXato : ''),
+    'rol: ' + (d.rol || '?') + (d.kirgan ? ' (kirgan)' : ' (mehmon)'),
+    'ovozlar: ' + VOICES.length
+  ];
+  out.textContent = q.join('\n');
 });
 
 function setOn(v) {
@@ -149,7 +208,9 @@ function setOn(v) {
 }
 
 chrome.runtime.onMessage.addListener((m) => {
-  if (!m || m.tabId !== TAB) return;
+  if (!m || m.to === 'off') return;
+  if (m.type === 'ovz:menu') { FROM = 0; $('go').click(); return; }
+  if (m.tabId !== TAB) return;
   if (m.type === 'ovz:at') {
     N = m.n; $('prog').hidden = false;
     $('bar').style.width = Math.round(100 * m.i / Math.max(1, m.n)) + '%';
@@ -158,16 +219,23 @@ chrome.runtime.onMessage.addListener((m) => {
   else if (m.type === 'ovz:err') {
     setOn(false);
     msg(m.kod === 429 ? 'Kunlik chegara tugadi — hisobga kiring (ovoza.cloud)' : (m.xabar || 'Xatolik'), true);
-  } else if (m.type === 'ovz:menu') { FROM = 0; $('go').click(); }
+  }
+});
+
+chrome.tabs.onActivated.addListener(async () => {
+  await tabNow();
+  if (!ON) { FROM = 0; $('prog').hidden = true; }
+  permKorsat();
 });
 
 (async function init() {
   S.load();
-  const t = await tab(); TAB = t ? t.id : 0;
+  await tabNow();
   [...$('lang').querySelectorAll('button')].forEach((b) => b.classList.toggle('on', b.dataset.l === S.lang));
   [...$('jins').querySelectorAll('button')].forEach((b) => b.classList.toggle('on', b.dataset.j === S.jins));
   $('sp').value = S.sp; $('spV').textContent = S.sp.toFixed(2) + '×';
   $('pt').value = S.pt; $('ptV').textContent = S.pt.toFixed(2) + '×';
+  permKorsat();
   await Promise.all([kim(), ovozlar()]);
   try {
     const st = await chrome.runtime.sendMessage({ type: 'ovz:state', tabId: TAB });
