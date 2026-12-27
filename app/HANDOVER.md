@@ -2130,3 +2130,63 @@ yuklanmadi** — nashr Akmal ruxsatini talab qiladi, u soʻralmagan.
 AAB larini Alpha'ga yuklash (ruxsat kerak); testerlar: opt-in qilgan odam yoʻq —
 taklif xati shu muammoni hal qilishi kerak; Google Cloud 33,75 $ qarz; TEHNIKUM posti;
 Mamurov Kamol sharhiga javob; botdagi shubhali akkaunt.
+
+### 27.12.2026 (kechki) — sinov xati tahlili, edge-to-edge nuqsoni, B-roʻyxati tozalandi
+
+**SINOV XATI — AUTENTIFIKATSIYA TOʻLIQ ISHLAYDI.** Gmail'dagi «Показать оригинал»:
+`SPF: PASS (178.218.207.185)`, `DKIM: 'PASS', домен ovoza.cloud`, `DMARC: 'PASS'`.
+Spamga tushish sababi PTR emas — Gmail oʻz izohida aytdi: «Ранее фильтры распознавали
+аналогичные письма как спам», yaʼni 20.12 dagi urinishlar (oʻshanda `From` Gmail alias
+sifatida almashtirilgan edi) shu qutida spam deb belgilangan. Bu Akmalning **oʻz
+hisobidagi tarix**, boshqa qabul qiluvchilarga tegishli emas. Xat «Не спам» qilindi,
+Gmail: «Последующие письма от этого отправителя будут помещаться в папку Входящие».
+PTR baribir kerak (Gmail'ning barcha joʻnatuvchilar uchun talabi), lekin u endi
+spamning sababi emas.
+
+**PTR — provayder aniqlandi.** 178.218.207.185 = AS59668 Turon Media = **tcloud.uz**
+(TCloud, «TURON MEDIA», Turon Telecom infratuzilmasi). Kоʻmak: Telegram
+`@tcloud_supports_bot` (eng tez), tel. +998 95 636-04-24 (24/7), `info@tcloud.uz`,
+kabinet `my.tdc.uz` yoki `bill.tcloud.uz`. Xat loyihasi (rus + oʻzbek, sinov natijalari
+bilan): `/mnt/user-data/outputs/PTR-sorovi-provayderga.txt`.
+
+**YANGI NUQSON TOPILDI VA TUZATILDI — `viewport-fit=cover` yoʻq edi.**
+`MainActivity` `setDecorFitsSystemWindows(false)` qiladi (edge-to-edge), CSS'da
+`env(safe-area-inset-*)` **42 joyda** ishlatilgan (ext22/34/36/38/103/110/118/119...),
+lekin `ext/index.base.html` dagi viewport metasida `viewport-fit=cover` yoʻq edi.
+Usiz WebView'da `env(safe-area-inset-*)` **har doim 0** qaytaradi — yaʼni barcha pastki
+varaqlar va panellar navigatsiya paneli ostida qolishi mumkin edi. Bir qatorlik tuzatish
+kiritildi; yangi test `qa/t128_edge.py` (6 tekshiruv) `run_all.sh` ga qoʻshildi.
+Shu sababli **11.19.1 (170)** yigʻildi — toʻrtala ilova uchun.
+
+**Play Console ogohlantirishi (B6) tahlil qilindi — BOOT_COMPLETED qismi notoʻgʻri
+pozitiv.** Ogohlantirish: «BOOT_COMPLETED bilan cheklangan turdagi faol xizmatlarni
+ishga tushirish Android 15 da taqiqlangan». Tekshirildi: AAB manifestida BOOT_COMPLETED
+ni faqat `uz.ovozxat.Reminder` qabul qiladi; uning `onReceive` i alarm qayta
+rejalashtiradi va bildirishnoma koʻrsatadi, `startForegroundService` CHAQIRMAYDI
+(`DictService.start` / `PlaybackService` faqat `MainActivity` dan chaqiriladi).
+Yaʼni ilova Android 15 da bu sababdan yiqilmaydi. Ikkinchi ogohlantirish
+(edge-to-edge) esa haqiqiy edi — yuqoridagi `viewport-fit` tuzatishi aynan shu.
+
+**Testerlar fikri (B5) — ikkita ⭐⭐⭐⭐⭐ sharh javobsiz turibdi:**
+- Alibek Abdunazarov, 22.12.2026 12:20, Samsung Galaxy A52, Android 11, 11.14.0 (165),
+  ruscha: «Отличное приложение. Спасибо разработчикам».
+- Murodilla, 23.11.2026 20:20, Galaxy Note20 Ultra 5G, Android 13, 11.0.0 (160),
+  asl tili oʻzbekcha: «очень полезная программа».
+HANDOVER'dagi «Mamurov Kamol» nomi notoʻgʻri — Play'da bunday sharh yoʻq; Ovoza'ning
+ommaviy sharhlari 0 ta. Javob matnlari tayyorlandi, Akmal tasdigʻi kutilmoqda
+(ommaviy nashr).
+
+**B4 — botdagi spam akkaunt belgilandi (oʻchirilmadi).** `tg_users` chat 5392071899,
+nomi «买USDT请联系 @Beer4455», `n=0` (bironta xabar yubormagan, faqat /start bosgan).
+`cat='spam'` qoʻyildi. Jami 27 ta bot foydalanuvchisi, 1 tasi spam.
+
+**B8 — allaqachon bajarilgan ekan:** `tools/setup_env.sh` 39–41-qatorlarda
+`onnx onnxruntime sherpa-onnx` oʻrnatiladi, `tdec148` QA'da oʻtyapti. HANDOVER eskirgan edi.
+
+**B9 — logrotate BAJARILMADI.** Jurnal 1,5 GB (journal 1,3 GB, journald cheklovi yoʻq).
+Tayyor buyruqlar: `/mnt/user-data/outputs/Server-jurnal-tozalash.txt`. Skript avtomatik
+xavfsizlik tekshiruvi tomonidan **bloklandi** (jurnal oʻchirish = xavfsizlik yozuvlarini
+oʻchirish). Akmal oʻzi bajaradi yoki aniq ruxsat beradi.
+
+**Oʻsish koʻrsatkichlari (Production'dan keyin):** oʻrnatishlar 23 (+113 %), oyiga faol
+qurilmalar 18 (+197 %), joriy etish 100 %.
