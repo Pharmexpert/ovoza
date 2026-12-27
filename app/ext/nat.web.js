@@ -48,9 +48,19 @@
   function ls(k) { try { return localStorage.getItem('ovz:' + k); } catch (e) { return null; } }
 
   /* diktovka holati */
-  var RECon = false, RECmr = null, RECbuf = [], RECstream = null, RECctx = null, RECan = null,
-      RECtick = 0, REClvl = 0, REClang = 'uz', RECbusy = false;
+  var RECon = false, RECmr = null, RECstream = null, RECctx = null, RECan = null,
+      RECtick = 0, REClvl = 0, REClang = 'uz';
   var ASSET = {};                 /* asset(nom) keshi: bir fayl bir marta oʻqiladi */
+  /* ——— 11.19.3: real vaqtda diktovka ———
+     Serverda oqimli (streaming) tanish yoʻq, lekin gapirib boʻlguncha kutish shart emas.
+     Mikrofon sathi har 100 ms da oʻlchanadi; jim pauza sezilganda joriy boʻlak yopiladi
+     va darhol yangisi boshlanadi. Har boʻlak oʻz webm sarlavhasi bilan toʻliq fayl —
+     mustaqil tanilaveradi, kesim esa jimlikda boʻlgani uchun soʻz boʻlinmaydi.
+     Tanilgan matn oʻsha zahoti onResult bilan maydonga qoʻshiladi: APK dagidek,
+     foydalanuvchi gapirayotib matnni koʻradi. */
+  var SEGq = [], SEGbusy = false, SEGgen = 0, SEGgot = false, SEGfin = false;
+  var VADt0 = 0, VADsil = 0, VADvoice = false;
+  var SEG_MIN = 1100, SEG_MAX = 13000, SEG_SIL = 600, VAD_TH = 0.045;
   function app() { return window.App || null; }
   function state(s, m) { var A = app(); if (A && A.onState) try { A.onState(s, m || ''); } catch (e) {} }
   /* 11.17: uchta argumentli hodisalar ham bor (onTr(id, ok, matn)) — hammasini uzatamiz */
@@ -64,6 +74,22 @@
     var b = new Uint8Array(RECan.frequencyBinCount); RECan.getByteTimeDomainData(b);
     var s = 0; for (var i = 0; i < b.length; i++) { var v = (b[i] - 128) / 128; s += v * v; }
     REClvl = Math.min(1, Math.sqrt(s / b.length) * 4);
+    vad();
+  }
+  /* jim pauza — boʻlakni yopish vaqti */
+  function vad() {
+    if (!RECon || !RECmr || RECmr.state !== 'recording') return;
+    var now = Date.now(), dur = now - VADt0;
+    if (REClvl >= VAD_TH) { VADvoice = true; VADsil = 0; }
+    else if (VADvoice && !VADsil) VADsil = now;
+    if (dur < SEG_MIN) return;
+    if ((VADvoice && VADsil && now - VADsil >= SEG_SIL) || dur >= SEG_MAX) cut();
+  }
+  function vadReset() { VADt0 = Date.now(); VADsil = 0; VADvoice = false; }
+  function cut() {
+    var mr = RECmr; if (!mr || mr.state !== 'recording') return;
+    RECmr = null;                                  /* vad ikki marta kesmasin */
+    try { mr.stop(); } catch (e) { RECmr = mr; }
   }
   function freeMic() {
     try { if (RECtick) clearInterval(RECtick); } catch (e) {}
@@ -211,26 +237,61 @@
     step(from);
   }
 
-  function send() {
-    var parts = RECbuf.slice(); RECbuf = []; freeMic();
-    if (!parts.length || RECbusy) { state('idle'); return; }
-    RECbusy = true;
-    var blob = new Blob(parts, { type: (parts[0] && parts[0].type) || 'audio/webm' });
-    fetch('/api/web/asr?lang=' + encodeURIComponent(REClang), {
-      method: 'POST', body: blob, credentials: 'same-origin',
-      headers: { 'Content-Type': blob.type || 'application/octet-stream' }
+  /* boʻlakni navbatga qoʻyish: tartib saqlanishi uchun bittalab yuboriladi */
+  function segPush(blob, fin) {
+    SEGq.push({ b: blob, f: !!fin, g: SEGgen, l: REClang });
+    segPump();
+  }
+  function segEnd() { SEGbusy = false; SEGfin = false; state('idle'); }
+  function segPump() {
+    if (SEGbusy || !SEGq.length) return;
+    var it = SEGq.shift();
+    SEGbusy = true;
+    fetch('/api/web/asr?lang=' + encodeURIComponent(it.l), {
+      method: 'POST', body: it.b, credentials: 'same-origin',
+      headers: { 'Content-Type': it.b.type || 'application/octet-stream' }
     })
       .then(function (r) { return r.ok ? r.json() : r.text().then(function (t) { throw new Error(t || r.status); }); })
       .then(function (j) {
-        var A = app(), t = (j && j.text) || '';
-        if (t && A && A.onResult) A.onResult(JSON.stringify({ text: t }));
-        else if (!t) toast('Hech narsa eshitilmadi');
+        if (it.g !== SEGgen) return;               /* eskirgan yozuvning javobi */
+        var t = String((j && j.text) || '').trim();
+        if (t) { SEGgot = true; fire('onResult', JSON.stringify({ text: t })); }
+        else if (it.f && !SEGgot) toast('Hech narsa eshitilmadi');
       })
       .catch(function (e) {
+        if (it.g !== SEGgen) return;
         var m = String(e && e.message || e);
         toast(m.indexOf('429') >= 0 ? 'Kunlik chegara tugadi' : 'Tanish xizmati javob bermadi');
       })
-      .then(function () { RECbusy = false; state('idle'); });
+      .then(function () {
+        SEGbusy = false;
+        if (SEGq.length) { segPump(); return; }
+        if (it.f || (SEGfin && !RECon)) segEnd();
+      });
+  }
+  /* bitta MediaRecorder = bitta boʻlak; yopilgach navbatga tushadi va yangisi boshlanadi */
+  function mkRec(st) {
+    var mime = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus']
+      .filter(function (m) { try { return MediaRecorder.isTypeSupported(m); } catch (e) { return false; } })[0];
+    var mr = mime ? new MediaRecorder(st, { mimeType: mime, audioBitsPerSecond: 32000 }) : new MediaRecorder(st);
+    var buf = [];
+    mr.ondataavailable = function (e) { if (e.data && e.data.size) buf.push(e.data); };
+    mr.onstop = function () {
+      var parts = buf.slice(); buf = [];
+      var last = !RECon;                           /* stop() bosilgan — bu oxirgi boʻlak */
+      var hadVoice = VADvoice;
+      if (last) { freeMic(); SEGfin = true; }
+      var blob = parts.length ? new Blob(parts, { type: parts[0].type || 'audio/webm' }) : null;
+      /* ovoz eshitilmagan qisqa boʻlak (toʻxtatish paytidagi jimlik) — serverga yuborilmaydi */
+      if (blob && !hadVoice && blob.size < 2600) blob = null;
+      if (blob) segPush(blob, last);
+      else if (last && !SEGbusy && !SEGq.length) segEnd();
+      if (!last && RECon) {
+        try { RECmr = mkRec(RECstream); RECmr.start(1000); vadReset(); }
+        catch (e) { RECon = false; freeMic(); segEnd(); }
+      }
+    };
+    return mr;
   }
 
 
@@ -932,6 +993,7 @@
     start: function (lang, offline) {
       if (RECon) return;
       RECon = true; REClang = String(lang || 'uz').slice(0, 2);
+      SEGgen++; SEGq = []; SEGgot = false; SEGfin = false;
       /* 11.19.2: «tinglanmoqda» holati mikrofon HAQIQATAN ochilgandan keyin beriladi.
          Avval u getUserMedia'dan oldin qoʻyilardi: brauzer ruxsat soʻrab turganda ham
          ilova «yozilmoqda» deb koʻrsatar, foydalanuvchi gapirar, lekin hech narsa yozilmasdi.
@@ -953,13 +1015,9 @@
             RECan = RECctx.createAnalyser(); RECan.fftSize = 512; src.connect(RECan);
             RECtick = setInterval(level, 100);
           } catch (e) {}
-          var mime = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus']
-            .filter(function (m) { try { return MediaRecorder.isTypeSupported(m); } catch (e) { return false; } })[0];
-          RECmr = mime ? new MediaRecorder(st, { mimeType: mime, audioBitsPerSecond: 32000 }) : new MediaRecorder(st);
-          RECbuf = [];
-          RECmr.ondataavailable = function (e) { if (e.data && e.data.size) RECbuf.push(e.data); };
-          RECmr.onstop = send;
+          RECmr = mkRec(st);
           RECmr.start(1000);
+          vadReset();
           state('listening');                 /* mikrofon ochildi — endi haqiqatan yozilmoqda */
         })
         .catch(function (e) {
@@ -971,7 +1029,12 @@
     stop: function () {
       if (!RECon) return;
       RECon = false; state('thinking');
-      try { if (RECmr && RECmr.state !== 'inactive') RECmr.stop(); else send(); } catch (e) { send(); }
+      SEGfin = true;
+      var mr = RECmr; RECmr = null;
+      try {
+        if (mr && mr.state !== 'inactive') mr.stop();
+        else { freeMic(); if (!SEGbusy && !SEGq.length) segEnd(); }
+      } catch (e) { freeMic(); if (!SEGbusy && !SEGq.length) segEnd(); }
     },
 
 
@@ -1144,7 +1207,10 @@
   uzTtsDownload: function(){ miss('uzTtsDownload'); },
   uzUpdCheck: function(){ miss('uzUpdCheck'); },
     /* tashxis uchun: tayyor audio blobini xuddi diktovka kabi yuboradi */
-    __send: function (blob, lang) { RECbuf = [blob]; REClang = String(lang || 'uz').slice(0, 2); send(); },
+    __send: function (blob, lang) {
+      REClang = String(lang || 'uz').slice(0, 2);
+      SEGgot = false; SEGfin = true; segPush(blob, true);
+    },
     __missing: function () { return JSON.parse(JSON.stringify(MISS)); }
   };
   window.OVZ_NAT_WEB = W;

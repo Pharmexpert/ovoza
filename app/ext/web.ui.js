@@ -189,7 +189,83 @@
     '#ovzrail:hover button .kbd{opacity:.75}',
     '#ovzrail button[aria-current="true"] .kbd{color:#fff;opacity:.8}',
     /* telefon kengligida hech nima oʻzgarmaydi */
-    '@media (max-width:760px){body.ovzweb::before{display:none}body.ovzweb{background:var(--bg,#FBFBFE)}}'
+    '@media (max-width:760px){body.ovzweb::before{display:none}body.ovzweb{background:var(--bg,#FBFBFE)}}',
+
+    /* ===================== 11.19.3 · dizayn: kompyuter koʻrinishi =====================
+       Akmal (27.12): «dizaynni keskin yaxshila, ergonomik va professional».
+       Qoida: ilovaning oʻz kodiga va telefon koʻrinishiga tegilmaydi — faqat
+       brauzerdagi keng ekran uchun uslub. Oʻzgarishlar CSS oʻzgaruvchilariga
+       tayanadi, shuning uchun qorongʻi mavzuda ham oʻzicha moslashadi. */
+    '@media (min-width:1080px){',
+    /* 1. Sahifa foni: tekis kulrang oʻrniga yumshoq chuqurlik — ustun qogʻoz kabi ajralib turadi */
+    '  body.ovzweb{background:' +
+    '    radial-gradient(1200px 620px at 18% -8%,rgba(46,62,168,.07),transparent 62%),' +
+    '    radial-gradient(900px 520px at 100% 0,rgba(11,122,95,.06),transparent 58%),' +
+    '    var(--md-surface-2,#eceff9)}',
+    /* 2. Ustun — chegara chiziq emas, karta: soya va yumaloq yuqori burchaklar.
+       Asosiy ekran (ovozli daftar) section.screen emas — u body ning oʻzida yashaydi,
+       shuning uchun kartani ::before beradi; qoplama ekranlarga oʻzlariga qoʻyiladi. */
+    '  body.ovzweb{padding-top:14px}',
+    '  body.ovzweb::before{top:14px;border:0;border-radius:18px 18px 0 0;',
+    '    box-shadow:0 0 0 1px var(--line,#E1E4EF),0 18px 48px -24px rgba(23,27,42,.28)}',
+    '  body.ovzweb section.screen:not(#onb){border:0!important;',
+    '    box-shadow:0 0 0 1px var(--line,#E1E4EF),0 18px 48px -24px rgba(23,27,42,.28);',
+    '    border-radius:18px 18px 0 0;overflow:hidden;top:14px!important;height:calc(100vh - 14px)!important;',
+    '    max-height:calc(100vh - 14px)!important}',
+    /* asosiy ekran (ovozli daftar) aylantirilmaydi — sarlavhani yopishqoq qilmaymiz:
+       11.19.3 sinovida u til yorliqlarini (#langs) bosib qolgandi. */
+    /* 3. Ekran sarlavhasi: yopishqoq, ostida nozik chiziq — aylantirganda yoʻqolmaydi */
+    '  body.ovzweb section.screen:not(#onb)>.top{position:sticky;top:0;z-index:5;',
+    '    background:color-mix(in srgb,var(--surface,#fff) 88%,transparent);backdrop-filter:blur(10px);',
+    '    border-bottom:1px solid var(--line,#E1E4EF);padding-left:30px!important;padding-right:30px!important}',
+    '  body.ovzweb section.screen:not(#onb)>.top h2,body.ovzweb section.screen:not(#onb)>.top h1{',
+    '    letter-spacing:-.015em;font-weight:650}',
+    /* 4. Tipografika: raqamlar bir xil enlikda, sarlavhalar zichroq */
+    '  body.ovzweb{font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}',
+    '  body.ovzweb h1,body.ovzweb h2,body.ovzweb h3,body.ovzweb h4{letter-spacing:-.015em}',
+    '  body.ovzweb small,body.ovzweb .sub{line-height:1.45}',
+    /* 5. Qidiruv maydoni — balandroq, yumshoqroq, fokusda halqa */
+    '  body.ovzweb input[type="search"],body.ovzweb input[type="text"],body.ovzweb textarea,',
+    '  body.ovzweb select{border-radius:12px}',
+    '  body.ovzweb input[type="search"]:focus,body.ovzweb input[type="text"]:focus{',
+    '    outline:none;box-shadow:0 0 0 3px var(--accent-soft,rgba(46,62,168,.14))}',
+    /* 6. Chiplar — bir xil shakl, tanlangani toʻldirilgan */
+    '  body.ovzweb .chips button,body.ovzweb .segs button,body.ovzweb .tabs button{border-radius:999px}',
+    /* 7. Qatorlar — ajratgich yengilroq, sichqoncha ostida yumshoq fon */
+    '  body.ovzweb .row1{border-radius:12px}',
+    '}',
+    /* 8. Yon menyu: faol boʻlim yonida aniq koʻrsatkich, guruhlar orasi havodor */
+    '#ovzrail{padding:20px 12px 16px}',
+    '#ovzrail button,#ovzrail .rlink{position:relative}',
+    '#ovzrail button[aria-current="true"]{box-shadow:0 6px 16px -8px rgba(46,62,168,.8)}',
+    '#ovzrail button[aria-current="true"]::before{content:"";position:absolute;left:-12px;top:50%;',
+    '  transform:translateY(-50%);width:3px;height:20px;border-radius:0 3px 3px 0;background:var(--accent,#2E3EA8)}',
+    '#ovzrail .lbl{padding-top:10px}',
+    '#ovzrail .brand{padding-bottom:18px}',
+    '#ovzrail .foot{opacity:.75}',
+    '@media (hover:hover){#ovzrail button,#ovzrail .rlink{transition:background .13s ease,color .13s ease}}',
+
+    /* ——— 9. Lugʻatda sichqoncha ostidagi soʻz kartasi (hover preview) ——— */
+    '#ovzpv{position:fixed;z-index:60;max-width:360px;min-width:220px;',
+    '  background:var(--surface,#fff);color:var(--ink,#171B2A);border:1px solid var(--line,#E1E4EF);',
+    '  border-radius:14px;padding:12px 14px;box-shadow:0 18px 44px -14px rgba(23,27,42,.34);',
+    '  font-size:.9rem;line-height:1.45;pointer-events:none;opacity:0;transform:translateY(4px);',
+    '  transition:opacity .12s ease,transform .12s ease}',
+    '#ovzpv.on{opacity:1;transform:translateY(0)}',
+    '#ovzpv .pvw{font-weight:650;font-size:1.02rem;letter-spacing:-.01em}',
+    '#ovzpv .pvi{color:var(--muted,#565B6E);font-weight:500;margin-left:6px;font-size:.86rem}',
+    '#ovzpv .pvlv{display:inline-block;margin-left:7px;padding:1px 7px;border-radius:999px;',
+    '  background:var(--accent-soft,rgba(46,62,168,.1));color:var(--accent,#2E3EA8);',
+    '  font-size:.72rem;font-weight:700;letter-spacing:.03em;vertical-align:2px}',
+    '#ovzpv .pvo{margin-top:6px;display:flex;gap:7px;align-items:baseline}',
+    '#ovzpv .pvo i{flex:0 0 auto;font-style:normal;font-size:.68rem;font-weight:700;letter-spacing:.06em;',
+    '  color:var(--muted,#565B6E);opacity:.8;min-width:18px}',
+    '#ovzpv .pvd{margin-top:8px;padding-top:8px;border-top:1px solid var(--line,#E1E4EF);',
+    '  color:var(--muted,#565B6E)}',
+    '#ovzpv .pvh{margin-top:8px;font-size:.74rem;color:var(--muted,#565B6E);opacity:.8}',
+    '@media (max-width:1079px){#ovzpv{display:none}}',
+    /* telefon kengligida hech nima oʻzgarmaydi */
+    '@media (max-width:760px){body.ovzweb section.screen:not(#onb){border-radius:0;box-shadow:none}}'
   ].join('\n');
 
   /* ilovaning oʻz belgisi (ext66 dagi bilan bir xil) */
@@ -448,6 +524,112 @@
     }, 2000);
   }
 
+  /* ——— sichqoncha soʻz ustida: lugʻat kartasi (11.19.3) ———
+     Akmal: «Lugʻatda soʻzlarga sichqonchani ustiga olib borganda preview chiqsin».
+     Maʼlumot ilovaning oʻz lugʻatidan olinadi (__o90.lookup — inglizcha soʻz,
+     __o90r.revLookup — oʻzbekcha/ruscha), shuning uchun tarmoqqa chiqilmaydi.
+     Faqat sichqonchali qurilmada va keng ekranda ishlaydi. */
+  var PV = { el: null, tmr: 0, w: '', host: null };
+  var PVsel = '.w97[data-w],.xrl[data-w],.xw[data-w],.fxw[data-w],.lxw,.wn51[data-w],.chips button[data-w]';
+  function S(f) { try { return f(); } catch (e) { return null; } }
+  function esc1(t) {
+    return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+  function pvWord(t) {
+    if (!t) return '';
+    var w = String(t.dataset && t.dataset.w || t.textContent || '').trim();
+    if (!w || w.length < 2 || w.length > 40) return '';
+    if (/^\d+$/.test(w)) return '';                     /* data-w ba'zan tartib raqami */
+    return w;
+  }
+  /* yozuvdan ixcham karta yasaymiz: soʻz, transkripsiya, daraja, UZ/RU, birinchi taʼrif */
+  function pvHtml(r, w) {
+    if (!r) return '';
+    var h = '<div class="pvw noi18n">' + esc1(r.w || w) +
+      (r.i ? '<span class="pvi noi18n">' + esc1(r.i) + '</span>' : '') +
+      (r.lv ? '<span class="pvlv">' + esc1(r.lv) + '</span>' : '') + '</div>';
+    var uz = (r.uz && r.uz.length) ? r.uz.join(' · ') : (r.um || r.gm || r.ut || '');
+    var ru = (r.ru && r.ru.length) ? r.ru.join(' · ') : (r.rm || '');
+    if (uz) h += '<div class="pvo"><i>UZ</i><span class="noi18n">' + esc1(uz.slice(0, 160)) + '</span></div>';
+    if (ru) h += '<div class="pvo"><i>RU</i><span class="noi18n">' + esc1(ru.slice(0, 160)) + '</span></div>';
+    var d = S(function () { return r.p[0].d[0]; });
+    if (d) h += '<div class="pvd noi18n">' + esc1(String(d).slice(0, 180)) + '</div>';
+    h += '<div class="pvh">Batafsil uchun bosing</div>';
+    return h;
+  }
+  function pvFind(w) {
+    var lat = /^[A-Za-z][A-Za-z'’ -]*$/.test(w);
+    if (lat) {
+      var r = S(function () { return window.__o90.lookup(w.toLowerCase(), 1); });
+      if (r && r.length) return r[0];
+    }
+    /* oʻzbekcha/ruscha soʻz — teskari qidiruv: eng yaqin inglizcha moslik */
+    var rv = S(function () { return window.__o90r.revLookup(w); });
+    if (rv && rv.length && rv[0] && rv[0][2] && rv[0][2].length) {
+      var en = rv[0][2][0];
+      var r2 = S(function () { return window.__o90.lookup(String(en).toLowerCase(), 1); });
+      if (r2 && r2.length) return r2[0];
+      return { w: en, uz: [w] };
+    }
+    return null;
+  }
+  function pvHide() {
+    clearTimeout(PV.tmr); PV.w = ''; PV.host = null;
+    if (PV.el) PV.el.classList.remove('on');
+  }
+  function pvPlace(t) {
+    var e = PV.el, r = t.getBoundingClientRect();
+    e.style.left = '0px'; e.style.top = '0px'; e.style.visibility = 'hidden';
+    e.classList.add('on');
+    var b = e.getBoundingClientRect(), pad = 10;
+    var x = Math.min(Math.max(pad, r.left), window.innerWidth - b.width - pad);
+    var y = r.bottom + 8;
+    if (y + b.height > window.innerHeight - pad) {
+      var up = r.top - b.height - 8;
+      y = up >= pad ? up : Math.max(pad, window.innerHeight - b.height - pad);
+    }
+    e.style.left = Math.round(x) + 'px';
+    e.style.top = Math.round(y) + 'px';
+    e.style.visibility = '';
+  }
+  function pvShow(t) {
+    var w = pvWord(t);
+    if (!w || w === PV.w) return;
+    var r = pvFind(w);
+    if (!r) { pvHide(); return; }
+    if (!PV.el) {
+      PV.el = document.createElement('div');
+      PV.el.id = 'ovzpv';
+      PV.el.setAttribute('role', 'tooltip');
+      document.body.appendChild(PV.el);
+    }
+    PV.w = w; PV.host = t;
+    PV.el.innerHTML = pvHtml(r, w);
+    pvPlace(t);
+  }
+  function hoverCard() {
+    if (!window.matchMedia || !matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+    document.addEventListener('mouseover', function (e) {
+      var t = e.target && e.target.closest && e.target.closest(PVsel);
+      if (!t) return;
+      if (t === PV.host) return;
+      clearTimeout(PV.tmr);
+      PV.tmr = setTimeout(function () { S(function () { pvShow(t); }); }, 260);
+    }, true);
+    document.addEventListener('mouseout', function (e) {
+      var t = e.target && e.target.closest && e.target.closest(PVsel);
+      if (!t || t !== PV.host) { if (t) clearTimeout(PV.tmr); return; }
+      var to = e.relatedTarget;
+      if (to && to.closest && to.closest(PVsel) === t) return;
+      pvHide();
+    }, true);
+    document.addEventListener('mousedown', pvHide, true);
+    window.addEventListener('scroll', pvHide, true);
+    window.addEventListener('blur', pvHide);
+  }
+
   function start() {
     document.body.classList.add('ovzweb');
     var s = document.createElement('style');
@@ -458,6 +640,7 @@
     skipLink();
     hotkeys();
     watchdog();
+    hoverCard();
     /* interfeys kechroq tuzilsa — bir necha marta qayta urinamiz */
     var n = 0, iv = setInterval(function () {
       build();

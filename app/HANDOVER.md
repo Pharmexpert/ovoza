@@ -2312,3 +2312,56 @@ mumkin edi → endi `localStorage`.
 Yangi test: `qa/t129_web.py` (19 tekshiruv) — `run_all.sh` ga qoʻshildi.
 Veb versiya serverga joylandi (`web_app.html` → `/var/lib/ovoza/web/index.html`,
 zaxira `/root/web_index.bak.*`), 2 096 225 bayt, sahifada 11.19.2.
+
+### 27.12.2026 (kech) — brauzerda real vaqtda diktovka, lugʻat preview, dizayn
+
+Akmal: «diktovka matni APK dagidek real vaqtda koʻrinsin — hozir tugma oʻchirilganda chiqyapti;
+lugʻatda soʻz ustiga sichqoncha kelganda preview chiqsin; dizaynni keskin yaxshila».
+
+**1. Real vaqtda diktovka (`ext/nat.web.js`).**
+Avval butun yozuv bitta blob qilib toʻplanib, `stop()` bosilgandagina serverga ketardi —
+shuning uchun matn faqat oxirida chiqardi. Serverda oqimli (streaming) tanish yoʻq, lekin
+kutish ham shart emas: **jim pauza boʻyicha boʻlaklash** joriy qilindi.
+- `level()` har 100 ms da mikrofon sathini oʻlchaydi; shu yerdan `vad()` chaqiriladi.
+- Boʻlak kamida 1,1 s boʻlgach, 600 ms jimlik sezilsa (yoki 13 s toʻlsa) `cut()` joriy
+  `MediaRecorder` ni yopadi va `mkRec()` darhol yangisini boshlaydi — oqim uzilmaydi.
+- Har boʻlak oʻz webm sarlavhasi bilan toʻliq fayl, shuning uchun mustaqil tanilaveradi;
+  kesim jimlikda boʻlgani uchun soʻz boʻlinmaydi.
+- `segPush`/`segPump` — bittalab navbat (tartib saqlanadi), har javob darhol `onResult` ga
+  beriladi va matn maydoniga qoʻshiladi. `SEGgen` eskirgan yozuvning javobini tashlaydi.
+- Toʻxtatishdagi ovozsiz qisqa boʻlak (< 2 600 bayt, VAD ovoz sezmagan) serverga yuborilmaydi.
+- Server hisobi oʻzgarmaydi: audio soniyalari bir marta sanaladi (toʻplanib qayta yuborilmaydi).
+
+Brauzerda soxta mikrofon bilan uchdan-uchga sinaldi (TTS bilan ikki jumla + 1,3 s jimlik,
+`getUserMedia` almashtirildi): `thinking` 1 ms → `listening` 101 ms →
+«Assalomu alaykum.» **2 748 ms** da (audio hali davom etayotganda) → «Bugun havo juda yaxshi.»
+**6 141 ms** da. `/api/web/asr` ga 2 ta soʻrov (7 099 va 8 889 bayt). Avval matn faqat
+`stop()` dan keyin chiqardi.
+
+**2. Lugʻatda hover-preview (`ext/web.ui.js`).**
+Sichqoncha soʻz ustida 260 ms turganda ixcham karta chiqadi: soʻz, transkripsiya, daraja,
+UZ/RU tarjima, birinchi taʼrif. Maʼlumot ilovaning oʻz lugʻatidan (`__o90.lookup`, oʻzbek/rus
+soʻzga `__o90r.revLookup`) — tarmoqqa chiqilmaydi. Nishonlar: `.w97` (Katta lugʻat roʻyxati),
+`.xrl` (sinonim/antonim/kross-havolalar — bitta soʻz kartasida 223 ta), `.xw` (taʼrif va
+misollardagi soʻzlar), `.fxw`, `.lxw`. Faqat `(hover:hover) and (pointer:fine)` da va
+≥1080px da ishlaydi; karta `pointer-events:none`, ekrandan chiqmaydi (tagiga sigʻmasa
+tepaga oʻtadi, u ham sigʻmasa oynaga qisiladi). Raqamli `data-w` (ext46/72/81) ajratiladi.
+
+**3. Dizayn (`ext/web.ui.js`, faqat brauzer, ≥1080px).**
+- Sahifa foni — ikkita yumshoq radial gradient; ustun endi chegara chiziq emas, **karta**:
+  yuqorisi 18px yumaloq, `0 18px 48px -24px` soya, 14px tepadan. Asosiy ekran (ovozli daftar)
+  `section.screen` emas — u `body` ning oʻzida yashaydi, shuning uchun kartani `::before` beradi.
+- Qoplama ekranlarda (`section.screen`) sarlavha yopishqoq + blur. Asosiy ekranda yopishqoq
+  QILINMADI: sinovda u til yorliqlarini (`#langs`) bosib qoldi, u ekran esa aylanmaydi.
+- Raqamlar bir xil enlikda (`tabular-nums`), sarlavhalar zich (`letter-spacing:-.015em`).
+- Maydonlar 12px yumaloq, fokusda 3px halqa; chiplar — tabletka shakli.
+- Yon menyu: faol boʻlim yonida 3px koʻrsatkich chizigʻi va soya, guruhlar orasi havodor.
+
+Yangi test: `qa/t130_stream.py` (31 tekshiruv) — `run_all.sh` ga qoʻshildi.
+
+**Oldingi hisobotdagi xato tuzatilsin:** «`lxf_`, `lxt_`, `lxc_` fayllari yoʻq» deb yozilgandi —
+ular aslida `lf_idx.json` (6 517 b), `li_idx.json` (853 b), `lt_idx.json` (1 797 b) deb nomlanadi
+va serverda bor. Brauzerda tekshirildi: soʻz shakllari (`formOf('running')` → `["run","pr"]`),
+teskari qidiruv (`revLookup('kitob')` → `["bk.","book"]`), `uzRu('kitob')` → `["книга","книжный"]`,
+mavzular indeksi — hammasi ishlaydi. Shuningdek barcha ekranlar aylanib chiqilib,
+`[nat.web] vebʼda hali yoʻq` ogohlantirishi **bitta ham** chiqmadi.

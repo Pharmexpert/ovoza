@@ -27,7 +27,8 @@ st = nw[nw.index('start: function (lang, offline)'):nw.index('stop: function ()'
 gum = st.index('navigator.mediaDevices.getUserMedia')   # izohdagi soʻzni emas, haqiqiy chaqiruvni olamiz
 ok(st.index("state('thinking')") < gum, 'start(): getUserMedia oldidan «thinking», «listening» emas')
 ok(st.index("state('listening')") > gum, 'start(): «listening» getUserMedia dan keyin')
-ok("state('listening')" in st and st.index('MediaRecorder') < st.index("state('listening')"),
+# 11.19.3: MediaRecorder endi mkRec() ichida yaratiladi — start() uni chaqiradi
+ok("state('listening')" in st and st.index('mkRec(st)') < st.index("state('listening')"),
    'start(): «listening» MediaRecorder tayyor boʻlgach beriladi')
 ok('setTimeout(function () {' in st and '}, 20000);' in st, 'start(): mikrofon uchun 20 s kutish chegarasi')
 ok(st.count('clearTimeout(tmr)') >= 2, 'start(): chegara ikkala yoʻlda ham bekor qilinadi')
