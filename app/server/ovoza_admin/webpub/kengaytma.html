@@ -36,6 +36,11 @@ code{background:rgba(127,127,127,.14);padding:1px 6px;border-radius:5px;font-siz
 .soon{display:inline-block;font-size:12px;color:var(--muted);border:1px solid var(--line);
  border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:2px}
 footer{color:var(--muted);font-size:13.5px;margin-top:28px}
+table.lim{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px}
+table.lim th,table.lim td{padding:8px 10px;text-align:left;border-bottom:1px solid #e6eaef}
+table.lim th{font-weight:600;color:#5b6572;font-size:13px}
+table.lim td:first-child{color:#5b6572}
+table.lim tr:last-child td{border-bottom:0}
 </style></head>
 <body><div class="wrap">
 
@@ -62,7 +67,7 @@ ayol va erkak ovozida. Butun matnni MP3 qilib olib, yoʻlda tinglashingiz mumkin
 
 <div class="card">
   <h2>Yuklab olish</h2>
-  <p><a class="dl" href="/app/ovoza-chrome.zip" download>⇩ ovoza-chrome.zip <small>v1.1.2 · ~33 KB</small></a></p>
+  <p><a class="dl" href="/app/ovoza-chrome.zip" download>⇩ ovoza-chrome.zip <small>v1.1.4 · ~32 KB</small></a></p>
   <p class="note" style="margin-bottom:0">Chrome, Edge, Brave, Opera va boshqa Chromium brauzerlari uchun.
   Ovoz serverda yasaladi, shuning uchun kengaytma ichiga hech qanday model yuklanmaydi.</p>
 </div>
@@ -72,8 +77,8 @@ ayol va erkak ovozida. Butun matnni MP3 qilib olib, yoʻlda tinglashingiz mumkin
   <ul class="feat">
     <li><i>⌖</i><div><b>Boshlanish nuqtasini sichqoncha bilan belgilash</b>
       <span>Tugmani bosasiz, sahifada kerakli joyni bosasiz — oʻqish oʻsha gapdan boshlanadi.</span></div></li>
-    <li><i>♪</i><div><b>11 ta ovoz, 3 ta til</b>
-      <span>Oʻzbek (Nilufar, Madina, Jasur, Bekzod va Ovoza modellari), rus (Natasha, Denis),
+    <li><i>♪</i><div><b>8 ta tabiiy ovoz, 3 ta til</b>
+      <span>Oʻzbek (Nilufar, Madina, Jasur, Bekzod), rus (Natasha, Denis),
       ingliz (Linda, Mike) — ayol/erkak boʻyicha saralanadi.</span></div></li>
     <li><i>≡</i><div><b>Tezlik va ton alohida</b>
       <span>Tezlik 0,6×–2×, ton 0,75×–1,35×. Ton ovozni yoʻgʻonroq yoki ingichkaroq qiladi,
@@ -152,8 +157,14 @@ ayol va erkak ovozida. Butun matnni MP3 qilib olib, yoʻlda tinglashingiz mumkin
   <h2>Kirish va chegaralar</h2>
   <p>Kengaytma <a href="/app/profil">ovoza.cloud hisobingiz</a>dan foydalanadi: shu saytga
   pochta orqali bir marta kirsangiz, kengaytma oʻsha seansni ishlatadi — alohida parol kerak emas.</p>
-  <p style="margin-bottom:0">Kirmasdan ham ishlaydi, lekin mehmon chegarasi kichikroq.
-  Roʻyxatdan oʻtganlar uchun kunlik chegara mehmonnikidan 15 barobar katta.</p>
+  <p>Kirmasdan ham ishlaydi, lekin mehmon chegarasi kichikroq. Oʻqib berish uchun:</p>
+  <table class="lim">
+    <tr><th></th><th>Mehmon</th><th>Roʻyxatdan oʻtgan</th></tr>
+    <tr><td>Kuniga</td><td>400 000 belgi</td><td>10 000 000 belgi</td></tr>
+    <tr><td>Bitta soʻrovda</td><td>6 000 belgi</td><td>20 000 belgi</td></tr>
+  </table>
+  <p style="margin-bottom:0" class="note">Yaʼni kunlik chegara <b>25 barobar</b> katta.
+  Oddiy foydalanishda mehmon chegarasi ham yetadi — 400 000 belgi taxminan 200 bet matn.</p>
 </div>
 
 <div class="card">
@@ -164,6 +175,8 @@ ayol va erkak ovozida. Butun matnni MP3 qilib olib, yoʻlda tinglashingiz mumkin
     <li>Sahifa manzili, cookie va boshqa maʼlumot uchinchi tomonga uzatilmaydi.</li>
     <li>Kengaytma sahifaga faqat siz «Sahifani oʻqish» yoki «Boshlanish nuqtasi» ni
     bosganingizda joylashadi; avtomatik hech narsa oʻqilmaydi.</li>
+    <li>Oʻrnatishda saytlarga kirish ruxsati soʻralmaydi — u birinchi marta
+      oʻqitganingizda soʻraladi va rad etishingiz mumkin.</li>
   </ul>
   <p class="note" style="margin-bottom:0">Batafsil: <a href="/privacy">maxfiylik siyosati</a>.</p>
 </div>
