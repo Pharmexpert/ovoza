@@ -2979,6 +2979,22 @@ Raqam oʻqiladi, shuning uchun filtr sharti — **harf YOKI raqam**:
 5. `server/ovoza_admin/api2.py` — «oʻqiladigan matn yoʻq» endi 503 emas,
    **422 «bu boʻlakda oʻqiladigan soʻz yoʻq»**.
 
-**Holati.** Arxivlar va `api2.py` serverning train papkasiga PUT
-qilindi (200). Oʻrnatish va `systemctl restart ovoza` avtomatik rejim
-tomonidan bloklandi — Akmalning ruxsati kutilmoqda.
+**Serverda aniqlangan qoʻshimcha.** Birinchi urinishda 422 ishlamadi:
+tez (Lumo) ovozlar xatoni boshqacha beradi — `wave_lumo` uni
+`Lumo xatosi: nothing in the text could be read: this model reads Uzbek
+written in the Latin alphabet` deb oʻraydi va `if not outs:` satriga
+umuman yetib bormaydi. Shart ikkala matnni tekshiradigan qilindi.
+
+**Kirill tekshirildi — muammo yoʻq.** Xato matni «Latin alphabet» desa
+ham, Lumo modellari kirillni oʻgiradi: `Ўзбекистон Республикаси Соғлиқни
+сақлаш вазирлиги` — nilufar/madina/jasur/bekzod/base/fem/male hammasi
+200; bitta kirill soʻz, aralash matn va hatto ruscha matn ham 200.
+
+**Fayl yoʻllari (eslab qolish uchun).** Kengaytma arxivlari
+`/var/lib/ovoza/web` da (`WEB_DIR = DATA / "web"`, api2.py:1372), **`/var/www`
+da emas** — Apache `/app` ni FastAPI ga proksilaydi.
+
+**Yakuniy holat (29.12.2026, 00:45).** api2.py oʻrnatildi, xizmat qayta
+ishga tushdi, sayt arxivi 1.1.6. Jonli sinov: belgilar → 422 «bu boʻlakda
+oʻqiladigan soʻz yoʻq», matn/raqam/kirill → 200, 4 ta ovoz ishlayapti.
+Chrome Web Store: 1.1.6 nashr etilgan (00:00, rad etishsiz; tekshiruv 37 daqiqa).

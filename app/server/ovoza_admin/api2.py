@@ -895,7 +895,11 @@ async def web_tts(req: Request):
         # faqat tinish belgisi, raqam yoki belgi boʻlgan. 503 «ovoz xizmati
         # javob bermadi» foydalanuvchiga server buzilgandek koʻrinardi
         # (28.12.2026, kengaytmada bitta haqiqiy holat qayd etilgan).
-        if "oʻqiladigan matn yoʻq" in msg:
+        # Tez (Lumo) ovozlar boshqacha xabar beradi va u wave_lumo ichida
+        # «Lumo xatosi: …» deb oʻraladi — shuning uchun ikkala matn ham
+        # tekshiriladi (29.12.2026 da serverda aniqlangan).
+        if ("oʻqiladigan matn yoʻq" in msg
+                or "nothing in the text could be read" in msg):
             raise HTTPException(422, "bu boʻlakda oʻqiladigan soʻz yoʻq")
         raise HTTPException(503, "ovoz xizmati javob bermadi")
     from fastapi.responses import Response
