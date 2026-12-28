@@ -165,12 +165,37 @@ $('dl').addEventListener('click', async () => {
     const sents = (ex && ex.sents) || [];
     if (!sents.length) throw new Error('Sahifada oʻqiladigan matn topilmadi');
     const list = sents.slice(FROM);
+
+    /* Gaplarni boʻlaklarga birlashtiramiz. Har gap uchun alohida soʻrov
+       yuborish uzun sahifada juda sekin: Vikipediya maqolasi ~478 gap =
+       478 soʻrov ≈ 12 daqiqa va daqiqalik chegaraga urilish. 2500 belgilik
+       boʻlaklar bilan oʻsha sahifa ~15 soʻrovga tushadi. Mehmon uchun bitta
+       soʻrov chegarasi 6000 belgi, shuning uchun 2500 xavfsiz. */
+    const CHUNK = 2500;
+    const bloklar = [];
+    for (const g of list) {
+      if (g.length > CHUNK) {
+        let q = g;
+        while (q.length > CHUNK) {
+          let k = q.lastIndexOf(' ', CHUNK);
+          if (k < CHUNK * 0.5) k = CHUNK;
+          bloklar.push(q.slice(0, k).trim());
+          q = q.slice(k).trim();
+        }
+        if (q) bloklar.push(q);
+        continue;
+      }
+      const ox = bloklar.length - 1;
+      if (ox >= 0 && bloklar[ox].length + 1 + g.length <= CHUNK) bloklar[ox] += ' ' + g;
+      else bloklar.push(g);
+    }
+
     $('prog').hidden = false;
     const parts = [];
-    for (let i = 0; i < list.length; i++) {
-      $('bar').style.width = Math.round(100 * i / list.length) + '%';
-      $('pt2').textContent = 'MP3: ' + (i + 1) + ' / ' + list.length + ' gap';
-      const body = { text: list[i], speed: Math.max(0.5, Math.min(2, S.sp / S.pt)), fmt: 'mp3' };
+    for (let i = 0; i < bloklar.length; i++) {
+      $('bar').style.width = Math.round(100 * i / bloklar.length) + '%';
+      $('pt2').textContent = 'MP3: ' + (i + 1) + ' / ' + bloklar.length + ' boʻlak';
+      const body = { text: bloklar[i], speed: Math.max(0.5, Math.min(2, S.sp / S.pt)), fmt: 'mp3' };
       if (S.voice) body.voice = S.voice; else body.lang = S.lang;
       let blob = null;
       for (let u = 0; u < 4 && !blob; u++) {
