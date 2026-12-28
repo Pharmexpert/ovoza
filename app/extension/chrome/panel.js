@@ -197,7 +197,7 @@ $('dl').addEventListener('click', async () => {
       $('pt2').textContent = 'MP3: ' + (i + 1) + ' / ' + bloklar.length + ' boʻlak';
       const body = { text: bloklar[i], speed: Math.max(0.5, Math.min(2, S.sp / S.pt)), fmt: 'mp3' };
       if (S.voice) body.voice = S.voice; else body.lang = S.lang;
-      let blob = null;
+      let blob = null, otkaz = false;
       for (let u = 0; u < 4 && !blob; u++) {
         const r = await fetch(API + '/api/web/tts', {
           method: 'POST', credentials: 'include', headers: await ovzHdr(true), body: JSON.stringify(body)
@@ -212,10 +212,17 @@ $('dl').addEventListener('click', async () => {
           await new Promise((ok) => setTimeout(ok, (6 + 4 * u) * 1000));
           continue;
         }
+        /* 1.1.6 — 422 «bu boʻlakda oʻqiladigan soʻz yoʻq»: bitta boʻlak
+           tufayli butun MP3 bekor qilinmasin. Avval uzun maqolada bitta
+           belgilardan iborat boʻlak bir necha daqiqalik ishni yoʻqqa
+           chiqarardi (28.12.2026). */
+        if (r.status === 422) { otkaz = true; break; }
         throw new Error(d);
       }
+      if (otkaz || !blob) continue;
       parts.push(blob);
     }
+    if (!parts.length) throw new Error('Bu sahifada oʻqiladigan matn topilmadi');
     const nom = ((ex.title || 'ovoza').replace(/[\\/:*?"<>|]/g, ' ').trim().slice(0, 60) || 'ovoza') + '.mp3';
     const url = URL.createObjectURL(new Blob(parts, { type: 'audio/mpeg' }));
     await chrome.downloads.download({ url, filename: nom, saveAs: true });

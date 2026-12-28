@@ -82,6 +82,7 @@
        qoʻshiladi: TTS ga maʼnosiz boʻlak ketmaydi. */
     const blokOf = (node) => { const p = node.parentElement; return p ? (p.closest(BLK) || p) : null; };
     const RE = /[^.!?…]+[.!?…]+[\s"'»)\]]*|[^.!?…]+$/g;
+    const HARF = /[\p{L}\p{N}]/u;   /* kamida bitta harf yoki raqam */
     let oxBlok = null;
     for (const node of parts) {
       const t = node.nodeValue, blok = blokOf(node);
@@ -91,6 +92,12 @@
         const s = m[0], a = m.index, b = a + s.length;
         const clean = s.replace(/\s+/g, ' ').trim();
         if (clean.length < 2) continue;
+        /* 1.1.6 — faqat tinish belgisi, belgi yoki emojidan iborat boʻlak
+           («— — —», «•••», «()», «👍») serverga yuborilmaydi: TTS unda
+           oʻqiladigan soʻz topmay xato qaytaradi va oʻqish uzilardi.
+           Raqam OʻQILADI («1952», «12.», «[1][2]» — serverda sinalgan,
+           28.12.2026), shuning uchun shart — harf YOKI raqam. */
+        if (!HARF.test(clean)) continue;
         const ol = SENTS.length - 1;
         const davom = ol >= 0 && blok && blok === oxBlok &&
           (SENTS[ol].length < 40 || /^[\p{Ll}(«"'‘’ʻʼ]/u.test(clean));

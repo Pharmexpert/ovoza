@@ -105,6 +105,10 @@ function gaplarga(matn) {
   while ((m = RE.exec(matn))) {
     const c = m[0].replace(/\s+/g, ' ').trim();
     if (c.length < 2) continue;
+    /* Faqat tinish belgisi yoki belgidan iborat boʻlak («— — —», «•••»,
+       «()») serverga yuborilmaydi — TTS unda oʻqiladigan soʻz topmaydi.
+       Raqam oʻqiladi, shuning uchun shart — harf YOKI raqam. */
+    if (!/[\p{L}\p{N}]/u.test(c)) continue;
     const ol = out.length - 1;
     if (ol >= 0 && (out[ol].length < 40 || /^[\p{Ll}(«"'‘’ʻʼ]/u.test(c))) out[ol] += ' ' + c;
     else out.push(c);
@@ -229,7 +233,12 @@ async function oqi() {
     keyingi = null;
     let blob;
     try { blob = await p; }
-    catch (e) { setOn(false); msg((e && e.message) || 'Xatolik', true); return; }
+    catch (e) {
+      /* 422 «bu boʻlakda oʻqiladigan soʻz yoʻq» — bitta gap tufayli
+         butun hujjatni oʻqish toʻxtamasin. */
+      if (e && e.kod === 422) continue;
+      setOn(false); msg((e && e.message) || 'Xatolik', true); return;
+    }
     if (STOP) break;
     if (i + 1 < gap.length) {                     /* keyingisini oldindan yuklaymiz */
       const q = tts(gap[i + 1].text); q.catch(() => {});
@@ -255,8 +264,13 @@ async function mp3() {
     for (let i = 0; i < gap.length; i++) {
       $('bar').style.width = Math.round(100 * i / gap.length) + '%';
       $('pt2').textContent = 'MP3: ' + (i + 1) + ' / ' + gap.length + ' gap';
-      parts.push(await tts(gap[i].text));
+      try { parts.push(await tts(gap[i].text)); }
+      catch (e) {
+        if (e && e.kod === 422) continue;   /* oʻqiladigan soʻz yoʻq — oʻtkazamiz */
+        throw e;
+      }
     }
+    if (!parts.length) throw new Error('Hujjatda oʻqiladigan matn topilmadi');
     const url = URL.createObjectURL(new Blob(parts, { type: 'audio/mpeg' }));
     const a = document.createElement('a');
     a.href = url; a.download = 'ovoza.mp3';

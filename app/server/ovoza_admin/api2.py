@@ -889,7 +889,14 @@ async def web_tts(req: Request):
     try:
         data, mime = ttsweb.synth(text, speed=speed, fmt=fmt, voice=voice)
     except Exception as e:
-        audit("web-tts", "xato: " + str(e)[:160])
+        msg = str(e)
+        audit("web-tts", "xato: " + msg[:160])
+        # 11.21 — «oʻqiladigan matn yoʻq» serverning nosozligi emas: boʻlakda
+        # faqat tinish belgisi, raqam yoki belgi boʻlgan. 503 «ovoz xizmati
+        # javob bermadi» foydalanuvchiga server buzilgandek koʻrinardi
+        # (28.12.2026, kengaytmada bitta haqiqiy holat qayd etilgan).
+        if "oʻqiladigan matn yoʻq" in msg:
+            raise HTTPException(422, "bu boʻlakda oʻqiladigan soʻz yoʻq")
         raise HTTPException(503, "ovoz xizmati javob bermadi")
     from fastapi.responses import Response
     return Response(content=data, media_type=mime,

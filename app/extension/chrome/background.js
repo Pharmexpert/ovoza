@@ -122,6 +122,10 @@ async function run(tabId) {
     let b64;
     try { b64 = await p; }
     catch (e) {
+      /* 1.1.6 — 422 «bu boʻlakda oʻqiladigan soʻz yoʻq»: bitta boʻlak
+         tufayli butun oʻqish toʻxtamasin, uni oʻtkazib keyingisiga
+         oʻtamiz (28.12.2026 da bitta haqiqiy holat qayd etilgan). */
+      if (e.kod === 422) { st.i = i + 1; continue; }
       st.playing = false;
       say({ type: 'ovz:err', tabId, kod: e.kod || 0, xabar: xatoMatn(e) });
       return;

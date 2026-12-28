@@ -2929,3 +2929,56 @@ da ↻ bosilsa yetarli.
   paytida (brauzer + panel), 2-betda platformaning lugʻat ekrani (Playwright
   bilan `https://ovoza.cloud/app/lugat` dan olindi). Sarlavha: «Oʻqishga vaqt
   yoʻqmi? Tinglang.» Uch qadamli ssenariy: ishxonada → yoʻlda → majlisda.
+
+## 28.12.2026 — jonli trafik tahlili va 1.1.6 tuzatishlari
+
+**Nega tekshirildi.** Eʼlonlar 300+ odamga ketgandan keyin server
+birinchi marta tekshirildi: xizmatlar ishlayapti, yuk 0,00, xotira
+5,4 GB boʻsh, disk 19 GB boʻsh, 5xx yoʻq.
+
+**Jurnal qayerda.** Ovoza vhost `/var/log/apache2/ovoza-access.log` ga
+yozadi (`access.log` boʻsh — notoʻgʻri faylni tahlil qilib, «bugun 0
+soʻrov» degan xato xulosa chiqarilgandi).
+
+**28.12 raqamlari:** 1270 soʻrov, 164 noyob IP, TTS 244×200.
+`kengaytma.html` 44, `ovoza-chrome.zip` 12, `ovoza-word.zip` 5,
+`/privacy` 38 marta ochilgan. `74.125.208.44–46` dan 16 ta koʻrish,
+referer `webstore-prod.corp.google.com` — Chrome Web Store
+tekshiruvchisi sahifani oʻqigan.
+
+**Topilgan nosozlik (bitta haqiqiy foydalanuvchi, 14:37, Chrome 159).**
+`POST /api/web/tts` → 503. Audit jurnalida sabab:
+`xato: oʻqiladigan matn yoʻq` (`ttsweb.py:357/384/420`). Yaʼni boʻlakda
+oʻqiladigan soʻz boʻlmagan, lekin server 503 «ovoz xizmati javob
+bermadi» qaytargan — foydalanuvchiga server buzilgandek koʻringan.
+
+**Undan ogʻirrogʻi.** Bitta boʻlak xato bersa:
+- `background.js` — `st.playing = false` → **butun oʻqish toʻxtardi**;
+- `panel.js` — `throw` → bir necha daqiqalik **MP3 butunlay bekor**;
+- `word/taskpane.js` — ikkalasi ham xuddi shunday.
+
+Yaʼni 478 gapdan bittasida belgi boʻlsa, foydalanuvchi hech narsa olmasdi.
+
+**TTS nimani oʻqiy oladi (serverda jonli sinalgan, taxmin emas):**
+
+| Boʻlak | Natija |
+| --- | --- |
+| `[1][2][3]`, `1952`, `12.`, `1952 y.`, `A`, `A1` | 200 — oʻqiydi |
+| `— — —`, `•••`, `()`, `👍👍` | 503 — oʻqiy olmaydi |
+
+Raqam oʻqiladi, shuning uchun filtr sharti — **harf YOKI raqam**:
+`/[\p{L}\p{N}]/u`. 15 ta holatda serverdagi natija bilan 100% mos.
+
+**Kiritilgan tuzatishlar (kengaytma 1.1.6):**
+1. `chrome/content.js` — `HARF` filtri: belgilardan iborat boʻlak
+   serverga umuman yuborilmaydi.
+2. `chrome/background.js` — 422 da gap oʻtkazib yuboriladi, oʻqish davom etadi.
+3. `chrome/panel.js` — 422 da boʻlak oʻtkaziladi, MP3 bekor boʻlmaydi
+   (`otkaz` bayrogʻi); barcha boʻlak oʻtib ketsa aniq xabar.
+4. `word/taskpane.js` — uchala tuzatish.
+5. `server/ovoza_admin/api2.py` — «oʻqiladigan matn yoʻq» endi 503 emas,
+   **422 «bu boʻlakda oʻqiladigan soʻz yoʻq»**.
+
+**Holati.** Arxivlar va `api2.py` serverning train papkasiga PUT
+qilindi (200). Oʻrnatish va `systemctl restart ovoza` avtomatik rejim
+tomonidan bloklandi — Akmalning ruxsati kutilmoqda.
