@@ -8,10 +8,18 @@
   window.__ovzReader = 1;
 
   const SKIP = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'IFRAME', 'SVG', 'CANVAS',
-    'NAV', 'HEADER', 'FOOTER', 'ASIDE', 'FORM', 'BUTTON', 'SELECT', 'TEXTAREA', 'INPUT']);
+    'NAV', 'HEADER', 'FOOTER', 'ASIDE', 'FORM', 'BUTTON', 'SELECT', 'TEXTAREA', 'INPUT',
+    'SUP']);
+  /* Maqola matni emas: xizmat qutilari, manbalar roʻyxati, turkumlar,
+     ulashish va obuna vidjetlari. Vikipediya va koʻp CMS shu sinflarni
+     ishlatadi; topilmasa hech narsa oʻzgarmaydi. */
+  const DROP = '.navbox,.infobox,.reflist,.references,.ambox,.metadata,.catlinks,' +
+    '.mw-editsection,.hatnote,.sistersitebox,.authority-control,.toc,#toc,' +
+    '.printfooter,.noprint,.shortdescription,.mw-jump-link,.navigation-not-searchable,' +
+    '[role="note"],[role="navigation"],[role="complementary"]';
   const BLK = 'p,li,h1,h2,h3,h4,h5,h6,td,th,blockquote,figcaption,dd,dt,pre,article,section,div,body';
   /* maqola matni shu joylarda boʻladi — tartib muhim */
-  const ROOTS = ['article [itemprop="articleBody"]', '[itemprop="articleBody"]',
+  const ROOTS = ['.mw-parser-output', 'article [itemprop="articleBody"]', '[itemprop="articleBody"]',
     'article .content', 'article', '.article__content', '.article-content', '.article__body',
     '.single-content', '.entry-content', '.post-content', '.news-content', '.story-body',
     'main', '[role="main"]', '#content', '.content', '.post'];
@@ -59,6 +67,7 @@
       acceptNode(n) {
         const p = n.parentElement;
         if (!p || SKIP.has(p.tagName) || p.closest('nav,header,footer,aside,form')) return NodeFilter.FILTER_REJECT;
+        try { if (p.closest(DROP)) return NodeFilter.FILTER_REJECT; } catch (e) {}
         if (!n.nodeValue || !n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
         if (havolaBlok(p)) return NodeFilter.FILTER_REJECT;
         if (!ko(p)) return NodeFilter.FILTER_REJECT;
@@ -89,6 +98,33 @@
         else { SENTS.push(clean); NODES.push([{ node, start: a, end: b }]); oxBlok = blok; }
       }
       if (blok) oxBlok = blok;
+    }
+
+    /* Maqola oxiridagi vidjetlar («Obuna boʻlish», «Siz qanday fikrdasiz?»,
+       baza raqamlari) oʻqilmasin: dumdagi qisqa boʻlaklarni kesamiz.
+       Birinchi uzun gapda toʻxtaymiz va koʻpi bilan 15% ni kesamiz —
+       roʻyxatdan iborat sahifa shikastlanmaydi. */
+    /* Maqola matni koʻpincha «Manbalar» / «References» kabi boʻlimda tugaydi;
+       undan keyingisi — adabiyot roʻyxati va havolalar, ularni oʻqish shart emas.
+       Faqat matnning ikkinchi yarmidagi aniq mos sarlavhada toʻxtaymiz. */
+    {
+      const OXIR = new Set(['manbalar', 'adabiyotlar', 'havolalar', 'tashqi havolalar',
+        'yana qarang', 'izohlar', 'eslatmalar', 'qoʻshimcha adabiyotlar', 'foydalanilgan adabiyotlar',
+        'примечания', 'источники', 'литература', 'ссылки', 'см. также',
+        'references', 'external links', 'see also', 'notes', 'bibliography',
+        'further reading', 'sources', 'citations']);
+      for (let i = Math.ceil(SENTS.length * 0.3); i < SENTS.length; i++) {
+        const t = SENTS[i].replace(/[\s:·—–-]+$/, '').toLowerCase();
+        if (t.length <= 28 && OXIR.has(t)) { SENTS.length = i; NODES.length = i; break; }
+      }
+    }
+
+    {
+      const chek = Math.max(1, Math.floor(SENTS.length * 0.15));
+      let kes = 0;
+      while (SENTS.length - kes > 1 && kes < chek &&
+             SENTS[SENTS.length - 1 - kes].length < 80) kes++;
+      if (kes) { SENTS.length -= kes; NODES.length -= kes; }
     }
 
     /* Sarlavha maqola tanasidan tashqarida boʻlsa — eng boshiga qoʻshamiz */
