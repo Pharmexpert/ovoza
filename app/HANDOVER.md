@@ -2998,3 +2998,54 @@ da emas** — Apache `/app` ni FastAPI ga proksilaydi.
 ishga tushdi, sayt arxivi 1.1.6. Jonli sinov: belgilar → 422 «bu boʻlakda
 oʻqiladigan soʻz yoʻq», matn/raqam/kirill → 200, 4 ta ovoz ishlayapti.
 Chrome Web Store: 1.1.6 nashr etilgan (00:00, rad etishsiz; tekshiruv 37 daqiqa).
+
+## 29.12.2026 — yopiq test nega siljimayapti: sabab topildi
+
+**Belgisi.** `/testlar` sahifasi: Reader 0/12, English 1/12, Diary 1/12
+tester, uchalasida 0/14 kun. Lekin bazada oʻsha ilovalarda 12 / 13 / 11
+ta qurilma ping yuborgan. Yaʼni odamlar ilovani **ishlatyapti**, ammo
+tester sifatida sanalmayapti.
+
+**Sabab (kod boʻyicha tasdiqlangan).** `closedtest.progress()` da
+qurilma faqat egasi orqali hisobga olinadi:
+
+```python
+for day, dev, app in daily:
+    e = owner.get(dev)
+    if i is None or not e:
+        continue        # hisobga olinmaydi
+```
+
+`owner` esa `accounts.devs` dan quriladi, u esa faqat **ilovada hisobga
+kirilganda** toʻldiriladi (`control.acct_upsert(email, dev, via)`, 166-satr —
+`login_ok` dan chaqiriladi). Kirmagan qurilma `accounts.devs` ga
+tushmaydi → `owner[dev]` boʻsh → kunlik faolligi **umuman sanalmaydi**.
+
+**Nega aynan bu uchta ilovada.** `ext114.js:6`: «Hisob — Google yoki
+email + 6 xonali kod (ext115). Kirish majburiy boʻlsa (ext66
+`__o66.required()`) — «Boshlash» kirishni soʻraydi». Uchala sinov
+ilovasida kirish majburiy emas («Hisobsiz ham ishlaydi»), shuning uchun
+testerlar oʻrnatib, kirmasdan ishlatyapti. uz.ovoza da 13/12 tester bor —
+u yerda kirish oʻz vaqtida boʻlgan, demak mexanizmning oʻzi soz.
+
+**Tuzatish (ikki qadam).**
+1. Testerlarga aytish: ilovani ochib, botga yozgan Gmail bilan bir marta
+   kirish («Google bilan davom etish» yoki Gmail + 6 xonali kod).
+2. Reader/English/Diary da kirishni majburiy qilish (`ext66
+   __o66.required()`), aks holda yangi testerlar ham xuddi shunday
+   sanalmay qoladi.
+
+**Pochta autentifikatsiyasi — tekshirildi, hammasi joyida.**
+28.12 dagi «DKIM qoʻshilmagan» degan xulosa **notoʻgʻri** edi: serverda
+`dig`/`host`/`nslookup`/`dnspython` yoʻq, konteyner esa faqat A yozuvini
+beradi, shuning uchun boʻsh natija chiqqan. DNS-over-HTTPS orqali
+(`https://dns.google/resolve`, Cloudflare bilan qiyoslab) aniqlandi:
+
+| Yozuv | Holati |
+| --- | --- |
+| `ovz1._domainkey.ovoza.cloud` | **bor** — `v=DKIM1; h=sha256; k=rsa; p=…` (420 belgi, RSA) |
+| `ovoza.cloud` SPF | **bor** — `v=spf1 +a +mx +ip4:185.196.212.52 ~all` |
+| `_dmarc.ovoza.cloud` | **bor** — `v=DMARC1; p=none;` (hisobot manzili `rua=` yoʻq) |
+
+Eslatma: konteynerdan DNS tekshirish uchun `curl https://dns.google/resolve?name=…&type=TXT`
+ishlaydi; `dig` kerak emas.
