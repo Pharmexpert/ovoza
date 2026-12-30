@@ -113,12 +113,27 @@ def progress(testers, acc_devs, dev_app, daily, today, need=NEED, window=WINDOW,
     for d, e in owner.items():
         if d in dev_app:
             users[dev_app[d] or "ovoza"].add(e)
+    # TASHXIS (30.12.2026). Avval sahifada faqat «0/12» turardi va NEGA 0
+    # ekani koʻrinmasdi — shu sababli muammo kunlab aniqlanmay qoldi.
+    # Endi hisobga olinmagan qurilmalar sanab boriladi va sababi ajratiladi:
+    #   kirilmagan — qurilma hech qaysi hisobga ulanmagan (ilovada kirilmagan)
+    #   begona     — hisobga ulangan, lekin egasi testerlar roʻyxatida yoʻq
+    dev2acc = {}
+    for e, devs in acc_devs.items():
+        for d in devs or []:
+            dev2acc.setdefault(d, canon_email(e))
+    nomos = {a: {"kirilmagan": set(), "begona": set()} for a in APP_IDS}
     days = [(today - _dt.timedelta(days=window - 1 - i)).isoformat() for i in range(window)]
     idx = {d: i for i, d in enumerate(days)}
     act = {a: [set() for _ in days] for a in APP_IDS}
     for day, dev, app in daily:
         i = idx.get(day); e = owner.get(dev)
-        if i is None or not e:
+        if i is None:
+            continue
+        if not e:
+            a = dev_app.get(dev) or norm_app(app) or "ovoza"
+            if a in nomos:
+                nomos[a]["begona" if dev in dev2acc else "kirilmagan"].add(dev)
             continue
         a = dev_app.get(dev) or norm_app(app) or "ovoza"
         act[a][i].add(e)
@@ -146,6 +161,8 @@ def progress(testers, acc_devs, dev_app, daily, today, need=NEED, window=WINDOW,
                     "start": st.isoformat() if st else "", "since": since, "users": len(users[a]), "today": cnt[-1],
                     "days": [{"day": d, "d": d[5:], "n": n, "ok": o} for d, n, o in zip(days, cnt, ok)],
                     "ok_days": sum(ok), "streak": min(streak, window), "earliest": earliest, "ready": streak >= window,
+                    "nomos_kirilmagan": len(nomos[a]["kirilmagan"]), "nomos_begona": len(nomos[a]["begona"]),
+                    "nomos": len(nomos[a]["kirilmagan"]) + len(nomos[a]["begona"]),
                     "need": need, "window": window, "pct_t": min(100, round(len(users[a]) * 100 / max(need, 1))),
                     "pct_d": min(100, round(min(streak, window) * 100 / window))})
     return out

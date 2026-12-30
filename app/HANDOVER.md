@@ -3147,3 +3147,34 @@ ekani **isbotlanmagan** — buni faqat bazadagi haqiqiy emaillarni koʻrib
 tasdiqlash mumkin. Koʻprik ishga tushganda tekshirish kerak:
 `SELECT email FROM accounts` va testerlar roʻyxatini kanonik shaklda
 solishtirib, nechtasi shu sababdan tushib qolganini sanash.
+
+## 30.12.2026 — jim nosozlikni koʻrinadigan qilish (`/testlar` tashxisi)
+
+**Muammoning muammosi.** Yopiq test kunlab «Reader 0/12 tester» boʻlib
+turdi, bazada esa oʻsha ilovada 12 ta qurilma ping yuborayotgan edi.
+Sahifa faqat nolni koʻrsatardi va NEGA nol ekanini aytmasdi. Sabab
+kunlab aniqlanmaganining asosiy sababi aynan shu — oʻlchov asbobi
+jim edi.
+
+**Tuzatish.** `closedtest.progress()` endi hisobga olinmagan qurilmalarni
+sanaydi va sababini ajratadi:
+
+| Maydon | Maʼnosi |
+| --- | --- |
+| `nomos_kirilmagan` | qurilma hech qaysi hisobga ulanmagan (ilovada kirilmagan) |
+| `nomos_begona` | ulangan, lekin egasining Gmail'i testerlar roʻyxatida yoʻq |
+| `nomos` | ikkisining yigʻindisi |
+
+`templates/testers.html` da sariq ogohlantirish qatori chiqadi:
+«⚠️ N ta qurilma ilovani ishlatyapti, lekin hisobga olinmayapti: X ta —
+ilovada hisobga kirilmagan, Y ta — kirgan, lekin Gmail'i testerlar
+roʻyxatida yoʻq». Hammasi joyida boʻlsa qator umuman chiqmaydi.
+
+Shu raqam bilan 29.12 da bir necha soat ketgan tekshiruv bir qarashda
+hal boʻlardi: «kirilmagan» koʻp boʻlsa — testerlarga «hisobga kiring»
+deyish kerak; «begona» koʻp boʻlsa — Gmail mos kelmayapti (nuqta
+masalasi, yuqoriga qarang).
+
+**Test:** `qa/t133_tashxis.py` (`run_all.sh` ga qoʻshildi) — uchala
+holatni (toʻgʻri tester, kirilmagan qurilma, begona qurilma) bitta
+chaqiruvda tekshiradi va sahifada koʻrsatilishini ham talab qiladi.
