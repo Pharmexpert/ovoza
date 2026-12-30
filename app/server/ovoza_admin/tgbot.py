@@ -334,7 +334,7 @@ def optin_msg(chat, lang, u=None, first=None):
     """4 ilovaning yopiq test (opt-in) havolalari. Tasdiqlanmagan boʻlsa — havola tasdiqdan keyin ishlashi haqida ogohlantirish.
     Avtomatik tasdiqlanmaydi: Gmail'ni Play roʻyxatiga admin qoʻshadi (approve)."""
     u = u or tguser(chat)
-    ok = bool(u and u["appr"]) or bool(u and u["email"] and u["email"].lower() in testers())
+    ok = bool(u and u["appr"]) or bool(u and u["email"] and CT.canon_email(u["email"]) in testers())
     first = first or CT.parse_src(u["src"] if u else "")[1]
     return send(chat, CT.optin_text(lang, ok, first), reply_markup=kb(lang))
 
@@ -422,7 +422,7 @@ def tester_chats():
     ts = testers()
     with db() as c:
         rows = c.execute("SELECT chat, lang, email, appr FROM tg_users WHERE admin=0 AND COALESCE(reg,'')!='del'").fetchall()
-    return [r for r in rows if r["appr"] or (r["email"] or "").lower() in ts]
+    return [r for r in rows if r["appr"] or CT.canon_email(r["email"]) in ts]
 
 
 def announce(text, photo=None, target="testers", buttons=True, only=None):
@@ -498,18 +498,37 @@ def reg_start(chat, lang):
 
 
 def has_account(email):
+    """Shu email bilan ilovada hisob bormi.
+
+    Avval aniq moslik, soʻng Gmail uchun kanonik solishtirish: botga
+    «a.b@gmail.com» deb yozib, ilovaga «ab@gmail.com» boʻlib kirgan odamni
+    «hisob yoʻq» deb koʻrsatmaslik uchun (30.12.2026).
+    """
     if not email:
         return False
     try:
         with db() as c:
-            return bool(c.execute("SELECT 1 FROM accounts WHERE lower(email)=lower(?)", (email,)).fetchone())
+            if c.execute("SELECT 1 FROM accounts WHERE lower(email)=lower(?)", (email,)).fetchone():
+                return True
+            ce = CT.canon_email(email)
+            if not ce.endswith("@gmail.com"):
+                return False
+            rows = c.execute("SELECT email FROM accounts WHERE lower(email) LIKE '%@gmail.com'"
+                             " OR lower(email) LIKE '%@googlemail.com'").fetchall()
+            return any(CT.canon_email(r["email"]) == ce for r in rows)
     except Exception:
         return False
 
 
 def testers():
-    """Play Console'dagi «Ovoza testers» roʻyxatiga qoʻshilgan Gmail'lar (panel/adminlar yangilaydi)."""
-    return {e.lower() for e in (tg_cfg().get("testers") or [])}
+    """Play Console'dagi «Ovoza testers» roʻyxatiga qoʻshilgan Gmail'lar (panel/adminlar yangilaydi).
+
+    Kanonik shaklda qaytaradi (CT.canon_email): Gmail nuqtalari va «+qoʻshimcha»
+    eʼtiborga olinmaydi. Saqlangan roʻyxat oʻzgarmaydi — faqat solishtirish
+    uchun. Bu bilan botga «a.b@gmail.com» deb yozib, ilovaga «ab@gmail.com»
+    boʻlib kirgan tester ham sanaladi (30.12.2026).
+    """
+    return {CT.canon_email(e) for e in (tg_cfg().get("testers") or [])}
 
 
 def add_testers(emails):
@@ -532,7 +551,7 @@ def approve(chat, by="admin"):
 def reg_finish(chat, lang, user):
     set_u(chat, reg="done", regat=int(time.time()))
     u = tguser(chat); em = u["email"] or ""
-    known = em.lower() in testers()
+    known = CT.canon_email(em) in testers()
     gm = TXT["reg_gm"][L(lang)].format(email=em) if em.lower().endswith("@gmail.com") and not known else ""
     send(chat, TXT["reg_done"][L(lang)].format(name=(u["fio"] or "").split()[1] if len((u["fio"] or "").split()) > 1 else (u["fio"] or ""), gm=gm), reply_markup=kb(lang))
     head = (f"📝 Roʻyxatdan oʻtdi: {u['fio'] or '—'}" + (f" (@{u['uname']})" if u["uname"] else "") + f"\n📧 {em or '⚠️ Gmail kiritilmagan'}" + (" · ilovada hisob bor ✅" if has_account(em) else " · ilovada hisob hali yoʻq")

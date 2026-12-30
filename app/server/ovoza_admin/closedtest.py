@@ -33,6 +33,28 @@ def store_url(app):
     return "https://play.google.com/store/apps/details?id=" + PKG.get(app, "uz.ovoza")
 
 
+# Gmail nuqtalarni va «+belgi» qoʻshimchasini eʼtiborga olmaydi:
+# a.b@gmail.com, ab@gmail.com va ab+test@gmail.com — bitta hisob.
+# Shuning uchun testerlar roʻyxati bilan solishtirishda shu shakl ishlatiladi.
+# Nega kerak: tester botga «akmal.zaynidinov@gmail.com» deb yozadi, ilovaga
+# esa Google orqali «akmalzaynidinov@gmail.com» boʻlib kiradi — oddiy
+# .lower() bilan bu ikkisi mos kelmaydi va tester jim ravishda sanalmay
+# qoladi (30.12.2026 da aniqlangan).
+_GMAIL = ("gmail.com", "googlemail.com")
+
+
+def canon_email(e):
+    """Solishtirish uchun kanonik shakl. Saqlangan qiymat oʻzgarmaydi."""
+    s = str(e or "").strip().lower()
+    if "@" not in s:
+        return s
+    loc, _, dom = s.rpartition("@")
+    if dom in _GMAIL:
+        loc = loc.split("+", 1)[0].replace(".", "")
+        dom = "gmail.com"
+    return loc + "@" + dom
+
+
 def norm_app(v):
     """Mijoz yuborgan ilova belgisi → id (ovoza|reader|english|diary) yoki '' (nomaʼlum / yoʻq)."""
     s = str(v or "").strip().lower()[:40]
@@ -80,12 +102,13 @@ def progress(testers, acc_devs, dev_app, daily, today, need=NEED, window=WINDOW,
     testers  — testerlar Gmail'lari (kichik harf); acc_devs — {email: [dev, …]} (accounts.devs);
     dev_app  — {dev: ilova id yoki ''} (pings.app); daily — [(YYYY-MM-DD, dev, app), …] (daily); today — datetime.date (UTC)."""
     starts = dict(START, **(starts or {})); prod = dict(PROD, **(prod or {}))
-    tset = {e.lower() for e in testers}
-    owner = {}  # dev → tester email
+    tset = {canon_email(e) for e in testers}
+    owner = {}  # dev → tester email (kanonik shakl)
     for e, devs in acc_devs.items():
-        if e.lower() in tset:
+        ce = canon_email(e)
+        if ce in tset:
             for d in devs or []:
-                owner[d] = e.lower()
+                owner[d] = ce
     users = {a: set() for a in APP_IDS}
     for d, e in owner.items():
         if d in dev_app:

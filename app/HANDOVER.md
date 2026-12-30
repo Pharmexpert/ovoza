@@ -3106,3 +3106,44 @@ SharedPreferences da), shuning uchun `daily(day,dev)` cheklovi ham sabab
 emas. Qolgan ehtimol: qurilma hisobga ulanmagan yoki ulangan email
 testerlar roʻyxatida yoʻq. Bazaga kirmasdan hal qilib boʻlmaydi —
 koʻprik kerak.
+
+## 30.12.2026 — Gmail nuqtalari: tester jim ravishda sanalmay qolardi
+
+**Topilish yoʻli.** «12 qurilma ping yuboradi, 0 tester sanaladi» masalasini
+bazasiz tekshirib boʻlmaydi, shuning uchun kodda jim buziladigan nuqtalar
+qidirildi. Bittasi aniq topildi.
+
+**Nosozlik.** Testerlar roʻyxati bilan solishtirish hamma joyda faqat
+`.lower()` orqali edi. Gmail esa nuqtalarni va «+qoʻshimcha» ni eʼtiborga
+olmaydi: `a.b@gmail.com`, `ab@gmail.com` va `ab+x@gmail.com` — bitta hisob.
+
+Amaldagi oqibat: tester botga Gmail'ini **qoʻlda** yozadi
+(«akmal.zaynidinov@gmail.com»), ilovaga esa **Google tugmasi** orqali
+kiradi va u yerda manzil boshqacha yozilgan boʻlishi mumkin
+(«akmalzaynidinov@gmail.com»). Qurilma hisobga ulangan, ping kelyapti,
+lekin `closedtest.progress()` da `e.lower() in tset` mos kelmaydi →
+`owner[dev]` toʻlmaydi → kunlik faollik **umuman sanalmaydi**. Hech qanday
+xato xabari yoʻq, `/testlar` da «0/12 tester» turaveradi.
+
+**Tuzatish.** `closedtest.canon_email()` qoʻshildi: Gmail va googlemail
+uchun nuqtalar olib tashlanadi, `+` dan keyingisi kesiladi, domen
+`gmail.com` ga keltiriladi; **boshqa domenlarda nuqta saqlanadi** (u yerda
+nuqta muhim). Saqlangan maʼlumot oʻzgarmaydi — faqat solishtirish uchun.
+
+Oʻtkazilgan joylar: `closedtest.progress()` (tset va hisob emaillari),
+`tgbot.testers()`, optin tekshiruvi, `tester_chats()`, `reg_finish()` va
+`has_account()` (bu oxirgisi admin koʻrinishida «ilovada hisob yoʻq» deb
+notoʻgʻri koʻrsatardi — aynan shu masalani tashxislashda chalgʻitardi).
+
+**Tekshiruv.** Yangi doimiy test **`qa/t132_email.py`** (`run_all.sh` ga
+qoʻshildi): statik, baza va tarmoq kerak emas. `canon_email` ni 7 ta
+holatda, `progress()` ni haqiqiy maʼlumot bilan sinaydi va boshqa domenda
+nuqta farq qilishini ham talab qiladi. Qasddan eski kodga qaytarib
+tekshirildi: nuqsonli holatda **«tester soni 0»** chiqadi — yaʼni test
+aynan `/testlar` dagi muammoni qayta hosil qiladi.
+
+**Diqqat.** Bu nosozlik **isbotlangan**, lekin u 0/12 ning yagona sababi
+ekani **isbotlanmagan** — buni faqat bazadagi haqiqiy emaillarni koʻrib
+tasdiqlash mumkin. Koʻprik ishga tushganda tekshirish kerak:
+`SELECT email FROM accounts` va testerlar roʻyxatini kanonik shaklda
+solishtirib, nechtasi shu sababdan tushib qolganini sanash.
