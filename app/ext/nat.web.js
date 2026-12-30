@@ -279,7 +279,7 @@
       var self = this;
       if (self.synth) { fire('onAuErr', 'Avvalgi sintez tugamadi'); return; }
       var parts = (String(rec.text || '').match(/[^.!?…]+[.!?…]+[\s"'»)\]]*|[^.!?…]+$/g) || [])
-        .map(function (x) { return x.replace(/\s+/g, ' ').trim(); }).filter(Boolean);
+        .map(function (x) { return x.replace(/\s+/g, ' ').trim(); }).filter(auOqilar);
       if (!parts.length) { fire('onAuErr', 'Matn yoʻq'); return; }
       var job = { stop: false, keep: false };
       self.synth = job;
@@ -288,6 +288,8 @@
         if (job.stop) { self.synth = null; fire('onAuErr', 'Bekor qilindi'); return; }
         if (i >= n) {
           self.synth = null;
+          /* barcha boʻlak oʻtkazib yuborilgan boʻlsa — boʻsh yozuv saqlanmasin */
+          if (!durs.length) { fire('onAuErr', 'Matnda oʻqiladigan soʻz topilmadi'); return; }
           rec.segments = segs; rec.durs = durs; rec.parts = durs.length; rec.dur = t;
           delete rec.bulut;
           self.put(rec).then(function () {
@@ -306,7 +308,14 @@
             return self.putBlob(rec.id + '|' + (durs.length - 1), x.b);
           })
           .then(function () { i++; step(); })
-          .catch(function () { self.synth = null; fire('onAuErr', 'Ovoz xizmati javob bermadi'); });
+          .catch(function (e) {
+            /* 422 «bu boʻlakda oʻqiladigan soʻz yoʻq» — bitta boʻlak tufayli
+               butun audiokitob bekor boʻlmasin: oʻtkazib, davom etamiz
+               (30.12.2026; avval uzun hujjatda bir necha daqiqalik ish
+               bitta belgili boʻlak sababli yoʻqqa chiqardi). */
+            if (e && e.kod === 422) { i++; step(); return; }
+            self.synth = null; fire('onAuErr', 'Ovoz xizmati javob bermadi');
+          });
       };
       step();
     },
@@ -424,6 +433,13 @@
     });
   } catch (e) {}
 
+  /* Boʻlakda oʻqiladigan belgi bormi: harf yoki raqam. Faqat tinish belgisi,
+     chiziq, nuqta yoki emojidan iborat boʻlak TTS ga yuborilmaydi — server
+     unda oʻqiladigan soʻz topmay 422 qaytaradi (30.12.2026).
+     \p{L} ishlatilmadi: bu fayl eski WebView'larda ham ishlashi kerak. */
+  var AU_OQ = /[0-9A-Za-z\u00C0-\u024F\u0370-\u03FF\u0400-\u04FF\u0600-\u06FF\u4E00-\u9FFF]/;
+  function auOqilar(x) { return AU_OQ.test(String(x || '')); }
+
   /* matnni gaplarga ajratib, serverdan ovoz oladi */
   function auTts(text, lang, rate, urinish) {
     return fetch('/api/web/tts', {
@@ -441,7 +457,7 @@
         return new Promise(function (ok) { setTimeout(ok, 6000 + 4000 * (urinish || 0)); })
           .then(function () { return auTts(text, lang, rate, (urinish || 0) + 1); });
       }
-      throw new Error('tts ' + r.status);
+      var err = new Error('tts ' + r.status); err.kod = r.status; throw err;
     });
   }
   /* MP3 davomiyligi (ms) */
@@ -1691,7 +1707,7 @@
     try { parts = JSON.parse(partsJson || '[]'); } catch (e) { parts = []; }
     parts = (parts || []).map(function (x) {
       return String((x && (x.text || x.t)) || x || '').trim();
-    }).filter(Boolean);
+    }).filter(auOqilar);
     if (!parts.length) { fire('onAuErr', 'Oʻqiladigan matn yoʻq'); return; }
     if (AUD.synth) { fire('onAuErr', 'Avvalgi sintez tugamadi'); return; }
     var job = { stop: false, keep: false };
@@ -1723,6 +1739,7 @@
         })
         .then(function () { i++; step(); })
         .catch(function (e) {
+          if (e && e.kod === 422) { i++; step(); return; }   /* oʻqiladigan soʻz yoʻq — oʻtkazamiz */
           AUD.synth = null;
           fire('onAuErr', 'Ovoz xizmati javob bermadi');
         });

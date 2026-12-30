@@ -3049,3 +3049,60 @@ beradi, shuning uchun boʻsh natija chiqqan. DNS-over-HTTPS orqali
 
 Eslatma: konteynerdan DNS tekshirish uchun `curl https://dns.google/resolve?name=…&type=TXT`
 ishlaydi; `dig` kerak emas.
+
+## 30.12.2026 — «bitta boʻlak butun ishni bekor qiladi» nosozligi: qolgan ikki joy
+
+28.12 da kengaytmada tuzatilgan nosozlik turi butun kod boʻylab qidirildi.
+Yana ikki joyda topildi — ikkalasi ham kengaytmadagidan **ogʻirroq**, chunki
+bu yerda gap butun hujjatdan audiokitob yasash haqida.
+
+**1. Veb-platforma — `ext/nat.web.js` (ikki halqa).**
+`auTts()` 429 dan boshqa har qanday holatda `throw`, chaqiruvchi halqa esa
+`.catch(… fire('onAuErr', 'Ovoz xizmati javob bermadi'))` bilan butun
+sintezni toʻxtatardi. Uzun kitobda bitta belgili boʻlak bir necha
+daqiqalik ishni yoʻqqa chiqarardi, foydalanuvchi esa server buzilgan deb
+oʻylardi. Gaplarga ajratishda ham faqat `.filter(Boolean)` bor edi — boʻsh
+satrni olib tashlaydi, `«— — —»` ni emas.
+
+Tuzatildi: `auOqilar()` filtri (harf yoki raqam), `auTts` xatosiga
+`err.kod` qoʻshildi, ikkala halqa 422 da boʻlakni oʻtkazib yuboradi,
+hammasi oʻtkazilsa boʻsh yozuv saqlanmaydi. `\p{L}` ishlatilmadi — bu fayl
+eski WebView'larda ham ishlashi kerak, shuning uchun aniq belgilar sinfi.
+Eslatma: `nat.web.js` faqat brauzerda ishlaydi (APK'da `window.Native` bor).
+
+**2. APK, oflayn oʻzbek ovozi — `DocAudio.synthUz`.**
+Eng muhimi: bu Oʻzbek foydalanuvchilar uchun asosiy yoʻl.
+`UzTts.pcm()` chaqiruvi `try/catch` siz edi. `UzTts.pcm()` (182–191-satrlar)
+boʻlakdagi har bir belgini lugʻatdan qidiradi; lugʻatda birorta belgi
+boʻlmasa `ids` faqat bitta boʻsh tokendan iborat qoladi — bu serverdagi
+«nothing in the text could be read» holatining aynan oʻzi. Xato butun
+metoddan chiqib ketib, audiokitobni bekor qilardi.
+
+Diqqatga sazovor: boshqa ikki yoʻlda himoya **bor edi** — telefon ovozida
+`fails++; continue` (139–141-satrlar), onlayn ovozda 3 marta qayta urinish
+va aniq xabar. Faqat oflayn oʻzbek ovozi himoyasiz qolgan.
+
+Tuzatildi: `try/catch (Throwable th) { fails++; }`, hech narsa yozilmagan
+gap uchun segment qoʻshilmaydi (`t0 == t1` segmenti ijroda notoʻgʻri
+matnni belgilardi) va `ms == 0` boʻlsa aniq xabar beriladi.
+
+**Tekshiruv.**
+- `javac -source 17 -target 17` bilan `DocAudio.java` toza kompilyatsiya
+  boʻldi (SDK `tools/setup_env.sh` bilan tiklandi, android-36 + libs/)
+- `python3 ext/build.py` → «JS syntax OK», 97 ta fayl
+- `qa/t129_web`, `qa/tm3`, `qa/t130_stream` — oʻtdi
+- Yangi doimiy test: **`qa/t131_tts422.py`** (`run_all.sh` roʻyxatiga
+  qoʻshildi). Statik, tarmoq kerak emas. Filtrni serverda 29–30.12 da
+  JONLI sinalgan 17 ta holatga solishtiradi. Qasddan buzib tekshirildi:
+  ikkala tuzatish olib tashlanganda test FAILS: 2 beradi, tiklangach 0.
+
+**Hali tasdiqlanmagan.** Yopiq testdagi «12 qurilma ping yuboradi, 0 tester
+sanaladi» masalasi ochiq. 29.12 dagi «sinov ilovalarida kirish majburiy
+emas» degan taxmin **notoʻgʻri** edi: `ext66.js:32` da `REQ` sukut boʻyicha
+`true`, hech bir `products/*.json` da `authRequired: false` yoʻq, demak
+APK'da kirish majburiy (brauzerda esa mehmon rejimi — `nat.web.js:10`).
+Qurilma ID si ham ilovaga xos (`Pro.device()` — `UUID.randomUUID()`
+SharedPreferences da), shuning uchun `daily(day,dev)` cheklovi ham sabab
+emas. Qolgan ehtimol: qurilma hisobga ulanmagan yoki ulangan email
+testerlar roʻyxatida yoʻq. Bazaga kirmasdan hal qilib boʻlmaydi —
+koʻprik kerak.

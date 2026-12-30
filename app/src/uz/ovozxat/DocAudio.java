@@ -209,19 +209,35 @@ final class DocAudio {
             final int sr = UzTts.outRate(ctx, true);
             enc = new Mp3Enc(out, sr, 64);
             JSONArray segs = new JSONArray(); StringBuilder all = new StringBuilder(); long ms = 0; int n = parts.length();
+            int fails = 0;
             for (int i = 0; i < n && !cancel; i++) {
                 String s = parts.optString(i, "").trim(); if (s.isEmpty()) continue;
                 long t0 = ms;
                 for (Object[] cl : UzTts.clauses(s)) {
                     if (cancel) break;
-                    byte[] pcm = UzTts.pcm(ctx, (String) cl[0], true, rate); enc.write(pcm, 0, pcm.length); ms += pcm.length * 1000L / (2L * sr);
-                    byte[] z = UzTts.silence(Math.round((Integer) cl[1] / Math.max(0.5f, rate)), sr); enc.write(z, 0, z.length); ms += z.length * 1000L / (2L * sr);
+                    /* 30.12.2026 — bitta boʻlak butun hujjatni yoʻqqa chiqarmasin.
+                       UzTts.pcm() lugʻatda belgisi yoʻq boʻlakda (faqat tinish
+                       belgisi, chiziq yoki emoji) xato berishi mumkin; avval shu
+                       xato butun audiokitobni bekor qilardi. Telefon ovozi
+                       yoʻlida (yuqorida) allaqachon «fails++; continue» bor —
+                       oflayn oʻzbek ovozi endi xuddi shunday ishlaydi. */
+                    try {
+                        byte[] pcm = UzTts.pcm(ctx, (String) cl[0], true, rate); enc.write(pcm, 0, pcm.length); ms += pcm.length * 1000L / (2L * sr);
+                        byte[] z = UzTts.silence(Math.round((Integer) cl[1] / Math.max(0.5f, rate)), sr); enc.write(z, 0, z.length); ms += z.length * 1000L / (2L * sr);
+                    } catch (Throwable th) { fails++; }
                 }
-                segs.put(new JSONObject().put("t0", t0).put("t1", ms).put("text", s));
-                if (all.length() > 0) all.append(' '); all.append(s);
+                /* hech narsa yozilmagan gap uchun segment qoʻshilmaydi:
+                   t0 == t1 boʻlgan segment ijroda notoʻgʻri matnni belgilardi */
+                if (ms > t0) {
+                    segs.put(new JSONObject().put("t0", t0).put("t1", ms).put("text", s));
+                    if (all.length() > 0) all.append(' '); all.append(s);
+                }
                 cb.progress(i + 1, n);
             }
             if (cancel && (!keep || ms == 0)) throw new IOException("Bekor qilindi");
+            if (ms == 0) throw new IOException(fails > 0
+                ? "Hujjatdan ovoz yasab boʻlmadi — matnda oʻqiladigan soʻz topilmadi"
+                : "Hujjatda oʻqiladigan matn yoʻq");
             enc.close(); enc = null; out = null;
             if (!part.renameTo(AudioLib.mp3(ctx, id))) throw new IOException("Faylni saqlab boʻlmadi");
             AudioLib.writeText(AudioLib.meta(ctx, id), new JSONObject().put("id", id).put("title", ttl(title)).put("src", "doc").put("lang", "uz")
